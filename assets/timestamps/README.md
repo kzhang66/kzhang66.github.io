@@ -8,5 +8,10 @@
 | `2026-12-14_manuscript.pdf.ots` | `7a2622f7d5c04759b8e80428a4a192e33df0113b8390c3a974db821a1bac4485` | 2026-12-14 |
 | `2026-12-14_manuscript.tex.ots` | `0b0e61e31bdc7bce1fa80e6d75f7af869ac091e369e2a2f06492d3a5f9177f6f` | 2026-12-14 |
 | `2026-12-14_manuscript_v3.pdf.ots` | `4f769b46a251165a5ade97ba440940a0bad81cfcd5ca766f1b87245d24bc8d19` | 2026-12-14 |
+| `2026-12-14_manuscript_upgraded.zip.ots` | `d85c2c248634f86a242c04a66bb6152c88b76c9bc88b87d99f9f466cdc06ceb4` | 2026-12-14 |
+| `2026-12-14_manuscript_upgraded.pdf.ots` | `7a2622f7d5c04759b8e80428a4a192e33df0113b8390c3a974db821a1bac4485` | 2026-12-14 |
+| `2026-12-14_manuscript_upgraded.tex.ots` | `0b0e61e31bdc7bce1fa80e6d75f7af869ac091e369e2a2f06492d3a5f9177f6f` | 2026-12-14 |
+
+A proof whose name contains `_upgraded` is the same proof after `ots upgrade`. It also holds the Bitcoin block attestations, so it can be checked without contacting the calendar servers.
 
 To check a proof against a released file, drop both onto <https://opentimestamps.org>, or run `ots verify -f <file> <proof>`.
