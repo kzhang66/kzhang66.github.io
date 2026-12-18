@@ -44,6 +44,12 @@
 | `2026-12-18_manuscript_v14f.pdf.ots` | `6d6050b9b494165b45031d1237842291b9e7655fe70ab891675a31b7d99a0dc0` | 2026-12-18 |
 | `2026-12-18_manuscript_v14tex.zip.ots` | `49fb5dc29527a3a2e69ae159f690cc874373261a9ae7ca8650ffda7a9695050e` | 2026-12-18 |
 | `2026-12-18_manuscript_v14g.tex.ots` | `3d128909db1c7e212b522981835d58c3e38cdc941f24427fcf5bdb89b510da3e` | 2026-12-18 |
+| `2026-12-18_manuscript_v14f_upgraded.tex.ots` | `d2627075dd5544d1011e72c0513d571078de7f7c0e2c143ffb6347262e10a090` | 2026-12-18 |
+| `2026-12-18_manuscript_v14f_upgraded.pdf.ots` | `6d6050b9b494165b45031d1237842291b9e7655fe70ab891675a31b7d99a0dc0` | 2026-12-18 |
+| `2026-12-18_manuscript_v14tex_upgraded.zip.ots` | `49fb5dc29527a3a2e69ae159f690cc874373261a9ae7ca8650ffda7a9695050e` | 2026-12-18 |
+| `2026-12-18_public_main.pdf.ots` | `f4323de5be10f74778a2811668a5b83f559b93c6102ff2088164554dbf57e21a` | 2026-12-18 |
+| `2026-12-18_public_main.tex.ots` | `f7f24ff561894af62e4208b273626c82b01022c51c95d74653d4a4de64d0bc78` | 2026-12-18 |
+| `2026-12-18_public_SHA256SUMS.ots` | `e735e82b4918f4e61fbccc27337b123b1d0e4fe6f298bea9a639df8464a71c28` | 2026-12-18 |
 
 A proof whose name contains `_upgraded` is the same proof after `ots upgrade`. It also holds the Bitcoin block attestations, so it can be checked without contacting the calendar servers.
 
