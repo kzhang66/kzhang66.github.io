@@ -4,6 +4,23 @@ The classical problem has a Gaussian initial state with standard deviation 5, un
 
 [All previous versions](Index.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Current paper](../main.pdf)
 
+## Earlier work
+
+Dates below use the last saved time in New York. The April files were uploaded. The July manuscript is the earliest dedicated generated manuscript located in this collection. See [independent checks](Verification.md) for the distinction between recorded dates and signed dates.
+
+| Saved in New York | Source | Result or scope |
+|---|---|---|
+| 2026-04-11 | [Numerical experiment](Research-notes/Early_003_wits_step3_results.json) | The uploaded five-well calculation records a cost of 0.16692231226648602. Its relation to the benchmark is inferred from the code and values. |
+| 2026-07-31 | [Research memorandum](Manuscripts/Early_006_witsenhausen_global_structure.pdf) | The manuscript studies global variational certificates, the exact affine phase and dual potentials. It leaves the canonical nonlinear optimizer open. |
+| 2026-08-03 | [Finite-source bound](Manuscripts/Early_028_certified_integrated_m4_pair_lower_bound_witsenhausen.pdf) | The analysis develops an integrated pair bound for four source points. |
+| 2026-09-13 | [Reconstruction](Research-notes/Early_124_Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md) | The note studies reconstruction across bands and the remaining global search. |
+| 2026-10-02 | [Round 74](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) | The earliest signed PDF in this collection studies contractive reconstruction and encoder rigidity under geometric conditions. |
+| 2026-11-02 | [November checkpoint](Continuations/Early_260_Witsenhausen_Round92_20261102_Technical_Checkpoint.txt) | The checkpoint explicitly records that both global goals remained unresolved. |
+| 2026-11-14 | [Continuation 25](Continuations/Early_267_Witsenhausen_Continuation25_20261114_Technical_Checkpoint.md) | This technical checkpoint precedes the C27 series below. |
+| 2026-11-20 | [Lower-bound note](Research-notes/Early_269_LOWER_BOUND_CERTIFICATE_0_163200397.md) | The note reports a lower bound beginning 0.163200397. The later C27 entry reports a weaker number. These records have separate histories and require independent mathematical review. |
+
+## Global bounds from C27 onward
+
 | Saved in New York, 2026 | Source | Reported global lower endpoint | Development |
 |---|---|---:|---|
 | Nov 24 | [C27](Continuations/C027.txt), notes and [C28](Continuations/C028.pdf), p. 1 | 0.163196167383… | C27 records the existing bounds and studies a path between two candidate designs. C28 improves the feasible upper bound. |
