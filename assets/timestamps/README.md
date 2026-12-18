@@ -33,7 +33,11 @@
 | `2026-12-15_manuscript_v12_upgraded.zip.ots` | `f11951f617ecaca298276913ddcb25d43732d671acac1c30fe8996f3c292a674` | 2026-12-15 |
 | `2026-12-15_manuscript_v13_upgraded.zip.ots` | `19b53c26a6e6018e94ea6cd62639bb5c576e664c9cbcdd48b6dbff7c4c1f2387` | 2026-12-15 |
 | `2026-12-16_manuscript_v14.zip.ots` | `d305c79a075781ba771df995e5e0ae14326a3bbb7ba5bdd1a38a4c6b592533f2` | 2026-12-16 |
+| `2026-12-16_manuscript_v14_upgraded.zip.ots` | `d305c79a075781ba771df995e5e0ae14326a3bbb7ba5bdd1a38a4c6b592533f2` | 2026-12-16 |
+| `2026-12-18_hashes.txt.ots` | `d22f7d2ff1a5978b22728d1ffbb92b70c2c46b35303c639486c9a65717b8a8c6` | 2026-12-18 |
 
 A proof whose name contains `_upgraded` is the same proof after `ots upgrade`. It also holds the Bitcoin block attestations, so it can be checked without contacting the calendar servers.
+
+A file whose name ends in `_hashes.txt` is a list of SHA-256 hashes, stamped in place of files that were too many or too large to stamp one by one. The list itself is published next to its proof, so each listed file can be checked by computing its SHA-256 and finding it in the list.
 
 To check a proof against a released file, drop both onto <https://opentimestamps.org>, or run `ots verify -f <file> <proof>`.

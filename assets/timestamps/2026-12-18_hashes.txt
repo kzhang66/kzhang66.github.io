@@ -1,0 +1,16 @@
+SHA-256 hashes of the 11 files of one draft package, 2026-12-18.
+The labels are neutral; the matching file names are not published.
+Lines marked * give the hashes recorded in the package's own manifest
+(file11), because those five files were too large to download and re-hash.
+
+21c0ecdf0072a7713487942056f3f83504b556c946749623fda1a98529d34c45  file01
+3764422caa1c5771e7344f6a6013d46029eb8900222ce13ff1d58ff5ddfcaa5e  file02
+dbc670598257d2ddd25daf1ead95f498fe79796723b03bee740d730d04cef028  file03
+9ca6daee7dfc95c3ddbf88cf2160ba0c4525c3568238f87600589395383cb495  file04
+df4eaea2512229aa88241101c5fbbbd2511c2edc1223c9ea8cec0caa752bd51d  file05 *
+9026328099d06bbb6e248f48d86ee276f735978207663676710c10c272173361  file06 *
+06baed6d219332c2272a23a75a46333db6bd22aa8aa10074a60c1cf5843ed19c  file07 *
+a293c890a47c6d66c964b734cdfb9b75dc996bcf24cfe9617769ea7942235377  file08 *
+7cd375969d753c82b58f4d0a153386832d53fc11015763130fb01e9309a1b671  file09 *
+d9275567e36319e331655ec4758d419151deb18320cbca64fb8efe80b0d81fc5  file10
+51d62f41ccf0f53d9b1b752f6f7e1ceeec3cd8a19f01db923ae7762b6a07b8cf  file11
