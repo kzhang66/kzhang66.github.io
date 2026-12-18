@@ -83,3 +83,9 @@ The script checks the source hashes, builds the dependency closure, and prints t
 ## Scope of this snapshot
 
 The archive contains the 12,166 project modules with successful compilation records in the v14 snapshot, including proofs of conditional statements and intermediate lemmas. The module manifest records source hashes, direct project imports and historical object hashes. Object hashes may depend on the build environment. The archive contains source only. It excludes pending modules, local caches and private working notes. The historical builds were incremental. A fresh build of this entire distribution has not been completed.
+
+## Rebuild checkpoint, December 18, 2026
+
+The [build logs and audit scripts](Witsenhausen_v14_Lean_Checkpoint_5603.zip) record 5,603 of 12,166 modules rebuilt from an initially empty project output directory. All source hashes matched. Of the 5,603 compiled outputs, 5,597 matched the historical object hashes. The archive lists the six differences. The run includes the checks for Sections 2 through 5 and the unnumbered corollary. It excludes `V14EachCard`, where the compiler process was killed. The remaining hypotheses of Theorem 6.1 include bounds on the branches and switches of every optimal signal.
+
+SHA-256 of the checkpoint ZIP is `038e0ce07d0d3adc796d01e0086b336051b1efe9302892e878d73f0bc6eff421`.
