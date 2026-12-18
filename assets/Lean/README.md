@@ -23,6 +23,10 @@ The following files show exactly where the additional hypotheses enter.
 
 The [action estimates](selected/V14ThirteenFour.lean) also depend on additional hypotheses. Checking a theorem for axioms does not discharge its hypotheses. The formalization does not yet give an unconditional proof of the 24-decimal result or of all the bounds in Theorem 6.1.
 
+## Characterization of all optimal pairs
+
+The [unnumbered corollary after Theorem 3.1](all-pairs/) characterizes all globally optimal pairs up to null sets. The [supplement](Witsenhausen_v14_All_Optimal_Pairs_Lean.zip) includes the Lean source, an expanded index, clean build scripts and the verification logs for Sections 2 through 5 and the corollary. It uses the original archive below.
+
 ## Where to start
 
 | Paper | Lean source |

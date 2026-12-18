@@ -1,0 +1,15 @@
+\begin{allpairscorollary}[Characterization of all optimal pairs]
+Let $\mathcal O^\star$ denote the set of globally optimal signal--receiver pairs, identified up to null sets. Without any uniqueness assumption, we have
+\[
+ \mathcal R^\star:=\operatorname*{arg\,min}_{r} F(r)
+ =\bigcap_{q\ge1}\ \bigcup_{\pi\in\mathcal A_q}[\pi],
+ \qquad
+ \mathcal O^\star=\{(b_{d_r},d_r):r\in\mathcal R^\star\}.
+\]
+\end{allpairscorollary}
+\begin{proof}
+By Eq.~\eqref{eq:uniform} and the proof of Theorem~\ref{th:onepair}, every minimizing stream passes every stage, and any stream passing stage $q$ satisfies $F(r)\le J^\star+4\eta_q$. Since $\eta_q\to0$, Eq.~\eqref{eq:tree} gives the first equality. Lemma~\ref{lem:global} then gives $J(b_{d_r},d_r)=J^\star$ for every $r\in\mathcal R^\star$.
+
+Conversely, let $(s,h)\in\mathcal O^\star$. By Eq.~\eqref{eq:projection}, $h=h_s$ almost everywhere since $p_s$ is positive. Moreover, $s(X)$ minimizes $C_X^{h_s}$ almost surely. Ties occur at only countably many states, as shown after Lemma~\ref{lem:compact}. Thus, $s(X)=b_{h_s}(X)$ almost surely. Since $J^\star\le K\sigma^2$, we can take $u=s$ in the proof of Lemma~\ref{lem:global} and encode the Taylor coefficients of $p_s/p_s(0)$ and the values $b_{h_s}(x_j)$ at all rational states. The resulting stream satisfies $d_r=h_s$ and $F(r)=J^\star$ by Eq.~\eqref{eq:allcompetitors}. Hence, $(b_{d_r},d_r)$ represents the given pair.
+\end{proof}
+

@@ -1,0 +1,16 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+V14AllOptimalPairs.lean a32cad22465836709b2f1bb0ff13293cb271f6bbec7c4cab708868333960f1f3
+Wits.Gaussian.V14.AllPairs.characterization {p : Parameters} {a : Oracle.Plant} (m : Oracle.Matches a p) :
+  minimizers p.orderedModel = survivors (Oracle.output m).e ∧
+    optima p.orderedModel = decode p.orderedModel '' minimizers p.orderedModel
+'Wits.Gaussian.V14.AllPairs.prefix_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.V14.AllPairs.pair_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.V14.AllPairs.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.AllPairs.all_parameters (k σ : ℝ) (hk : 0 < k) (hs : 0 < σ) :
+  let p := { k := k, σ := σ, hk := hk, hs := hs, x := RationalOrder.states };
+  ∃ a,
+    ∃ (m : Oracle.Matches a p),
+      minimizers p.orderedModel = survivors (Oracle.output m).e ∧
+        optima p.orderedModel = decode p.orderedModel '' minimizers p.orderedModel
+'Wits.Gaussian.V14.AllPairs.all_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 4 declarations
