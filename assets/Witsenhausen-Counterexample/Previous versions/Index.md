@@ -1,14 +1,14 @@
 # Previous versions
 
-The [research timeline](Timeline.md) follows the development of the global bounds from November 24 through December 13, 2026. The tables below link to the original files. The dates give the last modification of each saved copy in New York time. See [file records](File-records.csv) for the exact UTC times, original filenames and SHA-256 digests.
+The [research timeline](Timeline.md) follows the development of the global bounds from November 24 through December 13, 2026. The tables below link to the research results. The dates give the last modification of each saved copy in New York time. See [file records](File-records.csv) for the exact UTC times, original filenames and SHA-256 digests.
 
 ## Research continuations
 
-C27 includes the original notes and computation files. The numbering follows the source documents. No separate copies of C60, C68, C70 or C102 were located.
+C27 links to the original research note. The archived copies of C69 and C72 omit links to private project resources. Their text and rendered pages are unchanged. The creation and modification times in the file records refer to the source documents. The two edited PDFs have distinct SHA-256 digests, recorded alongside the originals. Any embedded provenance records in those two files apply to the originals. The numbering follows the source documents. No separate copies of C60, C68, C70 or C102 were located.
 
 | File | Saved in New York (2026) | Pages |
 |---|---|---:|
-| [C27 (ZIP)](Continuations/C027.zip) | 11-24 20:36 | N/A |
+| [C27 (text)](Continuations/C027.txt) | 11-24 20:36 | N/A |
 | [C28](Continuations/C028.pdf) | 11-24 20:56 | 7 |
 | [C29](Continuations/C029.pdf) | 11-24 22:20 | 12 |
 | [C30](Continuations/C030.pdf) | 11-24 23:23 | 17 |

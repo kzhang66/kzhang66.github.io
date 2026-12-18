@@ -1,0 +1,163 @@
+WITSENHAUSEN BENCHMARK (k = 0.2, sigma = 5)  --  CONTINUATION 27
+The interior of the valley: a certified monotone path from the plateau staircase to the saddle        24 Nov 2026
+==========================================================================================================
+X ~ N(0,25), Z ~ N(0,1), J(T) = E[(T(X)-X)^2]/25 + E Var(T(X) | T(X)+Z).
+
+STATUS.  Neither original question is solved.  Both endpoints of the bracket are unchanged:
+        0.163196167383... <= J* <= 0.1669223101118740331.
+This round does what continuation26 left open in its section 5: the interior of the valley, inside the two-sided
+affine-staircase family F_P2 (30 parameters).  The result is one-dimensional: it concerns an explicit path, not a
+neighbourhood of it.
+Labels: [CERT] interval computation by my code, replayable; [PROOF] paper argument given here; [NUM] floating point,
+no error bound; [IDEA]; [OPEN].
+
+
+0. RESULT
+----------------------------------------------------------------------------------------------------------
+THEOREM 6 [CERT + PROOF].  Let Theta : [0, 3.36] -> F_P2 be the polynomial path of degree 28 whose exact coefficients
+are in path.json, and G(s) = J(Theta(s)).  Then:
+  (a) Theta(0) is within 2.1e-74 of c_P, the centre of Theorem 1 (the plateau stationary point theta_P is within
+      5e-32 of it); the first-cut phase of Theta(s) is s: (c1+ - c1-)/2 = s up to 1e-28.  At s = 3.3046 the left first cut
+      is at 0 to four decimals:
+      the path has reached the central-jump arrangement.
+  (b) G extends analytically to the rectangle [-0.05, 3.40] x [-0.25, 0.25] of the complex s-plane, with |G| <= 1.0856.
+  (c) G'' > 0 on [0, 1.6489] and G'' < 0 on [1.6514, 3.36].
+  (d) G' > 0 on (1.7e-12, 3.30372].  On (1.7e-12, 3.36] G' has exactly one zero s*, with 3.30372 < s* < 3.30540; it is a
+      strict local maximum of G, and G' < 0 on (s*, 3.36].
+  (e) G' >= 1.05e-8 on [0.05, 3.25]; the largest slope is 2.2343e-7, near s = 1.650.
+      G(0) = 0.16692234288993990811586 (+- 4e-25),   G(s*) - G(0) between 4.69917e-7 and 4.69919e-7,
+      G''(0) = 2.127815290e-7 (+- 2e-14),   G''(3.3046) = -2.114811e-7.
+  So: along an explicit path the cost rises strictly from the plateau staircase to a single maximum at the jump
+  arrangement, with no other critical point of G on the way.  By the reflection T(x) -> -T(-x) the same holds on the
+  mirror path.
+What this closes.  The one-dimensional part of (V): no stationary point of J hides on the valley path between the two
+symmetric arrangements, and the saddle is joined to the plateau minimum by a descending path.
+What it does not show.  Nothing about points off the path, not even very near it (section 5).  And it is a statement
+about the family F_P2.
+
+Checks that are not part of the proof:
+  * G''(0) agrees with the valley curvature of Theorem 3, 2.127815289819e-7, to nine digits (it must be >= it).
+  * G''(3.3046) agrees with Theorem 4 after the change of constraint coordinate: -2.1406e-7 / 1.006^2 = -2.115e-7.
+  * G' agrees with the Lagrange multiplier of an independent, uncertified valley computation (other evaluator, other
+    quadrature step) to five digits at the seven points compared (final.log).
+  * Profile [CERT at 99 sample points]: |G(s) - G(0) - (Delta/2)(1 - cos(pi s/s*))| <= 2.8e-10, i.e. 0.06% of
+    Delta = G(s*) - G(0).  The valley is a pure cosine to six parts in ten thousand.
+  * G(s*) exceeds J(theta_J) of Theorem 2 by 8.8e-12: F_P2 has one cut fewer on the left than the symmetric jump
+    family, which matters at this level.
+
+
+1. THE PATH (not part of the proof)
+----------------------------------------------------------------------------------------------------------
+valley_path.py solves grad J = mu e, e.theta = s at the 29 Chebyshev-Lobatto points of [0, 3.36] by Newton
+continuation (evaluator rig2, trapezoid step 1/10, no error bound).  path.py takes the interpolating polynomial and
+stores its Chebyshev coefficients as exact dyadic numbers.  From there on the path is simply a given polynomial.
+The coefficients fall from 40 to 1e-9 by degree 6 and then sit at 1e-10: noise in the outermost cut and level, whose
+stiffness is 1e-10.  This costs nothing: G depends on the transverse error z of the path only through z^t H z.
+
+
+2. PROOF
+----------------------------------------------------------------------------------------------------------
+The slope of G is a sum of terms of size 1e-2 cancelling to 1e-7 (continuation26, section 5), so first-order interval
+enclosures cannot decide its sign on boxes wider than 1e-8.  Instead: G is analytic in s, so accurate VALUES at
+finitely many points plus a CRUDE bound in the complex plane control G' and G'' everywhere.
+
+2.1 Values [CERT].  jfast.py evaluates J at a point of F_P2 by closed forms in real ball arithmetic and the trapezoid
+    rule in y with step H = 1/80 on |y| <= 64 (1.7 s per value, radius below 1e-30 before the quadrature bound).
+    Quadrature bound as in continuation26, 2.3, with D = 1/8:  |error| <= 2 M_line/(e^(2 pi D/H) - 1) = 2.26e-28, where
+    M_line = 0.2195 bounds int |p Var|(x + iD) dx for every real point of the path (69 real s-boxes covering
+    [-0.05, 3.40]; real.log).  The strip |Im y| <= D is zero-free for p by Lemma T' of continuation26:
+    D^2 Var(U | Y = x) < 2; the enclosures give Var <= 36.15 < 128.  Beyond the swept range, Lemma T'' below.
+2.2 Analyticity in s and the bound M [CERT].  The rectangle is covered by 345 squares of side 0.05 (and their mirror
+    images).  On each square the path is enclosed by its Taylor expansion at the centre (exact, the path is a
+    polynomial), which gives a complex box of 30 parameters; crude.py then encloses p(y) and p Var(U|y) on a cover of the
+    real y-axis from 10 below the lowest level to 10 above the highest, proves p != 0 there, and sums width x sup.
+    With the stage-one cost this bounds |G| by 1.0856 (cplx.log).  Three devices keep the boxes usable:
+      - pieces by 24-point Gauss-Legendre rules with an error bound by moduli, valid for complex parameters;
+      - exp of a wide ball as (interval of moduli) x (interval of arguments): Arb's own ball contains 0 once the radius
+        of the exponent exceeds ln 2, and then p != 0 cannot be shown;
+      - one exponential per term: rho(x) phi(y - u) and P(X > c) phi(y - a) are merged before exponentiation; the tail
+        probability enters as erfcx(z) exp(-z^2) with |erfcx'(z)| <= 1/(sqrt(pi) Re(z)^2).
+2.3 LEMMA T'' [PROOF] (tails in y, complex parameters).  Let y be real with y >= Re a5 + 10, a5 the top level, P the mass
+    of the top piece, g the gap between Re a5 and the real parts of all other actions, iota a bound for the imaginary
+    parts of the levels.  Each other piece n satisfies
+        | int_n rho phi(y-u) (u-a5)^k | <= (8.5 x 0.0806/|P|) e^(-10 g - g^2/2 + iota^2/2) 82^k |X_top|,   X_top = P phi(y - a5),
+    because |rho| <= 0.0806 on the segment, |phi(y-u)| = phi(y - Re u) e^((Im u)^2/2), and Re u <= Re a5 - g.  With the ten
+    other pieces, eps = 1.3e-31 for the recorded constants g >= 7.492, |P| >= 1.15e-13, iota <= 0.343.  Hence
+    |p| >= (1 - eps)|X_top| > 0, and, with moments about a5 (the top piece contributes nothing to them),
+    |p Var| <= 7000 eps |X_top|.  The omitted parts of every integral are below 1e-50; the code adds 1e-30.
+    The same holds on the line Im y = D and on the left.  For the values of 2.1 (|y| > 64) the bound is below 1e-150.
+2.4 Interpolation [PROOF].  Put s = L(1 + x), L = 1.68, f(x) = G(s).  Let p be the polynomial of degree n-1 through f at
+    the n = 400 zeros of T_n.  For x in [-1,1] and E_rho the Bernstein ellipse (rho = 1.15965; semi-axes 1.69846 and
+    0.24975 in s, inside the rectangle), Hermite's formula
+        f(x) - p(x) = (1/2 pi i) int_{dE_rho} T_n(x) f(t) / (T_n(t) (t - x)) dt
+    differentiated k times in x, with |T_n| <= 1, |T_n'| <= n^2, |T_n''| <= n^2(n^2-1)/3 on [-1,1],
+    |T_n(t)| >= (rho^n - rho^-n)/2 on the ellipse, |t - x| >= d = (rho + 1/rho)/2 - 1, perimeter <= 2 pi (rho + 1/rho)/2,
+    gives
+        |f' - p'|  <= a M (n^2/d + 1/d^2) / den               = 5.9e-19,
+        |f'' - p''| <= a M (n^2(n^2-1)/(3d) + 2n^2/d^2 + 2/d^3) / den = 3.2e-14      (x units; a = (rho+1/rho)/2).
+2.5 Signs [CERT].  p' and p'' are evaluated at 4001 equispaced points (direct sums of cos(k arccos x); radii below 1e-14),
+    and between neighbours by sup|p''| <= sum |c_j| j^2(j^2-1)/3 = 1.1e-6 and sup|p'''| <= 2.0e-6.  This yields (c), and
+    G' > 0 on [0.00084, 3.30372], G' < 0 on [3.30540, 3.36].  Near 0: |G'(0)| <= 3.6e-19 and G'' >= 2.1e-7 on [0, 0.042],
+    so G' > 0 from 1.7e-12 on.  On [1.6514, 3.36] G' is strictly decreasing, positive at 3.30372 and negative at 3.30540:
+    one zero.
+
+
+3. COST OF THE METHOD
+----------------------------------------------------------------------------------------------------------
+Path 5 min; 69 real boxes 5 min; 345 complex boxes 5 min; 400 values 6 min on two cores; final step 3 s.
+The first-order route of continuation26 would have needed about 1e8 box evaluations of several minutes each.
+
+
+4. NUMERICAL PICTURE ALONG THE VALLEY [NUM]
+----------------------------------------------------------------------------------------------------------
+transverse_evidence.log: at 14 valley points the diagonally scaled Hessian has one eigenvalue running from +8.7e-7
+(s = 0) through 0 (near s = 1.65) to -8.7e-7 (s = 3.32); all others lie between 0.078 and 2.24.  So the valley is
+uniformly stiff transversally, by a factor 1e5 over the phase mode.  Not certified.
+
+
+5. WHAT IS STILL MISSING FOR (V), AND WHY                                                              [OPEN]
+----------------------------------------------------------------------------------------------------------
+To exclude stationary points NEAR the path one needs the transverse Hessian along it.  The same interpolation trick
+applies to each Hessian entry as a function of s, but the crude complex bound available for an entry is of order
+(bound of J)/r^2 whatever the probability mass behind it, while the outer entries are 1e-10; about 300 certified
+Hessians of 40 s each would be needed, and the third-derivative bound that the argument also requires would still limit
+the tube to a radius near 1e-7.  That is not worth a round.  The tube that the global step (A) can deliver is in any
+case far wider, and inside it the outer cuts are free, so the transverse statement that matters is a global one.
+[IDEA] The stationarity equations of a staircase couple each step only to its neighbours, up to terms like e^(-20).
+They are a second-order recurrence in the step index; the tail analysis of continuation22 is its stable direction
+(contraction 0.29), and the valley amplitude e^(-2 pi^2 sigma^2/d^2) is the analogue of a Peierls-Nabarro barrier.
+A shooting formulation -- a staircase is determined by its first cut and first level, and survives to infinity only on
+a curve -- would give the transverse uniqueness for all outer cuts at once.  Not started.
+
+
+6. ERRORS FOUND ON THE WAY (all would have been silent)
+----------------------------------------------------------------------------------------------------------
+ * Clenshaw's recurrence in ball arithmetic: radii grow like (1 + sqrt 2)^k near x = +-1; the first run returned
+   enclosures of radius 1e121 with correct midpoints.  Replaced by direct cosine sums.
+ * abs(z).lower() of a wide complex Arb ball is 0 even when its rectangle is far from 0.  Replaced by the rectangle bound.
+ * exp of a ball with radius above ln 2 contains 0 (section 2.2).
+ * Loading exact dyadic coefficients at the default 53-bit precision rounds them; the first node values had radius
+   5e-14 instead of 1e-40.  The sweeps of that run were still valid (balls containing the exact path) and are kept in
+   firstrun/; everything reported is from the rerun.
+
+
+7. STATE OF THE PROGRAMME FOR QUESTION 2
+----------------------------------------------------------------------------------------------------------
+ (NK) in the families: box of radius 2e-4 (Theorems 1-2).            Full equations: [OPEN].
+ (V)  in F_P2: both ends (Theorems 3-4) and the path between them (Theorem 6).   Transverse part: [OPEN], section 5.
+ (A)  [OPEN], unchanged: the only certified global bound has slack 3.7e-3.
+ Question 1: as in continuation25.   No bound on J* changed.
+
+
+8. FILES
+----------------------------------------------------------------------------------------------------------
+ path.json            the path (exact)              valley_nodes.json, valley_path.py, valley_path.log   how it was found
+ jfast.py             certified values              crude.py     crude enclosures on wide and complex boxes
+ path.py              path, Taylor enclosures       certify_path.py   stages real | cplx | nodes | final
+ real.log, cplx.log, nodes_a.log, nodes_b.log, final.log;  real_0_69.json, cplx_0_69.json, nodes_*.json, final.json
+ transverse_evidence.py, .log     [NUM]             rig2.py   unchanged copy from continuation26 (used by valley_path)
+ firstrun/            sweeps of the first run
+ Trust base: python-flint 0.9.0 (Arb), CPython; jfast.py 47 lines, crude.py 113, path.py 64, certify_path.py 121.
+ Not reviewed by a second party; nothing machine-formalised.
+ Replay (SEED = seed file of GPT's package), about 25 minutes on two cores:
+   python3 certify_path.py SEED real 0 69;  ... cplx 0 69;  ... nodes 0 200;  ... nodes 200 400;  ... final

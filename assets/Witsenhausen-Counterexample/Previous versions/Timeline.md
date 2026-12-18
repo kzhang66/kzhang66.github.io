@@ -6,7 +6,7 @@ The classical problem has a Gaussian initial state with standard deviation 5, un
 
 | Saved in New York, 2026 | Source | Reported global lower endpoint | Development |
 |---|---|---:|---|
-| Nov 24 | [C27](Continuations/C027.zip), notes and [C28](Continuations/C028.pdf), p. 1 | 0.163196167383… | C27 records the existing bounds and studies a path between two candidate designs. C28 improves the feasible upper bound. |
+| Nov 24 | [C27](Continuations/C027.txt), notes and [C28](Continuations/C028.pdf), p. 1 | 0.163196167383… | C27 records the existing bounds and studies a path between two candidate designs. C28 improves the feasible upper bound. |
 | Nov 25 | [C33](Continuations/C033.pdf), p. 1 | 0.163315036821818761 | Theorem 1 gives lower bounds on the heights of jumps of every optimal signal. |
 | Dec 5 | [C86](Continuations/C086.pdf), p. 1 | 0.163411702766064613 | The calculation compares a finite source with the Gaussian source and distinguishes accuracy in cost from accuracy in the two actions. |
 | Dec 10 | [C92](Continuations/C092.pdf), p. 1 | 0.163412426036923402 | A score identity sharpens the lower bound. |
@@ -22,7 +22,7 @@ Later on December 13, [Note 103](Research-notes/Universal103.pdf) treated finite
 
 The dates above refer to the last modification recorded by ChatGPT Library, converted to America/New_York and displayed to the minute. The [file records](File-records.csv) preserve both creation and modification times in UTC. For example, the 123-page manuscript has a creation time of 22:30:56 UTC on December 13 and a last modification time of 23:28:58 UTC that day. The earlier time refers to the file entry, which may have changed since its creation. The PDF creation fields are embedded metadata.
 
-These records describe saved copies. They do not independently establish first discovery, public release or mathematical correctness. The hashes identify the archived bytes. No OpenTimestamps proof is claimed for December 13.
+These records describe saved copies. They do not independently establish first discovery, public release or mathematical correctness. The checksum list identifies the published files. The file records also give the original digests for C69 and C72, whose private project links have been removed. No OpenTimestamps proof is claimed for December 13.
 
 Two archived PDFs match the SHA-256 digests in the following public OpenTimestamps receipts.
 
