@@ -1,0 +1,72 @@
+# A Constructive Solution to Witsenhausen’s Counterexample
+
+Kaiqing Zhang · Lean 4 formalization · v14
+
+Theorem 3.1 constructs a globally optimal pair for every positive choice of the two parameters. The sequence of finite designs converges in both actions in mean square, even if several pairs are optimal. The formal development also covers the structure of optimal signals and the leading cost of finite implementations.
+
+## What has been proved in Lean at the classical parameters?
+
+**The proof of the 24-decimal result is partially formalized.** For k = 0.2 and σ = 5, [FineGate.classical_interval](selected/V14EightResult.lean#L15) gives the following unconditional bounds.
+
+    0.165771925745309 < J* < 0.166922310095540647682618269
+
+This proves the upper bound in Eq. (6.6). The gap that remains in Lean concerns the lower bound. In the paper we use computer-assisted estimates to rule out improvements from changing the branches of the signal, moving their switches and refitting the receiver.
+
+The following files show exactly where the additional hypotheses enter.
+
+1. [ReducedFive](selected/V14ThirteenReduced.lean#L12) collects the outstanding phase, anchor, coverage and panel hypotheses.
+2. [ReducedFive.exit_tables](selected/V14FifteenJointExit.lean) takes these hypotheses and further finite checks as inputs. Its conclusion includes `Statement`. [ReducedFive.with_mesh](selected/V14FifteenResult.lean) gives another formulation of the assumptions.
+3. [Statement.price](selected/V14ThirteenTotal.lean#L28) converts that statement into the following **conditional** interval, whose endpoints agree when rounded to 24 decimal places.
+
+        0.16692231009554064768261817015904756 < J*
+        J* < 0.166922310095540647682618268095960
+
+The [action estimates](selected/V14ThirteenFour.lean) also depend on additional hypotheses. Checking a theorem for axioms does not discharge its hypotheses. The formalization does not yet give an unconditional proof of the 24-decimal result or of all the bounds in Theorem 6.1.
+
+## Where to start
+
+| Paper | Lean source |
+| --- | --- |
+| Theorem 3.1, construction | [Real and rational parameters](selected/V14Theorem31.lean) and [a second derivation](selected/V14BridgeCoreV14Direct.lean) |
+| Theorems 4.1 and 4.2 | [Central jumps](selected/SecondTheorem.lean) and [tail jumps](selected/RemoteTheorem.lean) |
+| Theorem 4.3 | [Uniform cost and jump count](selected/V13PackTheorem.lean) |
+| Theorems 5.1 and 5.2 | [Finite signals](selected/FineTheorem.lean) and [gain constraints](selected/BoxConclusions.lean) |
+| Proposition 5.3 and Theorem 5.4 | [One regular branch](selected/CurveTheorem.lean) and [global allocation](selected/V14Theorem54.lean) |
+
+[results.tsv](results.tsv) maps paper labels to modules and declarations. Prefix the last column with `Wits.Gaussian.`. The source names retain some earlier numbering. The selected files are copies for browsing. The archive includes their dependencies.
+
+## Download and check
+
+Download this directory, or use the following commands in a fresh directory with Git.
+
+```sh
+git clone --filter=blob:none --sparse --depth 1 https://github.com/kzhang66/kzhang66.github.io.git
+cd kzhang66.github.io
+git sparse-checkout set assets/Lean
+cd assets/Lean
+sha256sum -c SHA256SUMS
+cat parts/v14.part?? > Witsenhausen-v14-Lean-v1.tar.xz
+echo 'a0486243493388b80d0d0a237aa92a02f48c503c7032af2945f10a1b87ff5a1b  Witsenhausen-v14-Lean-v1.tar.xz' | sha256sum -c -
+tar -xJf Witsenhausen-v14-Lean-v1.tar.xz
+cd Witsenhausen-v14
+```
+
+## Rebuilding
+
+Use Linux x86-64 with elan, Git and Python 3.10 or newer. From the directory containing this README, run
+
+```sh
+python3 check.py inventory
+lake update
+lake exe cache get
+lake env python3 check.py 3.1
+lake env python3 check.py 6.1-coarse
+```
+
+The inventory check uses only Python. The Lake commands obtain the dependencies. The project pins Lean 4.19.0 and Mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b. Pass any label in the first column of `results.tsv` to select a result. Run `lake env python3 check.py all` to build all the sources. This can take days. Repeating the command resumes from local build files. Use an empty build directory for a clean check or after changing the toolchain or dependencies.
+
+The script checks the source hashes, builds the dependency closure, and prints the types and axiom dependencies of selected declarations. The expected standard axioms are propext, Classical.choice and Quot.sound. Read the types alongside the paper, since some proofs use different approximations or intermediate results.
+
+## Scope of this snapshot
+
+The archive contains the 12,166 project modules with successful compilation records in the v14 snapshot, including proofs of conditional statements and intermediate lemmas. The module manifest records source hashes, direct project imports and historical object hashes. Object hashes may depend on the build environment. The archive contains source only. It excludes pending modules, local caches and private working notes. The historical builds were incremental. A fresh build of this entire distribution has not been completed.

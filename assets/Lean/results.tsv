@@ -1,0 +1,14 @@
+3.1	V14Theorem31	V14.theorem_3_1
+3.1	V14Theorem31	V14.theorem_3_1_rational
+4.1	SecondTheorem	Second.theorem_3_1
+4.2	RemoteTheorem	Remote.theorem_3_2
+4.3	V13PackTheorem	V13.Fin.Pack.theorem_4_3
+5.1	FineTheorem	Fine.theorem_5_1
+5.2	BoxConclusions	TableBound.theorem_5_3
+5.3	CurveTheorem	Spline.Branch.proposition_5_4
+5.4	V14Theorem54	V14.theorem_5_4
+6.1-coarse	V14EightResult	V14.Geo.OuterTrial.FineGate.classical_interval
+6.1-conditional	V14FifteenResult	V14.Inward.Reach.Joint.Window.ReducedFive.with_mesh
+6.1-conditional	V14FifteenJointExit	V14.Inward.Reach.Joint.Window.ReducedFive.exit_tables
+receiver	V14InlineAnalytic	V14.Inline569.change_of_law
+receiver	V14InlineLocalLaw	V14.LocalLaw.changed_law_same_zero
