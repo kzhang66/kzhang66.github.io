@@ -42,6 +42,7 @@
 | `2026-12-18_manuscript_v14c_upgraded.zip.ots` | `f74f2a39bab1afb1dc74512a8df78783e7215d451a2c81f555b0bf1df0e8e84f` | 2026-12-18 |
 | `2026-12-18_manuscript_v14f.tex.ots` | `d2627075dd5544d1011e72c0513d571078de7f7c0e2c143ffb6347262e10a090` | 2026-12-18 |
 | `2026-12-18_manuscript_v14f.pdf.ots` | `6d6050b9b494165b45031d1237842291b9e7655fe70ab891675a31b7d99a0dc0` | 2026-12-18 |
+| `2026-12-18_manuscript_v14tex.zip.ots` | `49fb5dc29527a3a2e69ae159f690cc874373261a9ae7ca8650ffda7a9695050e` | 2026-12-18 |
 
 A proof whose name contains `_upgraded` is the same proof after `ots upgrade`. It also holds the Bitcoin block attestations, so it can be checked without contacting the calendar servers.
 
