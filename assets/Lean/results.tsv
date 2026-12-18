@@ -1,5 +1,8 @@
 3.1	V14Theorem31	V14.theorem_3_1
 3.1	V14Theorem31	V14.theorem_3_1_rational
+3.4	CoverStop	Parameters.theorem_4_5_grid
+3.4	BitConclusion	BitCost.theorem_4_5_bits
+3.5	V11ProposedLaw	V11.theorem_3_8
 4.1	SecondTheorem	Second.theorem_3_1
 4.2	RemoteTheorem	Remote.theorem_3_2
 4.3	V13PackTheorem	V13.Fin.Pack.theorem_4_3

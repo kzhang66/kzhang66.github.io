@@ -28,6 +28,8 @@ The [action estimates](selected/V14ThirteenFour.lean) also depend on additional 
 | Paper | Lean source |
 | --- | --- |
 | Theorem 3.1, construction | [Real and rational parameters](selected/V14Theorem31.lean) and [a second derivation](selected/V14BridgeCoreV14Direct.lean) |
+| Theorem 3.4, approximation of all optimal pairs | [Finite cover](selected/CoverStop.lean#L122) and [bit complexity for rational parameters](selected/BitConclusion.lean#L39) |
+| Theorem 3.5, testing a proposed control law | [Error bound, convergence criterion, regular branches and switches](selected/V11ProposedLaw.lean#L25) |
 | Theorems 4.1 and 4.2 | [Central jumps](selected/SecondTheorem.lean) and [tail jumps](selected/RemoteTheorem.lean) |
 | Theorem 4.3 | [Uniform cost and jump count](selected/V13PackTheorem.lean) |
 | Theorems 5.1 and 5.2 | [Finite signals](selected/FineTheorem.lean) and [gain constraints](selected/BoxConclusions.lean) |
@@ -51,6 +53,12 @@ tar -xJf Witsenhausen-v14-Lean-v1.tar.xz
 cd Witsenhausen-v14
 ```
 
+The original archive uses earlier theorem numbers. Its source files already contain the proofs listed here for Theorems 3.4 and 3.5. The updated [index](results.tsv) points to the declarations numbered 4.5 and 3.8 in the source. To check these results by their current labels, copy the index into the extracted directory after the commands above.
+
+```sh
+cp ../results.tsv ./results.tsv
+```
+
 ## Rebuilding
 
 Use Linux x86-64 with elan, Git and Python 3.10 or newer. From the directory containing this README, run
@@ -60,6 +68,7 @@ python3 check.py inventory
 lake update
 lake exe cache get
 lake env python3 check.py 3.1
+lake env python3 check.py 3.4 3.5  # with the updated index
 lake env python3 check.py 6.1-coarse
 ```
 
