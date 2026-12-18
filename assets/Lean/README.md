@@ -4,7 +4,13 @@ Kaiqing Zhang · Lean 4 formalization · v14
 
 Theorem 3.1 constructs a globally optimal pair for every positive choice of the two parameters. The sequence of finite designs converges in both actions in mean square, even if several pairs are optimal. The formal development also covers the structure of optimal signals and the leading cost of finite implementations.
 
-## What has been proved in Lean at the classical parameters?
+## Clean builds of Sections 2–5
+
+We rebuilt all 977 project modules required by the [19 indexed declarations in Sections 2–5](all-pairs/results.tsv) from an empty project build directory. Six additional modules cover two receiver results. The [build log](all-pairs/sections2-5.log) records the checks of all 21 declarations. The [four declarations for the corollary after Theorem 3.1](all-pairs/verification.log) passed separately.
+
+A [second machine](reproduction/) reproduced the 983 module hashes, the declaration types and the axiom reports, as well as the corollary checks. The [reproduction instructions](all-pairs/#reproduction) give the commands for this build.
+
+## Cost bounds at the classical parameters
 
 **The proof of the 24-decimal result is partially formalized.** For k = 0.2 and σ = 5, [FineGate.classical_interval](selected/V14EightResult.lean#L15) gives the following unconditional bounds.
 
@@ -21,7 +27,7 @@ The following files show exactly where the additional hypotheses enter.
         0.16692231009554064768261817015904756 < J*
         J* < 0.166922310095540647682618268095960
 
-The [action estimates](selected/V14ThirteenFour.lean) also depend on additional hypotheses. Checking a theorem for axioms does not discharge its hypotheses. The formalization does not yet give an unconditional proof of the 24-decimal result or of all the bounds in Theorem 6.1.
+The [action estimates](selected/V14ThirteenFour.lean) also depend on additional hypotheses. These include bounds on the branches and switches of every optimal signal. The formalization does not yet give an unconditional proof of the 24-decimal result or of all the bounds in Theorem 6.1.
 
 ## Characterization of all optimal pairs
 
@@ -65,7 +71,7 @@ cp ../results.tsv ./results.tsv
 
 ## Rebuilding
 
-Use Linux x86-64 with elan, Git and Python 3.10 or newer. From the directory containing this README, run
+Use Linux x86-64 with elan, Git and Python 3.10 or newer. From the extracted `Witsenhausen-v14` directory, run
 
 ```sh
 python3 check.py inventory
@@ -80,12 +86,6 @@ The inventory check uses only Python. The Lake commands obtain the dependencies.
 
 The script checks the source hashes, builds the dependency closure, and prints the types and axiom dependencies of selected declarations. The expected standard axioms are propext, Classical.choice and Quot.sound. Read the types alongside the paper, since some proofs use different approximations or intermediate results.
 
-## Scope of this snapshot
+## Scope of the source archive
 
-The archive contains the 12,166 project modules with successful compilation records in the v14 snapshot, including proofs of conditional statements and intermediate lemmas. The module manifest records source hashes, direct project imports and historical object hashes. Object hashes may depend on the build environment. The archive contains source only. It excludes pending modules, local caches and private working notes. The historical builds were incremental. A fresh build of this entire distribution has not been completed.
-
-## Rebuild checkpoint, December 18, 2026
-
-The [build logs and audit scripts](Witsenhausen_v14_Lean_Checkpoint_5603.zip) record 5,603 of 12,166 modules rebuilt from an initially empty project output directory. All source hashes matched. Of the 5,603 compiled outputs, 5,597 matched the historical object hashes. The archive lists the six differences. The run includes the checks for Sections 2 through 5 and the unnumbered corollary. It excludes `V14EachCard`, where the compiler process was killed. The remaining hypotheses of Theorem 6.1 include bounds on the branches and switches of every optimal signal.
-
-SHA-256 of the checkpoint ZIP is `038e0ce07d0d3adc796d01e0086b336051b1efe9302892e878d73f0bc6eff421`.
+The v14 archive contains 12,166 project modules, including intermediate lemmas and conditional results. Its compilation records come from incremental builds. The clean builds documented above cover the specified results and their dependencies. A clean rebuild of the entire archive remains incomplete.
