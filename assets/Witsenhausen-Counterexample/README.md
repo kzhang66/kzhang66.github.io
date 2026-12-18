@@ -11,7 +11,7 @@ How can we construct a pair of globally optimal control laws when the first cont
 
 ```bibtex
 @misc{astraZhang2026witsenhausen,
-  author = {{GPT-Astra 6.3 (OpenAI)} and Zhang, Kaiqing},
+  author = { {GPT-Astra 6.3 (OpenAI)} and Zhang, Kaiqing},
   title  = {A Constructive Solution to {Witsenhausen's} Counterexample},
   year   = {2026},
   month  = dec,
