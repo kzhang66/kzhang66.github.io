@@ -51,3 +51,7 @@ The two replay commands regenerate the ten fits and recompute the 52 cost enclos
     bash audit/reproduce.sh
 
 The checks/ directory includes archived transcripts for the calculations used by the paper. See [verification notes](VERIFICATION.md) for the scope of earlier and current checks. The scripts use some historical filenames for inputs. In particular I94.json is the reference signal denoted by iota. The labels submitted and other in the integration scripts identify the two tables computed from the two initializations in Section 6.
+
+## Comments and corrections
+
+We welcome questions, comments, and corrections. Please feel free to contact Kaiqing Zhang at <zkq1993armand@gmail.com>.
