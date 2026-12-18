@@ -1,0 +1,279 @@
+WITSENHAUSEN ROUND77 — TECHNICAL CHECKPOINT
+2026-10-27 America/New_York
+
+STATUS: SHARPER COMPLETE GLOBAL REDUCTION, A CONVEX LOWER ORACLE,
+SHARP MMSE CONTINUITY, AND UNRESTRICTED MINIMIZER COMPACTNESS.
+BOTH HISTORICAL GOALS AND THE ORIGINAL BENCHMARK REMAIN UNSOLVED.
+
+1. Original problem and the exact unresolved goals
+
+X~N(0,25), Z~N(0,1) independent, K=k^2=1/25. Complete measurable policies
+have cost J(T,h)=E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2].
+Equivalently Jstar=min_Q F(Q), F(Q)=K W2(N(0,25),Q)^2+MMSE(Q).
+
+The historical goals remain:
+(1) a practical independently prescribed optimizer-containing head/tail class;
+(2) an explicitly recoverable complete optimal pair, with a proof against
+    EVERY admissible competitor. A direct proof of(2) may bypass(1).
+
+Round77 does NOT prove either. It does not evaluate the full Gaussian-source
+finite minimum, prove uniqueness of its original optimizer, or certify an
+exact original policy. No symmetry, fixed17branches, connected action support
+or prescribed original tail is assumed. Necessary conditions, local-box
+floors and conditional selection theorems must not be promoted to a solution.
+
+2. Strongest combined reduction: source and action errors are BOTH quadratic
+
+Use the Round76 source quantizer: divide[-40,40] into2N bounded cells of
+width Delta=40/N, with TWO unbounded Gaussian tail cells. Use exact source
+probabilities w_i, exact conditional centroids x_i, and exact
+ d2=E[(X-x_i)^2]=25-sum_i w_i x_i^2.
+There are n=2N+2 source states. Let
+
+ V_n=min_(a_1<=...<=a_n)
+       [K sum_i w_i(a_i-x_i)^2+R(sum_i w_i delta_(a_i))].
+
+Round76 already proves deterministic purification, attainment, action order,
+and the exact complete lift J_mu(T_a,BayesQ_a)=G_n(a)+K*d2.
+Round77 now proves the stronger unrestricted comparison
+
+ V_n+K*d2-E_src <=Jstar<=V_n+K*d2,
+ E_src=K*Delta^2/4+2K*E_tail(b), b=8,
+ E_tail(b)=sqrt[(100phi(b)/b^3)*((400b+656/b)phi(b))].       (1)
+
+The former exp(A*Delta/25) multiplier has disappeared completely.
+
+Total source states    Delta    rigorous outward E_src upper
+202                    0.4      0.001600000000023857
+402                    0.2      0.000400000000023857
+802                    0.1      0.000100000000023857
+2002                   0.04     0.000016000000023857
+4002                   0.02     0.000004000000023857
+
+These numbers are SOURCE APPROXIMATION ERRORS, NOT intervals for Jstar.
+
+The action approximation is also improved. A centered finite-source optimum
+lies in a computably bounded action interval[-L,L]. For eta=L/M<=0.2,
+enumerate the finite centered integer-pattern family
+
+ 0=j_1<=...<=j_n<=2M,
+ b_i=eta*(j_i-sum_l w_l j_l).
+
+It has binomial(2M+n-1,n-1) patterns. Its actions have span at most2L and
+absolute value at most2L; they need NOT stay in[-L,L]. Let W_(n,M) be its
+GLOBAL complete-cost minimum. Then
+
+ V_n<=W_(n,M)<=V_n+0.195*eta^2,
+ W_(n,M)+K*d2-E_src-0.195*eta^2<=Jstar<=W_(n,M)+K*d2.      (2)
+
+Certified per-candidate cost intervals of width tau would therefore give
+an original bracket of width E_src+0.195*eta^2+tau. For n=2002 and
+eta=0.001, source plus action error is below0.000016195000023857.
+W_(n,M) has NOT been globally evaluated. The family can still be enormous;
+this is a stronger all-competitor reduction, not a completed global search.
+
+3. Why the new source estimate is valid, including every encoder jump
+
+For a positive differentiable log-concave density rho on[a,b], width Delta,
+let m be its centroid and define
+ k(t)=int_t^b (x-m)rho(x)dx, tau_rho(t)=k(t)/rho(t).
+Choose a truncated exponential q=constant*exp(lambda*x) on the same cell
+with the SAME centroid. Its exact Stein kernel satisfies
+ 0<=tau_q<=Delta^2/8.
+For D=rho*(tau_rho-tau_q),
+ D(a)=D(b)=0,
+ D'=rho*[lambda-(log rho)']*tau_q.
+The bracket is nondecreasing by log-concavity. D' can change sign only
+from negative to positive, so D<=0. Hence
+
+                  0<=k(t)<=rho(t)*Delta^2/8.               (3)
+
+The constant1/8 is sharp over this log-concave class. A same-centroid
+density-crossing argument also gives Var(X|cell)<=Delta^2/12, improving
+the bounded-cell variance allowance from Delta^2/4.
+
+For every original canonical optimum Tstar, the retained covariance bound
+gives int rho dTstar=E[X Tstar(X)]/25<=1. The exact Stieltjes covariance
+identity sums(3) against the NONNEGATIVE measure dTstar, paying all jumps.
+This gives the core term Delta^2/8 with no smoothness/branch-count assumption.
+The two unbounded source cells retain their paid tail allowance in(1).
+
+4. Why the new action estimate is quadratic and finite
+
+Write p=Q*phi, s=p'/p and v=Var(Z|U+Z). Then s'=v-1. Round77 proves
+the universal Gaussian-convolution estimates
+ E s'(Y)^2<=2, E s'(Y)^4<=61.
+The first uses p''/p=E[Z^2-1|Y] and the paid integration-by-parts identity
+ E(p''/p)^2=E s'^2+(1/3)E s^4.
+Gaussian likelihood tilting then controls shifted derivative moments.
+Fisher-information data processing gives, for independent dither D,
+
+ 0<=R(Q*Law(D))-R(Q)
+ <=2E D^2+(sqrt61/2)E[|D|^3 exp(D^2/2)].                 (4)
+
+A common uniformly shifted nearest lattice has averaged prior
+Q*Uniform[-eta/2,eta/2]. Concavity of completed Bayes risk makes the average
+cost of the individually completed deterministic rounded policies no greater
+than that smoothed-prior cost. Exact recentering removes the continuous
+lattice shift, leaving precisely the finite integer-pattern family in(2).
+The coefficient0.195 includes first-stage rounding cost and is a proved
+rational upper bound for eta<=0.2. No stationarity of the starting policy
+is needed for the rounding inequality.
+
+A separate fixed-origin lattice theorem also holds: common-threshold
+unbiased monotone rounding costs at most3.51*eta^2 for eta<=0.1. It is
+valid independently, but(2) is the stronger global-search reduction.
+
+5. A genuine convex lower oracle; its benchmark limitation remains visible
+
+For an ordered action box B=product_i[l_i,u_i], partition an observation
+window into intervals Y_j of lengths d_j. Choose rational lower likelihoods
+ ell_ij<=w_i phi(y-a_i) for every a_i in[l_i,u_i], y in Y_j.
+With ell_j the vector and s_j=sum_i ell_ij, define
+
+ H_B=sum_(j:s_j>0) d_j[diag(ell_j)-ell_j ell_j^T/s_j].
+
+Each summand is PSD, and the COMPLETE Gaussian risk satisfies
+ R(Q_a)>=a^T H_B a for every a in the box. Thus
+
+ min_(a in B, ordered)[K sum_i w_i(a_i-x_i)^2+a^T H_Ba]
+
+is a convex quadratic lower relaxation of the nonconvex box problem. One
+action vector is kept across ALL observation bins. Small uncertain Bayes
+denominators are avoided. An exact rational tangent residual certifies an
+approximate QP solution without trusting the numerical solver. Directed
+source-weight/centroid errors are explicitly paid. Discarded observation
+tails are nonnegative for lower bounds; feasible upper bounds pay them.
+Uniform likelihood/variance estimates prove convergence under fair global
+box subdivision and increasingly accurate integration.
+
+The implemented exact test is deliberately separate: source(delta_-4+
+delta_4)/2. It completed31 box evaluations, with11 active and7 pruned
+intervals covering[0,9], and certified
+ 0.001326912710750706...<=V_binary<=0.001425805967986040...,
+width<0.0001. Gaussian prefactors, exponentials, integration and upper tails
+were enclosed with integers/Fractions. An independent replay verified all
+18 final intervals. This is NOT the Gaussian-source benchmark.
+
+For the402-state Gaussian-source model, floating diagnostics show that the
+full-domain action box yields lower0. Narrow boxes about the old candidate
+become useful (radius0.005 gives about0.16582554), but these are local,
+floating diagnostics. No full benchmark competitor cover was completed,
+and these values are NOT new original lower bounds. The remaining difficulty
+is excluding other action configurations globally, rather than evaluating
+one candidate's neighborhood.
+
+6. A sharp continuity theorem for rare prior changes
+
+For arbitrary priors P,Q, even without input moments, define Gaussian MMSE
+through the conditional noise variance. Let delta=TV(P,Q), c=sqrt(2/pi),
+ e_B=E[(|Z|-B)_+^2]=2[(1+B^2)Qbar(B)-B phi(B)].
+Clipping the noise estimator to[-B,B], then maximally coupling the two
+priors with independent Gaussian noise, proves
+
+ |R(P)-R(Q)|<=delta*(1+2cB+B^2)+(1-delta)*e_B.           (5)
+
+Both clipping excesses lie in[0,e_B]; their difference costs one e_B.
+The exact range of bounded-estimator loss gives the factor(1-delta).
+As e_B<=4phi(B)/B^3, choosing B=sqrt(2log(1/delta)) gives the sharp rate
+
+ sup_(TV(P,Q)<=delta)|R(P)-R(Q)|
+                      ~2delta log(1/delta).           (6)
+
+Sharpness is proved by a rare binary atom: L=log((1-delta)/delta),
+a^2=2L-L^(3/4). At rare-component observations its posterior odds tend to
+zero, so its exact MMSE is asymptotic to delta*a^2. Both priors' second
+moments tend to0, so a bounded-second-moment assumption cannot improve
+the universal leading constant2. This improves the retained Round73
+modulus constants; it does not certify the Witsenhausen optimum.
+
+The focused primary-source search inspected Wu--Verdu continuity background,
+Xu's generalized-entropy/Bayes-risk bounds, and current Domanovitz--Khina
+continuity work. It did not establish priority for(5)-(6); no novelty claim
+is made. Exact source URLs and retrieval limitations are in literature/.
+
+7. Unrestricted minimizing sequences cannot lose moment at infinity
+
+For ANY original pair of cost J<=Jstar+epsilon and ANY source event E,
+let m=E[U^2;E], s=E[X^2;E], delta=Pr(E). Replacing U by0 on E and Bayes-
+completing gives the explicit finite-perturbation inequality
+
+ J-Jstar>=K(m-2sqrt(ms))-omega(delta),
+ m<=[sqrt(s)+sqrt(s+25(epsilon+omega(delta)))]^2,        (7)
+
+with omega supplied by(5). There is no assumed pointwise action envelope,
+symmetry, monotonicity, or already-Bayesian decoder in this assertion.
+For J<=0.18, E U^2<51. For E={|U|>A}, d=51/A^2<=1/4,
+ s<=50d[log(2/d)+1], delta<=d, giving an explicit uniform moment-tail bound.
+It tends to25epsilon as A grows. This coefficient is sharp in the near-
+optimal regime: rare atoms with total second-moment debt m cost asymptotically
+K*m. Positive-width cost sublevels are therefore NOT W2 compact in general.
+
+Nevertheless EVERY unrestricted minimizing sequence is W2 precompact and
+all its limits are optimal. A second proof shows that optimal source
+covariance is continuous under weak convergence with bounded target second
+moments. Consequently any escaping target moment contributes exactly K times
+that defect in the limiting objective. At the minimizing value it must vanish.
+The full optimizer set is W2 compact and near-minimizers approach this SET.
+This does not prove convergence to a single selected optimizer.
+
+8. Exact selection has a precise finite test, with an unproved hypothesis
+
+The retained finite rational-prior covers approximate every optimal law in
+W2. Evaluate a FULL cover at radius d to cost widths tau, take its best
+feasible upper u, and retain candidates with lower cost endpoint<=u+9d.
+These survivors cover every optimizer within d, and each has cost at most
+Jstar+18d+2tau. The survivor sets converge qualitatively in Hausdorff distance
+to the complete optimizer set.
+
+A finite certificate max_(survivor P)W2(P,P0)+d<r therefore localizes ALL
+original optimal laws to B(P0,r). IF the optimal law is unique, refining
+the complete cover eventually passes this observable diameter test at every
+requested precision and gives a computable exact encoder/decoder pair.
+Uniqueness has NOT been proved, and no full survivor family was evaluated.
+The note includes a computable compact counterexample explaining why value
+computability and arbitrary epsilon-optimal policies alone cannot select an
+exact optimizer. It does not claim that this benchmark is noncomputable.
+
+9. A paid near-optimality constraint for finite global pruning
+
+Optimizing the retained Gaussian conditioning/recentering comparison gives
+for mean m=E U and covariance C=E XU,
+
+ J-Jstar>=K*m^2+(K/25)*(C-25)_+^2.                    (8)
+
+Thus epsilon-optimal policies have C<=25+25sqrt(epsilon) and
+ M+25R<=B+25epsilon+50sqrt(epsilon), B=25(1+Ubar).
+The exact-optimum budget B=29.1730577523885... was ALREADY proved in Round74.
+The new statement is the explicit near-optimal degradation. A true finite-
+source minimizer has epsilon<=E_src after exact centroid lifting, so these
+are valid finite-search cuts. Its all-action Bellman comparison also gives
+ |a_i|<=|x_i|+sqrt(x_i^2+B+25E_src+50sqrt(E_src)).
+Do not impose this pointwise Bellman bound on an arbitrary near-optimal
+vector; it requires an exact finite optimum or a paid pointwise deficit.
+
+10. Endpoints, validation, preservation, and next obligation
+
+The retained original endpoints are UNCHANGED, outward60:
+ L=0.163194605792948583119997783258017127098119978502741478685361
+ U=0.166922310095540647682618268095949385589014000000000000000000
+Gap upper:
+ 0.003727704302592064562620484837932258490894021497258521314639.
+Exact rational endpoints are copied unchanged into Round77_Continuation_State.
+
+Eight new proof notes received separate in-session analytic review. Some
+key refinements were jointly developed by a producer and auditor; those
+contributions are explicitly disclosed. These are NOT formal verification
+or external peer review. Scalar checkers and the two-source exact global
+experiment have separate scopes. All457 entries of the accepted Round76
+archive are preserved byte-for-byte; all456 inherited inventory hashes and
+the archive CRC were checked. This is not a fresh end-to-end replay of the
+historical lower chain. Inherited R67/R70 provenance limits remain unchanged.
+
+The next genuine computational obligation is a COMPLETE benchmark global
+cover, using the new source reduction and lower oracle, with actual directed
+source coefficients and full cost tails. Merely evaluating another local
+box, increasing quadrature precision or returning a Lloyd iterate does not
+meet that obligation. For an exact solution, a complete optimizing pair and
+unrestricted equality/selection proof are still required. No practical
+optimizer tail admission or uniqueness theorem was obtained in this round.

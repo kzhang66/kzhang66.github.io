@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,microtype,xcolor,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Witsenhausen Round 82: conditional root and sharper original capture},pdfsubject={Audited progress; original exact goals remain unsolved}}
+\definecolor{ink}{HTML}{193B57}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Witsenhausen: proofs and exact scope}
+\fancyhead[R]{\small Round 82}\fancyfoot[L]{\small 5 October 2026 UTC}\fancyfoot[R]{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\head}[1]{\vspace{6pt}{\large\bfseries\color{ink}#1}\par}
+\begin{document}
+{\LARGE\bfseries\color{ink}A conditional stationary root and sharper optimizer capture\par}
+{\large Witsenhausen continuation, Round 82\par}
+
+This round closes the conditional stationary-root existence gate that was
+left open in Round 81. A derivative-free Brouwer argument encloses a root
+of the eight mean/threshold equations for the prescribed nine core bands
+and complete fixed exterior. Separately, Gaussian risk geometry and a
+coupled source-tail bound reduce an independently prescribed occupied-cell
+search from 1,260,000 cells to 12,650 cells.
+
+\textbf{Neither original exact goal is solved.} The conditional root does
+not prove unrestricted optimizer capture or exterior stationarity. The
+occupied-cell theorem does not prescribe the rest of an optimizer. No
+all-competitor certificate of global optimality is obtained.
+
+The original model is
+\[
+ X\sim N(0,25),\quad Z\sim N(0,1),\quad K=1/25,
+ \qquad J(T,h)=K\E(T(X)-X)^2+\E(T(X)-h(T(X)+Z))^2.
+\]
+Here $h$ is always the Bayes decoder for the \emph{complete} encoder law
+when a profile or optimum is discussed.
+
+\head{What is established, and what is not}
+\begin{tabular}{p{.43\linewidth}p{.49\linewidth}}
+\toprule
+Result & Scope \\
+\midrule
+Root in an eight-dimensional box of radius $10^{-10}$ & Existence for the
+prescribed core/exterior; no root uniqueness or global minimum claim. \\
+At most six good occupied components in $(-11.5,11.5)$ & Components
+containing a point of total cost at most $1/4$; not all components. \\
+One of 12,650 prescribed cells is occupied, with mass $>1/110000$ & A
+useful finite capture of one interval; no supplied unknown head. \\
+Exact source-warp comparison and necessary PSD inequalities & Apply at
+every original optimum, including encoders with jumps. \\
+\bottomrule
+\end{tabular}
+
+\head{Original cost ledger: unchanged this round}
+\[
+ \frac{2091684599009035541349352321}{12884901888000000000000000000}
+ \ \le J^*\le\ \frac{166922310095540901}{10^{18}}.
+\]
+Numerically this is approximately
+$[0.162336090502720,\,0.166922310095541]$.
+The lower endpoint belongs to the inherited unpublished computer-assisted
+chain, only partially replayed in Round 80. The upper endpoint is the
+complete Round 81 degree-nine policy with its specified exterior and Bayes
+decoder. Round 82 does not improve either endpoint.
+
+\newpage
+\head{1. The conditional root: precisely defined}
+Keep the reflected, explicitly specified Round 73 exterior on
+$|X|>31.97$ fixed, including the constant terminal actions $\pm46.35$.
+On the nine source intervals inside $[-31.97,31.97]$, retain the certified
+action bands and solve the exact conditional mean-constrained profile
+problem. The four positive conditional means and four positive source
+thresholds are the parameters $\theta\in\R^8$. Negative coordinates are
+reflected; the center mean is zero.
+
+The center source thresholds are exact rationals. The center means are
+the exact Gaussian conditional means of the supplied rational Legendre
+polynomials of degree 17. The decimal values below identify these data;
+the JSON definitions in the archive are authoritative.
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+Positive mean & Positive source threshold \\
+\midrule
+6.537006812939435 & 3.294624623517950 \\
+13.254829729181938 & 9.963610305447440 \\
+20.309547399992418 & 16.872317120744200 \\
+27.825740426666628 & 24.168841210938830 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For every $\theta$ in the closed box
+$B=\{\|\theta-\theta_0\|_\infty\le10^{-10}\}$, the retained and newly
+checked contraction estimates give a unique fixed profile $T_\theta$ in
+that mean fiber. Write its Euler equation as
+\[
+ 2K(T_\theta(x)-x)+r'_{T_\theta}(T_\theta(x))+\lambda_i(\theta)=0,
+ \quad r_T(u)=\E_Z[(u-h_T(u+Z))^2].
+\]
+Let $F(\theta)$ comprise the four positive multipliers and four positive
+threshold differences of the \emph{actual endpoint} stage costs
+$K(u-c_i)^2+r_{T_\theta}(u)$. A zero therefore imposes the core Euler
+equations and adjacent-branch Maxwell equalities.
+
+\textbf{Certified conclusion.} There exists $\theta_*\in\operatorname{int}B$
+with $F(\theta_*)=0$. Its profile is strictly inside its prescribed action
+bands. Symmetry gives all nine core Euler equations and all eight internal
+threshold equalities. The proof concerns existence, not uniqueness of
+$\theta_*$, local minimality against every direction, or stationarity of
+the fixed exterior.
+
+The complete exterior is essential to every posterior and risk integral.
+It is not replaced by a separate decoder on each branch. Conversely,
+holding that exterior fixed is a real restriction: the retained
+constant terminal tails have nonzero full-policy gradient. This root is
+not being presented as the exact original optimizer.
+
+\newpage
+\head{2. Why the missing root gate now closes}
+The route is a uniform function enclosure followed by Brouwer, rather
+than an unproved enclosure of the true Jacobian.
+
+\textbf{A uniform profile error bound without inverse rare-cell mass.}
+The retained positive overlap matrix gives a componentwise response bound
+$V^{\rm out}\le C V^{\rm in}$. Exact rational comparisons prove a weighted
+sup-norm contraction with weights $(16,6,4,3,3,3,4,6,16)$ and factor
+$187/200$, as well as $\|(I-C)^{-1}\|_\infty<16$. Thus a feasible profile
+with uniform Euler defect $\varepsilon$ has true fixed-profile error
+\[
+ \|T_*-Q\|_\infty<21\varepsilon.
+\]
+The new degree-17 profile has certified core gradient norm below
+$5.122\cdot10^{-27}$ in Gaussian $L^2$, and uniform defect below
+$4.3\cdot10^{-22}$. These are core quantities, not whole-policy residuals.
+
+\textbf{An exact-mean polynomial family.}
+Eight rational polynomial response candidates, corrected by explicit
+Gaussian conditional averages, define a family in the exact moving
+mean/cut fiber. Arb evaluation, analytic quadrature debts, and directed
+kernel envelopes give, for $\|d\|_\infty\le r$,
+\[
+ \varepsilon(r)=4.3\cdot10^{-22}+2.5\cdot10^{-10}r+11000r^2.
+\]
+The last coefficient is half a uniform second directional derivative
+bound of 22000. Parameter-dependent source weights, denominators,
+conditional averages, and the complete fixed exterior are included.
+
+Let $f_0+J_s d$ be the certified affine finite-output surrogate. The
+output transfer and stage-cost Taylor estimates give
+\[
+ \|F(\theta_0+d)-(f_0+J_s d)\|_\infty
+ \le 168\varepsilon(r)+450r^2.
+\]
+Here $\|f_0\|_\infty<2\cdot10^{-13}$. With the retained exact rational
+preconditioner $A$,
+\[
+ \|A\|_\infty<31,\qquad \|I-AJ_s\|_\infty<5.21\cdot10^{-12}.
+\]
+At $r=10^{-10}$, exact arithmetic gives
+\[
+ 168\varepsilon(r)+450r^2=1.848877224\cdot10^{-14},
+\]
+\[
+ \sup_{\theta\in B}\|\theta-AF(\theta)-\theta_0\|_\infty
+ <6.774\cdot10^{-12}<10^{-10}.
+\]
+Since $A$ is invertible, Brouwer gives $F(\theta_*)=0$.
+
+\textbf{Continuity and symmetry are checked separately.}
+The mean fibers vary with $\theta$, so the usual fixed-space contraction
+continuity formula is not applied without justification. Scalar strong
+convexity gives a uniform branch Lipschitz bound $10/39$ in the affine
+source coordinate. Arzel\`a--Ascoli, bounded multipliers, dominated
+posterior convergence, and fiber uniqueness give continuity of
+$T_\theta$ and $F$. The paired bands are slightly asymmetric: exact
+oddness follows by reflecting the already proved interior solution,
+checking reflected feasibility, and using fiber uniqueness.
+
+\newpage
+\input{capture_result.tex}
+
+\newpage
+\head{4. Exact source warps: thresholds included}
+For an original optimizer choose its centered monotone representative,
+put $U=T(X)$, and let
+\[
+ V(x)=\min_u\{K(u-x)^2+r(u)\},\qquad V'=2K(x-T(x))\quad\text{a.e.}
+\]
+For a compactly supported increasing $C^1$ source diffeomorphism $F$, set
+$m_F=\E T(F(X))$. Let $p_F,h_F$ be the complete output density and Bayes
+decoder of $T(F(X))$, and $B_F=\int p_F(h_F-h)^2$. The centered competitor
+has the exact cost difference
+\[
+ \Delta J(F)=2K\int\rho_5(x)\int_x^{F(x)}(s-x)\,dT(s)\,dx
+             -K m_F^2-B_F.
+\]
+The inner integral is oriented. It is nonnegative in either direction,
+and $dT$ includes atoms at jumps. The formula follows from Stieltjes
+integration by parts applied to $dV'=2K\,dx-2K\,dT$, followed by the
+conditional least-squares identity. No threshold term is discarded.
+
+For $F_t(x)=x+t g(x)$, $g\in C_c^1$, define
+$a_g(x)=xg(x)/25-g'(x)$. The triangular Stieltjes-kernel limit and Fatou's
+lemma imply the necessary inequality
+\[
+ \E[\operatorname{Cov}(U,a_g(X)\mid Y)^2]
+  +K(\E[Ua_g(X)])^2
+ \le K\int\rho_5(x)g(x)^2\,dT(x).
+\]
+For any prescribed test functions $g_i$, define $M_{ij}=\int\rho_5g_ig_j\,dT$,
+$b_i=\E[Ua_{g_i}]$, and
+$H_{ij}=\E[\operatorname{Cov}(U,a_{g_i}\mid Y)
+\operatorname{Cov}(U,a_{g_j}\mid Y)]$. Then
+\[
+ KM-Kbb^{\mathsf T}-H\succeq0.
+\]
+This is an all-optimum necessary condition, not a sufficient global
+certificate or an executed exclusion of all competing laws.
+
+\head{A correction to the Round 81 comparison}
+The self-contained Gaussian translation case gives, with
+$C_X=\E[XU]$, $R=\E\operatorname{Var}(U\mid Y)$, and
+$S=\E\operatorname{Var}(U\mid Y)^2$,
+\[
+ 0\le C_X\le25,\qquad
+ \E[\operatorname{Cov}(U,X\mid Y)^2]\le C_X(1-C_X/25),\qquad S\le J.
+\]
+Consequently $\E U^2=25(1-J+2S-R)\le25(1+J-R)<29.175$ when $J<.167$.
+The density-energy identity $\Gamma=26-50R+25S$ already yields
+$\Gamma<30.175$. The stronger retained octic-score cap is $28.800314$;
+its producer was replayed in Round 80, but the complete original lower
+certificate was not. Round 81's valid $33.475$ bound was therefore not the
+strongest retained constraint on an original optimizer. Its unconditional
+Gaussian-channel inequality remains valid in its broader scope.
+
+\newpage
+\head{5. Literature used to change the proof method}
+The relevant validation literature supplies a usable way around the
+missing true-Jacobian estimate. Frommer--Hoxha--Lang, \emph{Proving the
+existence of zeros using the topological degree and interval arithmetic},
+JCAM 199(2), 397--402 (2007), Theorem 2, uses continuity and boundary range
+enclosures. The whole-box Brouwer corollary used here is proved directly
+in the accompanying note. The retrieved primary preprint is
+\url{https://www-ai.math.uni-wuppertal.de/SciComp/preprints/SC0405.ps.gz}.
+
+Beelitz--Frommer--Lang--Willems, \emph{A framework for existence tests based
+on the topological degree and homotopy}, Numerische Mathematik 111, 493--507 (2009),
+supplies the companion degree framework; the primary preprint is
+\url{https://www-ai.math.uni-wuppertal.de/SciComp/preprints/SC0506.ps.gz}.
+These sources justify the validation architecture, not an exact solution
+of Witsenhausen's original problem.
+
+A targeted update check of the relevant original-problem preprints found
+no additional directly usable exact-global theorem. Direct sorted arXiv
+search was blocked and broad retrieval was incomplete. This is not an
+exhaustive literature claim. The source record, applicability notes, and
+the earlier rejected-import distinctions are retained in the archive.
+
+\head{6. Validation and reproducibility}
+The archive separates exact rational checks, directed floating envelopes,
+Arb quadrature with analytic error debts, discovery calculations, and
+proof notes. The report's principal claims have independent checks:
+the weighted response matrix; degree-17 analytic premises; Gaussian-risk
+separation and capture; source-warp identities; continuity; second
+derivative/output bounds; and the final rational Brouwer inequality.
+
+The local producer evaluates the complete posterior on 12,001 observation
+points with step $1/100$, using 4,994 source atoms for the Gaussian
+quadrature representation and analytic source/observation debts. It does
+not replace the continuous problem by those atoms. New profile gradient
+and response residuals use 180-bit Arb arithmetic. The inherited matrix
+and band gates remain explicit dependencies, with file hashes and a
+portable replay entry point.
+
+Two audit corrections are incorporated. On omitted observation tails the
+finite denominator envelope is not assumed to have polynomial growth;
+a direct posterior derivative bound supplies the tail debt instead.
+Symmetry is proved only after interiority, as described in Section 2.
+Optional recentering calculations are excluded from the proof's dependency
+chain. The original degree-17 center is used consistently.
+
+\head{What still prevents the two requested conclusions}
+The prescribed occupied cell constrains one part of any original optimum.
+It does not specify the remaining head or exterior, and has not made the
+complete finite-feature minimization tractable. The conditional root
+fixes an exterior whose stationarity is not established and does not
+exclude other band patterns or laws. The source-warp PSD family gives
+necessary comparisons, but no sufficient inequality closing the global
+cost gap. Calling any of these a solution of either original exact goal
+would exceed the proof.
+\end{document}

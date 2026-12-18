@@ -1,0 +1,238 @@
+WITSENHAUSEN ROUND69: VERIFIED TECHNICAL CHECKPOINT
+2026-10-24
+
+1. Exact status and original scope
+
+THE ORIGINAL PROBLEM IS NOT SOLVED. Neither of the two historical goals is
+fully solved. This round supplies a new complete unrestricted lower bound,
+a strictly smaller but microscopically improved existential upper bound,
+and several proved structural/comparison results. It does not identify a
+complete global optimizer or prove equality of the two endpoints.
+
+Original benchmark: X~N(0,25), independent Z~N(0,1), k=1/5, K=1/25,
+ J(T,h)=E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2].
+All measurable finite-cost complete policies are competitors. Symmetry,
+17 branches, a fixed tail formula, or an unproved local class is not assumed.
+
+The two historical goals are (i) a practical independently prescribed
+optimizer-containing head/tail class, and (ii) exact complete optimizer
+selection plus all-competitor dominance. A direct proof of (ii) could bypass
+(i). The old fixed70 class was disproved optimizer-containing in Round65;
+the replacement local classes have not been globally admitted. The new
+analytic-piece theorem below is substantial but is not that missing
+practical finite-dimensional class.
+
+Selected original bounds satisfy L <= J* <= U. Exact rationals are in the
+state/join receipts; the following displays are rounded outward:
+ L >= 0.163194603273484076462549084958645602407660352963071404443546
+ U <= 0.166922310095540647682618268095972635862565190070653858544170
+ gap <= 0.003727706822056571220069183137327033454904837107582454100624
+
+Lower increase over Round67/Round68:
+ 0.000009994193765996511309623960475818761440377341219144126598
+Upper decrease over Round67/Round68:
+ 0.000000000000000000000000000000000000000000000014223358497495
+The upper improvement is about 1.4223358497495e-47 and changes no displayed
+18-digit value. It is an existential bound, not a newly specified optimizer.
+Both endpoint directions are audited; neither makes the gap zero.
+
+2. Full new original-domain cover and transfer
+
+The native common phase target is 1027/6250=.16432, replacing .16431.
+All 1014 ORIGINAL Round52 domains are covered: 455 fine + 559 midpoint. Every
+new-target chain starts from the original domain, not an old-target-pruned
+residual. Arbitrary old rational parameters and dual bonuses are proposals
+only. Complete current density boxes, source/observation tails, exact signed
+CDF terms, conditional thresholds, support, and compatible long-window
+replacements are paid on the actual admitted domain.
+
+A useful new price is the exact correlated binary merge envelope. For an
+admitted mixture-weight interval w and signed scalar T,
+ q_T(s)=max_w[T^2 w(1-w)+2Tws].
+Its maximizing w is a clipped quadratic vertex; the directed integer
+implementation retains the sign of T and scales exactly. It dominates the
+older separately bounded mean/variance envelope while retaining safe full
+tail payments. It applies at every binary merge of the common-decoder tree.
+Fresh refinement, alternative rational proposals, and exhaustive geometric
+partitions close difficult domains. All branch partitions and final original
+identity sets are checked. Last residual floors above target are NOT credited
+as stronger original-leaf guarantees: earlier removals only certify target.
+
+The original lower is joined through unchanged complete source/OU/score
+constants: L=(C D-e+r-a)/(1+b), C=499959313869/500000000000.
+Thus the exact lower increment is C(.16432-.16431)/(1+b). Replacement
+curvature/score credits are retained once, not added to old versions.
+The complete cover and its independent audit are required before the join
+program emits a new original lower. The independent final transfer checks
+all original identities, closure hashes, inherited foundation bindings, and
+both new endpoint directions. All 9,916 new native conditional arrays were independently reexecuted, covering
+890 freshly replayed leaves; 124 original leaves have inherited sufficient
+floors. The independent audit also replayed 915 ordinary continuation/partition
+gates and 1,207 correlated-binary gates, and rehashed 12,235 proof dependencies.
+Precise replay scope is in the audit receipts;
+historical primitive Gaussian/kernel calculations remain inherited where
+explicitly stated. They are not silently claimed as newly independently run.
+
+3. Actual original optimizer: a uniform finite analytic head
+
+A new theorem applies to every global optimizer of the ORIGINAL problem
+with J < .17. Up to null-set/isolated choices, T on [-35,35] has at most 7,775
+real-analytic strictly increasing pieces and at most 7,774 jumps. No head count,
+symmetry, or tail formula is assumed.
+
+Proof ingredients: optimal actions have mean 0 and E U^2+MMSE/K<50.
+Independent-action Bellman comparison gives |T(x)|<|x|+sqrt(x^2+50), hence
+|T(x)|<71 on this source interval. The canonical posterior has linear growth,
+so its real Bayes risk r(u)=E(u-h(u+Z))^2 extends to an ENTIRE function.
+The Bellman inverse is g(u)=u+r'(u)/(2K); the posterior itself need not be entire.
+The shared total-cost budget locates a real point |t0|<7 with g'(t0)>=2/19.
+An explicit entire-growth bound and real disk Blaschke factors give at most
+15,549 real zeros of g' in [-71,71], with multiplicity. Each additional positive
+inverse interval uses at least two multiplicities, giving 7,775 pieces.
+Independent 640/768-bit constant checks and analytic reviews passed.
+The bound extends locally with O(1+B^2) pieces on [-B,B].
+
+An independently audited strengthening removes the attainment premise for
+infimum admission. Any complete pair with J < .17 can have its actions centered,
+its Bayes decoder completed, and its encoder replaced by a full Bellman best
+response to that fixed decoder, without increasing cost. That new encoder has
+the same analytic-piece bound and the explicit global envelope
+ |T1(x)-x|^2 <= min{x^2+50, (50/51)x^2+1675}.
+Its output is consequently unbounded in both tails. Bayes recompletion can
+only lower cost again. The original infimum therefore equals the infimum
+over this broad independently prescribed analytic/tail class, without assuming
+attainment. The updated encoder need not stay centered or be stationary for
+its RECOMPLETED decoder. This is still an infinite-dimensional class.
+The bounded analytic smoothing witnesses below are not admitted to this
+stronger unbounded-output class merely by their head regularity.
+
+This proves a uniform original structural restriction. It does not prescribe
+finitely many parameters for g, a finite total tail branch count, 17 branches,
+symmetry, uniqueness, or the globally optimal member of the admitted family.
+
+4. Whole-prior posterior coherence
+
+For every non-Dirac prior in a Gaussian channel, let m=h(y) and v=h'(y)>0.
+The conditional moment covariance inequality gives
+ v h'''-(h'')^2+2v^3>=0, equivalently d^2v/dm^2>=-2.
+Hence v(m)+m^2 is convex. Between posterior means separated by d>0, with
+endpoint variance upper bounds V0,V1, a necessary observation width is
+ d integral_0^1 dt/[(1-t)V0+tV1+d^2t(1-t)].
+For equal bounds V, this is 4/sqrt(d^2+4V)*atanh(d/sqrt(d^2+4V)).
+The dependence on d is NOT globally monotone; the valid interval rule and
+rational panel lower bounds are proved. A complete endpoint box is rejected
+because its required width exceeds 1.01 while its admitted width is 1.
+This is a whole-prior constraint and an independently audited box exclusion,
+not a cover of every competitive posterior or a new original endpoint.
+
+5. Exact finite-source master admission, and actual global attempts
+
+A true finite-source optimizer can simultaneously be confined to [-71,71],
+ordered by source, and exactly centered. Therefore the uniform channel-risk
+lower master may impose all three constraints, even though its fixed-bin
+surrogate is not translation invariant. The proof uses containment of a TRUE
+optimizer; it never purifies or rearranges the lower surrogate.
+For ordered propagated action boxes, the exact centered control minimizer is
+u_i=clip(s_i-lambda,[L_i,H_i]), with scalar lambda enforcing weighted mean 0.
+A rational lambda also supplies a directed Lagrange lower without solving
+that equation exactly. Shared cost sharpens a Bellman action constant to50.
+
+An actual141-source global ordered/centered tree was run. A coupled pair-control
+version reached20001nodes but only a floating original-corrected floor about
+.02685. This weak tree is not promoted. The Round68 higher-resolution source/
+channel master still has a rigorously small approximation width but its
+UNRESTRICTED minimum is not evaluated. Small discretization error is not an
+optimal-value certificate.
+
+6. A proved limitation, and a stronger surviving Gaussian-test route
+
+The complete Gaussian-source 165-action witness has an explicit rational
+20,000-bin decoder, with all source and observation tails included. Independent
+384-bit integration of1,660,000 bin terms plus infinite tails proves true cost
+<=.166983437938051471836107203983<.167. It is not an improvement of incumbent U.
+Its Bayes cost has not been proved above incumbentU; the certificate merely
+does not establish the stricter incumbent-cost admission.
+
+For Gaussian pair tests CENTERED AT EACH PAIR MIDPOINT, independently optimizing
+ALL widths beta>=0 gives a method ceiling<.163093668786975629<.1631<L.
+All 13,530 pair maxima were globally enclosed and independently replayed at 512 bits.
+Thus that entire centered-width family by itself cannot reproduce the selected original
+lower even on the true .167-competitive class. This is not a claim about
+free-center tests, higher polynomial Gram tests, or observation-bin tests.
+
+Allowing BOTH Gaussian width and center is substantially stronger. A separate
+directed certificate bounds its complete method value at this witness by
+201127367762143131382393/1208925819614629174706176<.16637.
+This ceiling is ABOVE current L; no original endpoint improves from it.
+The exact joint-concavity and global tangent-gradient correction eliminate
+an unverified two-parameter maximization step. For H=logB, a=t0/(1-r0),
+ sup H<=H0+(g_r-a g_t)^2/2+g_t^2;
+at r0=0 the first term uses the positive part. See the separate numerical
+audit receipt for the completed replay scope.
+At an INTERIOR stationary width/center anchor, the scalar residual is
+orthogonal to Gaussian times degree<=2, so adding those tests at the SAME
+anchor gives no exact gain. Boundary widths, other anchors, multiple anchors,
+and higher degrees are not ruled out.
+
+A further independently reviewed closure theorem shows these witness ceilings
+persist after Gaussian smoothing of the source quantizer: sufficiently small
+smoothing gives an odd, centered, atomless, strictly increasing ENTIRE encoder
+with one analytic piece and no algebraic piece. Complete actual cost and both
+full Gaussian-test functionals converge with strict margins. No numerical
+smoothing width is selected. These bounded-action encoders are not claimed
+to satisfy full Bellman optimality or its unbounded-output tail consequences;
+the result only shows that the head regularity restrictions alone do not
+remove the centered-family obstruction.
+
+The two-copy all-real root relaxation was also certified with the corrected
+control coefficient K/2. Its scalar floor lies between .026991444470937746
+and .027093301796606801. It is much weaker than selected L and is not promoted.
+
+7. Strict upper improvement and its exact scope
+
+The Round65 constrained optimizer's complete tail comparison is sharpened
+using the full reverse-triangle envelope and integrated triangular interface
+slack. Convexity combines BOTH endpoint gains from the aggregate two-end
+budget; it does not assume symmetry or that both endpoints individually
+improve. The resulting complete credit REPLACES the earlier 8e-50 credit.
+Its exact consequence is the selected smaller U above, independently audited
+at 512 bits. No new complete minimizing tail/action/sign is numerically selected.
+This is a microscopic existential upper improvement, not a practical gap closure.
+
+8. Additional checked work and nonclaims
+
+Optimized correlated joint-eight prices were newly enclosed on the fresh 933-label
+fine leaf 817 residual, giving a floor approximately .1639983078845747, below .16432. Its density/hull/
+complete-tail audit passed; independent core-CDF/native replay is not claimed
+for that optional price. The actual original cover uses complete admitted
+closing chains, not this nonclosing experiment.
+
+A separate signed-T optimization on a pinned 555-label bulk improved a floating
+diagnostic by about 6.7e-5. It was not exactly recertified and was not used in
+the final cover. The reusable complete-tail joint (T,v=T(C-C0)) concavity
+derivation is preserved. A joint native dual LP produced no certified gain.
+Those experiments receive no endpoint credit.
+
+The direct CDF/transport/Fisher identity still lacks the necessary all-Q
+nonlinear domination inequality. Global reference contraction bounds cannot
+silently exclude new signaling regions. No direct certificate of global
+optimality or exact complete optimizer is supplied. There is no exhaustive
+literature novelty/priority claim in this checkpoint.
+
+9. Continuation and durability
+
+Read Round69_Continuation_State.json first, then the exact final endpoint join
+and independent audit. The frozen inventory binds every saved checkpoint file.
+The supplement is closed, CRC-checked, byte/hash-verified, and atomically named
+before upload. The saved bytes are verified again after materialization.
+R52 base, R55 supplement, R67 supplement, and R68 supplement remain prior immutable
+foundations. Supplemental R54/R56/R59/R64/R65 foundations recovered this round
+are identified in root recovery receipts and included as declared addenda
+where the archive inventory says so. Missing history must not be invented.
+
+The fixed native lattice still pays positive source/OU transfer allowances;
+raising its finite floor alone is not an exact continuous-problem solution.
+The next useful work is the remaining GLOBAL comparison, not relabeling these
+structural restrictions, method ceilings, local calculations, or narrower
+numerical intervals as a solution. Both historical goals and the original
+problem remain unsolved.

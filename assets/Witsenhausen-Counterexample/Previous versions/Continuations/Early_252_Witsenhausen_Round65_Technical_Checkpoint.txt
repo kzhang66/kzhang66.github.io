@@ -1,0 +1,263 @@
+WITSENHAUSEN ROUND65 — TECHNICAL CONTINUATION CHECKPOINT
+Client date:23 October2026 (America/New_York)
+Original benchmark: UNSOLVED. Both historical goals: UNSOLVED.
+All six scoped results independently reviewed; see final consistency receipt.
+
+1. The decisive change: the fixed70 candidate class is EXCLUDED
+
+X~N(0,25), Z~N(0,1) independently, K=1/25, and
+J(T,h)=E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2].
+The original comparison class is all measurable complete finite-cost pairs.
+
+Round64 proved an attained constrained minimum with a seventeen-branch
+core on[-70,70], its prescribed action boxes and material mean bands D,
+and sixteen cuts in the enlarged rectangle B_out. All tails were already
+unrestricted. The same pair satisfied Bayes decoding, core Euler and cut
+equations, all-action tail Bellman selection, and core Bellman selection
+over the union of the seventeen action boxes.
+
+Round65 proves that this SPECIFIC fixed70 D x B_out class contains NO
+original global optimum. Every constrained minimizer has a complete
+unrestricted core modification that strictly lowers its cost. The
+constrained existence and stationarity theorems remain valid; promoting
+that constrained object to original optimality is impossible.
+
+This conclusion does not exclude the earlier cutoff68 head with free
+exterior, all seventeen-well descriptions, other cut domains, or a different
+optimizer-containing class. The modifying source patch lies outside[-68,68].
+Do not conflate the cutoff68 and cutoff70 references in future work.
+
+2. Complete interface obstruction and quantitative descent
+
+Let epsilon=Q_N(14), the probability of ONE source tail. Let v_C be the
+minimum UNNORMALIZED core-only cost over the same D x B_out, with the
+exterior action submeasure absent. This is not the complete problem with
+its source-tail action set to zero. A new admission theorem proves this
+core-only minimum exists, purifies to a deterministic encoder, and lies
+in the same old61-subcell obstacle. The zero-exterior proof explicitly
+normalizes the remaining prior for the posterior moment bound; its actual
+objective retains the core mass. Needed tail allowances remain valid at
+zero mass because they were upper mass bounds.
+
+For every complete pair in the class, its core cost under its actual
+decoder is at least v_C, by core-only Bayes projection. The complete
+decoder is not identified with the core-only decoder.
+
+A fresh directed posterior enclosure covers every admitted obstacle core
+and every exterior action submeasure of mass2epsilon. It uses no oddness
+of the actual law. If h_C is the core-only decoder, the arbitrary exterior
+contribution obeys
+ |h(y)-h_C(y)|<=2epsilon phi(0)(|y-h_C(y)|+1)/p_C(y).
+Localized raw moments, material tubes and enlarged cut-mass errors give
+ c_h(70,T(70-))>1.345,   c_h(-70,T(-70+))>1.345.
+The directed trace lower bound is approximately1.345732253291664.
+Reflection concerns the ENCLOSURE FAMILY, not a symmetry assumption on T.
+
+If both endpoint Bellman infima were at least1.34, the reverse triangle
+inequality for sqrt(K(u-x)^2+r_h(u)) would force the conditional tail
+cost to be at least
+ L=1.34-2sqrt(K*1.34) E[X-70|X>70].
+The exact directed lower bound is approximately1.1762768447355816.
+The complete value would therefore be at least v_C+2epsilon L.
+This inequality covers every tail action and the whole source tail.
+
+Conversely, append actions+75.4 and-75.4 to any core-only minimizer on the
+two source tails and recompute its COMPLETE Bayes decoder. The exact
+three-component variance identity includes both atom interaction and
+the change of the core decoder. A complete directed bound gives a
+feasible cost at most v_C+2epsilon U, where
+ U_up is approximately1.1688286484828723.
+The exact rational difference L_low-U_up is positive, approximately
+0.007448196252709292 per unit total source-tail mass. The displayed
+decimals are explanatory; the receipt's rational endpoints are binding.
+
+Thus every constrained minimizer has at least one endpoint where an
+action a_* costs<1.34, compared with its own trace cost>1.345.
+At the positive endpoint64<a_*<76, while64<T(x)<65 on the last core branch.
+Its exact Euler equation yields
+ d/dx[c_h(x,a_*)-c_h(x,T(x))]=2K(T(x)-a_*),
+whose magnitude is less than24/25. The last cut is certified below60.
+Replacing T by a_* on[69.999,70], or the reflected negative patch,
+therefore lowers cost by more than
+ delta=(1/250) P(69.999<X<70)>8*10^-50.
+The directed delta lower bound is approximately8.785145881190918e-50.
+Bayes recompletion cannot increase the replacement's cost.
+
+Moreover the improving action lies OUTSIDE the seventeen action boxes:
+on the positive side a_*>64.49699, with the reflected negative conclusion.
+This follows from the control-cost lower bound below the final box and
+the already proved same-decoder Bellman comparison inside the box union.
+The proof does not identify which endpoint improves, the actual a_*,
+or the constrained minimizing tail. The comparison atom75.4 is not
+asserted to be a minimizing tail action or the improving a_*.
+
+Writing v_adm for the attained constrained value and J_* for the original
+infimum, the result is
+                         v_adm-J_*>8*10^-50.
+This is exact CLASS EXCLUSION, not a numerical evaluation of v_adm.
+A separate selected-policy membership join, described in section7,
+turns this separation into a small original upper-bound improvement.
+
+The producer uses7200 directed observation panels, complete Gaussian
+observation-tail payments for the atom upper bound, exact source moments,
+and an explicit opposite-atom interaction payment. For the endpoint risk
+LOWER bound, a finite positive part of the nonnegative integral suffices.
+No unpaid remainder is used as an upper bound. The independent audit
+separately checks these orientations, zero-exterior admission, reflection,
+all constrained minimizers, and the quantified patch.
+
+The independent interface review passed111 checks and a fresh320-bit
+recalculation of all7200 panels. It used a separately written integral
+summation and the shared, analytically reviewed posterior enclosure.
+The core-only admission passed209 producer checks and82 independent
+checks; its independent Gaussian tail calculation used4096 further
+panels. Atomic, reflection and canonical-tail analytic reviews passed
+27,29 and24 independent checks, respectively.
+
+3. Singular competitors admitted in a precise reference class
+
+For the fixed-affine-exterior R52 reference, the inherited local bound is
+ IQ<=gamma B0, gamma=K-2*10^-11.
+Round65 extends it from bounded relative-density tangents to arbitrary
+positive core measures supported on the CLOSED occupied intervals,
+including atoms and singular continuous parts. Individual well masses
+may change. Weak approximation separately on each occupied interval
+preserves the gap CDF modes; complete Gaussian domination justifies the
+Fisher limit. New support within interwell gaps is not covered.
+
+Let p,q be the competitor/reference COMPLETE observation densities, Delta
+the core CDF difference, and G the conditional reference source rank. If
+ sup_y |p(y)/q(y)-1|<=a<1,
+ |Delta(u)|<=b min(G(u),1-G(u)),
+then the exact Bayes-recompleted comparison is
+ J(S,h_P)-J(T,h_Q)
+ >=[K-gamma(1+b)/(1-a)] B+K A_source.
+At a=b=10^-10 the coefficient is greater than10^-11.
+
+No input-density-ratio condition is imposed. Atomizing sufficiently fine
+partitions of an interior subinterval produces actual singular competitors
+meeting both conditions. The proof controls likelihood ratios on the
+ENTIRE observation line using positive reference mass on both sides of
+the modified subinterval. No particular practical partition mesh is
+numerically certified. The exterior stays fixed; original global
+optimality is not established.
+
+4. Reflection gives a larger finite asymmetric comparison
+
+For the same R52 reference, suppose the competitor's symmetrized core law
+equals the reference core law. The competitor itself may be asymmetric
+and its relative input density may take values0 and2. Let
+ chi=||delta_p/p_Q||_infinity over the ENTIRE observation line.
+Reflection gives the exact cancellation
+ I(p_P|p_Q)=int (N^2/p_Q)/(1-(delta_p/p_Q)^2).
+Hence I<=IQ/(1-chi^2), while paired convexity of1/g gives B>=B0.
+For chi<=1/50000,
+ J(S,h_P)-J(T,h_Q)>=4*10^-12 B+K A_source.
+
+A sufficient pure-asymmetric INPUT density radius is2*10^-5, a factor
+200000 above the old general10^-10 radius. More substantially, a proved
+oscillatory family has density0 or2 on a positive-mass interior interval
+and meets the smoothed condition at sufficiently high finite frequency.
+Its uniform likelihood bound includes both infinite observation tails.
+This goes beyond every earlier small pointwise density band. It excludes
+atoms, arbitrary symmetric changes, new support and exterior changes.
+It is not a universal Fisher bound.
+
+5. Canonical structure of the attained hybrid's tail
+
+For ANY R64 constrained minimizer and its own canonical decoder h, put
+ f(u)=Ku^2+r_h(u), S(u)=f'(u)/(2K).
+Its tail is the least global minimizer of f(u)-2Kxu, unique almost
+everywhere GIVEN h. Every bounded source window has finitely many tie
+or degenerate points; between them the tail is analytic and strictly
+increasing. Analyticity, coercivity and the finite zeros of f'' on compact
+action intervals justify this. Self-consistent decoder uniqueness is
+not proved.
+
+The complete action law is absolutely continuous. Its tail density is
+rho(S(u))S'(u) on the positive-curvature contact set f=f**, |S(u)|>70;
+its core density is rho(S(u))S'(u) on the occupied core intervals.
+These density supports are disjoint up to endpoints. This is a complete
+same-law density equation, not a numerical identification of the contact
+set or a global ordering of tail support relative to every core gap.
+
+The inherited rare-tail arguments transfer because every sufficiently
+remote source-tail edit is feasible for the constrained minimizer.
+If m,c are the positive-tail liminf/limsup of T(x)/x, then
+ 0<=m<c<=2, c>=sqrt(24/25), c-m>10^-16,
+with a reflected negative-tail conclusion. Thus eventually affine or
+asymptotically linear tails cannot be this hybrid's exact tail.
+This is consistent with the class exclusion: its tail can have rich
+structure while its prescribed core remains globally improvable.
+
+6. Literature, diagnostics and remaining obligations
+
+Lu--Li arXiv2610.25853v1 and Zhu arXiv2609.18992v2 were checked again.
+The separate source-linked report records their scope and the missing
+nonlinear Fisher step. No newly located source supplies the original
+benchmark certificate. This is not an exhaustive search, public-best-known
+comparison or research-priority claim. No novelty claim is made.
+
+The floating symmetric and one-sided rare-atom probes are preserved as
+NONCERTIFIED diagnostics. They motivated the interface test; none of their
+values enters the directed class-exclusion certificate.
+
+The historical goals remain:
+ (1) a practical independently prescribed exact optimizer-containing
+     finite-head/effectively-complete-tail class;
+ (2) an identified complete globally optimal pair with unrestricted
+     comparison.
+Goal(1) is not logically required for a different proof of(2).
+Both remain unsolved. The fixed70 D x B_out route to(1) is now ruled out.
+Future work must not label it merely as awaiting an all-action certificate.
+
+Open obligations include an admissible replacement head/interface or a
+direct global method, identification of a complete original candidate,
+and unrestricted Bayes-adaptation/Fisher comparison for broad mass changes,
+new support and changing tails. The cutoff68 route is NOT excluded;
+it still needs its own simultaneous movable-cut, interface and global
+comparison admissions. The new singular and reflection comparisons do
+not admit the new outer actions responsible for the obstruction.
+
+7. Original bounds, continuity and review scope
+
+The LOWER endpoint is unchanged. A separate exact membership join proves
+the old selected R59 feasible pair belongs to the excluded cutoff70 class:
+R59 and R56 change only its decoder, R54 changes its encoder only beyond
+|x|=70.3, and its exact R54 core/cut vector is admitted in the same D/B_out.
+The sixteen native cuts, their probability scales, source endpoints and
+policy identity chain are checked exactly. The old patched decoder need
+not be Bayes for this feasible comparison.
+
+Consequently v_adm<=J(old selected feasible pair)<=U64, and the attained
+class minimum's strict descent gives J_*<U64-8*10^-50. This is a NEW
+EXISTENTIAL VARIATIONAL COMPLETE UPPER bound. It does not identify or
+evaluate a new selected tail/action. It does not assume v_adm=U64 or apply
+the descent directly to the old feasible pair, and does not double-count
+its earlier decoder credits. The join passed278 exact/provenance checks
+and a separate89-check root analytic and exact coordinate review.
+
+The selected bounds are now:
+ L=0.163174614885952083439929837037693964884779598280633116190349,
+ U=0.166922310095540647682618268095972635862565190084877217041665,
+ gap<=0.003747695209588564242688431058278670977785591804244100851315.
+These are outward display values; exact fractions are retained in the
+Round65 state. The entire historical endpoint proof chain was not rebuilt.
+The upper improves by exactly8*10^-50 from its old EXACT rational value;
+its18-digit display remains0.166922310095540648. This does not materially
+close the original gap. Standalone branch statements about unchanged
+endpoints describe their scope before this separate membership join;
+the final Round65 state records the combined-round endpoint status.
+
+The authoritative saved Round64 report was read before continuing, and
+its127 frozen inventory files were checked unchanged. New work is under
+newwork/round65. The supplement preserves those relative paths and relies
+on the earlier immutable project chain; it is not a reconstruction of
+all65 rounds.
+
+Reviews are independent internal model-agent analytic/code reviews with
+exact rational and directed interval computations, not external peer
+review or formal proof-assistant verification. Producer receipts,
+independent reviews, final checkpoint consistency and file identities have
+distinct roles; a hash match alone is not a mathematical proof.
+

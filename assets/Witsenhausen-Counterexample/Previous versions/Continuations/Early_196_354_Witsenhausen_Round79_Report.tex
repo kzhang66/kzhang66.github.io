@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,microtype,xcolor,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Witsenhausen continuation: Round 79},pdfsubject={Verified reductions; both exact global goals remain open}}
+\definecolor{ink}{HTML}{193B57}
+\setlength{\parindent}{0 pt}\setlength{\parskip}{5 pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Witsenhausen research continuation}
+\fancyhead[R]{\small Round 79}
+\fancyfoot[L]{\small Both exact global goals remain open}
+\fancyfoot[R]{\small\thepage}\setlength{\headheight}{14 pt}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\head}[1]{\vspace{5 pt}{\large\bfseries\color{ink}#1}\par}
+\begin{document}
+{\LARGE\bfseries\color{ink}Witsenhausen continuation: Round 79\par}
+{\large Fixed-grid reduction, original branch capture, and executed conditional responses\par}
+{\small 4 October 2026 UTC\quad Mathematical and arithmetic checks in this session\par}
+\vspace{6 pt}
+\textbf{Neither requested exact global problem has been solved.} The useful
+independently prescribed class containing an unrestricted exact optimizer
+has not been constructed. An unrestricted exact globally optimal policy
+has not been identified or certified against every competitor.
+
+This round gives a simpler global approximation in atom masses, stronger
+restrictions on original optimizers, and an executed directed initialization
+of the conditional full-profile constructor. Its nonconvex global mass
+minimum remains uncertified, and the conditional constructor retains its
+supplied exterior. These are concrete advances with stated limits.
+
+The canonical model is
+\[
+X\sim N(0,25),\quad Z\sim N(0,1),\quad K=1/25,\qquad
+J(\mu)=K W_2^2(N(0,25),\mu)+R(\mu),
+\]
+where $R(\mu)=\operatorname{mmse}(U\mid U+Z)$ for $U\sim\mu$.
+The retained unrestricted ledger is \textbf{unchanged}:
+\[
+\boxed{0.16233609050271998\le J^*\le 0.166922310095610981.}
+\]
+The exact endpoints and their gap are preserved in the state file. Their
+historical proof chains were not replayed from the beginning this round.
+The incumbent is the complete Round 66 encoder with 7,236 affine pieces,
+including the Round 76 tail gain; it is not the Round 73 cubic fixture.
+
+\head{What changed and what still blocks completion}
+\small
+\begin{tabular}{@{}p{0.29\linewidth}p{0.66\linewidth}@{}}
+\toprule
+Result & Scope and remaining obligation\\\midrule
+Fixed atomic grid & Only masses are unknown; rounding has quadratic cost debt. The grid is an approximation, not an exact optimizer class.\\[4 pt]
+Original branch capture & A nondegenerate occupied core interval has explicit width, source range, curvature, and density. Its complete profile remains unknown.\\[4 pt]
+Convex mass restrictions & Density energy transfers to rank-sensitive constraints on the rounded optimizer. These constrain a global search but do not solve it.\\[4 pt]
+Executed chart initialization & First response throughout the prescribed 17-coordinate chart is certified. A fixed point and stationary root are not certified.\\[4 pt]
+Posterior-slab dual & Each finite box has an explicit Gaussian hull lower certificate. No complete covering/pruning certificate has been produced.\\
+\bottomrule
+\end{tabular}
+\normalsize
+
+\newpage
+\head{1. Unbiased rounding removes the separate cell moments}
+On each action grid cell of width at most $\delta$, round $U$ to its two
+endpoints with probabilities chosen so that
+\[
+\E[U_q\mid U]=U,\qquad \E[(U_q-U)^2\mid U]\le\delta^2/4.
+\]
+The natural randomized coupling raises effort by at most $\delta^2/100$.
+Monotone Gaussian rearrangement of the rounded law gives a genuine
+deterministic original first-stage policy with no larger effort and the
+same Bayes risk. Thus the reduction does not replace the original model
+by a randomized control problem.
+
+Freeze the Bayes decoder of the unrounded law. The conditional linear
+Taylor term cancels under unbiased rounding. Complete Gaussian-noise
+moment estimates then prove
+\[
+J(\mu_q)\le J(\mu)+\frac{351}{100}\delta^2
+\quad(\delta\le 1/10)
+\]
+for every finite-second-moment law. If $R(\mu)\le17/100$, the constant
+improves to $377/200$. A spacing-specific calculation, with a separately checked extension to
+$27/500$, gives
+\[
+\boxed{J(\mu_q)\le J(\mu)+\frac{629}{400}\delta^2}
+\quad\text{for }R(\mu)\le 17/100,\ \delta\le27/500.
+\tag{1}
+\]
+The risk part of this debt is $25\delta^2/16$.
+No independence of the posterior residual and observation noise is assumed.
+
+The inherited original-optimizer clipping theorem at 65 supplies
+\[
+J^*\le J^*_{65}\le J^*+d_{65},\qquad
+d_{65}<\frac{485000009}{30000000000000000}.
+\]
+The clipped optimizer has risk below $.17$. For the fixed grid
+$\{-65+j/19:0\le j\le2470\}$, let $G$ denote the true minimum over
+all 2,471 masses. Then
+\[
+G-\frac{629}{144400}-d_{65}\le J^*\le G.
+\tag{2}
+\]
+This comparison applies to the unrestricted optimal value because it
+rounds an actual original optimizer. It does not assert tiny tails for
+every low-cost competitor.
+
+The independently checked extension of the same $629/400$ gate to the
+spacing refinement $\delta=27/500$ uses 2,409
+nodes, with last interval $11/500$. Its prospective total width is
+\[
+\frac{137562785000009}{30000000000000000}
+\approx 0.004585426166666967,
+\]
+just below the retained ledger gap. \textbf{Neither grid minimum is globally
+certified, so neither formula improves an endpoint.}
+
+\head{Executed diagnostic}
+The all-action best-response solver imposes no symmetry or band count.
+Five runs on the 2,471-node grid reached floating costs with best value
+$.16716597$. Three runs on the finer 5,201-node grid reached best value
+$.16697991$. Both remain above the incumbent. These are local diagnostics
+and carry no unrestricted lower-bound or global-optimality claim.
+
+\newpage
+\head{2. Original density information survives atomic rounding}
+For an original optimizer, freeze its complete Bayes decoder and set
+\[
+r(u)=\E_Z(u-h(u+Z))^2,\quad Q(u)=K u^2+r(u),\quad
+\kappa(u)=Q'(u)/(2 K).
+\]
+The convex-envelope representation of its source best response rules out
+atoms and singular continuous mass. On occupied branches its density is
+$f(u)=\rho_5(\kappa(u))\kappa'(u)$.
+The inherited density-energy and scaling identities give
+\[
+\Gamma:=\int\frac{f(u)^2}{j(F(u))}\,du
+=26+M_2-C-25 R,
+\quad j(q)=\rho_5(\Phi_5^{-1}(q)),\ C=\E[XU].
+\tag{3}
+\]
+This identity was already retained in earlier rounds. The new composition
+uses it to constrain the rounded masses without assuming a carrier chart.
+The cost cap alone gives the self-contained bounds
+\[
+\Gamma<202/5,\qquad \int f^2<404/125<13/4.
+\]
+The stronger historical numerical cap $28.800314$ is not used because its
+complete original-optimizer proof chain was not recovered here.
+
+If $\nu_j$ are barycentrically rounded masses and $t<1/(6\cdot10^9)$
+is the clipped exterior mass, weighted Cauchy--Schwarz for the grid hats
+gives
+\[
+\sum_j\nu_j^2\le\bigl(\sqrt{(13/4)\delta}+t\bigr)^2.
+\tag{4}
+\]
+At $\delta=1/40$ this is below $13/160+10^{-9}$. A sharper convex
+constraint keeps the Gaussian source ranks: with cumulative masses $q_j$,
+\[
+\sum_{j=1}^{N-1}\frac{\nu_j^2}{\delta b_j}<202/5,
+\qquad b_j=\max_{q\in[q_{j-2},q_{j+1}]}j(q).
+\tag{5}
+\]
+Endpoint rank conventions are stated in the proof. Concavity of $j$ and the
+quadratic perspective make this a convex restriction. Explicit quadratic
+test fields and Gaussian-rank tangents also give affine mass constraints.
+These are optimizer-capture restrictions, not assertions about all laws.
+
+\head{A new covariance transfer}
+The rounded CDF on a grid cell equals the average of the original CDF
+there. Since $C(\mu)=25\int j(F_\mu)$, Jensen gives $C(\nu)\ge C(\mu_c)$,
+where $\mu_c$ is the clipped law. Applying the classical Gaussian
+functional isoperimetric inequality on each cell proves
+\[
+0\le C(\nu)-C(\mu_c)\le\frac{\delta^2\Gamma}{4\pi}
+<\frac{\delta^2\Gamma}{12}.
+\tag{6}
+\]
+For $\delta\le27/500$, combining(3), (6), the risk debt, and a charged clipping moment debt gives
+\[
+E_{\rm grid}(\nu)+25R(\nu)-M_2(\nu)+C(\nu)
+<26+\frac{10183}{240}\delta^2+\frac{1288}{10^9}.
+\]
+This restriction retains the complete risk and covariance. It has passed
+an independent review; no executed global minimum follows from it alone.
+The external inequality is Bobkov, Annals of Probability 25(1997),
+Corollary 1; its primary PDF is linked in the accompanying proof.
+
+\newpage
+\head{3. A quantitative occupied branch of every original optimizer}
+The strongest branch argument uses the pointwise \emph{total} stage cost
+\[
+\mathcal L(u)=K(u-\kappa(u))^2+r(u),\qquad \E_\mu\mathcal L=J.
+\]
+At a good occupied point with $\mathcal L\le1/4$,
+$r\le1/4$ and $|r'|\le1/5$. The cost cap and second-moment bound $M_2<49.7$ show
+that such points inside $(-15,15)$ carry mass greater than $1/9$.
+
+A complete Gaussian square certificate gives
+\[
+Q''(u)\ge\frac{52}{25}-\frac 52 r(u)-4 B,
+\quad B=\E\frac{Z^2}{Z^2+3/2}<.283.
+\]
+Every actual support gap has a point with $r>.379$. While $r\le.379$ in
+the core,$r''<12$. Starting from a good point, reaching that threshold
+takes distance greater than $1/8$, since
+$1/4+(1/5)(1/8)+6(1/8)^2<.379$.
+Good points in different occupied components are therefore more than
+$1/4$ apart. There are at most 120 good components in the length 30 core.
+
+Removing thin endpoint strips still leaves positive good mass. This
+produces a whole occupied interval $I\subset(-15,15)$ of length $1/21000$
+with
+\[
+\frac 8{25}<Q''<9,\quad |\kappa|<\frac{351}{20},\quad
+4<\kappa'<113,\quad \frac 1{2500}<f<\frac{19}{2}.
+\tag{7}
+\]
+An independently prescribed grid of 1,260,000 cells of width $1/42000$
+contains a full occupied branch cell of mass greater than $1/105000000$.
+This is location and nondegeneracy information; it does not determine
+which cell is occupied or give the profile there. Exact analytic
+injectivity from a whole branch profile still requires infinite function
+information, so(7) is not presented as a useful exact synthesis family.
+
+\head{4. Complete conditional observation integration and first response}
+The prescribed Round 73 exterior is bounded by $927/20$. For that concrete
+exterior and the widened nine-band chart, zero-free complex observation
+strips permit complete infinite-trapezoid bounds. Observation spacing
+$1/500$ on $[-60,60]$ uses 60,001 points; discarded real tails and complex
+quadrature debts are explicitly charged. Relative source errors control
+posterior ratios even when the absolute observation density is tiny.
+With 1,280 source Gauss nodes, the analytical integration debt is below
+$4.614\cdot10^{-30}$, assuming exact nodes and function evaluations.
+
+The 720-atom decoder seed is bounded by 47, while the prescribed exterior
+is bounded by $927/20$. An actual directed computation with that seed verifies all
+endpoint signs and the inverse branches. The mean-bracket replay certifies
+that the first full Gaussian-source response is interior for every point
+of the supplied 17-coordinate chart, with multipliers in $(-.01,.01)$.
+An independent execution reproduces the saved directed rows.
+\textbf{This is the first response, not a completed profile iteration,
+finite stationary root, or unrestricted capture theorem.}
+
+A separate independently replayed directed variance calculation proves
+$\operatorname{Var}(U\mid Y=y)<40$ for every law in the prescribed 13
+bounded mass/support groups, on the whole real observation line. It gives
+zero-free strip width $.15$ and supports an observation grid of 12,001
+points, a fivefold reduction. This supplies a faster conditional oracle;
+it does not charge the still missing profile-iteration and interval-Newton
+Jacobian errors.
+
+\newpage
+\head{5. Explicit lower certificates for posterior boxes}
+At fixed grid actions $u_i$, write $p=\sum_i m_i\varphi(y-u_i)$,
+$q=\sum_i m_i u_i\varphi(y-u_i)$ and $h=q/p$. On a prescribed posterior
+slab $A_j\le h(y)\le B_j$, the chord of $h^2$ gives a law-affine lower risk
+\[
+R(\mu)\ge\sum_i m_i\ell_i,
+\quad \ell_i=\sum_j W_{ji}\{u_i^2-(A_j+B_j)u_i+A_jB_j\}.
+\]
+Nodal posterior bounds are linear in the masses. For explicit nonnegative
+Lagrange multipliers, orient their rows $c$ so that $\sum_i m_i c_i\le0$.
+Then each box has the computable lower certificate
+\[
+J(\mu)\ge\E_X\min_i\{K(u_i-X)^2+\ell_i+\lambda\cdot c_i\}.
+\tag{8}
+\]
+With outward rational coefficients, the inner lower envelope is a finite
+convex hull with rational switching source cuts. Its Gaussian integral
+has no unknown inner functional optimizer. A finite binary covering tree
+can prune a whole posterior box using(8). Every leaf must be certified
+before it proves an all-competitor grid lower bound.
+
+A complete directed execution for one nonempty rational posterior box,
+with all 2,471 grid actions available, gives
+$J\ge522174116647/3125000000000>.167$. This verifies an individual branch;
+it does not cover every posterior or capture the original optimizer.
+
+Gaussian conditional moments give a useful completeness estimate. If
+$R\le9/50$ and $|s|\le1/20$, then
+\[
+\int p(y+s)h'(y)^2\,dy<2.
+\]
+Thus observation-bin width $\eta\le.05$ and posterior-value cell width
+$\epsilon$ yield chord debt at most $2\eta^2+2\epsilon^2$, independent
+of the action range or atom count. The compact-input observation tails
+are charged separately. \textbf{No completed global covering tree has
+been computed.} A finite certificate interface does not establish a
+practical pruning rate or exact original policy reconstruction.
+
+An additional independently replayed certificate excludes a larger
+family of original policies: 133 action components centered at the retained
+ghost atoms, arbitrary profiles within $\pm.01$, and each component mass
+allowed $\pm15\%$ variation around its reference mass. Every such law
+has $J>419/2500=.1676$, above the incumbent. Source assignments are
+optimized by a transport dual rather than frozen. This is a certified
+excluded region, not coverage of all original competitors.
+
+\head{6. Verification and continuation obligations}
+The archive contains producer proofs, independent reviews, exact-fraction
+scalar checkers, directed execution receipts, floating diagnostics, and
+the recovered Round 76/78 baseline. Mathematical audits in this session
+are not proof-assistant certification or external peer review. Analytical
+quadrature debts and actual finite-precision executions are labelled
+separately.
+
+The next missing result must do one of two substantive jobs: remove the
+supplied intermediate head/exterior function from a useful exact
+constructor, or produce an executed global lower comparison together
+with an exact optimizing policy. Another local minimum, uncomputed
+finite minimum, or implicit stationary equation does neither.
+
+For a current-source check, the 2026 preprint
+\href{https://arxiv.org/abs/2609.18992}{From Optimal Transport to Optimal Quantization}
+was inspected. Remarks 4.12 and 5.3 distinguish stationary numerical
+near-optima from a certified global solution. It provides no shortcut to
+the two outstanding goals used here.
+\end{document}

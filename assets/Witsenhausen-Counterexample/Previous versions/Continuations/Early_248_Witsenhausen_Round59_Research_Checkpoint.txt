@@ -1,0 +1,184 @@
+WITSENHAUSEN CONTINUATION — ROUND59
+Research checkpoint, 23 October 2026
+
+OUTCOME
+
+Both original-model numerical bounds improve strictly, and a new structural
+admission gap is closed. Neither historical goal, nor the original global
+optimality problem, is solved. This checkpoint does not characterize partial
+progress as a completed solution.
+
+The original model is X~N(0,25), independent Z~N(0,1), K=1/25, with
+ J(T,h)=E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2].
+J* denotes the infimum over all measurable finite-cost policy pairs.
+
+The two historical goals are:
+1. An independently prescribed practical exact optimizer-containing class
+   with a finite head and an effectively complete tail.
+2. An identified complete globally optimal pair and a rigorous comparison
+   against every unrestricted competitor.
+Goal 1 is not logically necessary if another proof establishes goal 2.
+
+IMPROVED ORIGINAL BOUNDS
+
+Directed outward decimals, backed by exact rational receipts:
+
+ L59 = 0.163174614885952083439929837037693964884779598280633116190349
+ U59 = 0.166922310095540647682618268095972635862565190084957217041665
+
+Thus L59<=J*<=U59. The upper bound on the remaining interval width is
+ 0.003747695209588564242688431058278670977785591804324100851315.
+
+Relative to the recovered selected Round57 certificate:
+ lower increase = approximately 2.1554020954432366121e-10;
+ upper decrease = approximately 5.3854072867702657059e-50.
+The upper improvement is microscopic and does not change its 18-decimal
+display. The combined change closes only about 5.7513e-8 of the previous
+gap, or 0.0000057513 percent. This is not numerical gap closure.
+
+Lower mechanism. A complete universal Gaussian score-envelope inequality
+ r>=max(0,kappa*S-C), with r=MMSE and S=E[Var(U|U+Z)^2], retains the exact
+same kappa and degree-ten polynomial but replaces its intercept by
+ C59=0.005985779930818476306531.
+The producer integrates 80,000 exact Gaussian panels at 192-bit precision.
+The independent implementation uses 100,000 panels at 320 bits, checks all
+critical roots and both whole-panel action tails, and includes both infinite
+noise tails. Its 10,111,756 checks support the selected intercept. The full
+original source/OU/lattice transfer, score activation and cone admission are
+checked independently. The accepted .1643 native cover and complete source
+terms remain explicit inherited premises; they are not rerun as a new cover.
+The score intercept is replaced once, yielding the stated strict lower gain.
+
+Upper mechanism. The same complete feasible encoder is retained. Refined
+1/400-wide observation bands and rational decoder shifts on a 10^-15 lattice
+replace the older below-threshold decoder patch. Only the disjoint older
+above-threshold credit is added. The independent 1,280-bit audit reconstructs
+all 21 complete source components and uses 17,920 finer removed-tail
+subpanels, passing 12,494 checks. No source or observation tail is omitted.
+This is a genuine complete feasible-policy credit, not a frozen surrogate.
+
+The root join passes 82 checks; an independently written combined join
+passes 199 checks. Both reconstruct the exact original-model endpoints and
+replacement arithmetic. All underlying source/native/existence premises
+remain explicitly identified. No missing Round58 payload is used.
+
+FRESH CUTOFF68 STRUCTURAL RESULT
+
+The core has 17 source cells with the 16 fixed rawR33 internal cuts and new
+outer endpoints -68,68. For every measurable exterior E satisfying
+ |E(x)|<=2|x|+8 for |x|>68,
+the fresh complete signed-kernel and obstacle certificates prove a unique
+core minimizer in the prescribed profile domain, with every artificial
+action and conditional-mean constraint inactive. The resulting profiles
+satisfy exact Euler equations and have analytic increasing representatives
+on their own cells. No oddness of the exterior is assumed or concluded.
+
+The full independent kernel replay uses 7,200 observation panels, 153 complete
+kernel pairs and 128 adjacent subpairs. It verifies a profile margin above
+1.20832654 and a mean Gershgorin margin above 0.0293191774. The admitted
+uniform strong-convexity constant is 1/40. The exact independent 17-cell
+obstacle replay passes 362 checks. The new V2 exterior forcing was computed
+with complete noise tails and analytically audited; its 43,200 panels were
+not separately rerun by the independent kernel auditor. This scope matters.
+
+A fresh zero-action comparator removes the tail envelope as an artificial
+Bellman restriction. Compact relaxed minimization, MMSE continuity, strict
+core purification, and tail Bellman selection then establish existence of
+a deterministic complete SAME-LAW pair with all four properties:
+ - the decoder is Bayes-optimal on the entire real line;
+ - every core cell satisfies the exact local Euler equation;
+ - almost every tail action is a global all-action Bellman minimizer;
+ - all artificial core action and mean constraints are inactive.
+
+This reconstructs the historical hybrid route with fresh available evidence
+at cutoff 68. It does not provide a numerically identified complete tail,
+internal-cut stationarity, full core Bellman selection, or global optimality.
+Uniqueness is for the core conditional on a supplied exterior and within the
+specified profile domain, not uniqueness among all original policies.
+
+NEW GLOBAL-COMPARISON RESULTS
+
+Use the orientation D_Q(P)=integral p_P(h_P-h_Q)^2: Q is the fixed reference,
+P is the competitor. For ANY coupling (U,V) with laws (P,Q), let
+ d=U-V, m=(U+V)/2, a=EV, v=VarV, e=exp(-d^2/8).
+The new self-contained bound is
+ D_Q(P)<=(sqrt(A)+sqrt(B))^2,
+ A=E[2(1-e)+(d^2/2)e],
+ B=E[d^2/2+2(1+v+(m-a)^2)(1-e)].
+It requires only finite second moments. A useful simpler consequence is
+ D_Q(P)<=E[d^2(3+v/2+(V-a)^2/2+|V-a|)].
+
+For a fixed reference supported in an interval of half-width R, a separate
+posterior-angle argument proves
+ D_Q(P)<=(1+R)^2 W2(P,Q)^2.
+It is exact for translated singleton references. The smaller of this and
+the other bounded-reference constants can be used. Uniform action error
+also yields a quadratic adaptation budget for unbounded references; the
+common Gaussian-source envelope gives an explicit O(rho^2 log(1/rho))
+modulus. Identifying rho with W2 requires the quantile coupling.
+
+Both associated bounded-reference sourcewise lower-bound oracles now have
+proved regimes in which their minima are finite and coercive. No useful
+numerical value from these new oracles is certified here. A finite oracle
+and a sharp global comparison are different obligations. These theorems
+do not enter the improved original lower endpoint above.
+
+A complementary obstruction is now proved at EVERY strict competitive cap
+c>J*. Arbitrarily close centered finite-support policies below c can have
+arbitrarily large D/W2^2. The same construction rules out uniform weighted
+transport bounds with growth exponent p<1. Because the reference changes
+with the remote rare atom, this does not contradict the fixed-reference
+anchored theorem. The selected upper cap is strictly above J*, as shown
+by a strict Bayes improvement on an unchanged observation interval.
+
+The fixed-decoder supporting-line and adjacent-well criteria isolate another
+gap precisely. Ordered well ties compare all admitted wells, but not actions
+in their gaps. Tail Bellman optimality does not automatically fix the core
+boundary: Delta68=c_h(68,u_core(68))-min_u c_h(68,u) must vanish. An explicit
+counterexample defeats a fixed-decoder monotonicity shortcut; it is not a
+same-law Bayes counterexample and is not a competitive policy.
+
+REMAINING OBLIGATIONS
+
+Still required for the present candidate route:
+ - certify all 16 internal switching conditions;
+ - exclude every competing core action, including unadmitted action gaps;
+ - prove boundary matching at 68 or admit a movable core/tail interface;
+ - identify an effective complete tail if pursuing historical goal 1;
+ - prove an unrestricted all-competitor comparison matching a feasible cost.
+
+Even a complete Bayes/Bellman stationary pair would not by itself supply
+the last global comparison. Do not infer original optimality from local
+coercivity, exact Euler equations, a finite oracle, or numerical stationarity.
+Do not retry a uniform two-policy quadratic bound over all competitive
+laws: the new obstruction already rules out that route. Fixed-reference
+comparisons remain a distinct viable direction.
+
+CHECKPOINT AND RECOVERY
+
+The computational predecessor is Round57, recovered from the verified
+Round53base plus Round54,55,56,57 supplements. Its read-only verifier and
+nested predecessor verifiers passed. Round58's earlier save was unconfirmed
+after HTTP503 and its local payloads were later unavailable. No accessible
+durable Round58 archive was recovered; its old narrative is not replayable
+numeric evidence. All accepted Round59 changes use present files.
+
+The supplement contains newwork/round59 only and requires the predecessor
+archive chain for reproduction. Start with Round59_Continuation_State.json,
+then run checkpoint/verify_round59_checkpoint.py from the research root.
+The state records exact selected receipts, proof hashes, predecessor
+identities, accepted results and open gates. The complete inventory and
+read-only verifier protect this checkpoint from accidental silent edits.
+
+Primary new files:
+ root/Complete_Round59_Original_Bound_Join_Receipt.json
+ join_audit/Independent_Complete_Round59_Bound_Join.json
+ direct/Lower_Transfer_Score_Tightening_Proof.txt
+ coupled/Cutoff68_Uniform_Profile_And_Hybrid_Theorem.txt
+ global_theory/Weighted_Decoder_Adaptation_Proof.txt
+ global_theory/Bounded_Reference_Angular_Comparison_Addendum.txt
+ obstruction/Rare_Atom_Obstruction_All_Strict_Competitive_Caps.txt
+ root/Analytic_Review_And_Continuation_Gates.txt
+
+STATUS: both numerical bounds strictly improved; several analytic gates
+closed; both historical goals and original global optimality unresolved.

@@ -1,0 +1,245 @@
+WITSENHAUSEN ROUND67 — TECHNICAL CONTINUATION CHECKPOINT
+Original benchmark: X~N(0,25), Z~N(0,1), K=k^2=1/25.
+
+ORIGINAL PROBLEM AND BOTH HISTORICAL GOALS: UNSOLVED.
+Original lower improved: True. Original upper improved: False.
+Selected outward60 lower: 0.163184609079718079951239460998169783646219975621852260316947
+Selected outward60 upper: 0.166922310095540647682618268095972635862565190084877217041665
+Remaining positive gap, outward60: 0.003737701015822567731378807097802852216345214463024956724717
+New-target original domains closed: 1014/1014; remaining: 0.
+Exact lower-gain identity: C*1e-5/(1+b); outward60 gain: 0.000009994193765996511309623960475818761440377341219144126598.
+
+1. The original target, and what remains unproved
+
+Minimize E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2] over all complete measurable
+finite-cost encoder/decoder pairs. The original problem is NOT solved.
+The two historical goals remain: (i) an independently prescribed practical
+optimizer-containing head/tail class, and (ii) an identified complete
+optimizer with an unrestricted all-competitor comparison. A direct global
+proof can bypass (i); both goals are not logically necessary prerequisites.
+
+The still-missing statement is an unrestricted comparison with an identified
+candidate, or a fully evaluated convergent global optimization certificate.
+Existence, person-by-person optimality, core stationarity, tail stationarity,
+and local minimality do not supply this statement. A very small rigorous
+improvement of a bound does not identify an exact optimizer either.
+
+2. Authoritative starting checkpoint and partial archive recovery
+
+R66's intact technical report was read. R65 and R64 complete frozen
+inventories were independently restored and all 50/127 listed hashes
+checked. The earlier lower foundations through R52/R54/R55/R56/R59 were
+also restored, rather than silently assuming inaccessible R66 lower files.
+
+The R66 supplement stored in the previous checkpoint is truncated:
+10,467,744 bytes, SHA256
+af703890b56eac9f69921aab02eeef8760a85b3abdfbb7c4eefb4639798759a3.
+Its intact ZIP prefix contains 48 files, each recovered only after matching
+the declared uncompressed size and ZIP CRC. The archive ends inside the
+Projected69p25 expanded-core kernel receipt; its central directory and
+later entries are absent. No partial kernel JSON was admitted as valid.
+recovery/Round66_Partial_Archive_Recovery.json records the exact boundary,
+48 recovered paths and hashes. The R67 supplement includes those verified
+prefix files, explicitly as a PARTIAL recovery, and all frozen R67 work.
+It does not claim to reconstruct the missing full R66 frozen inventory.
+
+The intact R66 report preserves its mathematical status: a complete same-law
+Bayes/Bellman local class minimum, analytic core/cut gluing, and selected
+remote-action comparisons. Neither original numerical endpoint changed in
+R66. The old fixed-70 optimizer-membership target was disproved in R65 and
+must not be revived as an unproved target. The replacement R=69.25 class is
+not known to contain an unrestricted global optimizer. Actual oddness is
+not assumed.
+
+3. A global source reduction that bypasses the old output-proxy ceiling
+
+global_dual/Source_Convex_Order_Global_Brackets.txt proves the source-value
+identity V(mu)=inf_P[K W2(mu,P)^2+MMSE(P)], including atomic source laws.
+Private randomized encoders can be purified after fixing a complete Bayes
+decoder, so the finite-source objective retains the same team value.
+
+For fixed decoder h, m_h(x)-Kx^2 is concave. Consequently
+W(mu)=V(mu)-K E_mu[X^2] decreases under source convex order. Conditional
+mean source coarsening mu_minus and barycentric source spread mu_plus yield
+
+ V(mu_plus)-K d_plus <= V(mu) <= V(mu_minus)+K d_minus.
+
+For the Gaussian conditioned on [-35,35], competitive centered Bayes
+decoders admit all-real Bellman actions bounded by A=71. This is proved
+from source second moments and the cost cap, not from the 17-branch class.
+The optimized corrected source-bracket width obeys
+ K*A*max_i(w_i Delta_i), using the curvature measure of the concave envelope.
+
+Root implemented two concrete adaptive source grids. Floating nodes are
+only proposals; the saved nodes are exact rationals with denominator 2^40.
+Weights are defined by exact Gaussian hat integrals, with directed interval
+enclosures. The producer passes 2728 checks; a separate 384-bit rebuild
+passes 21656 checks, including the previously essential nonuniform-grid
+d_plus<.01, centered source, second-moment and competitive action admissions.
+
+For m=Pr(|X|<=35), D=m*d_plus, and the unknown finite-source optimum v:
+
+ m*v-K*D <= J_* <= m*v-K*D + K*71*max_i(q_i Delta_i) + E_tail,
+ E_tail=14 phi(7)+202 Q(7)<3.87e-10.
+
+The adaptive 701-atom lower debit is about1.873692622126721e-5 and mesh
+width1.456927329907642e-4. The 2001-atom debit is2.419487602499388e-6 and
+mesh width1.781359678828498e-5; including complete tails, width<.000017814.
+Neither finite-source optimum v has been evaluated globally near the
+benchmark. The old .1643 OUTPUT-proxy floor cannot be inserted for v.
+This transfer theorem alone changes no original endpoint.
+
+4. Exact continuous-action posterior-branch oracle, and its obstruction
+
+solver/Common_Bayes_Posterior_Dual_And_Root_Obstruction.txt retains a single
+actual Bayes posterior in a finite-action mass master. Posterior endpoint
+bands become linear action-law constraints; an integrated secant lower
+bound is linear in the action law. Dualizing these constraints gives a
+continuous Gaussian-source lower-envelope oracle.
+
+global_structure/Finite_Source_Posterior_Branch_One_Dimensional_Dual.txt
+combines these branches directly with the finite SOURCE master. No second
+action alphabet is necessary: the branch dual is a weighted sum of scalar
+global minima of explicit Gaussian functions on [-71,71]. Strong value
+duality follows by bounded penalties and compact minimax, without assuming
+Slater conditions or finite optimal multipliers. Global purification does
+not assert purification within an individual branch.
+
+global_structure/Posterior_Band_Global_Completeness_Proof.txt bounds the
+secant error for every bounded action law, including randomized encoders,
+using an inherited R51 posterior-derivative estimate. Complete observation
+tails are paid. An all-branch cover converges to the true finite-source
+value. This is an exact architecture; its branch count can still be huge.
+
+The implemented 401-node finite-action floating global tree left125 nodes
+open, pruned76, and obtained only a1.36298e-5 diagnostic floor. Narrow
+reference-posterior nodes gave much higher values but lacked global
+admission; they were not promoted to bounds. An exact root obstruction
+shows that the broad root's channel relaxation vanishes, leaving only
+tiny control quantization cost. The continuous-action finite-source version
+has an exactly ZERO initial relaxation value, even after the three posterior
+bounds below are independently re-certified for its actual701-atom source.
+The identity encoder satisfies that relaxation's effort, posterior and
+moment constraints and makes all four clamped secant costs zero. It is NOT
+claimed to satisfy the actual total cost cap .17. The producer passes2120
+checks; the separate384-bit reconstruction passes25160. All-real scalar
+minima can be compactified and enclosed with finite directed panels, but
+the initial posterior constraints are still far too broad.
+
+5. A genuine all-competitor posterior restriction
+
+global_dual/Global_Posterior_Admission_By_Transport_Dual.txt proves that
+EVERY coupling with X~N(0,25) and E(U-X)^2<=167/40 satisfies
+
+ h_P(0)<17/4, h_P(3)<15/2, h_P(6)<45/4.
+
+Reflection gives lower bounds at the reflected arguments without assuming
+the actual policy is odd. Monotonicity extends the knots between observations.
+The premise includes every original policy with total cost<=.167.
+
+For psi(u)=(u-H)phi(y-u), a nonnegative rational multiplier lambda gives
+ E psi(U)<=lambda*(167/40)+E_X sup_u[psi(u)-lambda(u-X)^2].
+Directed complete evaluations make the right side strictly negative at
+the three stated knots. All real action wings and Gaussian source tails
+are explicitly paid. The independent 512-bit audit passes28633 checks.
+These globally valid boxes are substantially broader than a candidate's
+posterior tube. They do not yet give a sharp global objective lower bound.
+
+6. Common-decoder coupling and the fresh native lower run
+
+lower/Common_Decoder_Multiway_Coupling_Theorem.txt retains the between-fibre
+variance from a single complete decoder. Arbitrary rational test functions
+produce additive directed prices, with whole observation-tail payments.
+Fresh .165 fine817 testing improves a SCOPED residual lower from about
+.163854004194 to .163938613392, but does not close .165. Its v2 receipt and
+independent26909-check replay include bin-disjointness, price integration,
+all32 fresh original-domain gates, and final dynamic programming.
+
+audit/Exact_Density_Box_Variance_Addendum.txt improves the multiway variance
+penalty by a finite normalized-density-vertex minimax. The exact checker
+passes154 checks. This is a strengthening available to coupling prices,
+not an independently sufficient global floor.
+
+The .16431 run restarts ALL1014 original R52 domains (455fine+559midpoint).
+It never reuses old target-pruned residual masks as original domains.
+Old integer Lagrange potentials are arbitrary legal proposals; native
+fibres/master bounds and all conditional pruning gates are recomputed.
+Old rational price parameters can propose new prices only after all density
+ratio ranges, core-label coefficients and tail debts are freshly enclosed
+on the NEW domain. Old price ARRAYS are admitted only after exact mask
+containment and matching source hashes. Fresh disjoint long-window bonuses
+are recomputed and joined once. First-removal threshold accounting retains
+the original leaf guarantee; a stronger final residual floor does not raise
+the guarantee for previously removed competitors.
+
+The completed cover closes all1014 original domains at .16431. Chosen
+closures:543 native;335 first-price;108 adaptive price/long-window;
+19 alternate-parameter;5 exceptional-case;4 geometric-partition.
+Its complete independent composition audit passes 41882 checks.
+The independent original scalar transfer passes 29 checks. A partial cover,
+successful difficult leaf, or small residual value is not an original
+global lower certificate. The R59 exact source/OU/score transfer, R56
+replacement reward, and complete tails must all be retained in a new join.
+
+7. Prior-art and inherited-foundation audit
+
+R36/R41 already supplied quadratic encoder approximation, with a stronger
+R41 grid interface than R67's alternative deterministic perturbation proof.
+R51 already supplied a quadratic decoder interface. R47 already supplied
+global finite enumeration; R52 already stated the unevaluated global master.
+R45/R48/R50 already supplied several scale, source, local-flow and envelope
+arguments. R60 already supplied an explicit uniform analytic-head zero count
+and effective tail approximation; its very large class does not establish
+the historical practical-class or exact-tail identification goal. These
+inherited facts are not relabelled as new R67 discoveries.
+
+audit/Adversarial_Selected_Lower_Foundation_Review.txt checks the logical
+admission of the selected original lower foundation. R52 repaired the older
+missing global native-cover dependency by re-evaluating all original leaves;
+R54/R55 closed .1643 over all original domains. No oddness or17-well
+restriction was found in that original lower route. This is a foundation
+review, not a replay of every historical primitive evaluation.
+
+The targeted primary literature review is in literature/. Lu--Li
+arXiv:2610.25853v1 studies linear/nonlinear structure, not a benchmark
+global optimizer; the direct Gaussian-reference comparison coefficient is
+negative at every stationary Gaussian reference for these parameters.
+Zhu arXiv:2609.18992v2 supplies explicit computed policies, not a certified
+unrestricted optimum. The Telsang/Djouadi/Charalambous sufficient theorem
+requires its convexity hypothesis; two explicit distinct linear PBP
+solutions prevent importing a purported unique fixed point here. Rescaling
+a norm does not change a Lipschitz contraction ratio. The review is not an
+exhaustive novelty or priority certification.
+
+8. Continuation priorities
+
+Start from Round67_Continuation_State.json and its verified frozen inventory.
+Use the actual final native-cover status; do not infer completion from
+progress logs. If a new native floor was completed, retain the exact original
+transfer and independent audit. Otherwise preserve the earlier original L.
+
+The substantive remaining task is a globally covering common-decoder
+certificate. Viable routes are stronger coupled prices/adaptive subdivision
+in the admitted full native cover, or the continuous-action finite-source
+posterior tree. Neither route is completed merely by another local
+stationarity theorem, transfer modulus, or unadmitted candidate tube.
+
+Do not revive the disproved fixed-70 membership target. Do not call a local
+minimum global. Do not substitute an output-grid native floor for an atomic
+source value. Do not claim numerical upper/lower coincidence without an
+exact error-controlled join. Keep existence, attainment, structural
+admission, local optimality, and global identification separate.
+
+
+FINAL NUMERICAL COVER OUTCOME
+ORIGINAL PROBLEM AND BOTH HISTORICAL GOALS: UNSOLVED.
+Original lower improved: True. Original upper improved: False.
+Selected outward60 lower: 0.163184609079718079951239460998169783646219975621852260316947
+Selected outward60 upper: 0.166922310095540647682618268095972635862565190084877217041665
+Remaining positive gap, outward60: 0.003737701015822567731378807097802852216345214463024956724717
+New-target original domains closed: 1014/1014; remaining: 0.
+Exact lower-gain identity: C*1e-5/(1+b); outward60 gain: 0.000009994193765996511309623960475818761440377341219144126598.
+
+The state JSON and frozen inventory bind the exact evidence. The archive
+was closed and fully CRC/SHA256 checked before publication. The original
+problem remains unsolved even if the lower improved.

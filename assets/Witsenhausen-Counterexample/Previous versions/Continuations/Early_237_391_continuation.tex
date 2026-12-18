@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\lhead{Witsenhausen: checked continuation}\rhead{10 October 2026}\cfoot{\thepage}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mmse}{\operatorname{mmse}}\newcommand{\KL}{\operatorname{KL}}
+\begin{document}
+\begin{center}{\LARGE Two exact goals: continuation and proof limits}\\[5pt]
+{\large Canonical parameters $K=k^2=1/25$, $X\sim N(0,25)$, $Z\sim N(0,1)$}
+\end{center}
+The requested conclusions remain unproved: (i) a manageable, independently prescribed exact class containing an unrestricted global optimizer; (ii) a complete policy with an unrestricted global-optimality proof. This continuation establishes a stronger obstruction to a proposed structural argument and a quantitative finite-amplitude tail comparison. Neither is presented as a solution of the original problems.
+
+The latest Round109 report retains
+\[
+0.162897949504503194077\ldots\le J^*
+ <0.166922310095540647684.
+\]
+These endpoints are inherited, not newly certified here. The complete historical numerical dependency chain was not replayed in this continuation.
+
+\section*{1. Fully coupled optimal responses can have an occupied quartic cusp}
+\textbf{Precise scope.} The source constructed below is continuous, positive-density and non-Gaussian. The controllers are exactly Bayes-consistent and person-by-person optimal over all actions. No team-global optimality is claimed. In particular, this does not provide a canonical Gaussian-source counterexample to a stronger theorem.
+
+For $0<b<1$, put $v=b/(1-b)$ and let the controlled state $U$ have density
+\[
+q_b(u)=\frac{u^2}{v}\phi_v(u),\qquad
+\phi_v(u)=\frac{e^{-u^2/(2v)}}{\sqrt{2\pi v}}.
+\]
+It is a probability density with all finite moments. Under unit Gaussian observation noise its exact Bayes decoder is
+\[
+h_b(y)=by\left(1+\frac{2}{1+by^2}\right).
+\]
+Indeed, the underlying Gaussian posterior has mean $by$ and variance $b$; weighting by $U^2$ gives the ratio of its third and second moments.
+
+Define $r_b(u)=\E[(u-h_b(u+Z))^2]$ and $Q_b(u)=Ku^2+r_b(u)$. Gaussian integration by parts gives
+\begin{align*}
+Q_b(u)&=[K+(1-b)^2]u^2+b^2-4(1-b)+S_b(u),\\
+S_b(u)&=4\E\left[\frac{1-b}{1+b(u+Z)^2}
+                  +\frac{b}{(1+b(u+Z)^2)^2}\right]\\
+&=\int_0^\infty c_b(s)e^{-\theta_b(s)u^2}\,ds,\\
+c_b(s)&=\frac{4[(1-b)+bs]e^{-s}}{\sqrt{1+2bs}},
+\qquad\theta_b(s)=\frac{bs}{1+2bs}\in(0,1/2).
+\end{align*}
+The last equality follows from the Laplace representations of reciprocal powers, followed by an exact Gaussian expectation.
+
+\newpage
+\section*{2. Exact existence and coupling proof}
+For $w\ge0$, $(2w-1)e^{-w}\ge-1$, strictly for $w>0$. Applied to every positive Gaussian component of $S_b$, this proves
+\[
+Q_b''(u)\ge Q_b''(0),\quad\text{strictly for }u\ne0.
+\]
+The function $b\mapsto Q_b''(0)$ extends continuously to $[0,1]$ by dominated convergence. At the endpoints,
+\begin{align*}
+Q_0''(0)&=2(K+1)>0,\\
+Q_1''(0)&=2K-8\int_0^\infty
+ \frac{s^2e^{-s}}{(1+2s)^{3/2}}\,ds\\
+&\le 2K-\frac{8e^{-2}}{5^{3/2}}<0.
+\end{align*}
+The final strict sign is elementary: $e^2<8$ and $\sqrt5<9/4$ imply $8e^{-2}/5^{3/2}>8/90>2/25$. Hence some $b_*\in(0,1)$ satisfies $Q_{b_*}''(0)=0$. Also
+\[
+Q_{b_*}^{(4)}(0)=12\int_0^\infty
+ c_{b_*}(s)\theta_{b_*}(s)^2\,ds>0.
+\]
+Evenness gives $Q_{b_*}'(0)=Q_{b_*}'''(0)=0$. Thus $Q_{b_*}$ is strictly convex on the whole line, with a quartic minimum at zero.
+
+Set $s(u)=Q_{b_*}'(u)/(2K)$. This is analytic, strictly increasing and onto. Let $U\sim q_{b_*}$, define $X=s(U)$ and choose the encoder $f=s^{-1}$. For every $x$, the frozen loss is
+\[
+K(u-x)^2+r_{b_*}(u)=Q_{b_*}(u)-2Kxu+Kx^2.
+\]
+Its unique global minimum is $u=f(x)$. The induced law of $f(X)$ is exactly $q_{b_*}$, so the decoder $h_{b_*}$ is also exactly optimal. This proves full person-by-person consistency.
+
+At zero,
+\[
+s(u)=\frac{Q_{b_*}^{(4)}(0)}{12K}u^3+O(u^5),
+\]
+so the encoder has a cube-root cusp. Away from zero the source density satisfies
+\[
+p_X(s(u))=\frac{q_{b_*}(u)}{s'(u)},\qquad
+p_X(0)=\frac{4K\phi_v(0)}{vQ_{b_*}^{(4)}(0)}>0.
+\]
+The ratio extends continuously and positively through zero. The source need not be smooth there. Since $s(u)=Lu+O(u^{-3})$ and $s'(u)=L+O(u^{-4})$, with $L=[K+(1-b_*)^2]/K$, its tails contain a quadratic polynomial factor times a Gaussian, and hence are not Gaussian. All source moments are finite.
+
+\textbf{Implication for Problem 1.} A quartic exclusion based only on Bayesian coupling, an all-action first-controller best response and a positive continuous source is false. The Gaussian source identity or a team-global comparison is an essential additional hypothesis.
+
+\newpage
+\section*{3. Exact nonlocal packet comparison with the full posterior}
+Let a finite-second-moment reference law $Q$ be partitioned at a genuine action gap:
+\[
+Q=(1-q)L+qR,\quad \supp L\subset(-\infty,C],\quad
+\supp R\subset[B,\infty),\quad B>C.
+\]
+Both conditional laws retain every action on their respective sides. Write $l=L*\phi$, $r=R*\phi$ and $h_L,h_R$ for their posterior means. For $0\le a<1/q$, define
+\[
+c_a=\frac{1-aq}{1-q},\qquad P_a=c_a(1-q)L+aqR.
+\]
+This reweights the entire right packet; it rescales the entire complementary left law. Its monotone Gaussian-source transport is an admissible encoder. The original head encoder is not held pointwise fixed.
+
+Put $t(y)=\log[qr(y)/((1-q)l(y))]$ and $d(y)=h_R(y)-h_L(y)$. Gaussian scores give $t'=d\ge B-C>0$. The map $t$ is onto $\R$: compact positive-mass pieces of the ordered laws give lower likelihood bounds in the two tails. Let $y(t)$ be its inverse. Exact posterior algebra yields
+\[
+h_{P_a}(y)-h_Q(y)=
+ \frac{(a-c_a)e^t d(y)}{(c_a+ae^t)(1+e^t)}.
+\]
+Consequently the complete relative Fisher information is
+\[
+\boxed{\ \frac{I(P_a*\phi\Vert Q*\phi)}q
+ =(a-c_a)^2\int_\R A(t)
+ \frac{e^t}{(c_a+ae^t)(1+e^t)^2}\,dt\ },
+\qquad A(t)=r(y(t))d(y(t)).
+\]
+This includes deletion $a=0$. No two-atom replacement or discarded observation region is used. Integrability follows from posterior orthogonality, conditional Jensen and the generic bound $|h_Q(y)|\le2|y|+(\E_Q U^2)^{1/2}$.
+
+\textbf{Tail premises.} For successive late gaps of one reference law, let $B_n$ be the incoming lower endpoint, $b_n$ the previous lower endpoint, $C_n$ its upper endpoint, $D_n=B_n-b_n$, $G_n=B_n-C_n$, and $q_n=Q([B_n,\infty))$. Assume
+\[
+D_n\to\infty,\quad G_n/D_n\to g>0,\quad B_n/D_n=O(1),
+\quad \delta_n\to\infty,\quad\delta_n/D_n\to0,
+\quad D_n\phi(\delta_n)\to z>0.
+\]
+Assume also $\E_{R_n}(U-B_n)^2=o(1)$ and the complete, uniform compact-window limits at $y=B_n-\delta_n+\tau/D_n$:
+\[
+\pi_n(y)\to\frac{e^\tau}{1+e^\tau},\qquad
+\frac{B_n-h_Q(y)}{D_n}\to\frac1{1+e^\tau},\qquad
+\frac{r_n(y)}{\phi(\delta_n)}\to1.
+\]
+These are named inherited premises, not asserted for every low-cost law. The final tilted-likelihood limit requires its own complete-packet estimates; an unweighted moment bound alone does not supply it.
+
+\newpage
+\section*{4. A full-line bound and finite-amplitude cost protection}
+The preceding limits imply $A_n(t)\to z$ for each fixed $t$, using monotone inverse brackets. To justify the complete integral, let $y_{0,n}=B_n-\delta_n$ and $t_{0,n}=t_n(y_{0,n})\to0$. Ordered supports and unit Gaussian noise imply, on the entire line,
+\[
+|y_n(t)-y_{0,n}|\le\frac{|t-t_{0,n}|}{G_n},\qquad
+r_n(y)\le\phi(\delta_n)e^{\delta_n(y-y_{0,n})_+}.
+\]
+For a conditional prior of second-moment root $M$, $|h(y)|\le2|y|+M$. Here $M_{L_n}=O(1)$ and $M_{R_n}\le B_n+o(1)$. Thus, with a fixed constant for all large $n$,
+\[
+A_n(t)\le C(1+|t|)e^{|t|/4}.
+\]
+For each fixed $a\ge0$, eventually $c_{n,a}\ge1/2$, and the remaining kernel is at most $2e^{-|t|}$. Dominated convergence therefore proves the complete limit
+\[
+\frac{I(P_{n,a}*\phi\Vert Q*\phi)}{q_n}\longrightarrow
+ zH(a),\qquad H(a)=a\log a-a+1,\quad H(0)=1.
+\]
+The scalar identity follows by substituting $p=e^t/(1+e^t)$:
+\[
+(a-1)^2\int_\R\frac{e^t}{(1+ae^t)(1+e^t)^2}\,dt=H(a).
+\]
+
+Now additionally assume the reference is an exact all-action person-by-person optimum for $N(0,\sigma^2)$. Its established complete regret identity is
+\[
+J(P)-J(Q)=\int (\Psi-\Psi^{**})\,dP
+ +2K\sigma\int_\R\mathcal B(F_P,F_Q)\,du
+ -I(P*\phi\Vert Q*\phi),
+\]
+where $\Psi(u)=Ku^2+r_{h_Q}(u)$, $\mathcal G(v)=\phi(\Phi^{-1}(v))$ and
+\[
+\mathcal B(u,v)=\mathcal G(v)+\mathcal G'(v)(u-v)-\mathcal G(u)\ge0.
+\]
+On the incoming gap, $F_Q=1-q_n$ and $F_{P_{n,a}}=1-aq_n$. Every other Bregman contribution is nonnegative. If $q_n=\bar\Phi(s_n/\sigma)$, Gaussian Mills asymptotics give, for fixed $a\ne1$, including $a=0$,
+\[
+\mathcal B(1-aq_n,1-q_n)
+ \sim\frac{\sigma q_n}{s_n}H(a).
+\]
+Hence if $D_n/s_n\to x$,
+\[
+\liminf_n\frac{J(P_{n,a})-J(Q)}{q_n}
+ \ge[2K\sigma^2gx-z]H(a).
+\]
+For the retained canonical tail interface,
+\[
+g=\frac5{\sqrt{26}},\quad z=\frac2{25}(5\sqrt{26}-25),
+\quad x=x_*\in(.073,.081),
+\]
+where $x_*$ is the positive root of $25\beta^2x^3+50\beta x^2+(24+2\alpha)x-2=0$, $\alpha=26-5\sqrt{26}$, $\beta=1-\alpha$. In particular
+\[
+2K\sigma^2gx_*-z>2(.98)(.073)-.08(.5)=.10308>0.
+\]
+
+\newpage
+\section*{5. Explicit finite comparison at an endpoint of $10^9$}
+The following strengthening is conditional on explicit complete-law gates, rather than an unspecified asymptotic onset. Decompose $Q$ into older actions $O$, the current occupied cell $C$ supported on $[b,c]$, and the \emph{entire} future packet $R$ supported on $[B,\infty)$. Write $D=B-b$, $G=B-c$, $q=Q(R)$, $p_C=Q(C)$ and $q=\bar\Phi(S/5)$. Retain
+\[
+\E_Q U^2<50,\quad Q(O)\ge\tfrac12,\quad B\ge10^9,\quad
+.8B<b<S<B,\quad G>B/15,\quad D>.0144B,
+\]
+\[
+3.6<\delta<4\sqrt{\log B},\quad
+\delta=D/2-\log(p_C/q)/D,\quad D\phi(\delta)<.044.
+\]
+On the full strip $b\le y\le B+B/200$, assume the normalized conditional likelihoods and posterior means satisfy
+\[
+|\log L_C(y-b)|+|\log L_R(y-B)|<4300/b,
+\]
+\[
+b\le h_C(y)\le b+7500/b^2,\qquad
+B\le h_R(y)\le B+9405/B^2,\qquad
+\Pr(O\mid Y=y)\le e^{-.03939b}.
+\]
+Here $L_C(z)=\E_C e^{z(U-b)-(U-b)^2/2}$ and $L_R$ is defined at $B$ in the same way. Also require $\E_R(U-B)^2\le320000/B^4$. These gates are retained from the Round106 adjacent-likelihood, raw-force and whole-packet results. They are additional hypotheses for a proposed candidate.
+
+Use the exact identity in Section 3 with $0\le a\le2$. At $y_0=B-\delta$, the bare $C/R$ odds are one; the complete likelihood bounds and older posterior charge give $|t(y_0)|<10^{-5}$. Since $\delta/B<2\cdot10^{-8}$ and $G>B/15$,
+\[
+|y(t)-y_0|<601/B\quad (|t|\le40).
+\]
+This window lies inside the retained strip and below $B$. The older conditional weight in the left posterior is at most $e^{41-.03939b}$. Its second-moment root is below 10, so its contribution to the left mean is at most $4B e^{41-.03939b}<4/B^2$. Consequently
+\[
+d(y(t))\le D+22000/B^2,\qquad d(y(t))/D<1.000001.
+\]
+The full right likelihood obeys
+\[
+r(y(t))/\phi(\delta)
+\le e^{\delta(y(t)-y_0)_++4300/b}
+<e^{.000018}<1.00002.
+\]
+Thus $A(t)<.044005$ on $|t|\le40$. The whole-line argument in Section 4 gives the explicit envelope $A(t)\le16(1+|t|)e^{|t|/100}$. It uses $M_R<B+1$, $M_L<8$, and
+\[
+d(y(t))/D\le351+10^{-12}(|t|+1).
+\]
+With $k_{a,1}(t)\le e^{-|t|}$, its complementary integral is below
+$1400e^{-39}<10^{-10}$. Finally $q<10^{-6}$,
+$c_a\ge1-2q$, $a-c_a=(a-1)/(1-q)$, and
+\[
+\int_{\R} k_{a,1}(t)\,dt=\frac{H(a)}{(a-1)^2}\ge\tfrac14
+\quad(0\le a\le2),
+\]
+with the continuous value $1/2$ at $a=1$. These bounds give the \emph{complete}, uniformly normalized Fisher estimate
+\[
+\boxed{\ I(P_a*\phi\Vert Q*\phi)<.05qH(a),\qquad
+0\le a\le2,\ a\ne1.\ }
+\]
+
+\newpage
+\section*{6. Finite Gaussian source debt and centered comparison}
+Let $v=S/5$. A direct Gaussian Bregman bound, including deletion, is
+\[
+\frac{v}{q}\mathcal B(1-aq,1-q)\ge(1-2/v^2)H(a),
+\qquad 0\le a\le2.
+\]
+For completeness, write $v_r=\bar\Phi^{-1}(rq)$ and
+$\lambda(w)=\phi(w)/\bar\Phi(w)$. For $0<r\le1$, the Mills inequalities
+$w<\lambda(w)<w+1/w$ and the survival hazard identity give
+\[
+v_r-v\le\frac{\log(1/r)}v,\qquad
+\frac{vq}{\mathcal G(rq)}
+\ge\frac1r\left[1-\frac{\log(1/r)+1}{v^2}\right].
+\]
+Since $-\mathcal G''=1/\mathcal G$, for $a\le1$ the Bregman integral is
+$q^2\int_a^1(r-a)/\mathcal G(rq)\,dr$.
+The function $(1-a/r)_+$ increases on $[0,1]$, whereas $\log(1/r)$ decreases. Their covariance under uniform measure is nonpositive. Hence its weighted logarithmic integral is at most $H(a)$, proving the stated bound for $a\le1$, with $a=0$ obtained by a monotone limit.
+
+For $1\le r\le2$, $v/2\le v_r\le v$ when $v\ge2$. This follows, for example, by comparing the upper Mills bound at $v$ with the lower Mills bound at $v/2$. Therefore $\lambda(v_r)<v+2/v$ and
+\[
+\frac{vq}{\mathcal G(rq)}\ge\frac1r(1-2/v^2).
+\]
+Integrating from 1 to $a$ proves the remaining case. Here $v>1.6\cdot10^8$.
+On the actual incoming gap the complete source debt consequently satisfies
+\[
+2K\sigma G\,\mathcal B(1-aq,1-q)
+\ge 2(G/S)(1-2/v^2)qH(a)>.13qH(a).
+\]
+If $Q$ is an exact all-action person-by-person optimum, the reweighted law preserves its contact support, so the convex-contact barrier vanishes. Every other CDF Bregman contribution remains nonnegative. Combining the exact regret identity with Section 5 gives
+\[
+\boxed{\ J(P_a)-J(Q)>.08qH(a),\quad
+B\ge10^9,\quad 0\le a\le2,\ a\ne1.\ }
+\]
+Thus no uncharged posterior region is needed to obtain an explicit finite-amplitude exclusion. The bound is uniform even for arbitrarily small nonzero changes near $a=1$.
+
+If $Q$ is centered, recentering the competitor improves its cost by exactly $Km_a^2$, where
+\[
+m_a=\frac{(a-1)q}{1-q}\E_R U.
+\]
+Because $\E X^4=1875$, $q\le1875/S^4$, $\E_R U\le B+1$ and
+$H(a)/(a-1)^2\ge1/4$, the divided correction is bounded by
+\[
+\frac{Km_a^2}{qH(a)}
+\le\frac{4Kq(B+1)^2}{(1-q)^2}<\frac{800}{B^2}\le8\cdot10^{-16}.
+\]
+The centered, fully Bayes-reoptimized competitor therefore still satisfies
+$J(P_a^{\rm centered})-J(Q)>.079qH(a)$.
+
+This result is conditional on the complete finite gates. It does not assert that every low-cost law satisfies them. Nor does it by itself certify that the constructed joined candidate has this interface.
+
+\newpage
+\section*{7. Extension to every feasible packet weight}
+Retain the finite gates of Section 5 and additionally
+\[
+r_{h_Q}(B)<.01381B,\qquad \E_R(U-B)\le400/B^2,\qquad
+\E_R(U-B)^3\le384000000/B^6.
+\]
+These are complete-law risk and whole-packet moment inputs retained from the Round105 forward bootstrap and Round106 centered-force estimates. For every $0\le a\le1/q$, the law $P_a$ is feasible; at $a=1/q$ it is precisely $R$.
+
+The Gaussian hazard $\lambda(v)$ increases on the whole real line, since $\lambda'=\lambda(\lambda-v)>0$. Thus for $r\ge1$, $v_r=\bar\Phi^{-1}(rq)\le v=S/5$ and
+\[
+\frac{vq}{\mathcal G(rq)}
+=\frac1r\frac{v}{\lambda(v_r)}
+\ge\frac1r\frac{v}{\lambda(v)}
+>\frac1r(1-1/v^2).
+\]
+Integrating the Bregman remainder shows that the source debt exceeds $.13qH(a)$ for every $1<a\le1/q$, including the endpoint by a limit.
+
+For the endpoint Fisher bound, differentiate the Gaussian kernel in $r_{h_Q}(u)$ and use $|h_Q(y)|\le2|y|+8$. For $u\ge1$ this gives
+\[
+|r_{h_Q}'(u)|\le9u^2+66u+124<300u^2.
+\]
+With $W=U-B\ge0$,
+\[
+\E_R r_{h_Q}(U)
+\le r_{h_Q}(B)+300B^2\E W+300B\E W^2+100\E W^3
+<.014B.
+\]
+Posterior orthogonality gives
+$I(R*\phi\Vert Q*\phi)=\E_Rr_{h_Q}(U)-\mmse(R)<.014B$.
+For $a\ge1$, write $P_a=(1-\theta)Q+\theta R$, $\theta=q(a-1)/(1-q)$. The perspective expression for relative Fisher is convex in its competitor density. Consequently
+\[
+I(P_a*\phi\Vert Q*\phi)<.0141Bq(a-1).
+\]
+
+For moderate weights $1\le a\le e^{B/5}$, the source Chernoff bound gives
+$aq\le e^{B/5-.0128B^2}<10^{-6}$. Extend the small-$A$ window to
+$-B/4\le t\le40$. Its left endpoint moves the observation by less than $3.7500001$ from $B-\delta$, so the whole window remains inside the complete adjacent strip. The same complete mean and likelihood estimates give $A(t)<.044005$ there.
+Moreover $K(a)=H(a)/(a-1)^2\ge1/(8a)$, by integrating the scalar kernel on $0\le e^t\le1/a$. The positive tail, divided by $K(a)$, is bounded by
+\[
+128\int_{40}^{\infty}(1+t)e^{-1.99t}\,dt<10^{-10}.
+\]
+The negative tail is bounded by
+$320(1+B/4)e^{-.0475B}<10^{-10}$.
+These bounds are uniform for the growing weight range. Therefore the complete Fisher bound remains $I<.05qH(a)$.
+
+Together with Section 6, every moderate $a\ne1$ satisfies
+$J(P_a)-J(Q)>.08qH(a)$. For $a\ge e^{B/5}$,
+$H(a)/(a-1)\ge\log a-1>.19B$, so the source and endpoint Fisher bounds instead give
+\[
+J(P_a)-J(Q)>(.13\cdot.19-.0141)Bq(a-1)
+>.01Bq(a-1)>0.
+\]
+Thus \emph{every} feasible weight of this one complete packet is excluded as an improving uncentered competitor, under the listed gates.
+
+\newpage
+\section*{8. Centering every feasible packet-weight competitor}
+Assume additionally that $Q$ is centered and $J(Q)<.17$. Put $w=aq$, $\mu_R=\E_RU$, and $\Delta=\mu_R-\mu_L=\mu_R/(1-q)\ge B$.
+For $0\le a\le2$, Section 6 already gives the centered margin $.079qH(a)$.
+For $1\le a\le e^{B/5}$, the same normalized saving obeys
+\[
+\frac{Km_a^2}{qH(a)}
+\le\frac{8Kaq(B+1)^2}{(1-q)^2}
+\le\frac{8K(B+1)^2e^{B/5-.0128B^2}}{(1-q)^2}<.001.
+\]
+The exponential bound is decreasing for $B\ge10^9$. Hence every moderate centered competitor still has positive regret.
+
+It remains to consider $a\ge e^{B/5}$. If its centered controlled-state variance $V$ is at least 50, the effort cost alone satisfies
+\[
+K(\sqrt V-5)^2\ge K(\sqrt{50}-5)^2>.17>J(Q),
+\]
+by Cauchy--Schwarz applied to any coupling with the Gaussian source.
+Otherwise the between-packet variance gives
+$w(1-w)B^2\le V<50$. Thus either $w<100/B^2$ or
+$\epsilon=1-w<100/B^2$.
+
+In the first case the centering saving is
+\[
+Km_a^2
+\le \frac{Kw^2(B+1)^2}{(1-q)^2}<5w.
+\]
+Since $a>2$, Section 7 supplies an uncentered gap greater than
+$.01Bq(a-1)>.005Bw$, which exceeds this saving.
+
+In the second case, use the increasing Gaussian transport of $P_a$.
+Decompose its controlled state into the two conditional means plus a residual. Gaussian quantile integration and Cauchy--Schwarz give the complete covariance bound
+\[
+\E[XU]\le5\Delta\,\mathcal G(\epsilon)
++5\sqrt{\epsilon V_L+wV_R},
+\]
+\[
+\Delta\le\frac{B+1}{1-q},\qquad
+V_L\le\frac{50}{1-q},\qquad V_R\le\frac{320000}{B^4}.
+\]
+For $0<\epsilon\le100/B^2$, Mills and Chernoff bounds imply
+\[
+\mathcal G(\epsilon)
+\le\epsilon\left(\sqrt{2\log(1/\epsilon)}+1\right)
+\le\frac{100}{B^2}(2\sqrt{\log B}+1).
+\]
+The last expression uses monotonicity in $\epsilon$; the function
+$\sqrt{\log B}/B$ decreases for $B\ge10^9$.
+Since $\log(10^9)<21$, these explicit bounds give $\E[XU]<1$.
+At $\epsilon=0$ the same conclusion follows from the residual term alone.
+Centering leaves this covariance unchanged. The effort cost is consequently greater than
+\[
+K(25-2\E[XU]+V)>.92>.17>J(Q).
+\]
+This closes the near-total-packet case as well.
+
+\textbf{Complete conclusion for this family.} Under the finite complete-law gates, the additional endpoint risk and moments, centering of $Q$, and its cost cap, every $a\in[0,1/q]\setminus\{1\}$ gives
+\[
+J(P_a^{\rm centered})>J(Q).
+\]
+All left and right conditional shapes remain fixed. This statement still makes no comparison against arbitrary reshaped tails or central policies.
+
+\newpage
+\section*{9. What this establishes, and what it leaves open}
+Every fixed finite factor $a\ne1$, including complete packet deletion $a=0$, strictly increases the cost at sufficiently late packets of a stationary reference satisfying the complete tail premises. Sections 5--6 provide the explicit onset $B\ge10^9$ for $0\le a\le2$, conditional on the listed complete-law gates. These are finite-amplitude comparisons, not Hessian-only statements.
+
+Centering does not change the conclusion when the reference is centered. The reweighted mean is
+\[
+m_{n,a}=(a-c_{n,a})q_n\E_{R_n}U=O(q_nB_n).
+\]
+Centering reduces cost by $Km_{n,a}^2=o(q_n)$, because $B_n=O(s_n)$ and $q_ns_n^2\to0$. Thus the same strict asymptotic comparison holds after centering and full decoder reoptimization.
+
+The hypotheses can be inherited from the saved true-optimizer tail theory. Application to a constructed joined candidate needs that candidate's own complete tail interface. They cannot be transferred from an unknown optimizer merely because the candidate has a similar numerical shape.
+
+The stronger finite result covers every feasible relative weight of a single complete packet, including centering. It does not cover replacement of packet shapes, coordinated transfers between several packets, new central cells, or different head topologies. It does not supply an optimizer-containing chart or a comparison against every competitor.
+
+\textbf{Current status of the two goals.} The useful exact class still needs control of occupied small-gap degeneracies together with a manageable complete reconstruction. Exact policy selection still needs a global exclusion and a matching comparison for the remaining central shapes and their tail coupling. The new results sharpen these obligations; they do not discharge them.
+
+The Gaussian source has no immediate local sign contradiction at a quartic contact. Its exact branch transport identity is $q(u)=\phi_{25}(s(u))s'(u)$. At a quartic contact with source value $c$, this implies $q=q'=0$ and
+$q''=\phi_{25}(c)Q^{(4)}/(2K)>0$, which is compatible with an analytic nonnegative density. Excluding a complete low-cost law with such a contact still requires its whole-law Bayes and envelope conditions.
+
+A separate proof in the accompanying proof-and-code archive establishes the conditional generated-tail stationary Hessian bound $H_G\ge D_G/5$. It includes every generated whole-cell profile, mean, incoming cut and independently varied signed ray, under the retained Round89/90/97 candidate premises. The finite head and 68 bridge profiles remain outside that bound. This is local stability, not optimizer capture or global policy selection.
+
+\textbf{Verification.} The quartic construction was independently derived through Gaussian conditioning, integration by parts, the positive Laplace mixture and the intermediate-value sign proof. Independent floating quadrature agrees with the risk identity and gives $b_*\approx.30628967316146$; those decimals are not part of the proof. The packet identity, whole-line majorant, entropy integral, Gaussian Bregman asymptotic and corrected actual-gap factor $g=5/\sqrt{26}$ were separately checked. No formal proof-assistant verification or external peer review is claimed. The historical tail premises and global numerical ledger are retained with their existing provenance.
+
+\textbf{Sources and retained inputs.} Wu and Verd\'u, \emph{Witsenhausen's Counterexample: A View from Optimal Transport Theory}, CDC 2011, supplies the law/transport reduction. The exact CDF regret identity is retained from Round101, \emph{Exact Gaussian-source regret geometry and cut Fisher matrices}. The complete tail interface and the distinction between anchor separation $D_n$ and actual gap $G_n$ are retained from Round92 and Round93. The latest target and numerical ledger come from \emph{Witsenhausen: Round109}, 10 October 2026.
+\end{document}

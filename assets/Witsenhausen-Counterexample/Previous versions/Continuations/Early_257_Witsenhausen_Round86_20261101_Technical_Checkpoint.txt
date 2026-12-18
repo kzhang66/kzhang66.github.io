@@ -1,0 +1,179 @@
+WITSENHAUSEN ROUND86 — TECHNICAL CONTINUATION CHECKPOINT
+2026-11-01
+
+STATUS: BOTH ORIGINAL PROBLEMS REMAIN UNSOLVED.
+New this round: a complete actual forward-Fisher response theorem and
+second-order cost expansion for ALL measurable polynomial-growth decoder
+directions; trivial response-energy kernel and a precise unit-mode obstruction;
+limiting-response compactness on fixed polynomial-envelope classes; stronger
+actual CDF topology; and actual observation-density-to-encoder-gap inequalities.
+Neither original objective endpoint changes. No complete optimum is selected.
+
+1. ORIGINAL MODEL AND GOALS
+X~N(0,25), Z~N(0,1), independent, K=1/25.
+J(T,h)=E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2].
+The domain is ALL complete measurable finite-cost policy pairs. Do not assume
+oddness, a finite alphabet, fixed total branch count, connected support, fitted
+tails, or exact polynomial branches.
+
+Goal1: a practical independently prescribed exact optimizer-containing
+head/tail class. Goal2: an explicitly recoverable complete optimal pair and
+comparison against EVERY admissible competitor. Both remain open. A direct
+globally sufficient certificate could solve Goal2 without first solving Goal1.
+
+2. UNCHANGED ORIGINAL BOUNDS
+Lower outward60: 0.163194630437855687369849775309122092611029796761594977589205
+Upper outward60: 0.166922310095540647682618268095949385585301011016935379326852
+Gap outward60: 0.003727679657684960312768492786827292974271214255340401737647
+The exact fractions, copied from Round85 rather than reconstructed from these
+decimals, are in Round86_Continuation_State.json. Historical endpoint
+qualifications remain. Round84's tiny feasible sign-decoder improvement is
+retained, not counted as a new Round86 improvement. No old cover was rerun.
+
+3. THE MAIN GAP CLOSURE: ACTUAL COMPLETE COST CALCULUS
+Fix ANY UNKNOWN EXACT GLOBAL OPTIMUM(T,h). Write p for its observation density.
+Let psi be any fixed measurable direction with |psi(y)|<=P(1+|y|)^r, for finite
+P and nonnegative integer r. Let T_e be the ACTUAL complete encoder best response
+to h+e psi, p_e its observation density, and H_e its own-Bayes decoder. For
+e decreasing to0 through positive values, the complete directional response B
+and contact-chain energy E satisfy
+
+ sqrt(p_e)*(H_e-h)/e -> sqrt(p)*B_+(psi) strongly in L2(R,dy),
+ I(p_e|p)/e^2 -> ||B_+(psi)||_L2(p)^2,
+ J(T_e,H_e)=Jstar+e^2*(E_+(psi)/K-||B_+(psi)||_L2(p)^2)+o(e^2)
+          =Jstar+e^2*<B_+(psi),psi-B_+(psi)>_L2(p)+o(e^2).
+
+All source and observation tails, thresholds, and tied contacts are included.
+The input class includes the COMPLETE difference of any two optimal decoders.
+This is an expansion for the actual responded pair, not a formal candidate.
+
+The key change of viewpoint is to localize in SOURCE space. Replace T only on
+|X|>R by T_e. A weighted exact CDF identity gives its nonnegative baseline
+encoder defect D_(e,R)<=e^2*eta_R, uniformly in e, with eta_R->0. Global
+optimality and Bayes orthogonality then bound the hybrid's actual Bayes regret
+by the same debt. The remaining source-head change has bounded actions and a
+Gaussian numerator. A direct tilted-potential comparison gives uniform
+properness of T_e and a genuine observation-density denominator. These facts
+give uniform integrability in the displayed moving-density embedding.
+
+SCOPE: This is forward Fisher I(p_e|p), NOT reverse Fisher I(p|p_e).
+It does not assert (H_e-h)/e ->B in the fixed space L2(p). It does not even
+automatically assert integral p_e*|(H_e-h)/e-B|^2->0 without additional control
+of B^2 p_e. The displayed embedded convergence is exactly enough for the
+complete Bayes-regret identity and cost expansion, so the unresolved fixed-p
+quotient need not be solved to obtain this cost calculus.
+
+Global optimality of the REFERENCE pair is essential to the hybrid regret
+payment. Applying that premise to certify a numerical candidate would be
+circular. The theorem gives local necessary structure, not an unrestricted
+candidate certificate.
+Proof: tail/Hybrid_Source_Tail_Forward_Fisher_And_Complete_Cost_Response.txt.
+Two independent analytic reviews passed.
+
+4. ZERO ENERGY AND THE EXACT FLAT-COST OBSTRUCTION
+On the entire natural Hilbert space H=L2(p), the actual convex C1 contact
+energy has E(psi)=0 iff psi=0 iff B(psi)=0. This is not a claim that the possibly
+nonlinear map B is globally one-to-one.
+
+Proof mechanism: zero energy kills ell_psi' on a nonempty active interval.
+Gaussian kernel bounds make ell_psi entire, so ell is constant everywhere;
+Bayes orthogonality makes that constant0. For dmu=psi(y)phi(y)dy, bilateral
+Laplace/Fourier uniqueness then gives mu'=-h mu. Tweedie's identity yields
+(p psi)'=0. The only solution psi=C/p in H is psi=0.
+
+If psi!=0 and E(psi)/K-||B(psi)||^2=0, then v=B(psi)!=0 and B(v)=v.
+Convexity of E and the bound E<=K||.||^2 prove this statement on all of H.
+For polynomial psi the coefficient is the actual completed-cost coefficient
+by section3. The resulting v need not be polynomial and need not equal psi.
+No nonzero unit-response direction has been excluded. This is now the precise
+pointwise zero-coefficient obstruction; zero response is no longer an alternative
+for nonzero inputs. Proof: compact/Trivial_Response_Kernel_And_Flat_Cost_Unit_Mode.txt.
+Two independent analytic reviews passed.
+
+There is also a concrete limitation on a possible uniform result. Normalized
+oscillatory inputs psi_n=sin(ny)/||sin(ny)||_p have a common constant envelope,
+yet B(psi_n)->0, E(psi_n)->0, and their completed-cost coefficients tend to0.
+Finite-action compact kernels annihilate weakly null oscillations; the uniform
+action-tail approximation pays the remainder. Thus a uniform completed-cost
+lower bound in terms of the decoder INPUT norm is false even on such bounded
+inputs. This does not refute a reduced-cost gap or response-based isolation.
+
+5. LIMITING RESPONSE COMPACTNESS WITH A PAID TAIL
+Truncate response ENERGY by compact ACTION intervals, retaining or discarding
+each contact gap as a whole. Each resulting gradient B_R is compact on the
+whole H unit ball. For each fixed polynomial-envelope class
+C_(P,r)={psi:|psi(y)|<=P(1+|y|)^r}, an explicit Gaussian action-tail bound gives
+ ||B(psi)-B_R(psi)||_p<=sqrt(tau_(P,r)(R)/K), tau_(P,r)(R)->0.
+Consequently B(C_(P,r)) is relatively compact in complete L2(p).
+
+For unit inputs in one fixed C_(P,r), either the REDUCED defect
+1-E(psi)/K has a uniform positive lower bound, or there is an actual nonzero
+fixed direction B(psi)=psi in that class. This does not exclude the fixed
+direction. It concerns reduced defect, not the completed-cost coefficient in
+section3. Normalizing differences of nearby optimal decoders may cause their
+pointwise envelope constants to diverge; compactness here does not isolate them.
+Proof: selection/Compact_Action_Energy_Approximation_And_Equality_Modes.txt.
+
+6. ROBUST UPPER CONE AND ACTUAL CDF ENERGY TOPOLOGY
+For every |v(y)|<=eta(1+|y|), eta<=1/7920000, all complete encoder best
+responses to h+v obey
+ (T_v(x)-x)^2<=(16/225)x^2+(2/225)|x|+25C+13/720,
+where C depends on the original optimum and is uniform in this perturbation
+ball. In particular the limiting upper gain is at most19/15.
+For EVERY measurable linear-growth direction, the ACTUAL CDF quotient obeys
+ (F_e-F)/e -> dot F strongly in L2(du/rho_5(A(u))).
+The proof combines the old lower cone with an eventual upper gain32/25;
+the inverse ratio93/128 exceeds1/sqrt2 and leaves a positive Gaussian margin.
+This topology is stronger than the former weighted polynomial CDF statement,
+but does not itself pay Bayes denominators on skipped actions.
+Proof: compact/Robust_Upper_Cone_And_Source_Energy_CDF_Response.txt.
+
+7. ACTUAL OBSERVATION DENSITY AND ACTUAL ENCODER GAPS
+For u>=20000, a fully used action core of halfwidth1/(1000u^3) gives
+ p(u)>=rho_5(A(u))/(2000000u^6).
+For every actual gap with widthDelta, midpointm, and source thresholdx,
+ p(m)>=rho_5(x)*Delta*exp(-Delta^2/4)/[128(1+|m|+Delta/2)].
+
+Keeping BOTH branch and threshold energies gives an unconditional stronger
+dichotomy. At every u>=20000, either
+ p(u)>=rho_5(Abar(u))/(200000000u^6),
+or an actual gap of width at least epsilon=1/(10000u^3) intersects
+[u-epsilon,u+epsilon]. Here Abar is the generalized inverse, constant on gaps.
+
+Consequently, if for every y in[cR,dR] the source-weighted observation density
+satisfies p(y)/rho_5(Abar(y))<=exp(-eta R^2), then for large R an actual gap
+of width at leastgamma R intersects the microscopic neighborhood of the
+interval center, for every gamma<min((d-c)/2,2sqrteta). Reflection gives the
+negative-tail statements. The stronger proof needs no uniform branch count.
+
+THE PREMISE IS NOT PROVED: actual optimizer tails have not been shown to
+develop these valleys. Remote likelihood contributions and asymmetric source
+masses may prevent them. Do not infer an unsmoothed prior-density rate,
+adjacent-mode dominance, or admission to the R75 geometric tail class.
+Proofs and two independent analytic reviews are in global/ and structure/.
+
+8. WHAT REMAINS NECESSARY FOR THE ORIGINAL GOALS
+We still lack a practical exact optimizer-containing tail class, or a direct
+global proof bypassing it; exclusion/control of actual unit-response modes and
+an effective isolation/selection argument; and a complete candidate compared
+against EVERY admissible policy. The fixed-p response theorem remains open,
+but is no longer an obstacle to the actual completed-cost expansion proved here.
+Neither numerical endpoint changes. No complete optimal pair is identified.
+
+Do not recycle R77 minimizing-sequence compactness, R69 finite head branch
+counts, R79 algebraic rigidity, R71/72 oscillation, R75 stationary tail examples,
+or R82's comparison identity as new closures. The root gap ledger records the
+exact distinctions. The geometric mixture compactness diagnostic is not an
+actual Bellman fixed point and supplies no actual-optimizer counterexample.
+
+9. AUDIT AND RESTORATION
+The final independent audit index is audit/Round86_Independent_Audit_Index.json,
+SHA256 cb68ce1ab72bea7b14f2c1714772e477c4b0e9715cd81b06370d3467c855ff14
+It binds the admitted proof/status/checker payloads. Reviews are independent
+in-session analytic checks, not formal proof-assistant verification, external
+peer review, or a literature-priority determination.
+
+This incremental supplement overlays Round85, which overlays the Round84
+cumulative supplement and Round78 base. See RESTORE_AND_REPLAY.txt for exact
+persistent identifiers, hashes, and reconstruction steps. The companion exact
+text backup is fully byte-restorable and was checked against the ZIP payloads.

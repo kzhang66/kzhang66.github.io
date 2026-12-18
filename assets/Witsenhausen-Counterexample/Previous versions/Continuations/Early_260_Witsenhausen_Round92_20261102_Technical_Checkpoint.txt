@@ -1,0 +1,240 @@
+WITSENHAUSEN ROUND92 TECHNICAL CHECKPOINT — 2026-11-02
+Authoritative continuation record. Both original research goals UNSOLVED.
+
+FIXED ORIGINAL PROBLEM AND OUTCOME
+X~N(0,25), independent Z~N(0,1), k=1/5, K=k^2=1/25.
+J(T,h)=E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2]. Competitors are ALL complete
+measurable finite-cost policies. No symmetry, finite alphabet, fixed head
+branch count, or prescribed original tails is inserted into that problem.
+
+The two historical goals remain:
+1. A PRACTICAL independently prescribed optimizer-containing head/tail class.
+2. A recoverable complete exact optimum and comparison with EVERY admissible
+   competitor. A direct global proof could bypass goal1.
+
+Round92 proves a finite-amplitude certificate for ALL sufficiently small
+compact-action law changes with exactly fixed action tails, including atoms,
+moving support and degenerate contacts. It also gives practical complete
+local-risk error bounds and higher-order finite-chart formulas. It does
+not recover the unknown exact head, prove practical infinite-tail induction,
+exclude the surviving full fixed cone, or give unrestricted certification.
+Do not substitute any newly closed restricted statement for the two goals.
+
+ORIGINAL OBJECTIVE ENDPOINTS — NO IMPROVEMENT
+Global lower outward60: 0.163194630437855687369849775309122092611029796761594977589205
+Feasible upper outward60: 0.166922310095540647682618268095949385585301011016935379326852
+Remaining gap outward60: 0.003727679657684960312768492786827292974271214255340401737647
+Display: 0.163194630437855687 <= J* <= 0.166922310095540648.
+The exact endpoint dictionary is copied without change from Round91,
+including inherited provenance/feasibility qualifications. Historical large
+objective covers were not rerun this round. Local risk truncation bounds,
+strict local inequalities, algebraic replays and floating scale diagnostics
+are NOT new original-objective endpoints.
+
+RECOVERY AND FRESH FOUNDATIONAL CHECK
+The Round91 checkpoint was read in full from its current saved version.
+After workspace maintenance, the Round78 base and Round84--Round91
+supplements were restored with their recorded byte counts and SHA256 values.
+Recovered_Dependency_Archive_Receipt.json records the archive recovery.
+The new adversarial read of the Round91 inter-chart full-H secant theorem
+and its high-leverage source notes (12 bound notes total) found no substantive defect at its stated
+scope. This is not a fresh audit of every historical file.
+
+Retained Round91 conclusions: full eventual cell topology and sharp m^-3
+parameter admission; formal universal head A=3^(4*10^12+1); independent
+tail phases/free bridges; normalized actual optimal secants precompact in
+H=L2(p_h) and norm(v_j-B_h v_j)->0. That theorem uses canonical decoders,
+broader interpolated geometric classes, and current observation densities.
+It is not an open-H Frechet theorem, nonlinear analytic chart, kernel
+exclusion, or full local isolation result.
+
+NEW MAIN RESULT — COMPACT SUPPORT-CHANGING FINITE-AMPLITUDE CERTIFICATE
+Let Q0 be an atomless complete mutual Bellman/Bayes law, h0 its own decoder,
+p0 its observation density, V=Ku^2+r_h0, W=V**, D=V-W, and C={D=0} the
+COMPLETE contact set. Choose a fixed compact action interval I with contact
+endpoints. Split every inactive gap at ALL complete contacts, including
+unused tied contacts. The complement I\C has finitely many subgaps.
+
+Let q(v)=phi(Phi^-1(v)) and F0 be the law CDF. The source energy is
+ E_I(G)=K sigma int_I G(u)^2/q(F0(u))du, sigma=5.
+Assume the compact feasible complete-contact cone has margin delta_I>0:
+ ||A_nu||^2_(1/p0)<=(1-delta_I)E_I(G_nu),
+ A_nu(y)=int(u-h0(y))phi(y-u)nu(du).
+The cone allows positive singular mass at complete contacts; it does not
+allow negative atoms against the atomless reference. The inherited R89
+compact-cone theorem supplies a qualitative delta_I>0 at every actual
+unknown exact optimizer. Higher92 independently replayed that argument;
+it is recorded as an inherited result, not a new discovery.
+
+There is an explicitly specified positive radius epsilon_I, in terms of
+delta_I and finite complete-kernel/contact constants, such that EVERY law Q
+with (Q-Q0)|_(R\I)=0 and W1(Q,Q0)<=epsilon_I satisfies
+
+ Jlaw(Q)-Jlaw(Q0) >= (delta_I/4)
+             [E_I(F_Q-F0)+int D(u)Q(du)].
+
+This is strict for Q!=Q0. It covers arbitrary prior density ratios, atoms
+created off support or at unused contacts, removal of small active pieces,
+moving support, and degenerate zeros of D. Neither a prior density-ratio
+assumption nor quadratic contact growth is used. The full own Bayes decoder
+and the complete observation line are retained.
+
+Mechanism:
+- Barycentrically project off-contact mass to the two endpoints of each
+  complete-contact subgap. The projected law P lies in the feasible cone.
+- H=F_Q-F_P has zero integral on each subgap, giving EXACT source
+  orthogonality E(G)=E(G_P)+E(H).
+- Split residual mass near/far from contact nodes. Both CDF residuals are
+  nondecreasing and mean-zero, so their source cross energy is nonnegative.
+- Near-node strips of width r obey ||H_near||1<=sqrt(8Nr)||H_near||2.
+  Thus their channel response is small relative to their positive source
+  energy, even when D vanishes to high order.
+- Far mass is <=W1/r and is paid by the strictly positive defect minimum
+  away from every complete contact. No unsupported endpoint Taylor bound
+  is substituted for that minimum.
+- Compact W1 closeness gives p_Q>=(1-Cp W1)p0 on the ENTIRE observation line
+  and ||F_Q-F0||infinity^2<=2L W1. These pay the actual regret denominator
+  and the exact nonlinear Gaussian-source remainder.
+
+At an independently recovered mutual candidate, the compact cone margin
+must be separately certified. Calling a candidate an optimizer is not a
+way to obtain that hypothesis. The benchmark radius is not numerically
+evaluated. The result fixes action tails exactly and gives no full W1/W2
+ball, no uniform radius as I expands, and no comparison with every original
+competitor.
+Source: global/Compact_All_Support_Changing_Finite_Amplitude_Certificate.txt.
+
+NEW FULL-TAIL OBSTRUCTION — THE REFERENCE SOURCE ENERGY IS NOT W2-LOCAL
+Fix a compact part of Q0 with mass m>0 and normalized law mu. For complete
+contacts R->infinity define
+ Q_R=Q0-R^-3 mu+R^-3 delta_R.
+These are valid complete-contact-supported laws. Their changes have compact
+support for EACH R, W2(Q_R,Q0)->0, D_QR=0, and
+ p_QR>=(1-R^-3/m)p0.
+Nevertheless their reference energy obeys
+ E(F_QR-F0)>=K sigma/(4sqrt2) R^-5 exp(R^2/6400)->infinity,
+whereas the EXACT nonlinear source Bregman remainder S(Q_R)->0.
+The proof uses the actual linear encoder envelope, q(F)^2<=F(1-F), and the
+exact source-cost identity. No source/observation tail is discarded.
+
+Therefore a uniform separate inequality S>=cE with c>0 cannot hold on any
+full W2-neighborhood, even with zero contact defect and a globally paid
+lower observation-density ratio. This does not disprove actual local
+optimality or a coupled nonlinear source/Bayes inequality. It identifies
+why the new compact theorem cannot be extended by the same quadratic source
+estimate. Its delta_I and other constants may deteriorate as I grows.
+Source: global/Reference_Source_Quadratic_Energy_Is_Not_W2_Local.txt.
+
+NEW PRACTICAL COMPLETE-RISK LOCALIZATION
+Every feasible J<=.16693 has ||T(X)||2<=5+sqrt(25*.16693)<8. For ANY complete
+encoder with E[T(X)^2]<=64, the own Bayes decoder obeys |h(y)|<=2|y|+8.
+If, for r in[40,100], the actual local source patch[r,r+1/r] maps into
+[b-1,b+1], then at u in[b-1,b+1], |u|<=120, complete R_h,R_h',R_h'' can
+be evaluated using only source |x|<=200 and observation offset |y-u|<=12,
+with absolute error <2*10^-25 for each order. The omitted source law is
+controlled solely by its second moment; no remote phase/topology is frozen.
+
+The finite expressions Q_j use the EXACT differentiated Gaussian risk
+integrands D_j(u,h_A(u+z),z). They are not obtained by differentiating a
+moving-window Q_0 and dropping boundary terms. Both complete complements
+are proved by exact rational exponential/Mills estimates.
+An adjustable A,L version supplies explicit general remainder formulas.
+The accompanying finite-cell criterion uses a coercive compact action box,
+root signs, curvature and exclusion of all remaining actions. A two-contact
+crossing conclusion requires exactly two surviving candidate intervals, or
+separate exclusion of every other candidate branch.
+
+The recovered R73 complete polynomial encoder satisfies the local patch
+hypotheses at r=40,50,60,70,80,90,100, checked with exact rational arithmetic.
+The localization concerns its TRUE Bayes decoder, not the auxiliary atomic
+decoder of the inherited upper certificate. The finite risk/topology tests
+have NOT been numerically verified. Its constant exterior cannot be optimal:
+stationarity residuals at sources80 and90 differ by4/5 at the same action.
+An exact affine-tail splice also shows J<.16693 plus Bayes decoding alone
+cannot force the desired practical tail geometry; encoder optimality is
+additional essential information.
+Sources: practical/Practical_Complete_Risk_Localization_And_Admission.txt;
+General_Local_Gaussian_Risk_Certificate_Formula.txt;
+Recovered_Candidate_Local_Admission_And_Limits.txt;
+Cost_Sublevel_Does_Not_Force_Practical_Tail_Geometry.txt.
+
+PRACTICAL INFINITE-TAIL ATTEMPT — STILL OPEN
+The literal R75 self-map chart cannot start at source<=100: its geometry
+.999R<r implies R<101 and m^2<110, while it requires m^2>=H>200.
+Evaluating its asymptotic reference outside the valid chart instead gives
+R around158--190 and r/R around.44--.53 for source70--100; those displays
+are floating diagnostics, not admitted parameters.
+The old R90 majorant m^12/sqrt R increases until m^2=24. Its supremum over
+all later cells cannot be replaced by a practical first-cell value.
+A new finite-scale exact-mass/logistic reference and tighter graph box are
+needed. A useful exact centered-component moment inequality was derived,
+but uniform complete pair-risk errors, all-action margins, coupled derivative
+constants and self-map inequalities remain unproved. The future cells still
+affect the complete decoder; tiny likelihood does not make the exact problem
+causal. No new practical infinite suffix or coupled fixed point is claimed.
+Source: practical/followup/Practical_Infinite_Tail_Induction_Attempt_And_Exact_Missing_Inequalities.txt.
+
+HIGHER-ORDER NULL HANDLING — LOCAL FORMULAS, NOT ISOLATION
+Feasible bounded-law-tilt and monotone output-transport cubic/quartic formulas
+were derived with paid remainders. They do not represent all moving-support
+null directions. A compactly supported null-tilt hypothesis is already
+excluded by the inherited compact-cone gap and must not be promoted as a
+new test of the remaining full null cone.
+At a moving nondegenerate support endpoint, the squared source-CDF Taylor
+remainder contains
+ (K rho(x) alpha^2 |d|^3/3)|t|^3+o(|t|^3),
+alpha=A'(endpoint)>0, d its velocity. Thus the natural weighted-CDF path
+has a |t|^(3/2) remainder and need not be C2. An automatic smooth Hilbert
+chart or ordinary analytic Lyapunov--Schmidt argument is invalid.
+
+For a finite regular-boundary action chart, put
+ Hsource(x)=x Phi_5(x)+25rho_5(x), A_V=V'/(2K).
+The actual convexified scalar envelope differs from the signed formal
+stationary-branch expression by the exact NONNEGATIVE sum
+ 2K sum_gaps int [Hsource(A_V)-Hsource(x_gap)
+                    -Phi_5(x_gap)(A_V-x_gap)]du.
+The formal stationary integral may be signed and is not a feasible policy.
+This identity makes no false sign claim about a perturbation versus its
+contact chord.
+
+An isolated active degeneracy V~alpha v^(2m), m>=2, unfolded by ell_psi''>0
+births a gap with positive scalar correction c|t|^p, p=2+3/(2m-2).
+Exact chord cancellation improves the local complete-observation response
+correction to order |t|^(p-1), rather than its source-norm order |t|^(p/2).
+The comparison uses common regular active collars and a signed formal
+quotient with positive convolved density. It is a chosen finite-chart
+completion, NOT the full actual encoder best response on all source tails.
+Regular moving-cut cubic/quartic coefficients, including endpoint motion,
+were also derived. An unused tied middle contact can activate at second
+order and cause a NEGATIVE quartic debit when the relevant cubic vanishes.
+Ignoring that debit would give an invalid positivity certificate.
+
+The actual contact types, coverage of all fixed-cone directions, complete
+tail expansion, and normal-complement control of curved approaches remain
+unproved. Positive growth on selected straight lines does not imply local
+isolation. No actual nonzero null direction or its exclusion was obtained.
+Sources: higher/Higher_Order_Feasible_Paths_And_Endpoint_Obstruction.txt;
+kernel/Gaussian_Source_Convexification_Penalty_And_Moving_Cut_Expansion.txt;
+kernel/Unused_Contact_Second_Order_Activation_And_Quartic_Debit.txt.
+
+REMAINING OBLIGATIONS
+- A practical universal necessary head/tail class, or a direct global bypass.
+- Recovery of the actual complete head, phases and bridge data.
+- Full finite fixed-cone exclusion OR a valid complete higher-order reduction
+  that controls curved approaches and all actual head contact types.
+- An unrestricted comparison retaining exact nonlinear source and competitor
+  observation quantities. Compact exactly-tail-fixed certification is not it.
+- Valid original-objective endpoint improvement and eventual equality.
+
+AUDIT AND RESTORATION
+Index: audit/Round92_Independent_Audit_Index.json
+Final index SHA256: bf19a6b2ed64db4d2dd20129f39b045363aa0ef80c15154517741dad76cd1ce1
+Analytic reviews and finite scalar/algebra replays are distinct. No formal
+proof-assistant or external peer-review claim is made. Only indexed exact
+versions are admitted at their explicitly stated scopes.
+Earlier rounds are immutable. Restore the Round78 base, then overlay
+Round84 through Round92 in order under the same witsenhausen directory.
+RESTORE_AND_REPLAY.txt and continuation-state dependency records retain the
+exact saved IDs, sizes and SHA256 values. The separate exact text backup
+has all new payloads and a byte-verifying restoration utility. Do not rerun
+historical large covers merely to restore these continuation sources.

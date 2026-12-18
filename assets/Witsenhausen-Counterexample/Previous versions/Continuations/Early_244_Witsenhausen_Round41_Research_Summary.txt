@@ -1,0 +1,268 @@
+Witsenhausen continuation checkpoint — Round41 — 2026-10-18
+
+Neither original strong problem is solved. The accepted new results below
+close several intermediate gaps, but do not identify a complete globally
+optimal policy or give a practically manageable exact optimizer class.
+
+The two original problems
+------------------------
+1. An independently prescribed manageable exact optimizer-containing class,
+   with a finite head and effectively determined complete tails.
+2. An identified complete globally optimal encoder-decoder, certified against
+   every admissible competitor, including unrestricted head and tail changes.
+
+"Manageable" retains its practical meaning. The inherited sufficient real
+input count below2.45e321 does not meet that meaning. A stationary pair,
+a convergent sequence of objective values, a finite approximate action grid,
+or an uncomputed polynomial-surrogate minimum does not solve Problem2.
+
+Canonical setup: independent X~N(0,25), Z~N(0,1), K=1/25.
+J(T,h)=E(T-X)^2/25+E(T-h(T+Z))^2.
+The law objective is W2(N(0,25),P)^2/25+mmse(P).
+No unrestricted oddness or finite-atom assumption is used.
+
+Selected complete objective interval (outward rounding)
+-------------------------------------------------------
+0.163033073670637547957225152023232021260788502841043440801101 <= J* <=
+0.166922310095540647682618268096605523928065773276517946367386.
+
+Lower increase: 4.248127926494267557058585356020E-11.
+Upper decrease: exactly2^-1200, approximately5.807713756217503183E-362.
+Remaining gap, rounded upward to60 decimal places:
+0.003889236424903099725393116073373502667277270435474505566284.
+
+Both selected bounds strictly improve. The gains are small and do not
+substantially close the numerical gap. The upper change strengthens the
+certificate for the same complete R36 encoder and its full Bayes decoder;
+no new complete best-response iteration is claimed.
+
+The lower continuation keeps every one of the4461 original domains and
+the unchanged historical complement. The selected phase floor is
+180517819095/2^40 =0.1641800000425064354203641414642333984375.
+All14233 ordinary saved tables and1596 priced stages retain their exact
+raw masks or valid complete terminal floors. This includes493552 discarded
+ordinary label occurrences and every nonterminal priced removal. All834
+selected merge certificates, including four shared closures, are checked.
+The source-transfer ledger is retained once, with only the phase floor
+replaced. Independent stronger-lift review passed140523 checks.
+
+The initial smaller native-cap lift remains archived as an intermediate
+proof. Its abbreviated shared-closure classification is corrected by the
+final addendum:91 native terminals and4 complete merge terminals. The
+final stronger proof explicitly reopens every one of those certificates.
+Only the stronger reviewed endpoint is selected.
+
+The new upper credit uses an unused complete decoder-projection gain:
+R40 still bounds J(T_B,h0), where h0=0 outside[-100,100]. The complete
+Bayes decoder h_B exceeds5 for every y>=100, established from a certified
+source/action anchor and a bound on the full negative contribution. The
+independent source/noise event X in[61,62], Z in[36.4,36.5] supplies a
+positive complete risk reduction greater than2^-1200. Source-mode credits
+and this decoder credit have separate ownership and are each used once.
+Independent review passed59 checks. The selected complete policy is unchanged.
+
+Exact rational endpoints and immutable selected dependencies are recorded
+in Reviewed_Endpoint_Ledger.json and root/Selected_Round41_Global_Bounds.json.
+
+The tail representation loses an infinite compatibility test
+-------------------------------------------------------------
+The inherited complete two-tail Green map is automatically invariant on its
+entire admitted weighted box. The anchor coordinate is unchanged, and every
+future weighted coordinate is below519.068, leaving a margin above480.932
+inside the1000 box. The clipping projection is therefore inactive everywhere
+in that box. This uses the full admitted-box forcing bound and the complete
+joint posterior, not an assumption that an optimizer exists at the inputs.
+The same contraction and effective Green-series evaluation remain valid.
+
+The old infinite compatibility test(17a) can be removed. At that interface,
+one first-cut equation x34=y34 per tail propagates every subsequent Maxwell
+condition. All finite head, buffer, moment, mass, and global comparison gates
+remain. This is a genuine simplification of the exact representation, not a
+reduction of its enormous central parameter count to a practical size.
+
+The quantifier audit also confirms that using an actual optimizer's moments
+to prove inclusion in an independently defined class is not circular. It
+proves capture at unknown compatible data, not computability or identification
+of those data. No inherited optimizer-existence assumption was silently
+replaced by an effective optimization procedure.
+
+A positive polynomial hierarchy with a uniform optimizer envelope
+----------------------------------------------------------------
+For M=phi(0), t=p/M, start with the R40 Chebyshev residual r_n. Squaring it
+and integrating its normalized tail gives R_n(t)=integral_t^1 r_n(s)^2 ds
+divided by integral_0^1 r_n(s)^2 ds. Its complement f_n=1-R_n satisfies
+0<=t f_n'(t)<=f_n(t)<=1 and R_n<=min(1,1/(n^2 t)). The integrated residuals
+are not nested separately. A dyadic product of them gives a nested version
+with the same residual bound and derivative inequality.
+
+The complete first variation is nonnegative, and its average is at most
+twice the surrogate risk. Every actual global minimizer of either new
+surrogate therefore satisfies the degree-independent complete bound
+
+    (T(x)-x)^2 <= x^2+C_star,
+    C_star=(5+sqrt(167/40))^2.
+
+This is an admission theorem for all global surrogate optimizers, including
+asymmetric ones, not for merely stationary points. The new nested minima
+exist and strictly increase to J*. Their complete optimal-value error is
+
+    Delta_n=M/n^2 [2R+2sqrt(R^2+C_star)+2A+4/A],
+    A=sqrt(4log n), R=6A+sqrt(25A^2+C_star).
+
+For example Delta_131072<7.428599865e-9. The single-level degree is2n-1;
+the nested degree is4n-4-log2(n). Smaller constants at the same index do
+not establish an improvement at a fixed polynomial degree over R40.
+No global surrogate minimum is computed, so no endpoint follows from this
+theorem alone.
+
+A smaller exact-source finite approximation problem
+---------------------------------------------------
+The complete true-MMSE source-core optimizer on |X|<=35 is centered and
+has action radius below70.701651. Appending clip(X,+/-70.71) on both full
+source tails and retaining the R35 unbiased.01 action rounding gives
+
+    J* <= V_grid < J* +0.0001010002,
+
+where V_grid is the global minimum over arbitrary weights on14,143 actions
+from-70.71 to70.71, with the exact complete Gaussian source transport.
+The complete append debt is below1.990523e-10. This uniform intermediate
+grid reduces R35's22,801 actions by8,658 at the same stated debt.
+
+A further independently reviewed region-weighted rounding theorem permits
+larger action gaps where the complete envelope bounds the input mass. Its
+noise-estimator Cauchy-Schwarz bound retains unconditional posterior moments
+and pays each region by its square-root probability. The exact nonuniform
+grid now has10,577 actions and complete debt below0.000100786210. This is
+12,224 fewer actions than R35, with a slightly smaller debt. All asymmetric
+and zero weights remain admitted. No global all-weight minimum has been
+computed. This is an approximate interface, not an exact optimizer-containing
+finite grid.
+
+The source-partition addendum identifies all nonnegative cross-cell
+posterior terms exactly. Discarding them cannot be rescued by finer cells:
+even exact independent optimization of the four complete source cells cut
+at-5,0,5 has a relaxation ceiling0.1130319665673753. Every refinement has
+a no larger ceiling. Thus separate-cell minimization cannot improve the
+retained global lower bound; the common-decoder terms must remain coupled.
+
+Continuous competitors are now covered in explicit exclusion tubes
+------------------------------------------------------------------
+For all finite-second-moment input laws with unit Gaussian noise,
+
+    |mmse(P)-mmse(Q)| <= (32/5) W2(P,Q).
+
+The proof differentiates along bounded couplings, bounds the posterior
+noise-variance cubic moment, and passes to arbitrary complete tails by a
+self-contained weak-continuity argument. It has no peak limitation.
+No novelty claim relative to all external literature is made.
+
+This transports the inherited R39 finite-action node floors to unrestricted
+continuous/singular laws. Every law within distance1/1500 of the fixed broad
+face node has cost>.167. Every law within distance1/200000 of its entire
+all-real-translation family has cost above the R40 selected upper endpoint.
+Arbitrary branch counts, asymmetry, and tail changes are allowed inside
+these neighborhoods. There is no theorem admitting every competitor into
+their union, so these regional exclusions do not raise the global lower.
+
+The continuous-CDF response identity is also recorded with its full
+denominator and Gaussian transport curvature. Its operator norm has not
+been evaluated for a useful incumbent neighborhood. A fixed relative floor
+q>=alpha p_B cannot be assumed in any full-tail W2 neighborhood: centered
+competitive clipped laws approach P_B while inf(q/p_B)=0. An explicit clip
+at205 is within2^-58 in W2 and remains competitive. Other density floors
+or a separately proved tail carrier remain possible.
+
+The incumbent is not a local minimum: inherited R37 tail asymptotics permit
+arbitrarily small strictly improving far-tail encoder changes. No finite
+quantitative threshold is extracted from that asymptotic argument here.
+Finite alternating best-response cycles still do not supply the required
+nonlinear optimal tail class. These inherited facts are not counted again
+as new research discoveries.
+
+Competitive Bayes geometry is insufficient; a new optimizer-only test
+--------------------------------------------------------------------
+A complete directed Gaussian calculation certifies an actual binary-Bayes
+pitchfork near a=1.00792392985766. A rare remote embedding into a bounded
+competitive law preserves its cusp and exact all-action Maxwell crossing.
+Consequently genuine complete Bayes risks can generate arbitrarily small
+Bellman jumps even within the true.167 competitive sublevel. A Bellman
+update followed by its own Bayes update remains competitive. It need not
+be jointly self-consistent. This closes the posterior-realizability gap in
+R40's auxiliary-potential obstruction; it is not a counterexample for an
+actual global optimizer.
+
+For actual global optimizers, a new complete component-collapse comparison
+retains both the before/after posterior label ambiguities. For source
+interval I, q=Pr(I), V=Var(T|I), C=Cov(X,T|I), it gives
+
+    q[mmse(P_I)+K V-2K C] <= B_after-B_before.
+
+The full complement and all observation tails remain in both ambiguities.
+Gaussian hazard monotonicity gives std(X|I)<=25/x when I lies above x>0.
+Writing eta=B_after/q, one obtains the diameter-free bound
+
+    std(T|I)<=25/x+sqrt(625/x^2+25 eta).
+
+A diameter hypothesis sharpens its coefficient using
+mmse(P_I)>=exp(-D^2/4)Var(P_I). Explicit threshold comparisons bound eta
+for isolated rare blocks and exclude those blocks, including smooth
+variants, from actual global optimizers. The bound does not automatically
+transfer to the Bellman-updated law. For an unknown full optimizer, adjacent
+heavier components and future components still prevent a uniform moderate
+bound on eta. That is the precise unclosed tail-entry gate.
+
+The unchanged phase-transfer architecture cannot close the gap
+-------------------------------------------------------------
+An explicit complete fine-phase lattice encoder and exact step decoder
+have rigorously enclosed cost0.16764014962649291232778... . All88 core
+actions,26 exterior source intervals,5000 observation bins, and both source
+and observation infinities are retained. It is a feasible witness for the
+existing enlarged phase domain, not a canonical upper-bound improvement.
+
+A stronger joint witness uses all176 interlaced core actions, one common
+decoder, and shared complete Gaussian tails. Its cost is
+0.16782556837278800219007...<.167826. Its source measure is exactly the
+average of the two original phase measures; no normalization factor is lost.
+
+The unchanged scalar transfer would need a joint floor above
+0.16807153955803365 to meet the retained upper endpoint. The joint feasible
+witness rules this out: even perfect global minimization of that enlarged
+joint problem leaves more than0.00024539424 after the fixed transfer.
+Thus retaining cross-phase order and a common decoder alone cannot repair
+the transfer debt. Stronger optimizer-specific admission, a changed grid,
+or a changed source-transfer inequality is necessary. This ceiling does
+not apply to an unknown smaller optimizer image or a new transfer proof.
+
+Continuation priorities and prohibitions
+----------------------------------------
+* Use the optimizer-only collapse comparison to control its exact full-
+  complement ambiguity at moderate source scales. Competitive Bayesness,
+  a moment bound, or a linear envelope alone do not supply that control.
+* Develop a complete global all-weight certificate for the new exact-source
+  grid, or a stronger coupled source/action relaxation with smaller debt.
+  The old enlarged phase domain plus its fixed scalar transfer is blocked.
+* For a continuous response certificate, prove the full-tail density/CDF
+  admission and evaluate the operator bound; a relative incumbent-density
+  floor cannot cover even an arbitrarily small complete W2 neighborhood.
+* Identify compatible complete nonlinear tails before treating a finite
+  best-response iterate as a candidate exact optimizer.
+* Do not relaunch the completed4461-domain cover or annulus micro-tuning
+  merely to restore the checkpoint. Do not promote final-stage floors
+  without checking every prior target-dependent mask and admission gate.
+
+Preservation and verification
+-----------------------------
+Round29 throughRound40 were recovered byte-for-byte from their saved
+archives; every restored member was checked, and the complete R40 frozen
+artifact/dependency/endpoint verification passed. Earlier rounds remain
+immutable. The R41 archive contains only new work, scoped independent
+reviews, exact endpoint selectors, and diagnostics labeled as such.
+
+Restore the exact Round29 base and overlay Round30 throughRound41 in order.
+Run python3 newwork/round41/checkpoint_round41.py verify. The index retains
+the exact previous archive identities, including the four R40 raw parts.
+The verification checks frozen bytes, all explicit dependency bindings,
+the complete current-file inventory, and exact endpoint arithmetic. The
+review index states which analytic and numerical claims were independently
+checked. These checks are not proof-assistant verification of every
+accumulated mathematical implication. Both original goals remain open.

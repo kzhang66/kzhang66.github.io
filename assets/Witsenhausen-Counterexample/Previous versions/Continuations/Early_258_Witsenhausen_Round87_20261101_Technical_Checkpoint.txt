@@ -1,0 +1,184 @@
+WITSENHAUSEN ROUND87 — TECHNICAL CONTINUATION CHECKPOINT
+2026-11-01
+
+STATUS: BOTH ORIGINAL PROBLEMS REMAIN UNSOLVED.
+Round87 closes the actual fixed-p natural-L2 / reverse-Fisher gap for ALL
+polynomial-growth decoder inputs. It also proves uniform actual response and
+cost expansions on fixed polynomial-envelope classes, exact translation-response
+identities, exclusion of one-signed unit modes, and finite-amplitude coercivity
+for one-signed perturbations with controlled normalized shape.
+No complete optimum is selected. Neither original objective endpoint changes.
+
+1. ORIGINAL MODEL AND GOALS
+X~N(0,25), Z~N(0,1), independent; K=1/25.
+J(T,h)=E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2].
+The domain is ALL complete measurable finite-cost pairs. Do not assume oddness,
+finite alphabet, fixed total branch count, connected support, or fitted tails.
+
+Goal1: a practical independently prescribed exact optimizer-containing
+head/tail class. Goal2: an explicitly recoverable complete optimal pair and
+comparison against EVERY admissible policy. Both remain open. A direct global
+certificate may bypass Goal1. Necessary calculus at an unknown exact optimum
+does not certify a numerical candidate by assuming its optimality.
+
+2. ORIGINAL BOUNDS — UNCHANGED
+Lower outward60: 0.163194630437855687369849775309122092611029796761594977589205
+Upper outward60: 0.166922310095540647682618268095949385585301011016935379326852
+Gap outward60: 0.003727679657684960312768492786827292974271214255340401737647
+Round87_Continuation_State.json copies the EXACT fractions from Round86.
+Every inherited native/source/OU/score and feasible-baseline qualification
+remains. No expensive historical cover or endpoint primitive was regenerated.
+Round84's tiny sign-decoder improvement remains inherited, not new this round.
+
+3. COMPLETE ACTUAL FIXED-p RESPONSE AND BOTH FISHER DIRECTIONS
+Fix ANY exact canonical global optimum (T,h), with observation density p.
+Let psi be any measurable direction with |psi(y)|<=P(1+|y|)^r for finite P
+and nonnegative integer r. Let T_e be the ACTUAL complete Bellman best response
+to h+e psi, p_e its observation density, and H_e its own-Bayes decoder. Then
+as e decreases to0 through positive values,
+
+ (H_e-h)/e -> B_+(psi) strongly in the FIXED space L2(p dy),
+ I(p|p_e)/e^2 -> ||B_+(psi)||_L2(p)^2.
+
+Together with Round86, the forward limit I(p_e|p)/e^2 is the same. The exact
+Gaussian score identity H_e-h=(log p_e-log p)' identifies both Fisher norms.
+This includes the COMPLETE difference between any two optimal decoders, all
+moving thresholds, unused tied contacts, degenerate endpoints, and every tail.
+
+The new proof keeps the actual relation between a source cut and its two
+neighboring action ranges. Genuine positive-mass source windows yield a true
+likelihood lower bound. An exact two-endpoint Gaussian integral costs only
+exp[(U-L)^2/8], rather than a separate worst-endpoint exponent. Using relaxed
+tail cones .93 and1.27, the weighted CDF kernel margin is11/20000.
+
+A stronger weighted CDF norm is paid only on the MODERATE-source set. Its
+Gaussian margin is1051/250000. Far actions have exponentially negligible
+likelihood on an expanding observation core, with weighted margin11/48.
+For the bad set p_e<p/2, write d_e=(p_e-p)/e. Then p/e^2<=4d_e^2/p, and
+the uniform linear posterior bound pays the actual Bayes quotient there.
+On the complementary set, the Round86 forward-Fisher uniform integrability
+controls the fixed-p tails. Extreme observations are paid directly by the
+Gaussian baseline tail. Global p_e/p comparability is never assumed.
+
+Main proof: tail/Actual_Fixed_P_L2_Response_And_Reverse_Fisher.txt.
+Bridge: tail/Correlated_Gaussian_Bridge_And_Weighted_CDF_Kernel.txt.
+Three independent in-session analytic reviews support the main theorem.
+This closes the precise reverse-Fisher/fixed-reference gap reserved in R86.
+
+4. UNIFORM ACTUAL RESPONSE AND COMPLETE COST EXPANSIONS
+For a FIXED exact reference and fixed finite P,r, let
+C(P,r)={psi:|psi(y)|<=P(1+|y|)^r}. Then uniformly over this class,
+
+ ||(H_(e,psi)-h)/e-B(psi)||_L2(p) ->0,
+ ||sqrt(p_(e,psi))*(H_(e,psi)-h)/e-sqrt(p)*B(psi)||_L2(dy) ->0,
+ b(h+e psi)=Jstar+e^2[||psi||_p^2-E(psi)/K]+o(e^2),
+ J(T_(e,psi),H_(e,psi))
+      =Jstar+e^2[E(psi)/K-||B(psi)||_p^2]+o(e^2),
+
+where b(g)=inf_T J(T,g), E is the complete contact energy, and the remainders
+divided by e^2 tend uniformly to zero. The cost formula for each fixed input
+was already R86; uniformity over this class is the new assertion.
+
+More strongly, if psi_n converges WEAKLY in L2(p) within this class and e_n->0,
+the actual response quotients converge strongly to B(psi), in both displayed
+output embeddings. Finite Gaussian kernels give local smooth convergence of
+the linear perturbation kernels. The quadratic kernels need NOT converge
+under weak input convergence; their e_n factor makes them negligible in the
+first-order potential. The reduced-cost proof retains ||psi_n||_p^2 explicitly.
+Finite-action compact approximation makes B weak-to-strong continuous within
+the class, and complete tail estimates have common constants there.
+
+No effective convergence rate is given. Uniformity is not over the entire
+L2 unit ball or over all unknown optimal reference pairs. Normalizing a small
+difference of two optimal decoders can destroy its fixed polynomial envelope.
+Proof: tail/Uniform_Polynomial_Class_Actual_Response.txt.
+
+5. EXACT TRANSLATION RESPONSE AND THE POSITIVE MEAN FUNCTIONAL
+Put tau=1-h', chi(y)=Cov(X,T(X)|Y=y), and epsilon=1-E[XT(X)]/25>0.
+On ALL H=L2(p), including nonpolynomial directions, the response mean is the
+bounded linear functional m(psi)=<chi,psi>_p, and chi(y)>0 everywhere.
+The actual contact hull has an affine translation identity, giving
+
+ B(tau)=tau-chi/25,
+ B(psi+t tau)=B(psi)+t B(tau) for every real t,
+ d(psi):=||psi||_p^2-E(psi)/K >= <chi,psi>_p^2/(25epsilon),
+ Gamma(psi):=E(psi)/K-||B(psi)||_p^2 >= <chi,psi>_p^2/25.
+
+The last inequality follows by exactly centering the actual recompleted pair
+and using global optimality, then extending continuously to H. The first
+inequality follows from nonnegativity of the exact quadratic expression for
+d(psi+t tau). No global linearity of the response map is assumed.
+
+Consequently, every nonzero full-H fixed direction B(psi)=psi must change
+sign and be orthogonal to chi. Translation and all nonzero one-signed fixed
+directions are excluded. The infinite-dimensional sign-changing subspace
+chi-perpendicular remains unexcluded.
+Proof: compact/Translation_Response_And_Positive_Covariance_Unit_Mode_Exclusion.txt.
+
+6. ONE-SIGNED FULL-LINE COERCIVITY, INCLUDING FINITE AMPLITUDES
+Uniformly over all exact optimizers, the unit inputs of one sign in any fixed
+polynomial-envelope class have Gamma and d bounded below by an explicit
+positive constant. The proof uses an inherited genuine head jump to lower
+chi on a fixed observation head and pays all remaining Gaussian tails.
+For the special class ||psi||_p=1, |psi|<=2, psi of one sign,
+ Gamma(psi)>2^-12200 and d(psi)>2^-12200.
+These are conservative theorem constants, not practical numerical rates.
+
+The uniform cost expansion in section4 makes the assertion finite-amplitude:
+for each fixed reference and envelope, there is one e0>0 such that all such
+unit directions and0<e<e0 satisfy both
+ b(h+e psi)>=Jstar+(gamma/2)e^2,
+ J(T_(e,psi),H_(e,psi))>=Jstar+(gamma/2)e^2.
+Thus every complete encoder with decoder h+e psi obeys the first bound.
+For the special bounded class, gamma/2 can be2^-12201. The onset e0 is not
+evaluated and is not claimed uniform over unknown reference optima.
+
+The input condition concerns CONTROLLED NORMALIZED SHAPE. It does not cover
+every small one-signed L2 change whose normalization violates that envelope.
+Proof and finite-amplitude corollary: selection/.
+
+7. WHY THIS STILL DOES NOT COMPARE TWO DISTINCT OPTIMA
+Any two equal-mean Gaussian-channel priors with pointwise ordered Bayes
+decoders must coincide. Tweedie's identity makes their likelihood ratio r
+monotone, but Cov_p0(Y,r(Y)) equals the difference of their means and is zero.
+Strict positivity of the density forces r constant. Gaussian deconvolution
+then recovers the same prior and canonical transport.
+
+Every global optimum has output mean0 by exact centering. Therefore any two
+distinct canonical optimal decoders already have a sign-changing difference.
+One-sign coercivity is a genuine class result, but cannot alone settle their
+comparison. See root/Equal_Mean_Bayes_Decoders_Cannot_Be_Ordered.txt.
+
+8. REMAINING ORIGINAL OBLIGATIONS AND FAILED ROUTES
+Exact optimizer-containing tail parametrization, sign-changing unit-mode
+control or another effective selector, and an unrestricted globally sufficient
+candidate comparison remain open. No complete optimal pair is identified.
+
+The direct comparison still has a terminal Bayes-regret denominator belonging
+to the COMPETITOR law. Local response control does not bound it globally. The
+finite-prior decoder and its separate Bellman-response law must not silently
+be treated as one Bayes/Bellman fixed point. The necessary density-to-gap
+theorems do not establish actual valley existence. Monotone posterior odds
+between two blocks do not localize the posterior within a block.
+
+R86 oscillations rule out uniform completed-cost coercivity in the INPUT norm.
+They do not rule out a response-size gap. Abstract convex C1 energy plus radial
+norm control does not imply firm nonexpansiveness or a difference contraction.
+The R83 suboptimal exact fixed point already has a strict complete spectral
+gap, so isolation alone would still require a global argument.
+
+Read root/Gap_Ledger_And_Routes_Not_To_Recycle.txt before continuing. Preserve
+all earlier source-grid, compactness, branch-count, rigidity, oscillation,
+stationary-tail and comparison-identity results without relabeling them new.
+
+9. VERIFICATION AND RECONSTRUCTION
+Final independent audit: audit/Round87_Independent_Audit_Index.json
+SHA256 8e34f3ba2fc26b207f1bc8e9904f934ec3fdb4fb3818fc3e511e1cbdc42cfab6
+Component statuses distinguish analytic proof, scalar checks, and remaining
+scope. Reviews are independent in-session checks, not proof-assistant
+verification, external peer review, or a literature-priority determination.
+
+This incremental package overlays Round86, Round85, the Round84 cumulative
+package and Round78 base. RESTORE_AND_REPLAY.txt retains exact identifiers and
+hashes. The companion text backup restores every ZIP payload byte-for-byte;
+complete restoration was checked before saving.

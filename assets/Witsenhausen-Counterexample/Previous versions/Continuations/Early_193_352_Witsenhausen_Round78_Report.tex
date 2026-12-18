@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,microtype,xcolor,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,
+pdftitle={Witsenhausen continuation: Round 78},
+pdfsubject={Verified advances; both exact global goals remain open}}
+\definecolor{ink}{HTML}{193B57}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Witsenhausen research continuation}
+\fancyhead[R]{\small Round 78}
+\fancyfoot[L]{\small Verified advances; both exact goals remain open}
+\fancyfoot[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\W}{W_2}
+\newcommand{\head}[1]{\vspace{5pt}{\large\bfseries\color{ink}#1}\par}
+\begin{document}
+{\LARGE\bfseries\color{ink}Witsenhausen continuation: Round 78\par}
+{\large Complete interaction bounds and constructive conditional solvers\par}
+{\small 4 October 2026 UTC\quad Independent mathematical and arithmetic checks\par}
+\vspace{7pt}
+\textbf{Both requested exact global problems remain unsolved.} This round
+proves an all-law risk comparison with uniform quadratic error, an exact
+conditional source-cost constructor, stronger original-optimizer tail and
+support-topology capture, and constructive conditional profile/tail solvers.
+It does not identify an unrestricted exact globally optimal policy or a
+useful finite-input class proved to construct one.
+
+The canonical original problem is
+\[
+X\sim N(0,25),\quad Z\sim N(0,1),\quad K=1/25,\qquad
+J(T)=K\E(T(X)-X)^2+\mmse(T(X)\mid T(X)+Z).
+\]
+Monotone rearrangement yields the equivalent action-law problem
+\[
+J(\mu)=K\W^2(N(0,25),\mu)+R(\mu),
+\qquad R(\mu)=\mmse(U\mid U+Z),\quad U\sim\mu.
+\]
+The retained unrestricted ledger is \textbf{unchanged}:
+\[
+\boxed{0.16233609050271998\ \le J^*\le\ 0.166922310095610981.}
+\]
+Its exact gap is
+\[
+\frac{73866236864029803665759690758903}
+{16106127360000000000000000000000000}
+\approx0.00458621959289100044.
+\]
+The exact endpoint fractions are preserved in the state file. Their historical
+proof chains were not fully replayed this round.
+
+\head{What was verified}
+\small
+\begin{tabular}{@{}p{0.29\linewidth}p{0.65\linewidth}@{}}
+\toprule
+Result & Exact scope and unresolved gate\\
+\midrule
+Complete risk comparison & Every action law; error $\le7\delta^2$. Its coupled global minimum remains unknown.\\[4pt]
+5,200-cell reduction & Prospective cost bracket width $<0.004375016167$; no new endpoint without certified minimization.\\[4pt]
+Original support capture & At most 4,573 occupied core bands; exterior probability $<1/(6\cdot10^9)$. Profiles remain unknown.\\[4pt]
+Full-profile contraction & Prescribed nine core bands, cuts, means, and supplied exterior; contraction $<67/200$.\\[4pt]
+Remote tail constructor & Finite convex programs with complete residual certificates; a whole effective head to about $e^{150}$ is supplied.\\[4pt]
+Ghost-region exclusion & Original cost $>0.16728201$ on a full $\W$ ball of radius $1/2000$. Limited region only.\\
+\bottomrule
+\end{tabular}
+\normalsize
+
+\newpage
+\head{1. A globally complete comparison with controlled error}
+For ordered action components $\mu_i$, let $p_i$ be their Gaussian output
+densities and $h_i$ their conditional means. Conditional variance gives
+\[
+R\Bigl(\sum_i\mu_i\Bigr)=\sum_iR(\mu_i)+
+\int\sum_{i<j}\frac{p_ip_j}{\sum_kp_k}(h_j-h_i)^2\,dy. \tag{1}
+\]
+Every pair retains the complete denominator. Tiny inserted components do not
+erase an interaction, as they did in the earlier adjacent-chain relaxation.
+
+Partition actions into intervals of width at most $\delta\le1/10$. In cell
+$i$, retain its mass $m_i$, mean $b_i$, variance $v_i$, and endpoints
+$l_i,r_i$. With $t=y-b_i$, explicit Gaussian envelopes are
+\begin{align*}
+L_i&=m_i\varphi(t)e^{-v_i/2},\\
+Q_i&=m_i\varphi(t)\bigl[1+\tfrac{v_i}{2}(|t|+\delta)^2e^{\delta|t|}\bigr],\\
+\Delta_i&=v_i(|t|+\delta)e^{\delta|t|+v_i/2},\qquad q=\sum_iQ_i,\\
+d_{ij}&=\max\{0,l_j-r_i,b_j-b_i-\Delta_i-\Delta_j\}.
+\end{align*}
+Define
+\[
+B_\delta=\sum_i m_i e^{-\delta^2/4}v_i+
+\int\sum_{i<j}\frac{L_iL_j}{q}d_{ij}^2\,dy.
+\]
+The new uniform theorem is
+\[
+\boxed{0\le R(\mu)-B_\delta(\mu)\le7\delta^2.} \tag{2}
+\]
+It permits countably many cells, arbitrary masses and unbounded total range.
+The decisive identity is $h_i-y=-\E[Z\mid Y,i]$: Gaussian noise moments,
+rather than worst-case action magnitudes, control numerator, denominator,
+and conditional-mean defects. Independent proof review and rational scalar
+checks passed.
+
+\head{An exact conditional source floor}
+For the consecutive Gaussian source cell $C_i$ of mass $m_i$, prescribed
+$(b_i,v_i)$ satisfy $0\le v_i\le(b_i-l_i)(r_i-b_i)$. The exact minimum source
+cost at those moments is realized by
+\[
+U_i(x)=\operatorname{clip}_{[l_i,r_i]}(a_ix+c_i).
+\]
+For interior moments, two strictly monotone scalar equations enforce mean
+and variance. A pointwise concave dual maximization proves optimality.
+Zero variance gives a constant; maximal variance gives the endpoint
+threshold law. This minimizes \emph{source cost at fixed moments}, not the
+original joint objective over all profiles.
+
+Let $F_{\rm exact}$ be this source floor plus $B_\delta$. The original
+optimizer's tail gate on page 3 permits action clipping at 65 with debt
+$d_{65}<97/(6\cdot10^9)+3\cdot10^{-16}$. At $\delta=1/40$, 5,200 cells give
+\[
+\inf F_{\rm exact}-d_{65}\le J^*\le\inf F_{\rm exact}+7/1600. \tag{3}
+\]
+The prospective width is below $0.004375016167$, smaller than the retained
+gap. \textbf{The infimum in (3) has not been computed or certified.}
+Thus (3) is a global reduction with quantified error, not a new cost bound
+or an exact optimizer.
+
+\newpage
+\head{2. Original-optimizer tail and finite support topology}
+These statements apply to every unrestricted optimizer with $J\le0.17$;
+the retained upper endpoint supplies that cost cap. No candidate band
+locations or symmetry assumption are used.
+
+Write $M_2=\E U^2$ and $R=R(\mu)$. Minkowski's inequality and the cost cap
+give the coupled bound
+\[
+M_2+25R<50.
+\]
+Averaging the pointwise first-controller best-response inequality over the
+optimizer's own action law gives
+\[
+(T(x)-x)^2\le x^2+M_2+25R<x^2+50.
+\]
+Consequently $T(x)>65$ requires $x>835/26$, with a reflected condition
+for $T(x)<-65$. Exact Gaussian Taylor and Mills inequalities prove
+\[
+\boxed{\Pr(|U|>65)\le2Q(167/26)<1/(6\cdot10^9).} \tag{4}
+\]
+The global reduction on page 2 uses (4) only for an actual optimizer;
+it does not assert this tiny tail for every arbitrary cost-cap law.
+
+\head{At most 4,573 occupied core bands}
+For the complete Bayes decoder set $Q(u)=Ku^2+r(u)$. Since
+$\E Q(U)=(M_2+25R)/25<2$, there exists $|a_0|<8$ with $Q(a_0)<2$.
+The triangular second-derivative identity on $[a_0-8,a_0+8]$ yields
+an anchor $|x_0|<16$ with
+\[
+Q''(x_0)>7/400>2^{-6}.
+\]
+Gaussian entire continuation obeys
+\[
+|r(z)|\le(3|z|+10)^2e^{(\operatorname{Im}z)^2/2}.
+\]
+Jensen's formula on inner radius 81 and outer radius 135 counts every
+curvature zero in $[-65,65]$. A unit-circle Cauchy estimate gives a
+polynomial coefficient below $2^{19}$; the angular Gaussian exponent
+averages to
+\[
+135^2/4+270/\pi+1/2.
+\]
+Thus the mean logarithmic modulus relative to the anchor is below
+$18657/4$. As $\log(5/3)>51/100$, the zero count satisfies
+\[
+N<155475/17<9146.
+\]
+The original best-response law uses the derivative of the convex envelope
+$Q^{**}$. This envelope is continuously differentiable, so there are no
+action atoms. Each actual gap between two positive-mass occupied components
+contains negative curvature and consumes two distinct curvature zeros,
+with positive-curvature points on either side. Hence
+\[
+\boxed{m\le4573\quad\text{occupied components meeting }(-65,65).} \tag{5}
+\]
+The tail proof, contact geometry, angular sharpening and exact scalar
+budgets passed separate independent checks. This is genuine support-topology
+capture. It supplies no band locations, widths, source cuts, within-band
+profiles, or finite-input full-law evaluator.
+
+\newpage
+\head{3. Conditional full-profile reconstruction}
+Widen each of the nine exact reference core action bands by $1/100$ at
+both endpoints. Supply Gaussian source cells, nine conditional means,
+and a complete exterior encoder. The masses lie in the explicit reference
+boxes. The exterior has arbitrary support, finite second moment, and
+mass at most $1/(6\cdot10^9)$. All measurable core profiles in their
+bands with the supplied means are allowed.
+
+On this closed convex Gaussian-source $L^2$ set, define $B(T)$ by the
+unique mean-constrained frozen-decoder minimum. Its nine scalar responses
+use mean multipliers and action-band clipping. This construction prescribes
+neither polynomial degree nor variance nor skewness.
+
+Directed computation and independent isolated replay give
+\begin{align*}
+K+\tfrac12r_h''(u)&\ge
+d:=\frac{1762552107016735}{2251799813685248}>\frac{39}{50},\\
+\|L\|^2&\le
+c:=\frac{4710113544308087}{18014398509481984},\\
+\|B(T)-B(S)\|_2&\le(c/d)\|T-S\|_2,\qquad c/d<67/200.
+\end{align*}
+Here $L$ is the complete conditional-mean-zero decoder response operator.
+Its positive $9\times9$ overlap matrix retains all shared-observation
+cross terms. Bounds hold for independent input and evaluation profiles,
+which is essential for the nonlinear contraction.
+
+The original adapted shape Hessian is bounded below by
+\[
+2(d-c)=9390303311825793/9007199254740992>1.
+\]
+Starting from any feasible profile, $n$ \emph{exact} responses have error
+below $(3/10)(67/200)^n$: below $1.4\cdot10^{-13}$ after 26 responses and
+below $2\cdot10^{-21}$ after 43. A certified frozen gradient defect $e$
+gives the a posteriori bound
+\[
+\|T-T_*\|_2\le(5000/5187)\|e\|_2.
+\]
+All numerical response integration errors must be charged separately.
+The arbitrary-exterior posterior denominator and complete observation tails
+are retained; omitted tail debts are explicitly bounded.
+
+\head{What changed in the numerical chart}
+A directed endpoint certificate proves the old narrow fixture's
+unconstrained frozen gradient is below $-1/1000$ at
+$(x,u)=(31.97,28.040257)$. Its unconstrained response leaves the old upper
+endpoint on a positive source interval. This does not invalidate the
+old mean-constrained profile set or prove that every reoptimized policy
+leaves it.
+
+The widened shooting experiment solves full sampled profiles and cuts,
+with no fixed polynomial shape. Floating source orders 32 and 48 agree
+closely, but a very soft phase curvature is about $10^{-7}$. Small floating
+residuals therefore do not certify an exact root. Exact cut/mean box and
+rational warm-start gates are supplied. A directed complex bound
+$|r_h'''|<25$ proves analytic inverse branches on a uniform Bernstein
+ellipse with parameter $21/20$. Exact 1,024-point source quadrature has absolute
+density, numerator, first-moment and effort debts below $10^{-38}$.
+Observation, exterior, finite-precision and posterior-ratio errors still
+need to be enclosed before an interval root certificate is valid.
+
+Most importantly, the complete exterior remains input to this core theorem.
+Neither original capture in this nine-band chart nor global selection of
+its cuts and means has been proved.
+
+\newpage
+\head{4. Constructive remote response in transport geometry}
+For $P(\mu)=K\W^2(N(0,25),\mu)$, write
+\[
+A(f)=-25\rho_5(\Phi_5^{-1}(f)),\qquad
+D_P(\nu,\mu)=2K\int[A(F_\nu)-A(F_\mu)-A'(F_\mu)(F_\nu-F_\mu)].
+\]
+This is an oriented divergence with the exact moving CDF secant weights.
+On the prescribed inherited remote carrier fibre, the uniform relative
+concavity constant is $\theta=171/500$. The projected frozen response
+$B_C$ obeys
+\[
+J(B_C\mu)-J(\mu_*)+D_P(\mu_*,B_C\mu)
+\le\theta D_P(\mu_*,\mu). \tag{6}
+\]
+This nonlinear comparison does not assume the fixed-Hilbert quadratic
+growth disproved in Round 77.
+
+Four scalar carrier seeds generate a reference atom tail. A complete
+effective head is supplied up to roughly $e^{150}$. Centering need not
+be imposed: the posterior bound $|h(y)|\le2|y|+\sqrt{50}$ holds for every
+law with second moment at most 50. The reference tail gives an explicit
+strictly feasible initialization.
+
+Each frozen projection is approximated by finite convex CDF programs.
+Enclosing moment linear programs bound its \emph{complete} variational
+residual. Reservoir boundary coefficients and the omitted tail debt
+$2600\sum a_n^3P_n$ are retained. Refinement plus increasingly accurate
+finite convex minimization makes that certificate tend to zero. Prescribed
+geometric residual budgets combined with (6) define the unique remote
+tail by a certified convergent sequence, conditional on the effective head
+and inherited carrier hypotheses.
+
+This removes a supplied remote exterior oracle. The intermediate head
+to $e^{150}$ remains a whole functional input. The machine solver was
+not executed; practical finite head capture and global chart selection
+remain unsolved.
+
+Tiny exterior probability and moment bounds alone cannot extend this
+contraction beyond the carrier fibre: a separately audited nonstationary
+law within the cost cap has negative whole-law curvature.
+
+\head{A verified global exclusion, and its exact limits}
+For the inherited ghost law formed from a 99\% spacing-6 quantizer and
+a 1\% integer quantizer, the complete-denominator directed calculation gives
+\[
+J(\mu_G)>1070869/6250000=0.17133904.
+\]
+The new universal stability theorem $|R(\mu)-R(\nu)|\le8\W(\mu,\nu)$
+extends this to every law within distance $1/2000$ of $\mu_G$:
+\[
+J(\mu)>16728201/10^8=0.16728201>U.
+\]
+This includes continuous, asymmetric and unbounded-support laws in that
+ball. It excludes a limited region, not all remaining competitors.
+
+\head{Provenance and the two missing obligations}
+The upper endpoint belongs to the complete Round 66 7,236-piece affine
+encoder plus the Round 76 tail gain, not the Round 73 cubic fixture.
+Round 76's 64-entry manifest was recovered and verified; Round 77's durable
+Page supplied its checkpoint after source-workspace loss. Local branch
+spectral recovery was already established in R74/R75; its R78 note is an
+independent proof and domain clarification, not a new discovery.
+
+The useful finite-input original-optimizer constructor and the unrestricted
+global policy/cost certificate are still missing. The archive distinguishes
+exact receipts, analytic premises, independent checks, and floating
+diagnostics. These checks are not formal proof-assistant verification or
+external peer review. Neither requested exact problem is claimed solved.
+\end{document}

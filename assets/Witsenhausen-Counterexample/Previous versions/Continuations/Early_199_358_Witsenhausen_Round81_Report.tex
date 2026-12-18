@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,microtype,xcolor,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={Witsenhausen Round 81: exact finite closure and continuous certificates},pdfsubject={Verified progress; unrestricted exact goals remain open}}
+\definecolor{ink}{HTML}{193B57}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Witsenhausen: certificates and remaining gaps}
+\fancyhead[R]{\small Round 81}\fancyfoot[L]{\small Exact scope; reproducible proofs and code}\fancyfoot[R]{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\head}[1]{\vspace{6pt}{\large\bfseries\color{ink}#1}\par}
+\begin{document}
+{\LARGE\bfseries\color{ink}Exact finite closure and continuous certificates\par}
+{\large Witsenhausen continuation, Round 81\par}
+{\small 5 October 2026 UTC\par}
+
+The finite Gaussian-like problem left unfinished in Round 80 is now solved
+by an exact rational primal--dual certificate. Six source-pair extensions
+suffice. This is a concrete success of the lifted LP method identified in
+the literature audit. This round also supplies finite exactness theorems,
+explicit transfers to the original Gaussian model, and a certified
+conditional continuous-profile estimate. A complete new polynomial policy
+also gives the slightly improved upper bound
+$J^*\le0.166922310095540901$; Section 7 gives its independent cost argument.
+
+\textbf{Neither original exact goal is solved.} We have not proved a useful,
+independently prescribed constructive class contains an unrestricted exact
+optimizer, nor identified a policy with an all-competitor optimality proof.
+The finite result, asymptotic approximation, and conditional profile must
+not be substituted for those two claims.
+
+The original model throughout is
+\[
+X\sim N(0,25),\quad Z\sim N(0,1),\quad K=1/25,\quad
+J(f,g)=K\E(f(X)-X)^2+\E(f(X)-g(f(X)+Z))^2.
+\]
+Equivalently, for the encoder action law $\mu$,
+\[
+J(\mu)=K W_2^2(N(0,25),\mu)+\operatorname{mmse}(U\mid U+Z).
+\]
+The transport reduction is a retained result of Wu--Verd\'{u}, not a new
+theorem of this round.
+
+\head{Retained original-problem ledger}
+The inherited endpoints before any new certificate are
+\[
+L_{80}=\frac{2091684599009035541349352321}
+ {12884901888000000000000000000},
+\]
+\[
+U_{80}=\frac{896157328541774743450816697336301}
+ {5368709120000000000000000000000000},
+\]
+approximately $[0.162336090502720,\,0.166922310095611]$.
+These belong to the retained unpublished computer-assisted chain. Round 80
+replayed several foundational components, not the complete lower-bound
+pruning tree or complete upper-cost calculation. They are not advertised
+as newly proved literature bounds. The Round 81 lower transfers below do
+not improve $L_{80}$.
+
+\newpage
+\head{1. Exact closure of the five-source finite test}
+Take five equiprobable source values $(-4,-2,0,2,4)$, encoder and decoder
+actions $-4,-3,\ldots,4$, and $K=1/25$. Additive noise takes values
+$-6,-5,\ldots,6$ with probabilities, in that order,
+\[
+\frac1{10^8}(2,338,22923,597704,6059754,24173034,
+38292490,24173034,6059754,597704,22923,338,2).
+\]
+These are rational Gaussian-like bin probabilities. This finite model is
+not the continuous Gaussian problem.
+
+For a source index $i$ and observation setting $y$, the basic relaxation
+uses nonnegative tables $w_i^y(a,v)$ whose encoder marginal is independent
+of $y$ and decoder marginal is independent of $i$. A source-pair extension
+adds $W_{ij}^y(a_i,a_j,v)$ with those one-source marginals and with a joint
+encoder-pair marginal independent of $y$. These are necessary conditions
+for an ordinary policy; minimizing the linear cost gives a lower bound.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Relaxation & Exact value & Decimal\\\midrule
+Basic lifted LP & $65104797/500000000$ & $0.130209594$\\
+Three pairs & $16350529/125000000$ & $0.130804232$\\
+Six pairs & $13139887/100000000$ & $0.13139887$\\
+Explicit ordinary policy & $13139887/100000000$ & $0.13139887$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With zero-based indices the three pairs are $(0,2),(2,4),(0,4)$.
+Adding $(1,2),(2,3),(1,3)$ closes the remaining gap exactly. The first
+triangle closes exactly half of the original gap.
+
+The unrestricted six-pair LP has 100,593 variables. A separate checker
+verified all 32,048 full primal equations, nonnegativity, every dual
+inequality, and equal rational primal and dual objectives. No tolerance
+or floating residual is used for acceptance. An explicit encoder
+$(-4,-4,3,3,3)$ and the decoder recorded in the receipt supply the matching
+upper bound. Thus exhaustive enumeration is unnecessary for this proof.
+The full ten-pair lift is also exact by containment, although its direct
+solver run timed out.
+
+A monotone-support version has 59,769 variables and the same exact value.
+Monotonicity is justified for the original finite cost: with a frozen
+decoder, an encoder minimizes $K(a-s)^2+r(a)$. The difference between two
+ordered actions is decreasing in $s$, so a nondecreasing best response
+exists. This argument must be checked again for a modified interval-floor
+objective; it cannot automatically be imported into every discretization.
+
+\head{Evidence does not establish universality}
+An additional 153 finite tests, including policy-transition control weights
+and finer decoder alphabets, found no pair-lift gap. Their LP solves are
+exploratory floating computations, not a proof for all Gaussian costs.
+The original continuous optimum does not follow from this finite success.
+
+\newpage
+\head{2. Two finite exactness theorems}
+For ordered source settings $i=1,\ldots,n$ and actions
+$a=0,\ldots,m-1$, define cumulative sections
+\[
+M_{i,k}^y(v)=\sum_{a\ge k}w_i^y(a,v),\qquad
+q_{i,k}=\sum_v M_{i,k}^y(v),\qquad 1\le k<m.
+\]
+The scalar $q_{i,k}$ is independent of $y$. Suppose all $N=n(m-1)$
+internal sections admit a common pointwise ordering, for every $(y,v)$,
+\[
+0=M_0\le M_1\le\cdots\le M_N\le M_{N+1}=\beta,
+\]
+where $\beta_y$ is the decoder marginal. Put
+\[
+\lambda_l=q_l-q_{l-1},\qquad r_l^y(v)=M_l^y(v)-M_{l-1}^y(v).
+\]
+Then $r_l\ge0$ and $\sum_v r_l^y(v)=\lambda_l$, independent of $y$.
+If section $(i,k)$ has index $j(i,k)$, define the deterministic action
+\[
+A_i(l)=\#\{k:l\le j(i,k)\}.
+\]
+Native nesting in $k$ makes these valid action labels. Telescoping gives
+\[
+w_i^y(a,v)=\sum_l\lambda_l\,1_{\{A_i(l)=a\}}
+                 \frac{r_l^y(v)}{\lambda_l},
+\]
+with zero-weight terms omitted. This is an ordinary shared-randomness
+mixture of at most $n(m-1)+1$ encoders. For a linear objective, at least
+one deterministic encoder with its best decoder does no worse than the
+mixture. If the original marginals are stochastically increasing in $i$,
+these encoders are nondecreasing.
+
+\textbf{A polynomial certificate.} Sort the sections by $q$, then check
+adjacent pointwise inequalities. Scalar ties force equality when the
+ordering holds. The test costs $O(N\log N+N|Y||V|)$. It is sufficient,
+not necessary; an exact local counterexample to necessity is included.
+
+\textbf{Binary actions.} For $m=2$, adjacent source-pair extensions
+supported on $A_i\le A_{i+1}$ force the required section ordering. Thus
+the adjacent monotone pair lift is exactly local for every finite binary
+encoder-action model. The preceding single-crossing argument makes it an
+exact optimization method for the fixed binary-action Witsenhausen class.
+It does not prove that two actions suffice for the original problem.
+
+\head{A bounded-order endpoint for any fixed alphabet}
+Write $r=m-1$. Assume jointly projectively consistent source-subset
+extensions, including the decoder variable, with ordered action support
+and observation-independent encoder-subset marginals. Define
+\[
+F_y(s_1,\ldots,s_r;v)=
+ \Pr\{A_{s_k}\ge k\text{ for all }k,\ V=v\mid y\},
+\]
+using deterministic endpoints $A_0=0$, $A_{n+1}=r$. Its $r$-fold backward
+finite difference at $t$ is, in one common extension, the expectation of
+\[
+\prod_{k=1}^r
+ \left(1_{\{A_{t_k}\ge k\}}-1_{\{A_{t_k-1}\ge k\}}\right).
+\]
+This is nonnegative and vanishes unless $t_1\le\cdots\le t_r$.
+Its sum over $v$ is independent of $y$; telescoping recovers all one-site
+sections. It therefore defines an ordinary mixture of threshold encoders.
+Extensions through order $2r$ suffice. More economically, only the
+downward closure of the blocks $\bigcup_k\{t_k-1,t_k\}$ is needed, with
+at most $\binom{n+r}{r}$ generators. This count has the same source-count
+exponent as direct monotone encoder enumeration. It is an exact endpoint,
+not a practical finite solution of the unrestricted Gaussian problem.
+
+\newpage
+\head{3. A rigorous transfer to the original Gaussian problem}
+Let $I_i$ be bounded source cells, $A_a$ partition all encoder actions,
+including two unbounded tails, and $B_j$ be bounded observation cells.
+Take rational lower coefficients
+\[
+p_i\le |I_i|\inf_{I_i}p_X,\qquad
+q_{aj}\le\inf_{u\in A_a,y\in B_j}\phi(y-u).
+\]
+For a source pair $(i,k)$, minimizing the decoder over all real values
+gives the exact two-setting lower relaxation
+\[
+L_{ik}=\min_{a,b}\left\{
+Kp_i\operatorname{dist}(I_i,A_a)^2+
+Kp_k\operatorname{dist}(I_k,A_b)^2+
+\sum_j |B_j|\frac{p_iq_{aj}p_kq_{bj}}{p_iq_{aj}+p_kq_{bj}}
+                    \operatorname{dist}(A_a,A_b)^2\right\}.
+\]
+A zero denominator contributes zero. Sampling the true Gaussian source
+conditionally within each source cell shows every original policy maps
+into this relaxation. No uniform-source assumption is used. Costs outside
+selected source and observation cells are dropped nonnegatively; the
+encoder tails retain their control cost. Disjoint pairs may be summed.
+
+The executed grid has 80 source cells on $[-10,10]$, 98 encoder cells,
+and 128 observation cells on $[-16,16]$. Exhaustive exact integer
+evaluation of 9,604 action pairs for each of 40 source pairs proves
+\[
+J^*\ge\frac{259689449}{5000000000}=0.0519378898.
+\]
+An independently written checker reproduced this value. It is much weaker
+than the inherited lower endpoint, and does not improve the ledger.
+
+\head{Why finer disjoint pairs cannot repair this bound}
+For any binary source of gap $d$ and any prior probabilities, preserving
+the weighted mean and choosing output gap $a$ gives
+\[
+J_{\rm binary}^*\le\frac{(d-a)^2}{100}
+                  +\frac{a^2}{4}e^{-a^2/8}.
+\]
+The second term follows by bounding the binary MMSE mixture denominator
+with its arithmetic--geometric mean. Choose $a=0$ for $d\le23/6$,
+$a=6$ for $23/6\le d\le8$, and $a=d$ thereafter. Using
+$9e^{-9/2}<1/10$ proves
+\[
+J_{\rm binary}^*\le529/3600=0.14694444\ldots.
+\]
+Source cells of width $h$ add at most $h^2/100$ in conditional control
+variance. Hence the zero-mesh ceiling of this disjoint pair-genie
+decomposition is below the retained $0.16233609\ldots$ lower bound.
+This is a proved reason to stop that refinement route. It does not apply
+to globally coupled pair extensions sharing one decoder marginal.
+
+\newpage
+\head{4. Explicit full-setting convergence, with its computational limit}
+A feasible cost below $0.17$ implies $\E U^2<50$. Replace its decoder by
+the Bayes decoder. At least half the prior action mass lies in $[-10,10]$,
+so the observation density has lower bound $\phi(|y|+10)/2$. A conditional
+Gaussian tail estimate then yields
+\[
+|g(y)|\le2|y|+13,\qquad \E g(Z)^2<215.
+\]
+Replacing the encoder by a best response and comparing to action zero
+gives $K(f(x)-x)^2\le Kx^2+215$, hence
+\[
+|f(x)|\le2|x|+74.
+\]
+Both replacements decrease the cost. The infimum over these two explicit
+envelopes is therefore the unrestricted infimum. These envelopes do not
+provide a finite formula for an exact optimizer.
+
+Restrict source cells to $[-S,S]$, encoder cells to $[-R,R]$ with
+$R=2S+74$, observation cells to $[-T,T]$ with $T>R$, and decoder cells
+to $[-D,D]$ with $D=2T+13$. Use density floors and squared interval
+distances for the linear objective. Let $L$ be its \emph{full source-setting}
+extension value. Every envelope policy maps into it, so $L\le J^*$.
+Conversely, its exact finite endpoint is a mixture of ordinary finite
+policies. Choose a minimizing deterministic policy, use cell representatives,
+and set both policies to zero outside their windows. This gives
+$J^*\le L+E$ with explicit rounding and tail debts.
+
+A sharper relative-floor estimate avoids a large absolute density error.
+Let $h_x,h_u,h_y,h_v$ be maximum cell widths, $\delta=h_u+h_y$, and retain
+channel coefficients only in cells with maximum $|y-u|\le B+\delta$.
+Relative density errors are at most $\epsilon_p,\epsilon_\phi$. Put
+\[
+\Gamma=\frac{\exp(S h_x/25+B\delta+\delta^2/2)}
+ {(1-\epsilon_p)(1-\epsilon_\phi)}.
+\]
+For any $\eta>0$, a valid error bound is
+\begin{align*}
+E\le{}&.17[\Gamma(1+\eta)-1]
+ +(1+1/\eta)\{K(h_x+h_u)^2+(h_u+h_v)^2\}\\
+&+K\E[X^2;|X|>S]+D^2\Pr(|X|>S)\\
+&+R^2\Pr(|Z|>T-R)+(R+D)^2\Pr(|Z|>B).
+\end{align*}
+The proof uses the density ratio within a cell and
+$(a+b)^2\le(1+\eta)a^2+(1+1/\eta)b^2$. Residual terms integrate against
+actual Gaussian probability, avoiding a factor proportional to the
+observation window. Exact rational Gaussian envelopes supply coefficients
+to any specified precision.
+
+For $S=35,R=144,T=288,D=589,B=12$, common mesh $1/400000$,
+$\eta=1/80000$, and relative errors $10^{-12}$, exact arithmetic proves
+\[
+0\le J^*-L<0.000015909.
+\]
+\textbf{That LP has not been built or solved.} It already has 28 million
+source cells, before the full-setting extension. The estimate establishes
+a constructive approximation limit, not a numerical answer within that
+error. The companion absolute-error estimate proves convergence with
+$S=n,R=2n+74,T=2R$, all meshes and absolute density errors at most $n^{-5}$:
+its grid debt is $O(n^{-2})$ and its tails vanish. Holding $B=12$ fixed in
+the displayed relative estimate is not itself a convergence argument.
+No fixed pair-only level is proved to converge. The separate Round 79
+quadratic action-rounding debt concerns a different approximation and is
+not silently substituted into this interval-floor lower relaxation.
+
+\input{round81/report/late_results.tex}
+
+\newpage
+\head{Supplementary results and what they exclude}
+\textbf{Pair consistency is not general locality.} Four ordered source
+settings can use disjoint binary action blocks, so every label choice is
+monotone. Explicit rational pair extensions attain Bell score 16 while
+all 4,096 ordinary deterministic policies have score at most 12. Thus
+monotone pair support does not imply locality for arbitrary linear costs.
+The witness is not a Gaussian quadratic Witsenhausen cost certificate.
+
+\textbf{Gaussian interaction is not globally Monge.} The true Gaussian
+binary-input MMSE as a function of output gap $d$ is
+\[
+F(d)=\frac{d^2}{4}e^{-d^2/8}\E\operatorname{sech}(dZ/2).
+\]
+Certified mixed action differences have opposite signs in two ordered
+rectangles. Thus Gaussian total positivity alone does not give a global
+fixed-sign interaction after decoder minimization. Three ordered binary
+blocks also admit even- and odd-parity encoder mixtures with identical
+pair marginals but different average Bayes costs. The exact receipts
+delimit the claims; neither test by itself proves an unconstrained
+Gaussian Witsenhausen pair-LP gap.
+
+A separate exact counterexample now disproves universal pair-lift
+tightness for finite quadratic models with quantized Gaussian observations.
+It has six ordered rational source values, a common 12-action encoder
+alphabet, seven decoder actions, 32 Gaussian observation bins, and
+$K=3116$. The pair relaxation beats every ordinary policy by at least
+$1.569197612\cdot10^{-6}$. Exact quadratic exposure removes the
+fixed-marginal and source-dependent action restrictions used to discover
+it. Quantized observations, finite decoder actions, and the noncanonical
+source remain essential scope restrictions. It is not a counterexample
+for the unrestricted continuous canonical model.
+
+\textbf{All canonical affine stationary pairs admit rare-tail descent.}
+For any of the three retained affine stationary pairs $f(x)=ax,g(y)=by$,
+set $f_R(x)=ax$ on $|x|\le R$ and $f_R(x)=x$ outside; set $g_R(y)=by$ on
+$|y|\le.99R$ and $g_R(y)=y$ outside. Exact Gaussian-tail estimates prove,
+for all $R\ge400$,
+\[
+J(f_R,g_R)\le J(ax,by)-\frac1{1250}\E[X^2;|X|>R].
+\]
+These complete monotone odd competitors converge to the affine pair in
+every finite Gaussian $L^p$ topology. Yet at the small affine root all
+finite polynomial Hermite second variations are uniformly positive.
+Modal positivity therefore needs a uniform remainder argument; it does
+not establish local optimality in those topologies.
+
+\textbf{A Hilbert amplitude reparametrization does not remove contacts.}
+If the contact slack $S>0$ almost everywhere but has essential infimum
+zero, and $B:H\to L^2$ is bounded, injective, with dense range, then the
+conditional amplitude Hessian $2B^*M_SB$ is not Fredholm. Otherwise its
+positivity and injectivity would imply coercivity and then
+$\|f\|_2^2\le C\int S f^2$ on a dense range, contradicting bumps near
+zero slack. This obstruction is conditional on the stated smooth-chart
+hypotheses and does not exclude CDF or moving-boundary formulations.
+
+\head{Reproducibility and literature provenance}
+The accompanying archive contains proofs, exact rational/interval
+receipts, producer scripts, independent checkers, dependency hashes, and
+a machine-readable state. Floating discovery results are labeled as such.
+Round 79 and Round 80 recovery archives were hash-checked; large earlier
+archives were not re-fetched simply to repeat a completed audit.
+
+The useful literature contribution remains the Jose--Kulkarni finite
+lifted LP, now strengthened and executed here. The finite full-setting
+locality argument is consistent with Masanes--Ac\'{i}n--Gisin. The withdrawn
+2019 non-signalling team approximation paper is not used. Quantization
+convergence, local branch existence under other parameters, and stationary
+equations are not treated as exact canonical global solutions. No claim
+is made that every paper or every possible method has been exhausted.
+
+\newpage
+\head{References}
+\small
+\begin{enumerate}
+\item Wu--Verd\'{u}, \emph{Witsenhausen's Counterexample: A View from Optimal
+Transport Theory} (2011). \url{https://www.stat.yale.edu/~yw562/reprints/wasswitz.cdc11.pdf}
+\item Jose--Kulkarni, \emph{Linear Programming based Converses for Finite
+Blocklength Lossy Joint Source-Channel Coding}. \url{https://arxiv.org/abs/1608.03165}
+Their stochastic-control precursor is \emph{A Linear Programming Relaxation
+for Stochastic Control Problems with Non-Classical Information Patterns},
+CDC 2015, DOI \href{https://doi.org/10.1109/CDC.2015.7403121}{10.1109/CDC.2015.7403121}.
+\item Masanes--Ac\'{i}n--Gisin, \emph{General properties of Nonsignaling
+Theories}. \url{https://arxiv.org/abs/quant-ph/0508016}
+\item Saldi--Y\"uksel--Linder, \emph{Finite Model Approximations and Asymptotic
+Optimality of Quantized Policies in Decentralized Stochastic Control}.
+\url{https://arxiv.org/abs/1511.04657}
+\item Saldi--Kar\i ks\i z--Raginsky--Chitambar, \emph{Non-signaling
+Approximations of Stochastic Team Problems}, withdrawn.
+\url{https://arxiv.org/abs/1905.07162}
+\item Guo--Wu--Shamai--Verd\'{u}, \emph{Estimation in Gaussian Noise:
+Properties of the Minimum Mean-Square Error}.
+\url{https://arxiv.org/abs/1004.3332}
+\item Dytso et al., \emph{On Communication through a Gaussian Channel
+with an MMSE Disturbance Constraint}. \url{https://arxiv.org/abs/1603.07628}
+\end{enumerate}
+\end{document}

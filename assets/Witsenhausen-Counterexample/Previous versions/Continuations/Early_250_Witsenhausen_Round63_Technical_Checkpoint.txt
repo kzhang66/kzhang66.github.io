@@ -1,0 +1,221 @@
+WITSENHAUSEN ROUND63 — TECHNICAL CONTINUATION CHECKPOINT
+Date: 2026-10-23
+Original benchmark: UNSOLVED. Both historical goals: UNSOLVED.
+
+1. The exact task and the genuine closed gap
+
+X~N(0,25), Z~N(0,1) independent, K=k^2=1/25.
+J(T,h)=E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2].
+The original comparison class is all measurable complete finite-cost pairs.
+
+Historical goal1 is an independently prescribed practical exact optimizer-
+containing finite-head/effectively-complete-tail class. Historical goal2 is
+an identified complete globally optimal pair with unrestricted comparison.
+Goal1 is not logically required for goal2. Neither is solved by this round.
+
+Round62's evaluated central all-mean test was inconclusive. Round63 closes
+that specific gap and its separate contact admission. For the actual R52
+stationary reference T, every measurable central source replacement S with
+values in I=[-.117026,.117026], and S=T outside the actual central source
+cell, satisfies
+
+ J(S,h_P)-J(T,h_Q) >= (117/16000) E|S-T|^2,
+ P=law(S(X)), Q=law(T(X)).                              (A)
+
+The decoder h_P is recomputed for the entire competitor law. An arbitrary
+other decoder can only increase the competitor cost. No central first-
+moment condition, symmetry, smoothness, atomlessness, or small-amplitude
+condition is imposed on S. Equality forces S=T almost everywhere.
+
+This is a full original-cost comparison in its stated central replacement
+class, not only a decoder-adaptation estimate or a local Hessian test.
+The actual exterior encoder remains fixed in (A). Noncentral core changes,
+cross-well mass changes, actions outside I, and comparison of different
+exteriors are not covered by (A).
+
+2. What made the earlier test pass
+
+The old broad conditional-moment bands lost too much posterior precision.
+Round63 uses the actual raw R33 rational polynomial profiles and transfers
+them to the exact R52 moving-cut stationary object with explicit material
+tubes and cut-mass errors. Infinite affine exteriors cancel in this transfer.
+Safe outward uniform error displays are
+
+ |p_Q-p_raw| <= 4.360052e-14,
+ |n_Q-n_raw| <= 2.739663e-13,
+ |p_Q,out-p_raw,out| <= 2.550427e-14.
+
+The exact rational endpoints in the receipts are the computational inputs.
+All longer decimal displays in frozen proof narratives are approximations;
+they must not replace the exact endpoints in strict inequalities.
+
+The raw source moments through degree10 are enclosed by192-bit Arb and
+GL64 quadrature with an explicit analytic Cauchy remainder. Density Taylor
+degree8 and the centered numerator use the required ninth moment. Source
+quadrature debts, action Taylor remainders, actual-profile transfer errors,
+and both infinite observation tails are all included.
+
+The signed two-mode calculation uses4800 observation intervals on[0,12],
+64 positive action intervals, and reflection. A mean-dependent Jensen floor
+is valid for every central mean m in[-d,d]. The reciprocal sum/difference
+belong to the dominating floor operator, not the actual output densities.
+The exact directed normalized adaptation upper endpoint is approximately
+0.03967708419779459, below the safe rational ceiling397/10000=.0397<K.
+Thus, for every admitted central competitor law,
+
+ I(P*phi | Q*phi) <= (397/10000) Bcal_Q(P).              (B)
+
+I denotes relative Fisher information, exactly the decoder-adaptation cost.
+Bcal is the Gaussian-source CDF transport remainder. The reference-CDF
+weight improvement from Round62 is used. The competitor may be atomic or
+asymmetric. No sampled-mean assumption enters (B).
+
+3. Contact and original-source stability
+
+The exact R52 central branch satisfies the complete Euler equation and is
+strictly increasing. The independently replayed fixed-decoder action
+curvature obeys Phi''=2K+r_Q''>=39/20 throughout the expanded I.
+
+Its actual occupied central action interval lies strictly inside I. The
+canonical inverse potential gives V_Q constant on the occupied interval,
+and on the two unused slivers
+
+ V_Q(u)-v0 >= (39/40) dist(u,occupied interval)^2.
+
+This proves the required contact inequality, including the unused parts of
+the action box. The unused endpoint distance exceeds67e-6. Contact is not
+inferred from an Euler identity alone.
+
+Global monotonicity of the R52 encoder at its frozen affine tail joins is
+NOT proved by the old tube. The new proof avoids assuming it: exterior
+source costs cancel between S and T, and exterior quantile costs cancel
+separately between P and Q. Only the central branch must be increasing.
+The canonical law inverse has an explicit global linear growth bound.
+
+Combining (B), contact, and strong fixed-decoder convexity gives (A), since
+ (39/40)(1-25*397/10000)=117/16000=.0073125.
+For laws agreeing with Q off I, the corresponding statement is
+ F(P)-F(Q)>=(117/16000) W2(P,Q)^2,
+where F(P)=K W2(N(0,25),P)^2+mmse(P).
+
+The earlier mean-preserving adaptation ceiling3/500 now also joins with
+contact, giving the stronger conditional coefficient663/800 in that
+narrower mean-preserving class.
+
+Independent audit: the profile/moment/spectral computation was replayed
+exactly (29 checks), and the contact/provenance/scalar join was replayed
+exactly (331 checks). Separate analytic review checked the full argument.
+This is internal independent model-agent review and directed/exact arithmetic,
+not external peer review or formal proof-assistant verification.
+
+4. Simultaneous multiwell extension — still open
+
+Separate midpoint diagnostics explored simultaneous changes in all17 wells.
+Keeping signed modes and using sharper pointwise transport secant weights
+gave approximately0.13366; adding a conditional contact-barrier weight gave
+approximately0.12487. Both exceed the normalized target.04. These runs are
+NONCERTIFIED: their observation tails/remainders and actual outer-reference
+admissions are not complete. They are not lower bounds on the best operator
+constant and do not produce an admissible cost-lowering competitor.
+
+The dominant relaxed modes concern the outermost wells, where densities
+are extremely small and boxes include unused action slivers. A complete
+extension needs localized relative posterior/CDF bounds and careful contact
+admission. These diagnostic outcomes do not invalidate the central theorem.
+
+5. A direct global comparison route with a concrete exclusion
+
+The posterior-strip branch bypasses the need to identify an exact reference.
+For a complete decoder center c and an admitted radius a with|h_P-c|<=a,
+Bayes orthogonality gives the genuine conditional lower certificate
+
+ F(P)>=E_X inf_u{K(u-X)^2+r_c(u)-E_Z a(u+Z)^2}.
+
+The file supplies finite observation-bin formulas using Gaussian CDFs,
+explicit full-tail payments, finite action ranges, and validated mesh errors.
+Competitive posterior functions satisfy0<=h_P'(y)<=(|y|+8)^2, so finite
+knot enclosures can be propagated and inconsistent cells rejected.
+
+One entire family was actually excluded. In the reduced class admitting
+the encoder envelope|T(x)|<=2|x|+50, no law of cost<.167 has
+ |h_P(y)-b y|<=.89 for every|y|<=116,
+for any b in[0,1]. Its conditional lower bound is>.167173. Both tails
+are paid. Every global optimizer belongs to the reduced class, but a
+posterior-strip premise cannot be carried through a best-response operation
+that changes its law. That scope restriction is stated explicitly.
+
+The approximate-reference Fenchel identity also retains the Bellman residual
+ R_Q=F(Q)-E_X inf_u{K(u-X)^2+r_Q(u)}>=0
+as a subtraction. Dropping this residual would be an invalid global proof.
+The nonlinear posterior cells have not been covered or excluded. Therefore
+this branch gives no improved universal lower bound or original solution.
+
+6. Optional monotone-CDF inequality
+
+An independently checked elementary charging argument proves, for uniform
+a in[-s,s] and nondecreasing b(a) in[-s,s],
+ int(b^2-a^2)^2 da >= (1/10) int a^2(b-a)^2 da.
+It improves the corresponding integrated quartic coefficient from1/3 to7/20.
+Weighted versions and endpoint-fibre debts are recorded separately.
+This theorem is not automatically an admitted improvement for the actual
+reference CDF, which can have constant-CDF slivers. It is not used to assert
+the central spectral PASS or a new global bound.
+
+7. Uniform extension to every already admitted R59 free exterior
+
+The separate free-tail theorem uses the ACTUAL previously proved R59 family.
+For every measurable supplied E on|x|>68 with|E(x)|<=2|x|+8, fixed raw internal
+source cuts, and its exact R59 stationary core T_E, every central replacement
+S valued in I, keeping T_E unchanged outside the central source cell, obeys
+
+ J(S,h_P)-J(T_E,h_Q) >= (69/20000) E|S-T_E|^2.           (C)
+
+The complete reference includes E on the source exterior. E may be nonodd,
+nonaffine, oscillatory, or may map tail states inside I. The proof does not
+assume that all exterior action values lie outside the changing action box.
+
+The exact R59 theorem supplies its core's pointwise central tube and L2
+closeness; neither is guessed from a numerical profile. A conditional
+central-source transport potential replaces the unconditional law inverse,
+so unchanged tail actions overlapping I cause no contact error. The R59
+fixed-decoder curvature is uniformly at least69/50 on I.
+
+On the finite observation window, the existing posterior and outside-density
+intervals still contain the new reference. Decomposing its possibly nonodd
+decoder into odd and even parts admits the odd part to the old signed
+operator calculation. The even-part operator norm is explicitly<1/30000.
+The actual complete tails are paid separately. This proves the uniform
+adaptation ceiling199/5000=.0398<K and hence coefficient69/20000=.00345
+in (C). The exact producer receipt records77 scalar/admission checks.
+Independent analytic review and a read-only exact replay passed all77
+checks, all14 inherited input hashes, and two additional outward-display
+comparisons. R59's earlier forcing computation is an inherited premise;
+its entire43,200-panel run was not repeated in this round.
+
+Equation (C) is a theorem FOR EACH E. It does not compare the total costs
+of two different E's, select the optimal E, optimize source cuts, or show
+that every global optimizer belongs to this reference family. Arbitrary
+competitive tails need not satisfy the stipulated pointwise envelope.
+The R59 hybrid existence result supplies at least one complete core-Euler/
+tail-Bellman pair enjoying this central comparison; its tail remains
+unselected and its all-action core optimality remains unproved.
+
+8. Original bounds and unresolved global obligations
+
+The inherited original interval is unchanged:
+ L=0.163174614885952083439929837037693964884779598280633116190349
+ U=0.166922310095540647682618268095972635862565190084957217041665
+ gap<=0.003747695209588564242688431058278670977785591804324100851315.
+The predecessor exact rational endpoints are retained. Their full historical
+proof chain was not rebuilt this round, and no public-best-known claim is made.
+
+The R52 fixed-affine-exterior reference cannot itself be a global optimizer
+under the accepted no-limiting-tail-gain result. Central optimality is a
+conditional theorem about this reference. The selected complete nonlinear
+full-Bellman reference, exact optimal tail, inter-well comparisons, and sharp
+all-competitor Fisher/control comparison remain unresolved. Neither exact
+nor effective cluster existence identifies a selected global solution.
+
+All frozen rounds through62 are unchanged. Read the new state and exact
+receipts before reusing numerical claims. Exploratory diagnostic status must
+remain separate from the accepted central theorem.

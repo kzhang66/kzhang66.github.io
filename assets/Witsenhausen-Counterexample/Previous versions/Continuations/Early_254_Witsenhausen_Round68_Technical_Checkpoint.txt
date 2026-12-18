@@ -1,0 +1,245 @@
+WITSENHAUSEN ROUND68 — TECHNICAL CONTINUATION CHECKPOINT
+Continuation of the October24 Round67 checkpoint, not the separate older
+October1 sequence that also used round numbers68–72.
+Original benchmark: X~N(0,25), Z~N(0,1), K=k^2=1/25.
+
+ORIGINAL PROBLEM: UNSOLVED.
+BOTH HISTORICAL GLOBAL GOALS: UNSOLVED.
+Original lower improved this round: FALSE.
+Original upper improved this round: FALSE.
+
+Selected outward60 lower: 0.163184609079718079951239460998169783646219975621852260316947
+Selected outward60 upper: 0.166922310095540647682618268095972635862565190084877217041665
+Remaining positive original gap, outward60: 0.003737701015822567731378807097802852216345214463024956724717
+
+The exact fractions are copied unchanged from the verified Round67 state.
+None of the conditional, branch-specific, or unevaluated-program numbers
+below replaces either original endpoint.
+
+1. Original objective and the unresolved global statement
+
+Minimize E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2] over ALL complete measurable
+finite-cost encoder/decoder pairs. An exact solution means a specified
+recoverable complete optimizer together with unrestricted global dominance.
+Existence, local minimality, stationarity, a finite approximation theorem,
+or a definition as an unevaluated minimizer does not meet that target.
+
+The historical goals remain (i) a practical independently prescribed class
+known to contain an original optimizer and (ii) exact selection plus an
+all-competitor certificate. A direct proof of(ii) could bypass(i).
+The old fixed70 class remains disproved as an exact optimizer class.
+The replacement R=69.25 local class has not been globally admitted.
+
+2. A common-decoder route with an explicit uniform channel error
+
+For ANY finite-second-moment action prior P, let q=P*phi and
+ A_P(u,v)=integral phi(y-u)phi(y-v)/q(y)dy.
+The exact complete-prior identity is
+ MMSE(P)=1/2 integral integral (u-v)^2 A_P(u,v)P(du)P(dv).
+The denominator always includes the entire P.
+
+A Gaussian test, m=(u+v)/2, gives for every beta>=0
+ A_P(u,v)>= exp(-(u-v)^2/4)*sqrt(1+2beta)/(1+beta)
+           /E_P exp[-beta(U-m)^2/(1+2beta)].
+This retains a common channel and can be evaluated with complete Gaussian
+integrals. Beta0 alone proves risk>0.1885 for Round67's EXACT adaptive701
+identity-encoder witness, excluding the witness that made the old posterior
+secant root equal zero. It does not prove that the strengthened whole root
+has been globally minimized or that all other low relaxed-cost witnesses
+are excluded.
+
+Polynomial-times-Gaussian tests produce a Gram lower b^T G^(-1)b, with an
+exact square deficit. Fixed rational coefficients suffice for certificates.
+The hierarchy converges for each complete prior; on a compact action set,
+joint continuity and Dini give uniform convergence and the value limit.
+These are new components of this continuation, not claims of literature
+priority. Binary fixed-prior tests at degree12 are sharp, but are not
+benchmark global tests.
+
+More operationally, observation-bin indicator tests give a FINITE exact-CDF
+lower R_bins(P). For EVERY P supported in[-A,A],
+ 0<=MMSE(P)-R_bins(P)
+ <=3 exp((A+Y)Delta)Delta^2/(2 pi^2)+2 A^2 Q(Y-A).
+The proof uses a weighted interval Poincare inequality and the universal
+Gaussian-channel moment bound
+ E[posterior central fourth moment - posterior variance^2]<=6.
+
+At the already admitted finite-source action radius A=71, observation radius
+Y=80, and Delta=1/200, 32000 bins give complete channel error<.000008084.
+This has no posterior-band premise and includes the observation tails.
+It does NOT impose compact actions on the original unbounded Gaussian source.
+
+The independent analytic audit covers the pair identity, density of the
+Gaussian-polynomial basis, compact uniform convergence, complete denominators,
+bin CDF formula, Poincare bound, and Gaussian fourth-moment estimate. Its
+independent512-bit computation verifies the explicit bin constant. A separate
+root384-bit computation reproduces the finite-source identity exclusion with
+ordered-pair summation and conservative lower source weights.
+
+Files: posterior/Common_Decoder_Pair_Overlap_And_Gram_Hierarchy.txt;
+coupled_price_audit/Independent_Common_Decoder_Hierarchy_Analytic_Review.txt;
+root/Independent_Common_Decoder_Exclusions_Receipt.json.
+
+3. Joined source/channel finite global master: approximation debt closed,
+   global minimization NOT completed
+
+The new R_bins can be combined with Round67's EXACT adaptive2001 source.
+Define v_bin as the global minimum of exact quadratic effort+R_bins over
+2001 real actions in[-71,71], using the exact Gaussian-hat source weights.
+This is an explicitly specified finite objective with32000 observation bins.
+The objective retains the common complete output denominator for every pair.
+
+The true finite-source team value V obeys v_bin<=V<=v_bin+epsilon, using
+the inherited competitive Bellman/centering action admission and the uniform
+channel bound. No purification of the LOWER functional is assumed or needed.
+
+With m=Pr(|X|<=35) and exact unnormalized source spread D,
+ m v_bin-KD <= J*
+ <=m v_bin-KD +m epsilon+E_source+E_tail.
+The total proven transfer width is<.0000259.
+
+CRITICAL: v_bin IS UNEVALUATED. This is not a new numerical bracket for J*;
+the actual original gap remains about.003737701. A local minimizer or feasible
+point gives an upper bound on v_bin, not the lower bound needed to close the
+original gap. Even evaluating one finite level would retain positive paid
+approximation error and would not alone identify an exact original optimizer.
+
+Files: root/Combined_Source_Channel_Master_Theorem.txt and its exact error join.
+
+4. A globally valid posterior-shape exclusion
+
+For disjoint observation intervals I_j=[a_j,b_j], suppose the ACTUAL complete
+Bayes posterior satisfies h(b_j)-h(a_j)>=delta_j>=0. Then
+ J>=E_X inf_u [K(u-X)^2+
+                 sum_j delta_j min_(y in I_j)phi(y-u)].
+This follows from MMSE=integral q h' and h'=posterior variance. Summing before
+transport minimization keeps the common output law; separate worst-density
+envelopes lose that coupling.
+
+The complete21-knot tube
+ |h(j)-25j/26|<=.3, integers -10<=j<=10,
+forces all20 successive increments>=47/130. Its exact all-real lower is
+ 10157623545635587128757597818770681 /
+ 50000000000000000000000000000000000
+ =.20315247091271174257515195637541362.
+It is therefore excluded for every competitive original policy of cost<=.167.
+No oddness, finite support,17-well structure, or local candidate tube is assumed.
+Both unbounded action wings are included, and only nonnegative SOURCE-tail
+objective is discarded.
+
+Root independently rebuilt all5500 action-kernel panels, all3500 source cells,
+and19,250,000 finite source/action candidates at384-bit precision without the
+producer's distance transform. It reproduced the exact lower fraction.
+This excludes one genuine global class; it is not an exhaustive posterior cover.
+
+Files: packing/Posterior_Variation_Transport_Theorem.txt and receipts;
+root/check_variation_and_pair_independently.py.
+
+5. Sharper common-decoder coupling prices, actually evaluated
+
+Round67 bounded uncertain weighted means and variances separately. The new
+correlated envelope for density-box normalized weights w is
+ q_t(s)=max_w [Var_w(t)+2 E_w(t)s].
+It is convex in s, computable by an exact rational upper-concave hull of
+the density-box vertex mean/second-moment pairs. Jensen gives a valid unary
+price on each complete fibre:2 t_i(u-c)-q_t(u-c).
+It pointwise dominates the old separately maximized penalty. Exact residual
+decomposition identifies its three remaining losses; no false exactness is
+claimed on a nontrivial density box.
+
+On the precisely pinned fresh.165 fine817 residual with1588 labels, the
+complete directed lower improves from.16393861339203408 to
+ 99097330994139294336077/604462909807314587353088
+ =.16394278190820455 (display).
+The exact gain is1145833/274877906944, about4.1685e-6.
+THE.165 TARGET IS STILL NOT CLOSED. No full original-domain cover at a new
+target was executed, so neither original endpoint changes.
+
+Independent audit:207185 checks,23230 exact matching envelope primal/dual
+witnesses against all256 density vertices,160388 core terms rebuilt with
+384-bit Gaussian CDFs, all101 bins, and separate native DP/conditional replay.
+The admitted Round67 complete density boxes, masses, tail debts, domain
+provenance and native oracle code remain explicit inherited dependencies.
+
+Files: coupled_price/ and coupled_price_audit/.
+
+6. Exact global difference identity and the real missing inequality
+
+For P,Q with finite second moments, p=P*phi,q=Q*phi,
+ MMSE(Q)-MMSE(P)=integral R_P d(Q-P)-I(q||p),
+ I(q||p)=integral q(h_Q-h_P)^2.
+The subtracted term is exactly the benefit of reoptimizing the decoder.
+Ignoring it turns a same-decoder Bellman comparison into a false global proof.
+
+For Gaussian source, set G(s)=-5 phi(Phi^(-1)(s)). The exact law-level cost
+difference has a nonlinear CDF transport remainder2K integral D_G(F_Q,F_P),
+which dominates(sqrt(2pi)/5) integral(F_Q-F_P)^2. The relative-Fisher term is
+an explicit quadratic-over-q kernel of the same CDF difference.
+
+This round proves all cross-risks finite automatically for P,Q in P2, and
+proves the needed two-sided output tails and Gaussian-quantile growth for
+every exact ALL-REAL Bellman best response. Thus the identity has no added
+tail-integrability hypothesis for such a candidate. A finite-head Bellman
+certificate cannot be silently substituted for that premise.
+
+The remaining global inequality compares the relative-Fisher gain with
+contact slack+the exact transport remainder for EVERY Q. It is NOT proved.
+This is an exact reformulation of global comparison, not evidence that a
+small final technical lemma is left. A tight unconditional law-linear
+decoder-gain majorant is impossible at a non-Dirac candidate; uniform positive
+action-displacement coercivity also fails across tied jump interfaces.
+
+Files: global_variation/Exact_Transport_Fisher_Global_Certificate.txt and
+its independent analytic audit.
+
+7. Rigidity: exact algebraic pieces cannot finish the optimizer
+
+For a Bayes-completed finite-cost policy with J<24/25, put
+ G_enc(x)=2K(T(x)-x)+r_h'(T(x)). For EVERY nonzero real polynomial A,
+ Pr[A(X,T(X))=0 AND G_enc(X)=0]=0.
+In particular an original optimizer has no affine, polynomial, rational, or
+algebraic encoder piece of positive source probability, however remote.
+Every such piece of a low-cost candidate admits a strictly improving bounded
+perturbation supported inside that piece, with the complete decoder fixed.
+No uniform quantitative improvement follows from this theorem.
+
+Proof: decreasing Gaussian likelihood tilt gives global posterior growth;
+Gaussian convolution makes r_h ENTIRE, although h need not be entire.
+Encoder stationarity supplies an entire inverse relation. A positive-measure
+algebraic relation forces that entire function to be polynomial and r_h to
+be quadratic. Gaussian convolution injectivity plus a positive L2 harmonic-
+oscillator argument forces the output prior to be Gaussian. Every Gaussian
+output law has benchmark cost>=24/25 by an exact square identity, contradiction.
+The independent audit checks all these steps and the bounded Taylor descent.
+
+This rules out exact algebraic completions, not arbitrarily accurate algebraic
+approximations or implicit transcendental analytic branches. It does not
+identify the correct branch configuration, uniqueness, symmetry, or global
+optimality. No priority claim is made.
+
+Files: source_structure/No_Algebraic_Encoder_Piece_Rigidity.txt and its
+independent analytic audit.
+
+8. Recovery, audit scope, and continuation
+
+Round67 was recovered from its saved92,446,768-byte archive; its complete
+SHA256 and all7910 ZIP CRCs matched. The Round52 base and Round55 supplement
+were restored for actual oracle replay. Referenced source hashes were checked.
+The old October1 Round72 report was also read to avoid treating its different
+source-consistency research as a later checkpoint in this current lineage.
+The truncated Round66 archive was NOT silently used as a complete foundation.
+
+The archived Round68 proofs are independently analytically reviewed where
+stated; numerical audits retain the explicit historical admission dependencies.
+Check counts refer to actual arithmetic/receipt checks, not formalized theorem
+proof steps. No full historical proof-assistant verification or exhaustive
+literature-novelty review is claimed.
+
+Future continuation must keep the exact Round67 original bounds until an
+independently completed ORIGINAL lower/upper certificate changes them. The
+new common-channel finite master is a candidate for global computation, but
+its full minimum is unknown. The CDF-relative-Fisher inequality is an exact
+alternative global target, likewise unproved. Neither an excluded witness,
+one improved residual, nor finite approximation debt paid is an exact solution.
+
+ORIGINAL PROBLEM AND BOTH HISTORICAL GOALS REMAIN UNSOLVED.

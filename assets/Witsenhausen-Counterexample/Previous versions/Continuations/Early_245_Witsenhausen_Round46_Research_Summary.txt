@@ -1,0 +1,121 @@
+WITSENHAUSEN ROUND46 RESEARCH SUMMARY — 2026-10-19
+
+Both numerical bounds strictly improved. Neither original research problem
+is solved. This summary separates exact, audited results from the remaining
+admission and global-comparison requirements.
+
+The two original problems
+1. Independently prescribe a practically manageable exact optimizer-containing
+   class, with a finite head and effectively determined complete tails.
+2. Identify a complete globally optimal encoder-decoder and certify it against
+   every admissible competitor, including arbitrary head/tail changes.
+
+Canonical normalization: X~N(0,25), Z~N(0,1), K=1/25.
+J(T,h)=K E(T-X)^2+E[T-h(T+Z)]^2.
+
+New bounds (outward 60 decimal places)
+LOWER: 0.163057950172180070279762530517614432703355513513401266180353
+UPPER: 0.166922310095540647682618268096241261223279872143127195931073
+Exact rational values are in root/Selected_Round46_Global_Bounds.json.
+Lower gain: 1.755942057741014510078438103482748066772359884776989283455300027480485177878904550961910294835007353E-10
+Upper gain: 3.642626428455923396143100500358844267429668880429446990803072014720089220078224753809887919152361781E-31
+Remaining gap: 0.003864359923360577402855737578626828519924358629725929750718781980065688441256963358909242351773660524
+
+The lower gain comes from retuning the complete source-preserving Gaussian
+rounding parameter and sharpening its source/rounding correlation bound.
+All Gaussian periods and tails are retained. Independent 1024-bit directed
+arithmetic and 74 checks confirm the new transfer. The historical native
+cover, source, channel, score and covariance results remain inherited premises;
+the missing R38-R40 native archives were not freshly replayed.
+
+The upper gain comes from a rational amplitude change applied to the entire
+previous encoder: 17 bounded polynomial profiles and both infinite affine
+tails. A fresh complete feasible-policy cost integration was independently
+repeated at 448-bit precision with source order144; 371 exact checks pass.
+The directly evaluated pair uses the complete-law Bayes decoder on |y|<=100
+and zero outside. Its endpoint also bounds the complete Bayes pair. Every
+source and observation complement is paid. This new upper does not depend on
+missing old native payloads. Its tiny gain does not change 18 displayed digits.
+
+Substantive new structural result: a constructive exact head solver
+For nine explicit source cells and their action boxes, arbitrary measurable
+within-cell profiles with nine prescribed conditional means have a uniformly
+positive Hessian. The calculation retains the entire mixture denominator and
+never divides by a tiny cell mass. It proves
+  (4/25)||v||^2 <= D^2 J[v,v] <= 10||v||^2
+for mean-preserving profile directions, uniformly over the specified domain.
+All nine directed margins exceed the chosen half-Hessian margin2/25.
+
+Therefore each mean vector determines a unique exact minimizing head profile.
+Projected gradient converges in L2 by factor123/125 at each step; each projection
+requires nine scalar clipping/mean equations. This gives a constructive limit,
+not a polynomial-degree approximation or an exact-head-function oracle. The
+iterations themselves were not run to create a new exact profile this round.
+
+The generic extension works for any supplied complete exterior satisfying
+stated bounded-source action boxes and a far-source moment cap, including
+nonalgebraic exteriors. Effective computation needs an effectively given L2
+exterior. The far-tail cap is independently admitted for actual competitive
+Bellman policies:
+  E[T(X)^2 ; |X|>70] < 5.668975399665088e-40 < 10^-35.
+The source cuts/action boxes on the bounded source range and the complete
+exterior selector are still unadmitted. Thus the head solver is a conditional
+reduction, not the required complete optimizer class.
+
+The earlier fixed-R33-exterior version is even more sharply limited: a separate
+proof shows that an exact competitive Bellman-Bayes encoder cannot agree with
+ANY algebraic source patch on positive Gaussian measure. Thus a family retaining
+R33's affine tails is provably not globally optimizer-containing. The generic
+extension removes this imposed algebraic form but does not construct the tails.
+
+Other audited advances
+• Full-fiber posterior visibility: centered laws coupled within delta satisfy
+  |log(pQ/pP)(y)|<=delta sqrt(y^2+M) and
+  |hQ(y)-hP(y)|<=delta(1+y^2+M) on the entire observation line.
+  At width .005, every law in the specified mass/mean fiber containing optimizer
+  contacts from |x|<=10 has posterior-window visibility C_3.01>.3589, including
+  laws that fill old gaps or contain atoms. No strict curvature follows from
+  visibility alone. A risk-dependent curvature-transfer error is also proved.
+• Quadratic curvature zeros can be handled by matching mass, mean and second
+  moment. With an exact complete Bellman reference and verified quadratic
+  curvature envelopes, a complete finite-amplitude comparison gives
+    J(Q)-J(P)>=(1-kappa) E D_G(V,U).
+  When kappa<1 it proves uniqueness against the whole specified fiber. Its
+  illustrative kappa<.071 is not actual optimizer admission.
+• One complete rounded optimizer image satisfies all positive-SNR dilation
+  comparisons simultaneously at its existing cost allowance. No stationarity
+  is imposed on that image. The native source submeasure proxy still requires
+  its own complete-source transfer before this gate can be used there.
+• The R33 base policy has a rigorously positive complete amplitude derivative
+  near1.86480287045564267e-15. The derivative is for the full-Bayes functional;
+  the analytic/scalar audit pays all tails. A single small or zero derivative
+  would not certify complete stationarity.
+• A primary-paper fixed-point/global-optimality route was checked and rejected:
+  norm rescaling cannot create a contraction, the stated sample-cost convexity
+  fails, and two distinct exact affine Bellman-Bayes pairs refute unrestricted
+  uniqueness. These facts are documented with exact counterexamples.
+
+What remains open
+Problem1 still requires practical independent admission of the source cuts,
+action/profile structure and a complete nonalgebraic exterior determined from
+finite data. A supplied full exterior is not such a finite-data construction.
+Problem2 still requires an enclosed complete nonlinear Bellman-Bayes candidate
+and a total comparison over arbitrary means, cuts, action boxes and tails.
+The exact linear Bellman payment must be retained. None of the restricted-fiber
+comparisons has been promoted to that unrestricted statement.
+
+Checkpoint and validation
+The Round45 scoped checkpoint was restored and all10 of its declared checks
+passed. R41/R44 direct inputs were additionally recovered. Round46 records9
+reviewed mathematical scopes, with14 explicitly declared scoped replay commands
+and14 older direct inputs. The fresh complete-upper replay is also available
+as an explicit optional command. The package does not replace the unavailable
+complete historical native chain and is not a proof-assistant formalization.
+
+Start the next continuation from:
+  newwork/round46/Round46_Continuation_State.json
+  newwork/round46/Round46_Continuation_Notes.txt
+  newwork/round46/Reviewed_Scope_Ledger.json
+  newwork/round46/root/Selected_Round46_Global_Bounds.json
+Then follow checkpoint_round46.py verify/replay. Earlier rounds are immutable;
+new work belongs in newwork/round47/.

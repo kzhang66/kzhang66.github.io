@@ -1,0 +1,133 @@
+WITSENHAUSEN ROUND56 RESEARCH CHECKPOINT — 2026-10-22
+
+HONEST STATUS
+The original unrestricted problem is NOT solved. Both historical goals remain
+open. Both original objective bounds improve strictly this round, but the gains
+are small. A specific exact-core extension question is resolved negatively,
+and two new finite-master constructions bypass the old fixed interface.
+Their global minima have NOT been evaluated.
+
+ORIGINAL PROBLEM AND THE TWO GOALS
+X~N(0,25), Z~N(0,1), independently, K=1/25.
+Minimize E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2] over admissible measurable policies.
+1. Practical independently prescribed exact optimizer-containing finite-head/
+   effectively-complete-tail class.
+2. A complete identified globally optimal pair and unrestricted all-competitor
+   comparison.
+Goal 1 is not logically necessary for a different direct solution of Goal 2.
+
+ACCEPTED ORIGINAL-PROBLEM BOUNDS
+Lower, rounded downward:
+0.163174614670411873895606175825294531646426078229060321710802
+Upper, rounded upward:
+0.166922310095540647682618268095972635862565190085011071114533
+Remaining gap, rounded upward:
+0.003747695425128773787012092270678104216139111855950749403731
+Lower increase over Round55: 1.056112608790892215586787160302502126700866309462555483395537882807606073835286589377E-10
+Upper decrease over Round55: 1.065504555569436667360266743230410648601333609120452440129238416560218813240397859202E-46
+The upper improvement is mathematically strict but invisible at 18 decimal places.
+The exact rational endpoints are in the selected join and ledger.
+
+WHY THE BOUNDS CHANGE
+The binary Gaussian coefficient now has a global second-derivative bound 2/7.
+Two independent routes verify it: the hyperbolic-secant Gaussian-mixture formula
+and the original Gaussian derivative integral. Both pay complete tails.
+All 1,260,240 source panels and 178 physical capacities are checked; 54 of 177 distance
+floors improve. The new 279-pair reward replaces the old reward. The complete
+.1643 fine/midpoint phase cover, source interpolation and OU transfer stay fixed.
+No old reward is added again.
+
+The upper uses the same exact feasible encoder with an explicit decoder patch:
+120 positive observation bands above 72.69, 263 below, and their reflections.
+The selected lower-side patch uses exact Bayes cancellation and complete removed
+affine-tail payments. The weaker first lower-side patch is not added.
+Independent audits use 1,024/1,280 bit arithmetic, including 4,208 tail subintervals
+and 5,523 component-mass calculations. The final independent join passes 28,243 checks.
+Neither a floating policy cost nor an unevaluated master enters the bound join.
+
+A SPECIFIC EXACT-CORE EXTENSION IS IMPOSSIBLE
+If two finite-moment encoders agree on a positive-measure source set where both
+satisfy their own complete Bayes-Euler equations, analyticity and the cross-risk
+identity force their complete action laws to coincide. The certified R51/R52
+Euler cores were solved with a fixed raw-R33 affine exterior. Their law has a
+cofinal affine source tail ax+b with b>0. A complete fixed point with that law
+would be globally affine, while its fixed-point equation forces b=0.
+Therefore no complete fixed point can preserve a positive-measure portion of
+those exact Euler cores. Core and tails must be corrected together.
+This gives no positive lower bound on correction size. It does not automatically
+apply to the later modified R55 feasible core, whose complete Euler equation
+has not been established.
+
+EXACT SPECTRAL RECONSTRUCTION, WITH ITS REMAINING GATES
+For output density p, score s=(log p)', and complete Bayes risk r,
+ r=1+phi*V, V=s^2+2s'=4(sqrt(p))''/sqrt(p).
+A continuous, strictly increasing exact Euler core specifies a unique possible
+entire risk derivative. If its
+tempered inverse heat potential exists, a unique positive normalized ground
+state determines the only possible output density. Gaussian deconvolution
+must still be a probability law, and its Bellman pushforward must match that
+law. An explicit modulated Gaussian passes the elementary spectral/score/moment
+checks but fails Gaussian physicality. This is an exact conditional criterion,
+not a finite admission algorithm or a constructed optimal extension.
+
+NEW DISCRETE-GAUSSIAN SOURCE COMPARISON
+An all-real Gaussian-mixture domination gives alpha V<=J*, where V is one
+finite-source problem with continuous actions and a COMMON complete decoder.
+A full Gaussian quantile-centroid lift yields
+ J*<=V+KD+Ke^2+2sqrt(KU/alpha)e.
+All source bins, including the two infinite bins, are included. The TOTAL
+master-to-original approximation width is certified below:
+ 701 source atoms: error < 0.000116702530364057;
+ 8,001 source atoms: error < 0.000001539618464554.
+These numbers are approximation errors, NOT original optimality gaps. V is
+not globally minimized. A separate 768 bit replay checks 51,769 conditions and
+the independent analytic review verifies the complete comparison. Three local
+floating starts are unselected diagnostics, not global lower certificates.
+
+BROAD-CARRIER AND SPECTRAL MASTER
+A paid mixture with a broad Gaussian creates an actual complete output-density
+floor. Its contamination allowance at epsilon=1e-12 is below 8.2e-11.
+H-weighted positive bins give complete Fisher-error bounds and an exact
+continuous-bin source-cost relaxation. Signed spectral projections can refine
+the channel separately, using a positive denominator floor and an exact
+feasible-moment support function. The 4 delta^2 error term is retained.
+This construction needs no fixed exterior or candidate-relative density ratio.
+Its projection error and nonconvex global master still have not been evaluated
+at a useful precision. The contamination allowance alone is NOT a gap bound.
+
+THE OLD INTERFACE REMAINS OBSTRUCTED
+With the new reward and upper, the old fixed-interface method still has a
+positive gap of at least
+0.000224174079837542195897181128942002710931373073336051216977
+Even deleting its source interpolation debt leaves at least
+0.000062419999802205566637753763363412623418287684245468004690
+These are method obstructions, not upper bounds on the true optimum. The new
+masters change the interface, but their global optimization remains required.
+
+CONTINUATION AND REPRODUCIBILITY
+Start with newwork/round56/Round56_Continuation_State.json and
+newwork/round56/checkpoint/Selected_Round56_Global_Bounds.json.
+Selected join: newwork/round56/root/Complete_Round56_Bound_Join_Receipt.json
+Independent join: newwork/round56/audit/Independent_Complete_Round56_Join_Receipt.json
+All 13 scoped checks replayed in a disposable complete copy;
+declared outputs were restored and all copied file hashes/path sets checked.
+These computational mathematical certificates are not proof-assistant proofs.
+
+State SHA256: 85e6b3c5f9a64a80e7a3e64b603b19bb819a0179355933d2f6decc109f590b4d
+Inventory SHA256: f513754dd29eceb36bff92e403d16b7ee8048ecb18146544bcebfb1ec9835ee9
+Frozen Round56 files: 90
+Supplement: Witsenhausen_Continuation_Round56_Supplement.zip
+Supplement bytes: 18195262
+Supplement SHA256: be9ddea309450d9da831c3a4aaf79e9f7547c773da8474c09641ca135765af6d
+Archive entries: 93
+
+The supplement contains only Round56. Merge its witsenhausen directory with
+the saved Round53 base and Round54/Round55 supplements. Their exact Library IDs
+and hashes are recorded in the continuation state.
+Read-only validation from the merged research directory:
+ python3 newwork/round56/checkpoint/verify_round56_checkpoint.py
+Optional isolated semantic replay after freezing (leaves originals unchanged):
+ python3 newwork/round56/checkpoint/replay_round56_in_disposable_clone.py
+
+Freeze all Rounds<=56. Continue only in newwork/round57/.
+Neither historical goal nor the original exact problem is solved.

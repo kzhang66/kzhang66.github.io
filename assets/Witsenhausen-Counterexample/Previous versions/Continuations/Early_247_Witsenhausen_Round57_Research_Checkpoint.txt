@@ -1,0 +1,128 @@
+WITSENHAUSEN ROUND57 RESEARCH CHECKPOINT — 2026-10-22
+
+STATUS
+The original unrestricted problem and both historical goals remain UNSOLVED.
+Neither original endpoint improved this round. A numerical representation
+gap is closed and new obstructions/search tools are proved; these do not
+replace the missing global optimality proof.
+
+ORIGINAL PROBLEM AND TWO HISTORICAL GOALS
+X~N(0,25), Z~N(0,1), independent, K=1/25.
+Minimize E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2] over measurable admissible policies.
+1. A practical independently prescribed exact optimizer-containing finite-head/
+   effectively-complete-tail class.
+2. An identified complete globally optimal pair and unrestricted comparison.
+The first goal is not logically necessary for a different direct solution
+of the second.
+
+UNCHANGED ORIGINAL BOUNDS
+Lower, rounded downward:
+0.163174614670411873895606175825294531646426078229060321710802
+Upper, rounded upward:
+0.166922310095540647682618268095972635862565190085011071114533
+Gap, rounded upward:
+0.003747695425128773787012092270678104216139111855950749403731
+These exact rational endpoints are inherited unchanged from Round56.
+
+1. USEFUL COMPLETE CHANNEL ERROR, NOW EVALUATED
+For any signed differentiable surrogate q, define
+ F_A(q)=integral sup_(|g|<=A) [2g q' - g^2 q].
+For a true unit-Gaussian output p, conditional Jensen gives
+ 0<=I(p)-F_A(p)<=E[(|Z|-A)_+^2].
+The signed-surrogate error is at most
+ A^2||p-q||_1+2A||p'-q'||_1.
+Twenty local moments on each unit action bin, with A=8, give complete
+channel error below 9e-14. Both input and observation tails are paid.
+This avoids a broad-carrier density floor and its 1/epsilon conditioning.
+It is a channel approximation error, NOT an optimality gap. Moment/action
+feasibility, source effort, and nonconvex global minimization remain required.
+
+An exact rational 701-action candidate now has a complete certified cost:
+ 0.16689454682730 < J_finite(candidate) < 0.16689454682731.
+The independent calculation integrates all 701 Gaussian components directly;
+it does not use the moment surrogate. This improves the finite master's
+feasible upper. Its full Gaussian quantile lift is enclosed in
+ [0.1669291385935,0.1669291385940], ABOVE the existing original upper.
+Producer: 3,494 checks; independent: 1,601 checks, including 11,200 rational quantile
+bisections. The 8,001-action local lift was also tested numerically and did
+not improve the incumbent; it remains a floating diagnostic.
+Proof: channel/Clipped_Score_Moment_Channel_Proof.txt
+Audit: channel_audit/Independent_Capped_Fisher_Analytic_Review.txt
+
+2. SEARCH DOMAIN AND AN UNSAFE SYMMETRY SHORTCUT
+Exact centered/order effort projections tighten 434 upper action caps and
+434 reflected lower caps for the 701-source master. Reflection maps the whole
+feasible family; individual policies are not required to be odd. The root
+independent dual-square audit passed 6,818 exact checks.
+
+A separate competitive rational centered ordered encoder has cost about
+0.166904004367. Its pointwise reflection average, which is odd, costs about
+0.255683282933. The independently certified increase exceeds 0.0887.
+Thus reflection averaging is not a general descent operation, even here.
+This does NOT show that no other odd global optimizer exists.
+Independent reflection audit: 25,628 checks, complete Fisher integration/tails.
+Proof: finite/Reflection_Averaging_Proof.txt
+Audit: audit/Independent_Reflection_Averaging_Fisher_Review.txt
+
+3. ACTUAL LOWER-BOUND ORACLES, AND THEIR MEASURED LIMITATION
+Constant and affine observation-likelihood lower functions give convex
+quadratic lower programs using all 701 source atoms and a common decoder.
+Affine likelihood floors yield a lower bound above 0.16673295995664 on the
+specified radius 1/1024 candidate box. That box has no global admission.
+The entire admitted domain yields only about 2.0746361e-8, far too weak.
+The independent constant-root replay checks 22,001 conditions without a solver.
+
+A new general restriction explains the failure: for any independent
+likelihood minorants valid on the UNSPLIT root box, u_i=s_i and h=0 give a
+feasible relaxed cost at most
+ sum p_i s_i^2 2Q((r_i-l_i)/2) < 0.000000765125.
+Even exact minorants and exact minimization on this unsplit domain therefore
+cannot give a useful bound. Subdivision or more coupled likelihood information
+can escape this restriction; neither has yet supplied a useful full cover.
+This is a relaxation ceiling, NOT an upper bound on either true optimum.
+Proofs: master/Common_Decoder_Box_QP_Proof.txt
+        root/Whole_Box_Likelihood_Minorization_Ceiling.txt
+
+4. THE OLD EXACT CORE REQUIRES A POSITIVE CORRECTION
+For the fixed-cut R51 exact Euler root S with its raw-R33 affine exterior,
+the competitive complete fixed-point family is compact. Local Euler rigidity
+therefore gives a strictly positive L2 distance from S on every fixed bounded
+positive-measure core set. This strengthens Round56's nonagreement result.
+
+The complete remote Euler residual on source [1000,1001] is below -3.2499.
+Gaussian convolution continuity, complete tails and analytic continuation
+make the separation explicit:
+ W2(Law(S(X)),Law(T(X))) > 2^(-100000),
+ ||T-S||_(L2(N(0,25);[-1,1])) > 2^(-2^200111)
+for every canonical complete fixed point T with cost <= .167.
+The core constant is deliberately impractical. It does not construct T,
+select an optimizer, or apply automatically to the modified R55/R56 upper.
+Producer: 433 checks; independent: 274 checks at 1024 bits plus analytic review.
+Proof: coupled/Positive_Core_Separation_From_Complete_Fixed_Points.md
+Audit: audit/Independent_Positive_Core_Separation_Review.txt
+
+WHAT REMAINS
+No unrestricted lower certificate matches the upper. No complete exact
+globally optimal pair or exact optimum is identified. No practical exact
+finite-head/effective-tail optimizer class is admitted. A joint core/tail
+construction still needs constraint inactivity and all-action Bellman selection;
+fixed-exterior local curvature does not supply them. The finite common-decoder
+master still requires a useful complete global solve or comparison.
+
+PRESERVATION AND REPLAY
+Freeze all rounds<=57; continue only in newwork/round58/.
+Start: newwork/round57/Round57_Continuation_State.json
+Read-only check from the merged research directory:
+ python3 newwork/round57/checkpoint/verify_round57_checkpoint.py
+New payload files: 65
+Structured dependency hash bindings checked: 54
+State SHA256: a524d13d9ca90ea1f29cf41c1a1de37089a57c1dfd49d8c0724091362d872b3e
+Inventory SHA256: ae6412711fc7c57a83eb8516373a474822e33ad1118cde5898bbb2359efa3846
+Supplement: Witsenhausen_Continuation_Round57_Supplement.zip
+Supplement bytes: 973686
+Supplement SHA256: 29258d06157a136994d0198af59a03a6749e25f3ec8a4aa86657a007c4635079
+The supplement contains Round57 only. Merge its witsenhausen directory with
+the saved Round53 base and Round54/55/56 supplements. Their IDs and hashes are
+in the continuation state. These are computational mathematical certificates,
+not proof-assistant proofs. Neither historical goal nor the original problem
+is solved.

@@ -1,0 +1,274 @@
+WITSENHAUSEN ROUND64 — TECHNICAL CONTINUATION CHECKPOINT
+Client date:23 October2026 (America/New_York)
+Original benchmark: UNSOLVED. Both historical goals: UNSOLVED.
+
+1. Exact problem, predecessor, and what this round changes
+
+X~N(0,25), Z~N(0,1) independent, K=k^2=1/25.
+J(T,h)=E[K(T(X)-X)^2+(T(X)-h(T(X)+Z))^2].
+The original comparison class contains all measurable complete finite-cost
+policy pairs. No source, observation, or action tail is implicitly truncated.
+
+The historical goals remain:
+ (1) an independently prescribed practical exact optimizer-containing
+     finite-head/effectively-complete-tail class;
+ (2) an identified complete global optimum with unrestricted comparison.
+Goal(1) is not logically necessary if another proof establishes(2).
+
+The authoritative Round63 checkpoint was read before continuing. This round
+keeps all older files immutable. It closes several actual admission and
+comparison gaps beyond the Round63 central-source theorem. It does not
+promote these scoped theorems to the original global solution.
+
+2. Every competitive exterior is admitted; the old envelope is redundant
+   for minimization within the specified core domain
+
+Let H={|X|>68}. The R59 core domain D has17 fixed raw source cells,
+their prescribed action boxes, and their conditional-mean bands. For every
+measurable exterior E satisfying only
+
+                      E[E(X)^2;H]<=20,
+
+the exact R59 core-minimizer existence, uniqueness, complete coercivity,
+inactive constraints, Euler equations, analytic increasing branches, and
+certified profile tubes remain valid. No pointwise tail-growth restriction,
+symmetry, or prohibition on tail actions entering core intervals is needed.
+
+This is an actual admission of all competitive exteriors: any complete
+policy pair with J<=.167 satisfies E[T(X)^2;H]<21/5<20. Its original core
+need not be in D for this implication. The proof uses the control budget
+and the exact Gaussian source-tail second moment.
+
+The key new estimate is amplitude independent:
+ |n_tail(y)|<=epsilon[|y|phi(0)+phi(1)],
+where epsilon=P(H). On the entire inherited integration window this is
+smaller than the old tail allowance. Complete second moment<50 preserves
+the posterior growth bound on both infinite observation tails. All old
+envelope uses in the kernel, forcing, obstacle, and zero-action proofs
+are explicitly readmitted. A second-moment cap is NOT claimed to make
+the varying tail family compact in W2.
+
+For each such E, the R63 full central stability theorem transfers unchanged:
+ J(S,h_S)-J(T_E,h_TE)>=(69/20000) E|S-T_E|^2,
+for I-valued central-source replacements with I=[-.117026,.117026] and
+the entire outside-central encoder held fixed.
+
+There is also an exact comparison across tails. With the core constrained
+to D,
+
+ inf_(ALL finite-cost tails) J
+     = min_(|E(x)|<=2|x|+8 on H) J.
+
+The existing R59 hybrid attains this larger-class infimum. This follows
+by a true same-law tail best response and subsequent Bayes recompletion;
+the zero-action comparator puts every improving replacement back in the
+old envelope. It does not depend on compactness of the larger moment
+class. Neither the minimizing tail nor original optimizer membership in D
+is identified by this equality.
+
+Audit:59 producer checks,22 bound input identities, plus a separate33-check
+secondary implementation. Inherited expensive R59 quadratures are premises,
+not newly replayed computations in this admission join.
+
+3. Complete ALL-ACTION Bellman selection on the actual R52 source core
+
+Let T be the exact R52 moving-cut reference and h_Q its COMPLETE same-law
+Bayes decoder. Its old affine source exterior beyond|x|=70 is retained.
+The new theorem proves
+
+ K(T(x)-x)^2+r_hQ(T(x))
+        =min_(u in R){K(u-x)^2+r_hQ(u)}, a.e.|x|<=70.
+
+This compares EVERY real action, arbitrary source reassignment, and moved
+cuts with the decoder fixed. No symmetry restriction is imposed on the
+competitor. It is a theorem about the identified reference, not an assumed
+property of an unknown optimizer.
+
+The proof has three independently checked components:
+ - Exact R52 switch stationarity ties adjacent branch costs. Whole-box
+   curvature>=6/5 and ordered branch crossings prove optimal assignment
+   among all17 boxes for every core source point.
+ - New localized actual-profile posterior enclosures retain relative
+   precision even at the outermost cells. Complete directed risk and
+   curvature integration excludes every internal action gap. Enlarged-box
+   curvature is safely>=1; middle-gap supporting-line excess is>=1/10.
+ - The positive outer wing has c_h(70,B16)<2. Its finite middle part has
+   excess>=1/10; on actions70..80 an explicit Gaussian noise event gives
+   risk>=50/3; actions>=80 have control cost>=4. Reflection pays the whole
+   negative wing. There is no omitted remote action range.
+
+Both complete affine SOURCE tails enter the posterior exactly. Infinite
+OBSERVATION tails in risk and curvature integrals are separately bounded
+by Gaussian-polynomial integrals. Independent replay matched3600 posterior
+panels,2609 internal-gap panels,201 outer-wing panels, and480 event-window
+panels. The box-assignment join separately passed233 producer and63
+secondary checks.
+
+Conditional CORE-source transport avoids assuming global monotonicity at
+the old affine tail joins. Its potential V_c has one common contact value
+on all17 occupied intervals and satisfies V_c>=v0 on the ENTIRE real line.
+Consequently, for every finite-cost core replacement S with the source
+exterior fixed, even with unbounded new core actions,
+
+ J(S,h_Q)-J(T,h_Q)>=A_c+K B_c>=0.
+
+Here A_c is the nonnegative conditional contact surplus and B_c the
+Gaussian CDF transport remainder, including gap mass transfers. After
+Bayes recompletion the EXACT additional term is -I(p_P|p_Q). It is not
+discarded. The unrestricted bound controlling this term remains open.
+
+4. Finite joint17-well, variable-mass comparison WITH Bayes recompletion
+
+Let nu_Q be the output submeasure from|X|<=70 for the same R52 reference.
+Let nu_P have the same TOTAL core mass and remain on its occupied action
+intervals, with
+              1-epsilon<=dnu_P/dnu_Q<=1+epsilon.
+Individual well masses, source cuts, conditional means, and all17 density
+profiles may change. New atoms or new action support are excluded here.
+
+Put G=qL+F_nuQ, Delta=F_nuP-F_nuQ, g(s)=phi(Phi^-1(s)), and
+ B(P)=10 int[g(G)+g'(G)Delta-g(G+Delta)],
+ B0(Delta)=5 int Delta^2/g(G).
+For any source assignment S realizing nu_P and retaining the exterior,
+
+ J(S,h_P)-J(T,h_Q)>=beta B(P)+K A_source(S).
+
+A_source is its nonnegative excess conditional quadratic-transport cost.
+The three independently checked classes are:
+ - general, potentially asymmetric:epsilon=10^-10, beta=10^-11;
+ - symmetric core law:epsilon=10^-4, beta=10^-6;
+ - an asymmetric cone:epsilon=10^-4, beta=10^-6, provided
+   B0(Delta_even)<=B0(Delta_odd)/10.
+No assumption that an original optimizer is symmetric is made.
+
+The proof converts the COMPLETE inherited profile/cut Hessian into a
+local Fisher estimate using its actual source Grams, trial-response RMS
+data, all16 gap modes, and source-mass transport. It then uses the exact
+nonlinear inequalities p_P>=(1-epsilon)p_Q and B>=B0/(1+epsilon).
+The final finite competitor need not remain inside the tiny old cut box.
+One explicit admitted mass transfer exceeds the old central cut radius
+by a factor>40000. This is a genuine enlargement of the comparison class.
+
+IMPORTANT:beta multiplies B(P), NOT E|S-T|^2. With jump boundaries, moving
+mass can give quadratic cost in the moved mass but only linear source L2
+distance. An unsupported source-L2 coercivity claim would be false.
+
+Producer exact replays passed74/13/7 checks; independent secondary checks
+passed107/17/9. The symmetric strengthening uses a separate exact rational
+restricted LDL computation. Earlier midpoint spectral diagnostics remain
+NONCERTIFIED and are not inputs to these theorems.
+
+5. The complete Bellman residual is now explicitly below10^-40
+
+The all-action core theorem localizes the POLICY Bellman residual to
+|X|>70. Define V(h)=E inf_u c_h(X,u) and distinguish
+ R_policy=J(T,h_Q)-V(h_Q), R_law=F(Q)-V(h_Q),
+ F(Q)=K W2(N(0,25),Q)^2+mmse(Q).
+One has0<=R_law<=R_policy. Equality F(Q)=J(T,h_Q) is NOT assumed.
+
+The complete moment bound yields r_h(u)<=(|u|+10)^2. Integrating the
+actual exact affine tail polynomial, retaining all signs, gives
+
+ 0<=R_law<=R_policy<=tau<10^-40,
+ tau approximately8.654563722049785e-41.
+
+The global approximate-reference identity still subtracts R_law. The
+result makes that subtraction explicit; it does not turn near-Bellman
+consistency into global optimality. Controlling relative Fisher information
+against the full contact/transport surplus remains necessary. No global
+numerical endpoint is improved by this residual estimate.
+
+6. Supplied tails and ALL16 cut equations are joined; an attained complete
+   moving-cut/free-tail hybrid is obtained
+
+The R52 outermost two normalized cut radii are enlarged by11/10, with
+the other fourteen unchanged. For EVERY supplied exterior beyond|x|=70
+with tail second moment<=20, there exists an exact core in the old
+61-subcell obstacle satisfying all17 Euler equations AND all16 independent
+cut equations. The tail may be nonodd and need not obey a pointwise
+envelope. The theorem does not assert uniqueness of the cut root.
+
+This requires new admission, not reuse of an old enclosure beyond its
+domain. Fresh complete tail-risk/Euler/curvature integrations and extra
+source-mass transport preserve all61 obstacle-face signs. A newly computed
+enlarged-domain reduced Schur enclosure and a trial-response cancellation
+pay the induced optimized-core response. A full16-dimensional Brouwer
+map then has worst row ratio<47/50. Reflection is used only for the old
+affine reference's center, never imposed on the supplied tail or new root.
+
+Independent review and replay covered573 profile-admission checks,
+213 full16-map checks, the fresh Schur calculation, and both43,200-panel
+complete tail calculations (86,400 panels total).
+
+A further attained-minimum theorem places the following conditions on
+ONE AND THE SAME deterministic complete pair (T_*,h_*):
+ - h_* is its canonical Bayes decoder on the entire line;
+ - all17 core profiles satisfy exact Euler equations with inactive
+   action/mean constraints and analytic increasing representatives;
+ - all16 independent internal switching equations hold;
+ - every source-tail action, |x|>70, is an unrestricted all-action
+   Bellman minimizer for h_*;
+ - on the source core, T_* is a Bellman minimizer over the UNION of
+   the17 boxes for that SAME h_*.
+
+Moreover this pair attains the infimum over ALL finite-cost tails with
+the core in the prescribed profile domain and its cuts in the enlarged
+rectangle. The pointwise tail envelope is redundant for that comparison.
+
+The existence proof uses compact relaxation with a common linear tail
+envelope, strict-convexity purification of the core, and unrestricted tail
+best response followed by a minimality equality argument. A fresh uniform
+zero-action bound r_h(0)<51/1000 puts every improving tail response in
+the envelope. Exact positivity of the preconditioner's symmetric part
+and the strict full16 self-map exclude every cut-boundary minimizer.
+This proves simultaneous stationarity at an attained complete object;
+it does not presume convergence of alternating best responses.
+
+The same-object core comparison is freshly proved over the17-box UNION
+using its own curvature and switching equations. The all-real-action
+core theorem in section3 belongs to the fixed-affine R52 reference and
+is NOT silently transferred to T_*. Actions outside the union, original
+optimizer admission to the core/cut class, selected-tail identification,
+and unrestricted Fisher domination remain unproved.
+
+The final hybrid join has79 exact checks. Its primary audit passed153
+checks and its secondary audit passed122, including fresh2400-panel
+zero-action integration and exact positive-preconditioner verification.
+The state binds these separate audits; they are distinct from the
+supplied-tail stationary-family audit above.
+
+A targeted rare-new-action search also tried replacing a positive outer
+source patch by a new action and fully recompleting the decoder. No
+improving witness was found in the tested raw-reference grid. This is
+explicitly NONCERTIFIED: unpaid observation and quadrature errors and
+missing actual-reference transfer prevent either a new upper-bound claim
+or an unrestricted nonnegativity conclusion.
+
+7. Original bounds and the still-open global obligations
+
+The inherited original endpoints are UNCHANGED:
+ L=0.163174614885952083439929837037693964884779598280633116190349
+ U=0.166922310095540647682618268095972635862565190084957217041665
+ gap<=0.003747695209588564242688431058278670977785591804324100851315.
+Exact rational endpoints are copied from the frozen R63 state. Their full
+historical proof chain is inherited, not reconstructed in this round.
+No public-best-known or research-priority claim is made.
+
+Do not merge different reference scopes: the R59 family at cutoff68 with
+fixed raw cuts, the identified R52 cutoff70 reference with frozen affine
+exterior, and any newly admitted tail/cut family have distinct premises.
+All-action Bellman selection for one reference does not automatically
+transfer to arbitrary new tails. New tail action levels can change which
+actions compete near the core/tail interface.
+
+Still needed for an original solution are a valid admission or alternative
+global exclusion of arbitrary competing cores, a selected complete tail
+with the required interface conditions, and an unrestricted cost comparison
+including changes of action support and Bayes decoder. The finite density
+bands are not a cover of all competitors. The fixed-core-domain tail minimum
+is not the original unconstrained minimum. All-action core Bellman
+optimality is a best-response property and is not joint global optimality.
+
+All reviews here are internal independent model-agent analytic/code reviews
+and exact/directed computations with stated inherited premises. They are
+not external peer review or formal proof-assistant verification.
