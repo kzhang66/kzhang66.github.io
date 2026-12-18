@@ -15,7 +15,7 @@ How can we construct a pair of globally optimal control laws when the first cont
   title  = {A Constructive Solution to {Witsenhausen's} Counterexample},
   year   = {2026},
   month  = dec,
-  note   = {Working paper},
+  date   = {2026-12-18},
   url    = {https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Witsenhausen-Counterexample}
 }
 ```
