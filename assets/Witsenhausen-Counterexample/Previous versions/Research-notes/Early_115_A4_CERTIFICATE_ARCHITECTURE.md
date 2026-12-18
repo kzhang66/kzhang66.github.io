@@ -295,13 +295,13 @@ ellipsoid give the diagnostic root box
 For gaps, the half-width formula is
 
 \[
-r_i=\sqrt{{T-B\over\alpha}(Q_r^{-1})_{ii}};
+r_i=\sqrt{ {T-B\over\alpha}(Q_r^{-1})_{ii}};
 \]
 
 for spreads it is
 
 \[
-r_j=\sqrt{{T-B\over\beta w_j(K+\eta)}}.
+r_j=\sqrt{ {T-B\over\beta w_j(K+\eta)}}.
 \]
 
 In particular `min(g1-2,g2-2)>4.3801287` on this floating box, so the exact

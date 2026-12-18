@@ -163,14 +163,14 @@ t_b=-\frac{54/5+\log4}{6},
 \]
 and
 \[
-P_{{\rm e},b}
+P_{ {\rm e},b}
 =\frac15\bar\Phi(t_b+24/5)
 +\frac45\Phi(t_b-6/5)
 =0.001055718099\ldots.
 \]
 Thus
 \[
-\operatorname{mmse}(\mu)\le36P_{{\rm e},b}<0.038006.
+\operatorname{mmse}(\mu)\le36P_{ {\rm e},b}<0.038006.
 \tag{4.3}
 \]
 
@@ -187,14 +187,14 @@ c_3=\frac{9/2+\log3}{3},
 \]
 so
 \[
-P_{{\rm e},3}
+P_{ {\rm e},3}
 =\frac35\,2\bar\Phi(c_3)
 +\frac25\Phi(c_3-3)
 =0.08858372365\ldots.
 \]
 Here \(d=3\) and \(M(y)\ge1/3\). Therefore
 \[
-\operatorname{mmse}(\nu)\ge3P_{{\rm e},3}>0.265751.
+\operatorname{mmse}(\nu)\ge3P_{ {\rm e},3}>0.265751.
 \tag{4.4}
 \]
 The exact transport saving from (1.1) is
@@ -227,7 +227,7 @@ c_4=\frac{54/5+\log4}{18/5},
 \]
 and
 \[
-P_{{\rm e},4}
+P_{ {\rm e},4}
 =\frac45\left[\Phi(-6/5)+\bar\Phi(c_4-6/5)\right]
 +\frac15\Phi(c_4-24/5)
 =0.1193181241\ldots.
@@ -254,7 +254,7 @@ which is decreasing and is below \(1.001\) at \(c_4\). Hence
 \(M(y)>1/2.001>0.49\) everywhere. Since \(d=12/5\), (4.2) gives
 \[
 \operatorname{mmse}(\bar\mu)
-\ge0.49\left(\frac{12}{5}\right)^2P_{{\rm e},4}
+\ge0.49\left(\frac{12}{5}\right)^2P_{ {\rm e},4}
 >0.336763.
 \tag{4.7}
 \]
