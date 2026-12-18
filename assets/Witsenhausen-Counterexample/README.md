@@ -8,6 +8,7 @@ How can we construct a pair of globally optimal control laws when the first cont
 ## Verification and research records
 
 - [Lean 4 sources, theorem index and build instructions](../Lean/) cover the construction, the structure of optimal signals and the cost of implementation. See the [independent rebuild on a second machine](../Lean/reproduction/).
+- [Previous versions](Previous%20versions/Index.md) include a [research timeline](Previous%20versions/Timeline.md) and [file records](Previous%20versions/File-records.csv) with dates and SHA-256 digests.
 - [OpenTimestamps records](../timestamps/) identify earlier versions by their SHA-256 digests.
 - [Witsenhausen leaderboard](https://witsenhausen.org/leaderboard.html) reports the performance of submitted numerical controllers.
 
