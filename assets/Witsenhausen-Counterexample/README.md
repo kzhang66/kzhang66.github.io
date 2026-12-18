@@ -5,6 +5,21 @@ How can we construct a pair of globally optimal control laws when the first cont
 
 [Full paper with appendices](main.pdf) · [LaTeX source](main.tex) · [Numerical code](code/) · [Certificate checks](audit/) · [Logs](checks/)
 
+## How to cite this paper
+
+[Download the BibTeX entry](citation.bib)
+
+```bibtex
+@misc{astraZhang2026witsenhausen,
+  author = {{GPT-Astra 6.3 (OpenAI)} and Zhang, Kaiqing},
+  title  = {A Constructive Solution to {Witsenhausen's} Counterexample},
+  year   = {2026},
+  month  = dec,
+  note   = {Working paper},
+  url    = {https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Witsenhausen-Counterexample}
+}
+```
+
 ## Verification and research records
 
 - [Lean 4 sources, theorem index and build instructions](../Lean/) cover the construction, the structure of optimal signals and the cost of implementation. See the [independent rebuild on a second machine](../Lean/reproduction/).
