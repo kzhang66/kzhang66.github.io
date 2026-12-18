@@ -1,6 +1,6 @@
 # Verification notes for v14
 
-The current complete PDF has 185 pages. The quick checks for this package are recorded in checks/packaged/quick.txt. Historical logs retain their original page numbers and filenames. The 52 integration logs retain their original input names. In earlier transcripts, the classical comparison labeled Theorem 6.2 corresponds to Theorem 6.1 here.
+The current complete PDF has 187 pages. The quick checks for this package are recorded in checks/packaged/quick.txt. Historical logs retain their original page numbers and filenames. The 52 integration logs retain their original input names. In earlier transcripts, the classical comparison labeled Theorem 6.2 corresponds to Theorem 6.1 here.
 
 ## Guide to the in-text arguments
 
