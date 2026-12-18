@@ -1,0 +1,168 @@
+{
+  "result": "PASS_WITSENHAUSEN_INTERSLICE_COMPARISONS",
+  "numerical_checks": 16,
+  "scope": "Execution of listed scalar and finite certificate computations. The written functional proofs require mathematical review.",
+  "verified_manifest_sha256": "15f3b036798afca9c52693061cdbe9bb9f69e04a9e719a08ac7e9f33b375e971",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "system": "Linux",
+  "machine": "x86_64",
+  "numpy": "2.3.5",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "workers": 4,
+  "wall_seconds": 44.333,
+  "checks": [
+    {
+      "name": "noisy observation recovery",
+      "program": "class/check_fourier_recovery.py",
+      "arguments": [],
+      "elapsed_seconds": 0.076,
+      "return_code": 0,
+      "stdout": "digits=3 complex_observations=172 error_ratio=[0.997768390097793288592879627135207734281428611 +/- 6.82e-46]\ndigits=6 complex_observations=222 error_ratio=[0.981357824903544260120910807910618423235554329 +/- 3.03e-46]\ndigits=10 complex_observations=291 error_ratio=[0.901230116009272127566621936724215198889334881 +/- 6.26e-46]\ndigits=12 complex_observations=326 error_ratio=[0.842238274591888178870987845435431230505139070 +/- 6.66e-46]\ndigits=20 complex_observations=465 error_ratio=[0.800367648819914565997151380005434869729101563 +/- 7.53e-46]\ndigits=40 complex_observations=812 error_ratio=[0.85874381997888794958178913201991280848481261 +/- 5.79e-45]\ndigits=60 complex_observations=1145 error_ratio=[0.91667916437917758182368247534044668997610353 +/- 3.58e-45]\ndigits=76 complex_observations=1413 error_ratio=[0.83379512913109646280107267616991685589861196 +/- 5.39e-45]\ndigits=80 complex_observations=1488 error_ratio=[0.91859486730305252155185480821227229566236118 +/- 6.07e-45]\nPASS_NOISY_OBSERVATION_POLICY_RECOVERY\n",
+      "stderr": ""
+    },
+    {
+      "name": "source centroid global comparisons",
+      "program": "dual/check.py",
+      "arguments": [],
+      "elapsed_seconds": 0.083,
+      "return_code": 0,
+      "stdout": "centroids 802 cost_debit [0.00010000000001077536999179233846456423120548436 +/- 3.62e-48] encoder_MAE [0.11735108709940302141904025408990983760602066 +/- 3.31e-45]\ncentroids 8002 cost_debit [1.0000000107753699917923384645642312054843560e-6 +/- 1.97e-50] encoder_MAE [0.010161286854282946134411849524722331623809418 +/- 4.56e-46]\ncentroids 100002 cost_debit [1.0000000000000130322743355873172707147370808e-8 +/- 4.59e-52] encoder_MAE [0.0010020020013340002700772557061872745197880228 +/- 2.02e-47]\ncentroids 1200002 cost_debit [1.0000000000000000000003010231576941338798963e-10 +/- 7.61e-55] encoder_MAE [0.00010002400288023041382466357945839096332429161 +/- 7.98e-49]\nPASS_SOURCE_CENTROID_GLOBAL_COMPARISONS\n",
+      "stderr": ""
+    },
+    {
+      "name": "cosine price",
+      "program": "select/check_cosine_price.py",
+      "arguments": [],
+      "elapsed_seconds": 0.078,
+      "return_code": 0,
+      "stdout": "curvature upper [36.251954630771648616487841169490281504 +/- 4.15e-37] slope lower [0.025104735334475531783129571452688433431 +/- 7.16e-41] price gain lower [5.1047353344755317831295714526884334306e-6 +/- 1.64e-45]\nPASS_COSINE_PRICE\n",
+      "stderr": ""
+    },
+    {
+      "name": "periodic policy strict gap",
+      "program": "core/check_period.py",
+      "arguments": [],
+      "elapsed_seconds": 0.213,
+      "return_code": 0,
+      "stdout": "two-alias risk floors for reduced periods: [0.096355258315524404403203585110010909 +/- 3.30e-37] [0.41379745307150553486665993312065500 +/- 3.12e-36]\nperiod at most 5.8: J > [0.16750079800000000000000000000000000 +/- 5.24e-37]\nperiod 200: strict gap at least [1.4005431648702809656251951373207584e-10899 +/- 3.23e-10934]\nPASS_PERIODIC_DECODER_GAP\noptimal period-200 equivariant team: gap at least [1.7322575678440391396899551872022580e-527 +/- 2.26e-562]\nPASS_EQUIVARIANT_BAYES_GAIN\n",
+      "stderr": ""
+    },
+    {
+      "name": "sparse price comparison",
+      "program": "moment/check_sparse.py",
+      "arguments": [],
+      "elapsed_seconds": 0.065,
+      "return_code": 0,
+      "stdout": "A 75 atoms 442 initial TV <= [9.3694770842049930422606562624741943835054982797e-14 +/- 2.75e-62] rounded price penalty <= [2.4590218087191942088593084032614690188184584030e-7 +/- 1.36e-54] global width <= [1.4089021808719194208859308403261469018818458403e-6 +/- 2.00e-54]\nA 100 atoms 745 initial TV <= [9.7122238791654272329126752504765093051996178222e-23 +/- 4.19e-70] rounded price penalty <= [4.5555842757832119278956296932357475364673000173e-16 +/- 3.58e-63] global width <= [3.9305584275783211927895629693235747536467300017e-15 +/- 3.03e-62]\nA 200 atoms 2818 initial TV <= [9.9224278578258967581882401362220183964758041712e-85 +/- 1.62e-132] rounded price penalty <= [1.9996305469287369117462806474586539296654391662e-77 +/- 3.70e-124] global width <= [1.5919630546928736911746280647458653929665439166e-76 +/- 1.96e-123]\nPASS_SPARSE_PRICE_COMPARISON\n",
+      "stderr": ""
+    },
+    {
+      "name": "strict source bin gain",
+      "program": "dual/check_gain.py",
+      "arguments": [],
+      "elapsed_seconds": 0.059,
+      "return_code": 0,
+      "stdout": "mean sup curvature at most [23.9263846362784807201247004525728028882185 +/- 2.94e-42]\nstrict improvement / width squared exceeds [5.75973318157690190057212628035440229047539e-6 +/- 3.04e-48]\nPASS_UNIVERSAL_SOURCE_BIN_STRICT_GAIN\n",
+      "stderr": ""
+    },
+    {
+      "name": "spectral comparison",
+      "program": "global/check_spectral.py",
+      "arguments": [],
+      "elapsed_seconds": 0.069,
+      "return_code": 0,
+      "stdout": "n=180 B=80 A=62 complex-error=1e-16 excess<=[8.94886473774910606167350873977909767625140e-6 +/- 2.09e-48] encoder-rms<=[2.44413296172510462268469755176120733401272 +/- 1.35e-43]\nn=250 B=95 A=69 complex-error=1e-16 excess<=[3.72635412975976886331611671802927708107717e-9 +/- 4.85e-52] encoder-rms<=[0.377928781583206890453388676309505416463734 +/- 9.42e-44]\nn=350 B=110 A=77 complex-error=1e-25 excess<=[2.28747612506482711919890757643598774686057e-16 +/- 3.74e-58] encoder-rms<=[0.00671036170941961709760441309919532773286539 +/- 7.30e-46]\nn=430 B=122 A=85 complex-error=1e-37 excess<=[3.24155549461173542406797171743258042290372e-21 +/- 2.56e-63] encoder-rms<=[0.000440437013533074243153677449947067976609321 +/- 4.08e-46]\nn=650 B=146 A=96 complex-error=1e-37 excess<=[3.45528608874754348254584331649687348282336e-29 +/- 1.14e-71] encoder-rms<=[4.90813941843761164267706081832157556560643e-6 +/- 3.55e-48]\nGaussian-tube cost floor [0.232213219196961669519593316601839606239247 +/- 3.40e-43]\nAll-policy Gaussian tube: narrow effort >= [0.272432707570962339110210689392070283058612 +/- 3.16e-43] wide risk >= [0.277291101717414927544697520087208207484367 +/- 4.92e-43]\nperiod 130 global value gap <= [6.42127798753145616487448382277922207719935e-6 +/- 3.34e-48]\nperiod 150 global value gap <= [1.63748977229390149698672408362482157973562e-8 +/- 9.90e-51]\nperiod 200 global value gap <= [6.43788871823489509392454481338085592252086e-17 +/- 3.92e-59]\nPASS_SPECTRAL_INTERSLICE_COMPARISON\n",
+      "stderr": ""
+    },
+    {
+      "name": "positive latent comparison",
+      "program": "moment/check_latent.py",
+      "arguments": [],
+      "elapsed_seconds": 0.077,
+      "return_code": 0,
+      "stdout": "A 15 degree 3220 simplex entries 12885 joint curvature > .45\nA 75 degree 78820 simplex entries 315285 joint curvature > .45\ncover N 10000000000000000 outer error <= [2.8375650000000000000000000000000000000000000000e-6 +/- 7.11e-55] overall <= [4.0005650000000000000000000000000000000000000000e-6 +/- 3.63e-54]\nA 100 degree 140070 simplex entries 560285 joint curvature > .45\ncover N 10000000000000000000000000 outer error <= [8.9645600000000000000000000000000000000000000000e-15 +/- 4.78e-63] overall <= [1.2439560000000000000000000000000000000000000000e-14 +/- 2.14e-62]\nA 200 degree 560070 simplex entries 2240285 joint curvature > .45\ncover N 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 outer error <= [1.4337824000000000000000000000000000000000000000e-84 +/- 5.40e-133] overall <= [1.3920000143378240000000000000000000000000000000e-76 +/- 5.02e-124]\nPASS_LATENT_SIMPLEX_COMPARISON\n",
+      "stderr": ""
+    },
+    {
+      "name": "finite observation convexification",
+      "program": "moment/check.py",
+      "arguments": [],
+      "elapsed_seconds": 0.061,
+      "return_code": 0,
+      "stdout": "radius 15 L 1475 nodes 300901 curvature loss < 1/20, total weights < 1.001\nradius 75 L 142375 nodes 131554501 curvature loss < 1/20, total weights < 1.001\n  clipped-score error 0.001 cost excess upper [2.1640000000000000000000000000000000000e-6 +/- 2.51e-44] clipped W1 upper [0.026857649437978248608215616329884437588 +/- 2.76e-40]\nradius 100 L 335667 nodes 410856409 curvature loss < 1/20, total weights < 1.001\n  clipped-score error 1e-7 cost excess upper [1.3485000000000000000000000000000000000e-14 +/- 1.40e-52] clipped W1 upper [2.4481285369304719849210473029285459981e-6 +/- 2.99e-44]\nradius 200 L 2671334 nodes 6475313617 curvature loss < 1/20, total weights < 1.001\n  clipped-score error 1e-9 cost excess upper [1.0010000000000000000000000000000000000e-18 +/- 1.69e-56] clipped W1 upper [2.9829143094929458227582598306552560210e-8 +/- 4.18e-46]\nPASS_FINITE_OBSERVATION_CONVEXIFICATION\n",
+      "stderr": ""
+    },
+    {
+      "name": "signed observation modes",
+      "program": "policy/check_modes.py",
+      "arguments": [],
+      "elapsed_seconds": 5.341,
+      "return_code": 0,
+      "stdout": "window 26 signed 0 nodes 12239 terminal 6120 cost numerator 2241335280602462 denominator 13107200000000000\nwindow 16 signed 0 nodes 7865 terminal 3933 cost numerator 2188903811556753 denominator 13107200000000000\nwindow 12 signed 1 nodes 17 terminal 9 cost numerator 1691603545184718 denominator 13107200000000000\nPASS_OBSERVATION_MODES\nnegative half source floor 41915491/1024000000 one-sided cost floor 1114060914992359/6553600000000000\nPASS_SIGNED_MODES\nactual unimodal output cost > [0.315848289398912198721180480302038 +/- 1.22e-34]\nPASS_UNIMODAL_SCORE\naction-law W1 separation > [0.00105334104285989774044375263309308 +/- 1.69e-36]\nPASS_MODE_SEPARATION\n",
+      "stderr": ""
+    },
+    {
+      "name": "prior feasible policy upper cost",
+      "program": "prior/round23a/pathcert/check.py",
+      "arguments": [
+        "--sharp"
+      ],
+      "elapsed_seconds": 44.118,
+      "return_code": 0,
+      "stdout": "segments 512 verified_frozen_endpoint_costs 1024\nmax_upper 166943526907 / 1000000000000 segment 511 side 1\nmax_quantized_interior_upper 166936955083 / 1000000000000\nexact_original_endpoints_upper 166943055389 166943526907 / 1000000000000\nverified_published_cap 166944000000 / 1000000000000\nall_costs_strictly_below_0.167\nelapsed_seconds 44.03\n",
+      "stderr": ""
+    },
+    {
+      "name": "prior observation density floor",
+      "program": "prior/round24/selection/check_density_floor.py",
+      "arguments": [],
+      "elapsed_seconds": 0.444,
+      "return_code": 0,
+      "stdout": "minimum truncated effort > [4.90019216008079820000000000000000 +/- 1.95e-33]\nuniform density coefficient > [9.10316583107399794767022212457423e-7 +/- 1.73e-40]\nPASS all real observation points and all low-effort policies\n",
+      "stderr": ""
+    },
+    {
+      "name": "prior second-stage risk",
+      "program": "prior/round24/core/check_risk.py",
+      "arguments": [],
+      "elapsed_seconds": 8.395,
+      "return_code": 0,
+      "stdout": "J - 3R/4 >= 47637899/500000000 R <= 35862101/375000000 0.09563226933333334\n",
+      "stderr": ""
+    },
+    {
+      "name": "prior central-branch bounds",
+      "program": "prior/round24/core/check_charts.py",
+      "arguments": [],
+      "elapsed_seconds": 0.758,
+      "return_code": 0,
+      "stdout": "PASS cluster spacing >4.5, diameter <0.9, convexity collar 0.03\ncentral low-risk source probability > [0.299751801057631784543558166229123 +/- 4.84e-34] ; one interval probability > [0.0428216858653759692205083094613034 +/- 4.70e-35]\ncurvature range [0.271899999999999999999999999999998 +/- 5.44e-35] [6.17646433019860948825779651768525 +/- 1.27e-33] ; chart slope between 0.0125 and 0.31\n",
+      "stderr": ""
+    },
+    {
+      "name": "prior moment and clipping bounds",
+      "program": "prior/round24/core/check_head_moments.py",
+      "arguments": [],
+      "elapsed_seconds": 0.076,
+      "return_code": 0,
+      "stdout": "radius=1 degree=11 upper=[0.0099714236186844071139382968293946035646257214142 +/- 2.09e-51]\nradius=2 degree=17 upper=[0.13162004215714323223391484801222630524945520815 +/- 2.47e-48]\nradius=5 degree=46 upper=[0.099885264122537078646605828226341389080741254116 +/- 3.48e-49]\nradius=10 degree=134 upper=[0.039246601573681309007228699614322898027728520741 +/- 1.23e-49]\nradius=15 degree=275 upper=[0.075668837002433079087997424620214529932950002498 +/- 1.91e-50]\nradius=25 degree=724 upper=[0.044774894152745586610817057873543848739986275067 +/- 4.04e-49]\nradius=40 degree=1814 upper=[0.091382251591911720665922044219084426550334122961 +/- 1.30e-49]\nradius=55 degree=3406 upper=[0.19587543670441818789294778943234442079065004582 +/- 2.25e-48]\nradius=75 degree=6311 upper=[0.090136939102308562468052547918623642316752030857 +/- 3.94e-49]\nPASS_COMPACT_HEAD_MOMENTS\nradius=75 moments=6311 cost<1.163e-6 W1<.02411 W2<1.902 decoder_rms<=[10700.597811428783739138595727285719085029970454 +/- 2.27e-43]\nradius=85 moments=8098 cost<9.651e-10 W1<.000740 W2<.355 decoder_rms<=[2562.5538022957151813897451714312289594858370526 +/- 2.47e-44]\nradius=100 moments=11198 cost<3.475e-15 W1<1.523e-6 W2<.01745 decoder_rms<=[174.89653234362619158571729637862638311553166917 +/- 2.06e-46]\nradius=125 moments=17480 cost<1.909e-26 W1<3.989e-12 W2<3.158e-5 decoder_rms<=[0.80418648494305217121433351244459586631711560946 +/- 3.36e-48]\nradius=150 moments=25158 cost<1.959e-40 W1<4.426e-19 W2<1.153e-8 decoder_rms<=[0.014559327263422817586074683618699745498692033286 +/- 1.33e-49]\nradius=200 moments=44701 cost<1.392e-76 W1<4.308e-37 W2<1.313e-17 decoder_rms<=[6.5509612840315205317373856957036805326506891773e-7 +/- 3.03e-54]\nPASS_CLIPPED_POLICY_RECONSTRUCTION\n",
+      "stderr": ""
+    },
+    {
+      "name": "local branch reconstruction",
+      "program": "core/check_local.py",
+      "arguments": [],
+      "elapsed_seconds": 0.074,
+      "return_code": 0,
+      "stdout": "affine exclusion: paired first-stage lower bound > [0.18231031924125686076392254013530433505380755377094192 +/- 3.66e-54]\nA, sources, digits 75 23000 130000 cost <= [1.1623286674551071288804184077107170798008551570986535e-6 +/- 2.61e-59] encoder RMS <= [1.6739375804387952816393115062616923909021251340774161 +/- 1.24e-53] decoder RMS <= [9417.9814823903299348230996501001774388487092187034864 +/- 7.71e-51]\nA, sources, digits 100 37000 210000 cost <= [3.4747341515948497089791202278958372331937593021001490e-15 +/- 2.69e-68] encoder RMS <= [0.015355391348056270783100866362782832070011348362732000 +/- 2.60e-55] decoder RMS <= [153.97738295097277421467180550297705070437032032031522 +/- 3.41e-51]\nA, sources, digits 200 128000 760000 cost <= [1.3916987069566080323094260188391111822390079202499413e-76 +/- 3.23e-129] encoder RMS <= [1.1552841055603023078555873440071163365137854105727079e-17 +/- 1.99e-70] decoder RMS <= [6.1457365458059329392436074249341714963148218358531064e-7 +/- 4.65e-60]\nPASS_LOCAL_BRANCH_RECONSTRUCTION\n",
+      "stderr": ""
+    }
+  ],
+  "archive": {
+    "filename": "Witsenhausen_Comparison_Proofs.zip",
+    "size_bytes": 114217,
+    "sha256": "d8926eb78ebe8824b30abb021a26bc5a5aa79142431d154120c39e41b2cdff0e"
+  }
+}

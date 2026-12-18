@@ -1,0 +1,204 @@
+{
+  "result": "PASS_WITSENHAUSEN_EXACT_CLASS_COMPARISONS",
+  "numerical_checks": 20,
+  "scope": "Execution of listed scalar and finite certificate computations. The written functional proofs require mathematical review.",
+  "verified_manifest_sha256": "765f42e087cfa145efb9e4776635c89ce48574067d1c4d90501fffcc92e7bcb5",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "system": "Linux",
+  "machine": "x86_64",
+  "numpy": "2.3.5",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "workers": 5,
+  "wall_seconds": 111.312,
+  "checks": [
+    {
+      "name": "four-action and clustered-action exclusions",
+      "program": "small/check.py",
+      "arguments": [],
+      "elapsed_seconds": 107.104,
+      "return_code": 0,
+      "stdout": "levels 4 nodes 3710955 leaves 1855478 global_box_floor 6963200012236 / 40960000000000\nlevels 4 nodes 5472707 leaves 2736354 global_box_floor 6860800006730 / 40960000000000\nPASS_FEW_ACTION_EXCLUSION\n",
+      "stderr": ""
+    },
+    {
+      "name": "blind source cell symmetry premium",
+      "program": "cert/check_blind.py",
+      "arguments": [],
+      "elapsed_seconds": 6.292,
+      "return_code": 0,
+      "stdout": "zero-radius test 597186907/3200000000 all-policy feasible cost < [0.166995295624201435299673213949764 +/- 3.95e-34] odd-encoder excess > [0.000232104536525526962357144798511686 +/- 1.79e-37]\nPASS_BLIND_CELL_SYMMETRY_PREMIUM\n",
+      "stderr": ""
+    },
+    {
+      "name": "three finite source cells",
+      "program": "cert/check_three.py",
+      "arguments": [],
+      "elapsed_seconds": 6.663,
+      "return_code": 0,
+      "stdout": "Excluded the complement of the two reflected boxes in 159 boxes\nHessian exceeds .005 I using 215 boxes\none representative in Euclidean ball about (0.16547652,7.97077507), radius [2.2620429690180182291509035494334355018e-7 +/- 1.65e-45]\nglobal original-source cost in [0.36517494812466119761291130782881749389 +/- 4.04e-39] [0.36517494812466152553387114992509195177 +/- 1.51e-39]\nPASS_CERTIFIED_THREE_CELL_GLOBAL_OPTIMUM\nsymmetric three-cell minimum exceeds [0.41216359435523245360940004499472525865 +/- 1.79e-39]\nPASS_CERTIFIED_THREE_CELL_SYMMETRY_PREMIUM\n",
+      "stderr": ""
+    },
+    {
+      "name": "previous symmetric rank barrier and seed policies",
+      "program": "prior/round23a/phase_check/check_phase.py",
+      "arguments": [],
+      "elapsed_seconds": 111.297,
+      "return_code": 0,
+      "stdout": "rank boundary: J >= 116589111/640000000\nthick boundary: J >= 546736621/3200000000\nsparse phase, minimizer at radius <= 2.4: J >= 535266909/3200000000\ndense phase, all radii >= 0.4: J >= 230548107/1280000000\ndense phase, decoder rms at zero >= 0.51: J >= 1134431907/6400000000\ndense phase, radii >= 0.4 after |x|=0.05: J >= 114577969/640000000\nopposite sides: W2 > 1/20\ncentral_plateau: J <= 0.166922342889940\ncentral_jump: J <= 0.166922812798631\nPASS symmetric rank barriers and both full policies\n",
+      "stderr": ""
+    },
+    {
+      "name": "previous complete feasible policy upper",
+      "program": "prior/round23a/pathcert/check.py",
+      "arguments": [
+        "--sharp"
+      ],
+      "elapsed_seconds": 63.257,
+      "return_code": 0,
+      "stdout": "segments 512 verified_frozen_endpoint_costs 1024\nmax_upper 166943526907 / 1000000000000 segment 511 side 1\nmax_quantized_interior_upper 166936955083 / 1000000000000\nexact_original_endpoints_upper 166943055389 166943526907 / 1000000000000\nverified_published_cap 166944000000 / 1000000000000\nall_costs_strictly_below_0.167\nelapsed_seconds 63.02\n",
+      "stderr": ""
+    },
+    {
+      "name": "three-way coexistence for a three-cell source",
+      "program": "small/coexistence.py",
+      "arguments": [],
+      "elapsed_seconds": 12.114,
+      "return_code": 0,
+      "stdout": "wall lower 134699/1000000 uniform witness upper [0.0986257354764791788495444455022376625923 +/- 3.41e-42]\nleft balanced lower 85179/1000000 left asym witness upper [0.0785505579362953163147837936309245658653 +/- 3.68e-41]\nright displaced lower 56687/500000 right balanced witness upper [0.0866182413431307089455608895287633492982 +/- 3.72e-41]\nPASS_GLOBAL_THREE_WAY_COEXISTENCE\n",
+      "stderr": ""
+    },
+    {
+      "name": "finite-annulus tail intervention",
+      "program": "core/check_tail.py",
+      "arguments": [],
+      "elapsed_seconds": 6.197,
+      "return_code": 0,
+      "stdout": "lower margin for upper gain between 0.97 and 2.001: [2.5995434749934162954921065453282754935e-5 +/- 4.43e-43]\nPASS_FINITE_ANNULUS_GAIN_TEST\n",
+      "stderr": ""
+    },
+    {
+      "name": "competitive Fourier slices",
+      "program": "phase/check_fourier_window.py",
+      "arguments": [],
+      "elapsed_seconds": 0.968,
+      "return_code": 0,
+      "stdout": "uniform Fourier median absolute deviation > [0.050366542116408400000000000000000000 +/- 3.07e-37]\nPASS_UNIFORM_FOURIER_MEDIAN\ndata radius > [0.00088388347648318440550105545263106130 +/- 4.30e-39] quadratic coefficient < [39317.126328300271614527868906984720 +/- 7.31e-32]\nPASS_COMPETITIVE_FOURIER_SLICES\n",
+      "stderr": ""
+    },
+    {
+      "name": "strictly convex three-centroid example",
+      "program": "small/centroids.py",
+      "arguments": [],
+      "elapsed_seconds": 0.777,
+      "return_code": 0,
+      "stdout": "centroid coordinate and localization [13.659305979769899659286374704354202002221386019 +/- 7.56e-46] radius <= [0.0019492056372944108525168433715128277015346583109 +/- 3.27e-50] Hessian margin > [0.00059442844211787135426501380339782888171259218556 +/- 2.39e-51]\nfinite jointly optimized value [2.0200176252739810876420810525384619312753799131e-10 +/- 3.68e-57] [2.1881243412197832245022799789495440744262012795e-10 +/- 1.29e-58]\noptimal positive action interval [13.659306436312779104918029948496368341082374636 +/- 4.47e-46] [13.659306607303985743244816963599404878848831240 +/- 4.43e-46]\nbest original three-bin threshold team [0.87764250357380746056605845346274867710989965211 +/- 3.78e-48] [0.87764250359061813216063866714876856975100786645 +/- 4.06e-48]\nPASS_GLOBAL_THREE_CENTROIDS\n",
+      "stderr": ""
+    },
+    {
+      "name": "feasible four-action policy",
+      "program": "small/upper.py",
+      "arguments": [],
+      "elapsed_seconds": 0.51,
+      "return_code": 0,
+      "stdout": "four-symbol feasible cost below [0.17734161554140823365711102982886562018859612380836666484 +/- 3.80e-57]\nPASS_FOUR_ACTION_UPPER\n",
+      "stderr": ""
+    },
+    {
+      "name": "action collisions and finite alphabets",
+      "program": "selection/check_collision.py",
+      "arguments": [],
+      "elapsed_seconds": 0.095,
+      "return_code": 0,
+      "stdout": "Fisher dissipation upper [2.4026216993120692406795841132414028368106540919 +/- 3.31e-47]\nOptimal action density squared L2 upper [5.0665669610981950098373149611666497296434046158 +/- 3.25e-47]\nEven-N finite-source N^2 gap upper [38.209889443713332704332335209349809919204214926 +/- 2.74e-46]\nPASS_ACTION_COLLISION_AND_SHARP_LEVEL_COUNT\nHigh-resolution coefficient below [6.6274065546498791236291309214195959599789955763 +/- 3.91e-47] and above [0.050195244429016575878896931154396299825496059057 +/- 2.35e-49]\nPASS_RECIPROCAL_SLOPE_COEFFICIENT\n",
+      "stderr": ""
+    },
+    {
+      "name": "spline rate constants",
+      "program": "opt/check_rates.py",
+      "arguments": [],
+      "elapsed_seconds": 0.09,
+      "return_code": 0,
+      "stdout": "N-piece affine decoder cost gap: lower > [1.4066540450041432277234036821287884531e-99 +/- 7.72e-138] / N^4\nconstructive upper < [2829969697616854736218875886449072.6052 +/- 3.65e-5] / N^4 (N>=2)\nPASS_SPLINE_RATE_CONSTANTS\n",
+      "stderr": ""
+    },
+    {
+      "name": "simultaneous moment comparison",
+      "program": "phase/check_fourier_slices.py",
+      "arguments": [],
+      "elapsed_seconds": 0.107,
+      "return_code": 0,
+      "stdout": "harmonics 1 Gram >= [3.63141637897685297197448338146798029737254e-29 +/- 4.15e-71] moment radius >= [8.24199057343834915475404351747416967726484e-59 +/- 4.35e-101] cost factor <= [5.09585634996409206354538921490911016513800e+58 +/- 1.45e+16]\nharmonics 2 Gram >= [8.01718340259248131279880016921731203347019e-87 +/- 2.54e-129] moment radius >= [8.98273643142329309840502927323126567315328e-175 +/- 1.37e-217] cost factor <= [2.09100769619510216745063393933896237414627e+174 +/- 5.98e+131]\nharmonics 4 Gram >= [8.37252338009450652213578843648982533168247e-309 +/- 1.98e-351] moment radius >= [1.99973356691083417780685263679589190277202e-619 +/- 1.21e-661] cost factor <= [3.83456873053241000180282148256316139534620e+618 +/- 4.51e+576]\nPASS_SIMULTANEOUS_MOMENT_SLICES\npaired Fourier median response > [0.000463396162470646835437615763013001481486988 +/- 2.71e-46]\nPASS_TWO_COORDINATE_PRICE\n",
+      "stderr": ""
+    },
+    {
+      "name": "centered symmetry comparison",
+      "program": "phase/check_symmetry.py",
+      "arguments": [],
+      "elapsed_seconds": 4.306,
+      "return_code": 0,
+      "stdout": "centered increment slope > 302920565630725823/8000000000000000000 0.03786507070384073\nmean local curvature upper [8.03773064699995270191654380798779338659351 +/- 2.80e-42]\nPASS_CENTERED_SYMMETRY_BREAKING\n",
+      "stderr": ""
+    },
+    {
+      "name": "action-law variation and positive dyadic representation",
+      "program": "class/check_variation.py",
+      "arguments": [],
+      "elapsed_seconds": 0.088,
+      "return_code": 0,
+      "stdout": "Gaussian effort-weighted action second moment <= [125.21844773756517993803545307535407000312 +/- 1.56e-39]\nvariation <= [6236.6134190107331607835722456670542819083 +/- 3.43e-38]\n465 noisy complex samples; reconstructed TV error <= [0.0017151020377808429389645358763774898659384 +/- 1.77e-44]\n1413 noisy complex samples; reconstructed TV error <= [1.7151020377808429389645358763774898659384e-17 +/- 1.88e-58]\nPASS_ACTION_DENSITY_VARIATION\nPASS_DYADIC_LABEL_CODE\n",
+      "stderr": ""
+    },
+    {
+      "name": "previous noisy Fourier reconstruction",
+      "program": "prior/round25/class/check_fourier_recovery.py",
+      "arguments": [],
+      "elapsed_seconds": 0.066,
+      "return_code": 0,
+      "stdout": "digits=3 complex_observations=172 error_ratio=[0.997768390097793288592879627135207734281428611 +/- 6.82e-46]\ndigits=6 complex_observations=222 error_ratio=[0.981357824903544260120910807910618423235554329 +/- 3.03e-46]\ndigits=10 complex_observations=291 error_ratio=[0.901230116009272127566621936724215198889334881 +/- 6.26e-46]\ndigits=12 complex_observations=326 error_ratio=[0.842238274591888178870987845435431230505139070 +/- 6.66e-46]\ndigits=20 complex_observations=465 error_ratio=[0.800367648819914565997151380005434869729101563 +/- 7.53e-46]\ndigits=40 complex_observations=812 error_ratio=[0.85874381997888794958178913201991280848481261 +/- 5.79e-45]\ndigits=60 complex_observations=1145 error_ratio=[0.91667916437917758182368247534044668997610353 +/- 3.58e-45]\ndigits=76 complex_observations=1413 error_ratio=[0.83379512913109646280107267616991685589861196 +/- 5.39e-45]\ndigits=80 complex_observations=1488 error_ratio=[0.91859486730305252155185480821227229566236118 +/- 6.07e-45]\nPASS_NOISY_OBSERVATION_POLICY_RECOVERY\n",
+      "stderr": ""
+    },
+    {
+      "name": "previous observation modes",
+      "program": "prior/round25/policy/check_modes.py",
+      "arguments": [],
+      "elapsed_seconds": 9.727,
+      "return_code": 0,
+      "stdout": "window 26 signed 0 nodes 12239 terminal 6120 cost numerator 2241335280602462 denominator 13107200000000000\nwindow 16 signed 0 nodes 7865 terminal 3933 cost numerator 2188903811556753 denominator 13107200000000000\nwindow 12 signed 1 nodes 17 terminal 9 cost numerator 1691603545184718 denominator 13107200000000000\nPASS_OBSERVATION_MODES\nnegative half source floor 41915491/1024000000 one-sided cost floor 1114060914992359/6553600000000000\nPASS_SIGNED_MODES\nactual unimodal output cost > [0.315848289398912198721180480302038 +/- 1.22e-34]\nPASS_UNIMODAL_SCORE\naction-law W1 separation > [0.00105334104285989774044375263309308 +/- 1.69e-36]\nPASS_MODE_SEPARATION\n",
+      "stderr": ""
+    },
+    {
+      "name": "previous risk cap",
+      "program": "prior/round24/core/check_risk.py",
+      "arguments": [],
+      "elapsed_seconds": 10.626,
+      "return_code": 0,
+      "stdout": "J - 3R/4 >= 47637899/500000000 R <= 35862101/375000000 0.09563226933333334\n",
+      "stderr": ""
+    },
+    {
+      "name": "previous central branch",
+      "program": "prior/round24/core/check_charts.py",
+      "arguments": [],
+      "elapsed_seconds": 1.348,
+      "return_code": 0,
+      "stdout": "PASS cluster spacing >4.5, diameter <0.9, convexity collar 0.03\ncentral low-risk source probability > [0.299751801057631784543558166229123 +/- 4.84e-34] ; one interval probability > [0.0428216858653759692205083094613034 +/- 4.70e-35]\ncurvature range [0.271899999999999999999999999999998 +/- 5.44e-35] [6.17646433019860948825779651768525 +/- 1.27e-33] ; chart slope between 0.0125 and 0.31\n",
+      "stderr": ""
+    },
+    {
+      "name": "previous source-centroid comparison",
+      "program": "prior/round25/dual/check.py",
+      "arguments": [],
+      "elapsed_seconds": 0.129,
+      "return_code": 0,
+      "stdout": "centroids 802 cost_debit [0.00010000000001077536999179233846456423120548436 +/- 3.62e-48] encoder_MAE [0.11735108709940302141904025408990983760602066 +/- 3.31e-45]\ncentroids 8002 cost_debit [1.0000000107753699917923384645642312054843560e-6 +/- 1.97e-50] encoder_MAE [0.010161286854282946134411849524722331623809418 +/- 4.56e-46]\ncentroids 100002 cost_debit [1.0000000000000130322743355873172707147370808e-8 +/- 4.59e-52] encoder_MAE [0.0010020020013340002700772557061872745197880228 +/- 2.02e-47]\ncentroids 1200002 cost_debit [1.0000000000000000000003010231576941338798963e-10 +/- 7.61e-55] encoder_MAE [0.00010002400288023041382466357945839096332429161 +/- 7.98e-49]\nPASS_SOURCE_CENTROID_GLOBAL_COMPARISONS\n",
+      "stderr": ""
+    }
+  ],
+  "archive": {
+    "filename": "Witsenhausen_Exact_Class_Proofs.zip",
+    "size_bytes": 180696,
+    "sha256": "97a958677b29d973a0ac50b9d41241b3deb2e769a7d8e6c755caa0ef54910a53"
+  }
+}

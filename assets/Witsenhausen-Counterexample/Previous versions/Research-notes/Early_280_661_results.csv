@@ -1,0 +1,58 @@
+source_line,kind,label,scope,lean_names,scope_note
+171,lemma,lem:compact,alternative,Wits.V13.Lattice.compactness Wits.V13.Lattice.optimal_pair_exists Wits.V13.Lattice.strong_compactness,"All conclusions for finite-cost pairs. Extract the fitted receivers by compactness, then use vanishing pointwise regret and countable ties. The same subsequence gives both actions in mean square and all local limits."
+188,lemma,lem:geometry,proved,Wits.V13.Lattice.geometry Wits.V13.Lattice.fitted_potential,Optimal signals in the monotone right-continuous version specified at line 186. Includes the right derivative for fitted receivers from square-integrable signals.
+212,theorem,th:onepair,partial,Wits.V13.Lattice.canonical_construction Wits.V13.Lattice.constructed_pair Wits.V13.Lattice.rational_bracket Wits.V13.Lattice.selected_estimates Wits.V13.Lattice.total_prefix_count Wits.V13.Lattice.construction_printed,"No extra analytical hypotheses. Rational finite tables, bounds, both optimal control laws, convergence, and prefix count. Rational approximations are chosen by existence. Algorithmic evaluation and bit costs remain open."
+255,lemma,lem:global,proved,Wits.V13.Lattice.global_comparison Wits.V13.Lattice.competitor_stream Wits.V13.Lattice.minimizing_stream_exists,"The proof uses two binary arrays. Any state enumeration works, in particular the stated rational enumeration. StreamBits gives the bijection with ordered bit streams."
+282,lemma,lem:eval,partial,Wits.V13.Lattice.uniform_evaluation Wits.V13.Lattice.evaluation_error Wits.V13.Lattice.decoder_uniform Wits.V13.Lattice.value_uniform Wits.V13.Lattice.simultaneous_tables Wits.V13.Lattice.width_bound Wits.V13.Lattice.printed_sound Wits.V13.Lattice.schedule_printed,"All analytic errors, linear growth, rational table existence and linear width. Includes the printed real exponent and first passing doubling, using rational upper bounds. Effective computation and bit cost remain open."
+372,theorem,th:cover,partial,Wits.V13.Lattice.cover_all_optima Wits.V13.Lattice.uniform_cover_bound Wits.V13.Lattice.rate_polynomial,One common stage covers all optima with the stated linear stage bound. The tail argument uses an alternative majorant. Effective computation and bit complexity remain open.
+395,theorem,new:transfer,alternative,Wits.V13.Lattice.transfer Wits.V13.Lattice.row_curvature Wits.V13.Lattice.construction_printed,"Both action bounds, the test in both directions, best responses, convergence in two derivatives and unique switch tracking for the selected construction. The explicit c1 is obtained by summing over bands. The coefficient c2 is unchanged."
+427,theorem,th:jumps,open,,
+448,theorem,th:tail,open,,
+475,theorem,th:broad,proved,Wits.V13.Lattice.uniform_cost Wits.V13.Lattice.broad_triple Wits.V13.Lattice.large_jump_limit Wits.V13.Lattice.atypical_limit,All positive source scales for the finite bound. Lines 186 and 486 use the monotone right-continuous version of the optimal signal.
+513,theorem,th:finite,partial,Wits.V13.FiniteAlphabet.finite_resolution Wits.V13.FiniteAlphabet.alphabet_subsequence Wits.V13.FiniteAlphabet.alphabet_lower Wits.V13.FiniteAlphabet.finite_pair_lower Wits.V13.FiniteAlphabet.second_ceiling Wits.V13.FiniteAlphabet.center_exists Wits.V13.FiniteAlphabet.finite_caps,"Both finite bounds are proved with the printed constants for every N at least one. The infima converge, and a sequence with vanishing gap has a subsequence converging to an optimum. The exact leading coefficient and selection remain open."
+548,theorem,th:gain,open,,
+564,proposition,v8:spline,open,,
+589,theorem,new:affine,open,,
+659,theorem,prop:localized,conditional,Wits.V13.ClassicalCost.cost_from_estimates Wits.V13.ClassicalCost.action_conclusion,Final estimates require the classical case inputs.
+828,theorem,n:algebraic,proved,Wits.V13.Lattice.algebraic Wits.V13.Lattice.affine_of_relation Wits.V13.Lattice.finite_agreement,"For both assertions, optimal signals have the prescribed right-continuous version. Real polynomials in two variables are iterated univariate polynomials."
+989,theorem,new:gridlaw,open,,
+1035,theorem,th:obsstab,alternative,Wits.V13.Levels.explicit_actions Wits.V13.Levels.coefficient_remainder Wits.V13.Lattice.observation_stability Wits.V13.Lattice.band_remainder Wits.V13.Lattice.sample_accuracy Wits.V13.Lattice.finite_observations Wits.V13.Lattice.test_observations,"Fourth-root bound, rational nodes and dyadic precision linear in q+1. An explicit threshold for a free integer and a summable Gaussian band estimate give constants. The printed intermediate action bound and a geometric remainder for its exact C3 are also checked."
+1052,theorem,th:obsprice,proved,Wits.V13.Levels.printed_price Wits.V13.Levels.printed_upper Wits.V13.Exchange.observation_price Wits.V13.Exchange.root_asymptotic Wits.V13.Exchange.prescribed_upper Wits.V13.Exchange.prescribed_lower,"Prescribed observation density. The full limit, convergence of both jump sums and positivity at any jump for the monotone right-continuous representative. The upper bound follows both from the displayed weighted crossing argument and separately from localized linear majorants."
+1075,theorem,v12:tails,proved,Wits.V13.Levels.tail_absorption Wits.V13.Levels.cost_to_actions Wits.V13.Levels.tail_stability Wits.V13.Levels.tail_quarter Wits.V13.Levels.tail_no_better_power Wits.V13.Exchange.tail_sharp,A common constant bounds both cost and action errors for every feasible pair of excess at most one and every optimal right-continuous signal. Positive jumps give zero-tail sharpness witnesses. The proof uses an infinite bounded set of zeros in the exterior.
+1539,corollary,cor:law,open,,
+1592,theorem,th:stages,proved,Wits.V13.Lattice.profile_limit Wits.V13.Lattice.stage_split Wits.V13.Lattice.jump_count,All three conclusions. The jump statement takes the specified monotone right-continuous representative.
+1613,corollary,cor:noise,alternative,Wits.V13.Lattice.noise_concentration,Alternative derivation. See inline.csv for outstanding steps in the printed proof.
+1788,theorem,u:shape,open,,
+1841,corollary,u:cross,open,,
+2097,lemma,new:inverse,open,,
+2211,theorem,new:sharprule,open,,
+2432,proposition,new:common,partial,Wits.V13.Levels.minimum_sum Wits.V13.Levels.common_receiver Wits.V13.Levels.panel_losses Wits.V13.Levels.shared_bounds Wits.V13.Levels.printed_shared_bounds Wits.V13.Levels.all_separations Wits.V13.Levels.compact_receiver_bounds Wits.V13.Levels.quadrature_receiver_bounds Wits.V13.Levels.checked_receivers Wits.V13.Levels.concrete_receiver_bounds,The analytic inequality is unconditional. For k = 0.4 and sigma = 5 the claims follow from two partitions and finite arithmetic. Lean proves the cell and tail bounds and checks the endpoint to separation calculation and totals. The source and symmetry checks are complete in the private fixtures. The two observation computations are separate. See the private audit for exact progress.
+2484,proposition,v12:globaltest,proved,Wits.V13.Levels.global_law_test Wits.V13.Levels.law_comparison Wits.V13.Levels.gain_greatest Wits.V13.Levels.mutual_test Wits.V13.Levels.equality_test,"All finite-second-moment probability laws. The identity, exact CDF lower bound, attained supremum, mutual best response criterion and equality characterization hold with the stated optimality hypothesis for equality."
+2589,lemma,prac:row,open,,
+2783,theorem,geo6:main,open,,
+2807,lemma,geo6:marks,open,,
+2867,lemma,geo6:short,open,,
+2891,lemma,geo6:central,open,,
+2922,lemma,geo6:shape,open,,
+2978,lemma,geo6:suffixlemma,open,,
+3172,theorem,cont6:advance,open,,
+3223,lemma,cont6:packetbound,open,,
+3321,lemma,cont6:packets,open,,
+3364,lemma,cont6:incoming,open,,
+3576,lemma,cont6:trace,refuted,Wits.V13.Trace.counterexample Wits.V13.Trace.risk_at_trace,Counterexample to unrestricted p0. Corrected bound with p0 nonnegative.
+3799,lemma,cont6:separate,open,,
+4325,proposition,tie6:slopes,open,,
+5271,proposition,prop:press6,open,,
+5426,proposition,ph6:prop,open,,
+5716,proposition,prop:mov6,open,,
+5968,theorem,th:tailgap100,open,,
+6062,theorem,th:fold100,open,,
+6132,proposition,ph6:reach,open,,
+6335,proposition,th:seven100,open,,
+6746,proposition,prop:innerproved,open,,
+6990,corollary,cor:innerdebit,conditional,Wits.V13.ClassicalCost.sharp_debit Wits.V13.ClassicalCost.inner_debit,The indicated estimates remain hypotheses.
+7083,lemma,v8:transferlemma,alternative,Wits.V13.Posterior.transfer_lemma Wits.V13.Posterior.event_transfer Wits.V13.Posterior.event_motion Wits.V13.Posterior.change_general,"Arbitrary common probability space, with independent standard normal noise on a product space. A bounded difference on the event suffices. A joint calculation improves the factor multiplying R times the square root of the exceptional probability to 2."
+7205,lemma,prop:posterior,proved,Wits.V13.Posterior.posterior Wits.V13.Posterior.response_change Wits.V13.Posterior.SqBound.norm_le Wits.V13.Posterior.beta_square,"The common-source, common-noise action bound with the printed constants. It suffices that the signal difference is bounded. The proof works for every measurable pair with this bound."
+7245,proposition,th:off,open,,
+7278,theorem,new:fisher,alternative,Wits.V13.Transfer.fisher Wits.V13.Transfer.fisher_law Wits.V13.Transfer.receiver_eq Wits.V13.Transfer.omega_rate,Arbitrary laws of finite second moment. W2 is the infimum of the root mean squared distances over all couplings. A joint tangent inequality gives the same constants. The explicit small-distance bound holds with coefficient 6.
+7309,corollary,new:actualtest,conditional,Wits.V13.Transfer.actual_test Wits.V13.Transfer.reference_transfer Wits.V13.Transfer.curve_transfer Wits.V13.Transfer.table_transfer,"All three team cost bounds follow from the stated numerical inputs. The reference, curve and table certificate inputs still need verification."

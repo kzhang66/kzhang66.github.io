@@ -1,0 +1,121 @@
+{
+  "python": "3.12.14",
+  "python_flint": "0.9.0",
+  "checks": [
+    {
+      "comparison": "symmetric phase inequalities and known seeds",
+      "script": "phase_check/check_phase.py",
+      "arguments": [],
+      "elapsed_seconds": 94.47,
+      "output": "rank boundary: J >= 116589111/640000000\nthick boundary: J >= 546736621/3200000000\nsparse phase, minimizer at radius <= 2.4: J >= 535266909/3200000000\ndense phase, all radii >= 0.4: J >= 230548107/1280000000\ndense phase, decoder rms at zero >= 0.51: J >= 1134431907/6400000000\ndense phase, radii >= 0.4 after |x|=0.05: J >= 114577969/640000000\nopposite sides: W2 > 1/20\ncentral_plateau: J <= 0.166922342889940\ncentral_jump: J <= 0.166922812798631\nPASS symmetric rank barriers and both full policies\n"
+    },
+    {
+      "comparison": "unrestricted connecting path",
+      "script": "pathcert/check.py",
+      "arguments": [],
+      "elapsed_seconds": 14.61,
+      "output": "segments 256 verified_frozen_endpoint_costs 512\nmax_upper 166993761291 / 1000000000000 segment 255 side 1\nmax_quantized_interior_upper 166975142790 / 1000000000000\nexact_original_endpoints_upper 166993288645 166993761291 / 1000000000000\nverified_published_cap 166994000000 / 1000000000000\nall_costs_strictly_below_0.167\nelapsed_seconds 14.46\n"
+    },
+    {
+      "comparison": "unrestricted connecting path, finer enclosure",
+      "script": "pathcert/check.py",
+      "arguments": [
+        "--sharp"
+      ],
+      "elapsed_seconds": 44.6,
+      "output": "segments 512 verified_frozen_endpoint_costs 1024\nmax_upper 166943526907 / 1000000000000 segment 511 side 1\nmax_quantized_interior_upper 166936955083 / 1000000000000\nexact_original_endpoints_upper 166943055389 166943526907 / 1000000000000\nverified_published_cap 166944000000 / 1000000000000\nall_costs_strictly_below_0.167\nelapsed_seconds 44.41\n"
+    },
+    {
+      "comparison": "symmetric minimax upper",
+      "script": "minimax/check_path.py",
+      "arguments": [],
+      "elapsed_seconds": 0.5,
+      "output": "central_plateau cost with common decoder <= [0.92334171033845260455437506033185864569 +/- 1.27e-39]\ncentral_jump cost with common decoder <= [0.92354725992799974837614011532183030453 +/- 3.51e-39]\n"
+    },
+    {
+      "comparison": "actual Bayes gain at zero",
+      "script": "minimax/check_decoder_gain.py",
+      "arguments": [],
+      "elapsed_seconds": 0.14,
+      "output": "PASS dense decoder slope < 19/25; Gaussian lower sum [0.261967052559270187964486294686452 +/- 2.81e-34]\nPASS opposite equilibrium laws have W2 > 1/2\n"
+    },
+    {
+      "comparison": "periodic asymmetric path",
+      "script": "minimax/check_asymmetric_path.py",
+      "arguments": [],
+      "elapsed_seconds": 3.13,
+      "output": "all translated lattice policies <= [0.17813884345587310402687872853334482919 +/- 3.27e-39]\ncentral_plateau with phase-matched periodic decoder <= [0.17696572379337145248351406855088088335 +/- 6.79e-40]\ncentral_jump with phase-matched periodic decoder <= [0.17768873587492625958945545371640795814 +/- 7.44e-40]\n"
+    },
+    {
+      "comparison": "individual competitor cluster bounds",
+      "script": "check_outside.py",
+      "arguments": [],
+      "elapsed_seconds": 9.66,
+      "output": "{\n  \"binary_floor\": \"184337801141238644706687/400000000000000000000000\",\n  \"ternary_floor\": \"899265199443859/1875000000000000\",\n  \"ternary_boxes\": 5181,\n  \"source_floor_at_14\": \"4274540930980912997/25000000000000000000\",\n  \"source_floor_at_15\": \"8756733915078477701/50000000000000000000\",\n  \"source_floor_full\": \"1809186492716774687/10000000000000000000\",\n  \"central_mass_outside_any_two_clusters_at_cost_0.167\": \"406733915078477701/23000000000000000000\",\n  \"global_mass_outside_any_two_clusters_at_cost_0.167\": \"6051586639859769/200000000000000000\"\n}\n"
+    },
+    {
+      "comparison": "fixed core strictly suboptimal",
+      "script": "cut_rejection/check_cut_rejection.py",
+      "arguments": [],
+      "elapsed_seconds": 19.19,
+      "output": "{\n  \"first_cut_gradient\": \"[-1.322769082855e-19 +/- 9.00e-32]\",\n  \"one_risk_quadrature_error\": \"[4.4714377112366856328876367895775716853857516281937e-32 +/- 6.28e-82]\",\n  \"tail_probability_at_55\": \"[3.8213191489973514223008312674155813995357434234281e-28 +/- 3.45e-78]\",\n  \"tail_probability_at_57\": \"[4.1811908434771152950137952756441469712647071505066e-30 +/- 4.50e-80]\",\n  \"risk_transfer_upper_bound\": \"[2.329866538098359939099731601314245711402099348534172e-20 +/- 3.17e-72]\",\n  \"pointwise_cost_difference_upper_bound\": \"[-6.44026692380328012180053679737150857719580130293166e-20 +/- 5.03e-71]\",\n  \"edited_slab_mass_lower_bound\": \"[3.110813678190884292924415459240321484655291155801925e-23 +/- 5.12e-75]\",\n  \"uniform_improvement_lower_bound\": \"[2.003447043776757338215730523633103428942581374215930e-42 +/- 7.88e-94]\"\n}\n"
+    },
+    {
+      "comparison": "finite core moments",
+      "script": "check_moment_core.py",
+      "arguments": [],
+      "elapsed_seconds": 0.11,
+      "output": "1 18\n2 33\n3 50\n5 99\n8 209\n10 308\n15 649\n20 1126\n30 2487\n40 4390\n57 8873\nPASS_EXACT_FINITE_CENTRAL_MOMENT_CURVATURE\n"
+    },
+    {
+      "comparison": "fixed-core tail transfer constants",
+      "script": "check_pinned_tail.py",
+      "arguments": [],
+      "elapsed_seconds": 0.02,
+      "output": "PASS: exact pinned-head envelope, phase transient, and summability inequalities\n"
+    },
+    {
+      "comparison": "archived separated cone",
+      "script": "tail_source/prior_cone/continuation15/admission/check_separated_head_cone_and_macrogaps.py",
+      "arguments": [],
+      "elapsed_seconds": 0.05,
+      "output": "{\n  \"status\": \"PASS_SEPARATED_HEAD_FINITE_CONE_AND_DIRECT_MACROGAP_CONSTANTS\",\n  \"check_count\": 72,\n  \"stages\": [\n    {\n      \"next_cutoff\": \"4500\",\n      \"surgery_error_upper_display\": 0.00020000125005786642,\n      \"available_budget_display\": 0.01\n    },\n    {\n      \"next_cutoff\": \"14000\",\n      \"surgery_error_upper_display\": 4.081633173677634e-06,\n      \"available_budget_display\": 0.000199\n    },\n    {\n      \"next_cutoff\": \"29450\",\n      \"surgery_error_upper_display\": 5.540166300903154e-07,\n      \"available_budget_display\": 1.996e-05\n    },\n    {\n      \"next_cutoff\": \"49400\",\n      \"surgery_error_upper_display\": 1.3850415572413502e-07,\n      \"available_budget_display\": 7.99e-06\n    },\n    {\n      \"next_cutoff\": \"73500\",\n      \"surgery_error_upper_display\": 5.039052666035297e-08,\n      \"available_budget_display\": 6.751e-07\n    },\n    {\n      \"next_cutoff\": \"110400\",\n      \"surgery_error_upper_display\": 5.900093923594235e-08,\n      \"available_budget_display\": 7.499e-07\n    }\n  ],\n  \"macro_margin\": 0.03228454383419349\n}\n"
+    },
+    {
+      "comparison": "archived contraction map",
+      "script": "tail_source/round89/spectral/check_conditional_next_cell_map.py",
+      "arguments": [],
+      "elapsed_seconds": 0.06,
+      "output": "{\n  \"status\": \"PASS_EXACT_RATIONAL_AND_QUADRATIC_FIELD_CHECKS\",\n  \"scope\": \"Conditional scalar recurrence only; actual tail admission is a separate theorem.\",\n  \"checks_passed\": 23,\n  \"checks\": [\n    {\n      \"name\": \"kappa_lower_squared\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"kappa_upper_squared\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"A_lower_and_upper\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"C_lower_root_test\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"C_upper_root_test\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"square_root_lower_at_Clo\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"derivative_denominator_positive\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"uniform_contraction_below_051\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"lower_endpoint_maps_inward\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"upper_endpoint_maps_inward\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"next_gap_exceeds_053\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"next_gap_preserves_023_class\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"gap_coefficient_identity\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"fixed_cubic_coefficient_field_identity\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"kappa_field_square\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"sqrt26_exact_bracket\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"fixed_cubic_monotonicity_coefficient_positive\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"lambda_initial_bracket\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"lambda_final_bracket\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"lambda_width_below_1e_minus_70\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"lambda_inside_invariant_interval\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"gamma_inside_C_bounds\",\n      \"passed\": true\n    },\n    {\n      \"name\": \"tau_old_upper_inside_safe_interval\",\n      \"passed\": true\n    }\n  ],\n  \"uniform_lipschitz_upper\": \"51/100\",\n  \"next_gap_ratio_lower\": \"53/1000\",\n  \"lambda\": {\n    \"lower\": \"1.036830438536260450344220622508223476094871620164985472030230\",\n    \"upper\": \"1.036830438536260450344220622508223476094871620164985472030231\"\n  },\n  \"gamma\": {\n    \"lower\": \"1.077293389681220767750480717045484186097673512195431856428012\",\n    \"upper\": \"1.077293389681220767750480717045484186097673512195431856428013\"\n  },\n  \"rational_auxiliary_bounds\": {\n    \"Lipschitz_upper\": \"15328125/30207736\",\n    \"image_lower\": \"106793/104000\",\n    \"image_upper\": \"1119221/1079000\",\n    \"gap_lower\": \"276507/5200000\"\n  },\n  \"proof_sha256\": \"f2cbb9f677fea28d9768350b8122b8aee7cd24518a87db762c44d6e00dc0708a\",\n  \"checker_sha256\": \"10d35e3f81577fe9d1c8abedac5fb2c51e32e20056126ac3f5be8924eef42a8d\",\n  \"actual_next_cell_admission_claimed_by_this_checker\": false,\n  \"full_H_unit_modes_excluded\": false,\n  \"original_goal1_solved\": false,\n  \"original_goal2_solved\": false,\n  \"original_objective_endpoints_changed\": false\n}\n"
+    },
+    {
+      "comparison": "archived gap constants",
+      "script": "tail_source/round90/root/check_effective_critical_gap_constants.py",
+      "arguments": [],
+      "elapsed_seconds": 0.05,
+      "output": "{\n  \"status\": \"PASS_EXACT_SCALAR_CHECKS_ONLY\",\n  \"check_count\": 62,\n  \"noise_interval_lower_decimal_display\": 0.12872289849761454,\n  \"proof_sha256\": \"1eaf0423ab1aa687be8a3fad9fa65b02f46ded9249f4be0b83a5dd468b332e7f\"\n}\n"
+    },
+    {
+      "comparison": "archived successor",
+      "script": "tail_source/round90/effective/check_finite_leading_successor_constants.py",
+      "arguments": [],
+      "elapsed_seconds": 0.05,
+      "output": "{\n  \"status\": \"PASS_EXACT_SCALAR_CHECKS_ONLY\",\n  \"check_count\": 68,\n  \"proof_sha256\": \"749aaec8c498b2ecff3e1762f3d8151e737b6e937de961cbc895f2bf37209c5d\"\n}\n"
+    },
+    {
+      "comparison": "archived entry",
+      "script": "tail_source/round90/effective/check_refined_leading_entry.py",
+      "arguments": [],
+      "elapsed_seconds": 0.04,
+      "output": "{\n  \"status\": \"PASS_EXACT_SCALAR_CHECKS_ONLY\",\n  \"check_count\": 9,\n  \"proof_sha256\": \"feba4450c3794617432054f261019d1b9e9450db9381cec7e9126281735d941d\"\n}\n"
+    },
+    {
+      "comparison": "archived phase",
+      "script": "tail_source/round90/global/check_effective_leading_phase_constants.py",
+      "arguments": [],
+      "elapsed_seconds": 0.05,
+      "output": "{\n  \"status\": \"PASS_EXACT_SCALAR_CHECKS_ONLY\",\n  \"check_count\": 33,\n  \"head_radius_decimal_digits\": 1008\n}\n"
+    }
+  ],
+  "wall_seconds": 94.47
+}

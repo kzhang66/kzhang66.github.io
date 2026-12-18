@@ -1,0 +1,97 @@
+{
+  "status": "DIRECTED_PAIR_TERM_ONLY",
+  "theorem_credit": {
+    "source_centroid_enclosures": true,
+    "binary_mmse_analytic_minorant": true,
+    "one_dimensional_d_cover": true,
+    "middle_core_L_stop_certificate": false,
+    "whole_A4_residual_face": false
+  },
+  "parameters": {
+    "m": 262144,
+    "source": "equal-mass conditional centroids of N(0,25)",
+    "K": 0.04,
+    "D": 0.23,
+    "target": 0.166,
+    "arb_precision_bits": 192,
+    "d_panel_width": 0.0005,
+    "d_cover": [
+      0.23,
+      20.0
+    ],
+    "analytic_binary_minorant": "g_2(d) >= d^2 Phi(-d/2)/2",
+    "ordinary_A4_first_uncovered_tau": [
+      13,
+      121,
+      249,
+      121,
+      13
+    ],
+    "symmetric_q_axis_anchors": [
+      7,
+      61,
+      125,
+      61,
+      7
+    ],
+    "count_relation": "ceil(tau/2) <= q <= tau"
+  },
+  "rows": [
+    {
+      "block": 0,
+      "block_size": 6144,
+      "q": 7,
+      "retained_fraction": 0.9999465942382812,
+      "source_gap_lower_min": 10.351511830936158,
+      "source_gap_upper_max": 13.463670596967855,
+      "hbar_sum_lower": 1.3225918177305908e-05,
+      "full_objective_pair_credit_lower": 1.0090574781269765e-10,
+      "required_normalized_L_stop_for_J_gt_0_166": 0.16600886572902063
+    },
+    {
+      "block": 1,
+      "block_size": 61440,
+      "q": 61,
+      "retained_fraction": 0.9995346069335938,
+      "source_gap_lower_min": 6.6658314765865025,
+      "source_gap_upper_max": 6.682872854707124,
+      "hbar_sum_lower": 0.4059650037376571,
+      "full_objective_pair_credit_lower": 3.0972671793949664e-06,
+      "required_normalized_L_stop_for_J_gt_0_166": 0.16607419251052408
+    },
+    {
+      "block": 2,
+      "block_size": 126976,
+      "q": 125,
+      "retained_fraction": 0.9990463256835938,
+      "source_gap_lower_min": 6.4936599655779785,
+      "source_gap_upper_max": 6.493661705279656,
+      "hbar_sum_lower": 1.0300528943487586,
+      "full_objective_pair_credit_lower": 7.858679919042651e-06,
+      "required_normalized_L_stop_for_J_gt_0_166": 0.166150594875069
+    },
+    {
+      "block": 3,
+      "block_size": 61440,
+      "q": 61,
+      "retained_fraction": 0.9995346069335938,
+      "source_gap_lower_min": 6.6658314765865025,
+      "source_gap_upper_max": 6.682872854707124,
+      "hbar_sum_lower": 0.4059650037376571,
+      "full_objective_pair_credit_lower": 3.0972671793949664e-06,
+      "required_normalized_L_stop_for_J_gt_0_166": 0.16607419251052408
+    },
+    {
+      "block": 4,
+      "block_size": 6144,
+      "q": 7,
+      "retained_fraction": 0.9999465942382812,
+      "source_gap_lower_min": 10.351511830936158,
+      "source_gap_upper_max": 13.463670596967855,
+      "hbar_sum_lower": 1.3225918177305908e-05,
+      "full_objective_pair_credit_lower": 1.0090574781269765e-10,
+      "required_normalized_L_stop_for_J_gt_0_166": 0.16600886572902063
+    }
+  ],
+  "warning": "The earlier theorem that used q=tau is withdrawn: ordinary endpoint trim count tau need not produce tau separated symmetric pairs. The table uses q=ceil(tau/2) only as the smallest symmetric-count axis anchor forced by A4 failure. It certifies only the pair terms and the consequent required middle-core floors. A fresh directed L_stop(q) certificate is required before any A4 residual face receives theorem credit."
+}
