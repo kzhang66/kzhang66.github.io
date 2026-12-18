@@ -1,0 +1,105 @@
+{
+  "round": 56,
+  "status": "PASS fresh extraction, complete content verification and exact receipt replay",
+  "archive": "Witsenhausen_Round56_Proofs_and_Code.zip",
+  "archive_sha256": "f286fea5de8241ff714b6cb0e55553bae733711458baa0664e4a28e47f1de422",
+  "archive_bytes": 80361740,
+  "archive_members": 3758,
+  "bound_members": 3757,
+  "predecessor_members_retained_unchanged": 3584,
+  "predecessor_archive_sha256": "d7af11bb41a9fd32dc9073e02f4354d98e1fd2a8249cd2ce84a3afd47f97e0e2",
+  "all_bound_files_unchanged_after_replay": true,
+  "checks": [
+    {
+      "command": [
+        "round56/verify_archive_contents.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "fb50bd6febddd89a159049645f7c790bdc30703f4bd9dcc157da1f38f69074f3",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "round56/root/check_round56_bindings.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e25a4981e327912d9feb25a64c8de0dcd9275cb5fefe85474a9f312ca7e82f12",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "round56/root/check_finite_surrogate_ceiling.py",
+        "round56/numerical/fine899_surrogate_ceiling_refined.json",
+        "--output",
+        "round56/root/Fine899_Surrogate_Ceiling_Independent_Receipt.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "67bf8bdb63355825f9d84ec116ce110462a381227ebfa1ffbdd40b59338bbc42",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "round56/root/check_finite_surrogate_ceiling.py",
+        "round56/numerical/midpoint916_surrogate_ceiling_refined.json",
+        "--output",
+        "round56/root/Midpoint916_Refined_Surrogate_Ceiling_Independent_Receipt.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6232e1b5f1ad5caf5d1a97f4e2af4a42b1b2309d07d04654b72e4049836be149",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "round56/root/check_finite_surrogate_ceiling.py",
+        "round56/numerical/followup/Midpoint916_Identical_Fine_Labels_Witness.json",
+        "--output",
+        "round56/root/Midpoint916_Joint_Surrogate_Ceiling_Independent_Receipt.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4fbf55febd173f442889e7d244d98c207d7b8dc3274215a62478801bb5f122d9",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "round56/root/check_round56_ledger_and_barrier.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ba7dbe0d69d4e9d8e470b75bf9590d1dcdbc9caa49b86389466da0c96b933307",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "round56/audit/check_profile_essential_gap.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "98fad13bbeebdf9303f457315cd79654823f148dffc19caa667498ab3c0b9892",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "round56/audit/check_two_tail_upper_independent.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "a857b39e9d749fafb62b910e0e6583340b88eff81ca71a839caca5a4e8f594db",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "round56/root/check_gaussian_threshold_rationals.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "50442cfd4ea37706e776077b38b7386971d7f8fd01880a0b064ec5e474952ee2",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "round56/verify_archive_contents.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "fb50bd6febddd89a159049645f7c790bdc30703f4bd9dcc157da1f38f69074f3",
+      "stderr": ""
+    }
+  ],
+  "two_original_goals_solved": false,
+  "scope": "Checks file identity and listed exact arithmetic. Does not recursively reprove historical mathematical premises or rerun every historical dynamic program."
+}

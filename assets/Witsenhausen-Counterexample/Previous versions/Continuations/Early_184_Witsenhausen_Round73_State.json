@@ -1,0 +1,194 @@
+{
+  "accepted_global_ledger": {
+    "checker_file": "round68/root/check_refined_score_ledger.py",
+    "checker_sha256": "8669e5630d63c114d3d8616b063fb6dbb0841e135d41e2026f037500ec69120d",
+    "cover_before_new_rounding_debt_exact": "2091677530351859784549352321/12884901888000000000000000000",
+    "domains": 1014,
+    "gain_in_lower_over_Round65_exact": "52356540949224426749/1099511627776000000000000",
+    "gain_in_lower_over_Round67_exact": "3/2500000000",
+    "gain_in_upper_over_Round65_exact": "1/50000000000000",
+    "lower_cover_file": "round66/cover/Complete_Cover_16355_Independent_Receipt.json",
+    "lower_cover_sha256": "9dd823b325391bdd1f28685c8f5c53fe8395ce4089b2bf866932e58ef91ecfa2",
+    "lower_decimal_down": "0.16233609050271998014839306481493016",
+    "lower_exact": "2091684599009035541349352321/12884901888000000000000000000",
+    "method_ceiling_file": "round66/cover/Fine625_Jointly_Interlaced_Ceiling_Receipt.json",
+    "method_ceiling_scope": "Ceiling on unchanged two-phase separate-decoder surrogate after transfers, even with cross-phase order; not an upper bound on J* or on stronger common-decoder methods.",
+    "method_ceiling_sha256": "c646384b876e6100359f759f20aef305304765ea0e9ff7ff2622dd92aaa02cd5",
+    "new_tail_level_difference_in_lattice_units": "927/65, not an integer",
+    "original_Gamma_upper_exact": "14400157/500000",
+    "original_lower_decimal_down": "0.16233609050271998014839306481493016",
+    "original_lower_exact": "2091684599009035541349352321/12884901888000000000000000000",
+    "original_upper_decimal_up": "0.16692231009561098058723244277352933",
+    "original_upper_exact": "57354069026673583580852337349/343597383680000000000000000000",
+    "phase_domain_counts": {
+      "fine": 455,
+      "midpoint": 559
+    },
+    "phase_minima_exact": {
+      "fine": "22478146853/137438953472",
+      "midpoint": "44956456597/274877906944"
+    },
+    "receipt_path": "round68/root/Refined_Score_Global_Ledger_Receipt.json",
+    "receipt_sha256": "39bfb3d21140a60acd68c09f644dca7c565a71986256dfac91c6fee39b344aa8",
+    "remaining_gap_decimal_up": "0.0045862195928910004388393779585991676",
+    "remaining_gap_exact": "4727439159297907434608826367/1030792151040000000000000000000",
+    "round": 68,
+    "rounding_debt_reduction_exact": "2743/5000000000",
+    "rounding_upper_exact": "3117318593943599/3000000000000000000",
+    "scope": "Inherited complete source/action and original-only Gamma premises. Only the score integration changes the unrestricted lower; upper unchanged.",
+    "scope_chain": "L_all <= J_star <= U_new < L_lattice <= J_star_lattice",
+    "score_audit_file": "round68/audit_score/Independent_Score_Audit_Receipt.json",
+    "score_audit_sha256": "6a625dd58fb4bd6832385ed947321a0baae436220bf2f1f66d1d540d6f81d423",
+    "source_factor_exact": "499959313869/500000000000",
+    "source_loss_exact": "161834883/1000000000000",
+    "status": "PASS retained full-domain ledger with finer directed score integration; original goals unresolved",
+    "strictly_improved_domains_over_Round65": 312,
+    "unchanged_surrogate_method_ceiling_decimal_up": "0.16336809410659023360329507770560061",
+    "unchanged_surrogate_method_ceiling_exact": "8419927456771864696789831159/51539607552000000000000000000",
+    "upper_certificate_file": "round66/root/Central_Descent_Independent_Receipt.json",
+    "upper_certificate_sha256": "ce914461726de3bd9280b36e954ed513bce4c41f95bb458afca8eec6e6bbd272",
+    "upper_decimal_up": "0.16692231009561098058723244277352933",
+    "upper_exact": "57354069026673583580852337349/343597383680000000000000000000",
+    "upper_policy_file": "round66/outer/Central_Descent_Encoder_Exact_Rationals.json",
+    "upper_policy_sha256": "3de32ce42181830a9b273c113911bfa9b8783c9e5fde349449813578dc83275c"
+  },
+  "branch_manifest_hashes": {
+    "round73/audit_barrier/Audit_Barrier_Manifest.json": "36de89430250cde04e1c75a6aa5c281aca5a55f4d2c910366ee808879c14113a",
+    "round73/audit_density/Audit_Density_Manifest.json": "3774cce825e8e1c39f91a5ce0395569ab4e4a4a56064ed7ccf36936a3a4b95ce",
+    "round73/audit_structure/Audit_Structure_Manifest.json": "fe5295ac8dbe98d6da9cea5cec5c11de6d5b5e1082bc43a10b8cf6fec4584702",
+    "round73/density_energy/Density_Energy_Manifest.json": "794969faf51f8c9564db986b6acb5d108fa7c44905173e49c544bbba9baa2ebe",
+    "round73/global_certificate/Global_Certificate_Manifest.json": "04afaf7f929875f1111e120dfcbcb2732cc41048caee793188f856c8aaee1532",
+    "round73/literature/Literature_Manifest.json": "43c1074af4277fc610df09530d32007094f09a8ee143a44625165e16d7edaeba",
+    "round73/report_review/Report_Review_Manifest.json": "ffc8861dcf1c8e0bd12ae90ad0ea1c68c79692cf6037952b75967bca1d8866b3",
+    "round73/structural_class/Structural_Class_Manifest.json": "98584a631ce96780f65bda41e689470181b4ffdbaa5f58aa462cf35806e52dbf"
+  },
+  "canonical_problem": {
+    "control_weight": "1/25",
+    "noise_variance": "1",
+    "source_variance": "25"
+  },
+  "date": "2026-10-02",
+  "goals": {
+    "identified_unrestricted_optimizer_solved": false,
+    "requirements": "Useful independently prescribed class containing at least one optimizer, actual identified computable optimal policy and unrestricted global comparison; existential computability, implicit characterization or impractical exhaustive search insufficient.",
+    "useful_constructive_optimizer_class_solved": false
+  },
+  "new_results": {
+    "density_energy_obstruction": {
+      "Gamma_strictly_decreases_on_entire_segment": true,
+      "Lipschitz_corrections_in_Gamma_mean_second_moment_also_fail": true,
+      "complete_positive_offset_risk": "sup_{1<=v<=3} r_h(b+v)=o(b)",
+      "conditional_on_inherited_original_tail_inputs": true,
+      "coupled_equality_preserved": false,
+      "coupled_resource": "Gamma+25*MMSE-EU^2+EXU-26<=0",
+      "coupled_resource_strictly_decreases_with_additional_endpoint_inputs": true,
+      "finite_lambda_Gamma_convexification_fails": true,
+      "full_matching_system_preserved": false,
+      "pointwise_optimizer_envelope_preserved_claimed": false,
+      "practical_onset_supplied": false
+    },
+    "executed_search": {
+      "affine_joint_dimension": 198,
+      "asymmetric_starts": [
+        "-0.05 soft mode",
+        "+0.05 soft mode"
+      ],
+      "core_quadrature_directed": false,
+      "cubic_joint_dimension": 388,
+      "eigenvalues_directed": false,
+      "exported_exact_rational_pieces": 117,
+      "exported_policy": "round73/global_certificate/Cubic_Source_Encoder_Exact_Rationals.json",
+      "floating_cost_neighborhood": "0.16692231009554",
+      "resolved_improvement": false,
+      "tail_bound_scope": "Only exported117piece action cap and omitted source/observation tails; not total cost.",
+      "tail_debt_upper": "7/100000000000000000000000000000"
+    },
+    "finite_action_gap": {
+      "M_means": "Number of distinct action values, not number of affine pieces",
+      "applies_to_retained_incumbent_with_M7236": false,
+      "cost_cap": "167/1000",
+      "decoder_needed_as_policy_input": false,
+      "explicit_added_slope": "1/2301",
+      "gap": "1/(36816*M^2)",
+      "incumbent_nonzero_slopes": 7234,
+      "local_frozen_risk_curvature_upper": 184,
+      "new_unrestricted_endpoint": false,
+      "original_source": true
+    },
+    "literature": {
+      "duplicate_Hermite_routes_not_rebranded": true,
+      "new_canonical_optimizer_theorem_found": false,
+      "targeted_primary_sources_checked": true
+    },
+    "narrow_band_inner_reduction": {
+      "action_range": [
+        "-28",
+        "28"
+      ],
+      "band_width_max": "1/4",
+      "bands": 9,
+      "centered_required": true,
+      "complete_Gaussian_source_and_noise": true,
+      "exterior_fixed_completely": true,
+      "mass_fixed_separately": true,
+      "moment_coordinates": 27,
+      "moments_per_band": [
+        1,
+        2,
+        3
+      ],
+      "nonlinear_Gamma_cap_preserves_fixed_fiber_result": true,
+      "optional_tilted_family_status": "Implicit inner-minimization representation; not relied on to solve goal1.",
+      "practical_effective_evaluator_supplied": false,
+      "response_coefficient": "506763/14680064",
+      "second_moment_cap": 50,
+      "source_cell_range": [
+        "-30",
+        "30"
+      ],
+      "source_cell_width_min": "4",
+      "strong_convexity_coefficient": "1/200",
+      "unique_inner_minimum_if_nonempty": true,
+      "unrestricted_capture": false
+    }
+  },
+  "next_obligations": [
+    "Prove some unrestricted optimizer lies in a useful prescribed band/geometry class.",
+    "Supply practical complete exterior reconstruction at relevant scales, with explicit input data.",
+    "Select outer geometry, masses and moments with an unrestricted global certificate.",
+    "Do not substitute moment-relaxation minima, finite-action approximations or local Hessians for these obligations."
+  ],
+  "parent": {
+    "archive": "Witsenhausen_Round72_Proofs_and_Code.zip",
+    "archive_bytes": 710232033,
+    "archive_sha256": "dffccd3ee4e2fa94015451851a61febc59bc3a327fb2e9a9531f264f151976d9",
+    "full_history_duplicated_in_update": false,
+    "history_immutable": true,
+    "members_verified": 9296,
+    "parts": [
+      "Witsenhausen_Round72_Proofs_and_Code.zip.part001",
+      "Witsenhausen_Round72_Proofs_and_Code.zip.part002"
+    ],
+    "report": "Witsenhausen_Round72_Report.md",
+    "state": "Witsenhausen_Round72_State.json",
+    "state_sha256": "6af8a622f3bf81bafda66ecf4088b3483a5ba06a86cecb2b5ff50605b80e279e"
+  },
+  "proof_sources_outside_parent_archive": [
+    {
+      "filename": "Witsenhausen_Prescribed_Analytical_Policy_Class_Theorem_2026-09-11.md",
+      "sha256": "7864314422d6286c481de8bedeaa4ceae5fb4bb32f238bd6dc428b0ce41fc63b"
+    },
+    {
+      "filename": "Witsenhausen_Scaling_Rigidity_and_Global_Selection_2026-09-08.md",
+      "sha256": "285aecdafc545536d3cd71e397c7b31e398c34b75db265276866d8623c2f2046"
+    }
+  ],
+  "report": {
+    "final_scope_review": "PASS_FINAL_SCOPE",
+    "path": "Witsenhausen_Round73_Report.md",
+    "sha256": "48fd0eeadf87bd7ab39240bf34458ed6ce0ef4fd37ff7b33986c737eeeaef805"
+  },
+  "round": 73,
+  "unrestricted_bounds_changed": false,
+  "verification_limits": "Exact arithmetic and independent analytical audits, with named inherited assumptions. No proof-assistant formalization or fresh whole-history mathematical proof."
+}

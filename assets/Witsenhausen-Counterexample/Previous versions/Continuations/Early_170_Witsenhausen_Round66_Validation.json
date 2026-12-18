@@ -1,0 +1,103 @@
+{
+  "archive_bytes": 512053313,
+  "archive_members": 8059,
+  "archive_sha256": "359c0a88156000b7e160bc4a39d6738102134863d198bae78792f874481294f4",
+  "archived_files_removed_by_replay": [],
+  "both_original_goals_solved": false,
+  "bound_complete_cover_receipt": "round66/root/Final_Global_Ledger_Receipt.json",
+  "bound_complete_cover_receipt_sha256": "f8bc1789c735c215215888bd10b0eeff970b22cc10b60a950345ae7dfa0f49de",
+  "content_bound_members": 8058,
+  "excluded_checker_reason": "Expensive directed or exact runs were separately replayed and byte-bound; this package repeats only the selected small gates.",
+  "excluded_expensive_checker": [
+    "round66/root/audit_central_descent.py",
+    "round66/nonlinear/check_density_energy_obstruction.py",
+    "round66/score_extension/certify_octic_score.py",
+    "round66/cover/certify_sextic_envelope.py",
+    "round66/audit_common/check_cell5_hybrid_independent.py",
+    "round66/audit_game/check_testing_game_independent.py",
+    "round66/audit_game/check_continuous_game_independent.py"
+  ],
+  "existing_retained_local_files_checked": 6731,
+  "expensive_replay_scope": "350 newly independently replayed order witnesses across312 distinct improved leaves:2800 historical factor DPs and350 arbitrary-integer order maxima; all1014 original domains retained. Fine625 localization, joint surrogate witness, and cell5 hybrid have separately scoped audits.",
+  "fresh_small_replays": [
+    {
+      "exit_code": 0,
+      "script": "round66/nonlinear/check_adaptive_total_tilt.py",
+      "script_sha256": "b18115a494c254fe26b14ff77368c5717359306d144aa4bfc182541038c3c38e",
+      "stderr": "",
+      "stdout": "{\"checks\": 12, \"status\": \"EXACT_SCALAR_CHECKS_PASS_FUNCTIONAL_REVIEW_REQUIRED\"}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round66/structure/check_source_contraction.py",
+      "script_sha256": "141ee5bc80a96e4667c82c016188d15e7c7a89f66b2804d1100fbcfc1d0acd26",
+      "stderr": "",
+      "stdout": "{\n  \"affine_identity_checks\": [\n    {\n      \"alpha\": \"1/2\",\n      \"exact_cost_difference\": \"-519/5200\",\n      \"tau\": \"3/2\"\n    },\n    {\n      \"alpha\": \"3/5\",\n      \"exact_cost_difference\": \"253712/1795625\",\n      \"tau\": \"4\"\n    },\n    {\n      \"alpha\": \"5/13\",\n      \"exact_cost_difference\": \"27452/1795625\",\n      \"tau\": \"1/5\"\n    }\n  ],\n  \"analytic_scope\": \"General proof and complete posterior accounting are in the bound note; this script does not machine-formalize conditional expectation identities.\",\n  \"checker_sha256\": \"141ee5bc80a96e4667c82c016188d15e7c7a89f66b2804d1100fbcfc1d0acd26\",\n  \"cubic_root_bracket\": [\n    \"303/200\",\n    \"379/250\"\n  ],\n  \"original_goal_1_solved\": false,\n  \"original_goal_2_solved\": false,\n  \"proof_file\": \"round66/structure/Gaussian_Source_Contraction_Information_Inequality.md\",\n  \"proof_sha256\": \"160b4fb1fcdcede17fd20c626d181ddc2e794f38f2486af2db074be8c5fbe188\",\n  \"status\": \"PASS exact algebra and illustrative counterexample\",\n  \"strict_contraction_cost_difference_upper_exact\": \"-488158092114863/5021383006250000\",\n  \"strict_gain_lower_exact\": \"9/100\",\n  \"unrestricted_ledger_changed\": false\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round66/literature/check_heat_flow_budget.py",
+      "script_sha256": "c293104610048a46687ef5df4aa002edc3a1095c7073f57ee94b912085cf9008",
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"PASS exact rational scalar and conditional-observation checks; functional hypotheses in proof note\",\n  \"log_series_terms\": 80,\n  \"noise_time_s_exact\": \"577/1000\",\n  \"risk_cap_simple_exact\": \"167/1000\",\n  \"curvature_bound_simple_decimal_up\": \"1.442753340090\",\n  \"compression_bound_simple_decimal_up\": \"37.068833502247\",\n  \"clean_compression_bound_exact\": \"37069/1000\",\n  \"risk_cap_retained_exact\": \"57354069026680455528525937349/343597383680000000000000000000\",\n  \"curvature_bound_retained_decimal_up\": \"1.442704226116\",\n  \"compression_bound_retained_decimal_up\": \"37.067605652880\",\n  \"stationary_gaussian_identity_exact\": true,\n  \"finite_conditional_envelope_equalities_powers\": [\n    2,\n    3,\n    4,\n    5,\n    6\n  ],\n  \"universal_scalar_production_bound\": \"4/(e*t^2)\",\n  \"original_global_value_improvement\": false,\n  \"finite_coordinate_count_improvement\": false,\n  \"canonical_compression_improvement\": false,\n  \"retained_stronger_Gamma_bound\": \"28.816772 from Round51\",\n  \"retained_ledger_path\": \"round65/root/Final_Global_Ledger_Receipt.json\",\n  \"retained_ledger_sha256\": \"26864f9264da337c178179aa10e17da752ed7c0c9b1ebe4a218766bb0510c318\",\n  \"proof_sha256\": \"96f47818dfcb75d0647460a801e32598bd5a1c038b812c45bf3ed916b669e70b\",\n  \"script_sha256\": \"c293104610048a46687ef5df4aa002edc3a1095c7073f57ee94b912085cf9008\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round66/outer/check_outer_manifest.py",
+      "script_sha256": "2682243baa20b93de88a38b699427a519bfd2b4fb21c6a89c375f4e4e2f4b381",
+      "stderr": "",
+      "stdout": "{\"status\": \"PASS\", \"new_files\": 11, \"historical_dependencies\": 11}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round66/score_extension/check_score_extension_manifest.py",
+      "script_sha256": "df14f5bb6bab27ce195ad26ab9b0058a5b0a6d14db0442bae07505fae0e1343e",
+      "stderr": "",
+      "stdout": "{\"status\": \"PASS\", \"files\": 10, \"dependencies\": 5, \"Gamma_upper_exact\": \"576007/20000\"}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round66/root/audit_octic_score.py",
+      "script_sha256": "89909958f05e8d7e20dcb97843e80d33d22f404a395387f6212132a5616dcf60",
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"PASS independent normalized score identities, complete Gaussian tails and exact original-only Gamma transfer; separate finer-mesh directed replay\",\n  \"accepted_C_upper_exact\": \"3108449/500000000\",\n  \"accepted_Gamma_upper_exact\": \"576007/20000\",\n  \"Gamma_from_exact_C_upper\": \"3958289886924091831342799536399847994960837401/137438953472000000000000000000000000000000000\",\n  \"rounding_allowance_gain_exact\": \"2737/5000000000\",\n  \"replay_precisions_bits\": [\n    160,\n    240,\n    200\n  ],\n  \"replay_meshes\": [\n    \"1/1000\",\n    \"1/1000\",\n    \"1/2000\"\n  ],\n  \"all_critical_roots_and_both_tails_retained\": true,\n  \"scope\": \"Upper majorants only. Universal m>=kappa*S-C; Gamma and original lower transfer retain original-only S<=J. No optimizer or coordinate result.\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round66/root/audit_sextic_envelope.py",
+      "script_sha256": "e05cff34d4de5b5a01dc836e62472743fa2d41c05b4295c45a558e8c13bfd5e5",
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"PASS independent exact score algebra, complete-noise tail domination and original-only transfer; directed integration replayed at240bits\",\n  \"channel_envelope_c_upper_exact\": \"309/10000\",\n  \"Gamma_upper_exact\": \"28803/1000\",\n  \"rounding_allowance_gain_exact\": \"3443/7500000000\",\n  \"polynomial_terms_checked\": 9,\n  \"Gaussian_bins_each_run\": 100000,\n  \"all_critical_roots_accounted\": true,\n  \"noise_tail_domination_checked\": true,\n  \"scope\": \"Universal channel polynomial envelope; Gamma and unrestricted lower transfer use the retained original optimizer phase/scaling theorem. No stationarity imposed on proxy minimizers.\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round66/global_common/check_global_common_scope.py",
+      "script_sha256": "e0d3c00d5813bba44feaf4d723c3fd9f1404c7c5cadded80c19708ff57f3bd47",
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"PASS exact scalar and scope join; mathematical replay certificates remain separate premises\",\n  \"hybrid_conditional_proxy_lower\": \"180727082341/1099511627776\",\n  \"testing_game_upper_200\": \"65658328306151/400000000000000\",\n  \"testing_game_upper_400\": \"411515824178797/2500000000000000\",\n  \"full_line_pair_local_testing_game_upper\": \"823956577222703/5000000000000000\",\n  \"target\": \"103/625\",\n  \"strict_target_shortfall\": \"43422777297/5000000000000000\",\n  \"complete_observation_tail_upper\": \"26747151/5000000000000000\",\n  \"canonical_endpoints_changed_by_this_branch\": false,\n  \"original_goal1_solved\": false,\n  \"original_goal2_solved\": false,\n  \"scope\": \"Hybrid lower concerns inherited finite proxy on one complete coordinate mask. Game uppers concern testing families, not policy optima. Continuous certificate covers the full observation line but excludes added posterior/resource restrictions.\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round66/root/check_final_global_ledger.py",
+      "script_sha256": "3a5e0e46a27e0b0d87e18730a442a56fbc3ae1e9fb6d668337e39feb63ab6a7c",
+      "stderr": "",
+      "stdout": "{\n  \"checker_file\": \"round66/root/check_final_global_ledger.py\",\n  \"checker_sha256\": \"3a5e0e46a27e0b0d87e18730a442a56fbc3ae1e9fb6d668337e39feb63ab6a7c\",\n  \"cover_before_new_rounding_debt_exact\": \"2091677530351859784549352321/12884901888000000000000000000\",\n  \"domains\": 1014,\n  \"gain_in_lower_over_Round65_exact\": \"52355221535271095549/1099511627776000000000000\",\n  \"gain_in_upper_over_Round65_exact\": \"1/50000000000000\",\n  \"lower_cover_file\": \"round66/cover/Complete_Cover_16355_Independent_Receipt.json\",\n  \"lower_cover_sha256\": \"9dd823b325391bdd1f28685c8f5c53fe8395ce4089b2bf866932e58ef91ecfa2\",\n  \"lower_decimal_down\": \"0.16233608930271998014839306481493016\",\n  \"lower_exact\": \"2091684583547153275749352321/12884901888000000000000000000\",\n  \"method_ceiling_file\": \"round66/cover/Fine625_Jointly_Interlaced_Ceiling_Receipt.json\",\n  \"method_ceiling_scope\": \"Ceiling on unchanged two-phase separate-decoder surrogate after transfers, even with cross-phase order; not an upper bound on J* or on stronger common-decoder methods.\",\n  \"method_ceiling_sha256\": \"c646384b876e6100359f759f20aef305304765ea0e9ff7ff2622dd92aaa02cd5\",\n  \"new_tail_level_difference_in_lattice_units\": \"927/65, not an integer\",\n  \"original_Gamma_upper_exact\": \"576007/20000\",\n  \"original_lower_decimal_down\": \"0.16233608930271998014839306481493016\",\n  \"original_lower_exact\": \"2091684583547153275749352321/12884901888000000000000000000\",\n  \"original_upper_decimal_up\": \"0.16692231009561098058723244277352933\",\n  \"original_upper_exact\": \"57354069026673583580852337349/343597383680000000000000000000\",\n  \"phase_domain_counts\": {\n    \"fine\": 455,\n    \"midpoint\": 559\n  },\n  \"phase_minima_exact\": {\n    \"fine\": \"22478146853/137438953472\",\n    \"midpoint\": \"44956456597/274877906944\"\n  },\n  \"remaining_gap_decimal_up\": \"0.00458622079289100043883937795859917\",\n  \"remaining_gap_exact\": \"4727440396248488682608826367/1030792151040000000000000000000\",\n  \"round\": 66,\n  \"rounding_debt_reduction_exact\": \"2737/5000000000\",\n  \"rounding_upper_exact\": \"3117322193943599/3000000000000000000\",\n  \"scope\": \"Retains inherited complete source/action transfer premises. Full lower cover plus stronger original-only rounding bound and a separate feasible upper decrease. No stationarity or global optimality asserted.\",\n  \"scope_chain\": \"L_all <= J_star <= U_new < L_lattice <= J_star_lattice\",\n  \"score_audit_file\": \"round66/root/Octic_Score_Independent_Receipt.json\",\n  \"score_audit_sha256\": \"5e0800ede3fe23dd7a5c0c66ce824324f6a767695ffb6a6a6564e2c842a03098\",\n  \"source_factor_exact\": \"499959313869/500000000000\",\n  \"source_loss_exact\": \"161834883/1000000000000\",\n  \"status\": \"PASS exact complete-domain ledger and separate scope checks; original goals unresolved\",\n  \"strictly_improved_domains_over_Round65\": 312,\n  \"unchanged_surrogate_method_ceiling_decimal_up\": \"0.16336809410659023360329507770560061\",\n  \"unchanged_surrogate_method_ceiling_exact\": \"8419927456771864696789831159/51539607552000000000000000000\",\n  \"upper_certificate_file\": \"round66/root/Central_Descent_Independent_Receipt.json\",\n  \"upper_certificate_sha256\": \"ce914461726de3bd9280b36e954ed513bce4c41f95bb458afca8eec6e6bbd272\",\n  \"upper_decimal_up\": \"0.16692231009561098058723244277352933\",\n  \"upper_exact\": \"57354069026673583580852337349/343597383680000000000000000000\",\n  \"upper_policy_file\": \"round66/outer/Central_Descent_Encoder_Exact_Rationals.json\",\n  \"upper_policy_sha256\": \"3de32ce42181830a9b273c113911bfa9b8783c9e5fde349449813578dc83275c\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round66/root/check_round66_scope.py",
+      "script_sha256": "d6407a27e642cec122e9b74c5e523b3700f68ebd0a645c855da0bbff9f75d2ef",
+      "stderr": "",
+      "stdout": "{\"bound_documents\": 38, \"branch_manifests\": 14, \"original_goals_solved\": false, \"status\": \"PASS checkpoint scopes and frozen documents\"}\n"
+    }
+  ],
+  "new_binding_checks": 3354,
+  "new_historical_leaves_with_retained_member_provenance": 0,
+  "previous_archive_sha256": "6b785769bba9a42a7074cf76f8815e6fc7301b890e7bfae7cd4a386fcd664524",
+  "previous_members_preserved_unchanged": 6731,
+  "receipt_files_rewritten_differently_by_replay": [],
+  "round": 66,
+  "status": "PASS preservation, bindings, archive integrity, small fresh checker replays at their stated scopes",
+  "unrestricted_lower_changed": true,
+  "unrestricted_upper_changed": true
+}

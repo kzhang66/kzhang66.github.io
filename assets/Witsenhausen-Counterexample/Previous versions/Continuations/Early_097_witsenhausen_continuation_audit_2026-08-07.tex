@@ -1,0 +1,609 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=MidnightBlue,
+  urlcolor=MidnightBlue,
+  citecolor=MidnightBlue,
+  pdftitle={Witsenhausen continuation: exact advances, obstructions, and proof status}
+}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Proof-status continuation}
+\rhead{Witsenhausen's counterexample}
+\cfoot{\thepage}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ptwo}{\mathcal P_2(\R)}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\clconv}{\operatorname{clconv}}
+\newcommand{\Argmin}{\operatorname*{Argmin}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\title{\vspace{-1.8em}\textbf{Witsenhausen's Counterexample:\\
+Exact Continuation, Decisive Obstructions, and Proof Status}}
+\author{Proof audit and reproducibility record}
+\date{August 7, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+
+\begin{abstract}
+This note resumes the attempted exact solution of the canonical scalar
+Witsenhausen problem, with $k=0.2$, source variance $25$, and noise variance
+$1$.  It records the strongest reproducible value bracket currently present
+in the certificate bundle,
+\[
+  0.11319\le J^*<0.166923482662342,
+\]
+and proves three structural facts that decisively delimit the remaining
+route.  First, an exact global encoder cannot be affine on any nonempty open
+interval; therefore finite-step, slopey-quantizer, piecewise-affine, and
+exactly affine-tail ansatzes can only be approximations.  Second, the
+person-by-person posterior--Maxwell equations have at least three explicit
+affine fixed points, so fixed-point uniqueness and local branch invertibility
+cannot establish team globality.  Third, the closed convex envelope of the
+output-law MMSE functional is identically zero, so law-space convexification
+cannot supply the missing converse.  We also prove that Gaussian smoothing
+makes the core depend analytically on the entire tail, audit the interrupted
+$4096$-cell computation, and explain why the exact finite-injury selector is
+limit-computable but does not yield an ordinary computable policy.  These are
+rigorous advances and route corrections.  They do not identify the exact
+global output law or exact value, and hence they do not constitute a complete
+classical solution.
+\end{abstract}
+
+\section{Canonical reduction}
+
+Let
+\[
+ X\sim N(0,25),\qquad Z\sim N(0,1),\qquad K=k^2=\frac1{25}.
+\]
+Write the controlled intermediate state as
+\[
+ q(x)=x+u_1(x),\qquad Y=q(X)+Z.
+\]
+For fixed $q$, the unique second-stage best response, up to observation-null
+sets, is
+\[
+ h_q(y)=\E[q(X)\mid q(X)+Z=y].
+\]
+Thus the reduced cost is
+\begin{equation}
+ J(q)=K\E(q(X)-X)^2+\mmse(q(X)\mid q(X)+Z).       \label{eq:reduced}
+\end{equation}
+
+If $\mu=\mathcal L(q(X))$, the estimation term depends only on $\mu$.  The
+quadratic assignment term is minimized uniquely, for that law, by monotone
+transport.  Consequently
+\begin{equation}
+ \boxed{
+ J^*=\inf_{\mu\in\Ptwo}
+ \left\{\frac1{25}W_2^2(N(0,25),\mu)
+ +\mmse(\mu,\mu+Z)\right\}.}                    \label{eq:law}
+\end{equation}
+If $p_\mu=\varphi*\mu$, where $\varphi$ is the standard Gaussian density,
+Tweedie's identity gives
+\[
+ h_\mu(y)=y+(\log p_\mu)'(y),\qquad
+ \mmse(\mu,\mu+Z)=1-I(p_\mu),
+\]
+with $I(p)=\int (p'/p)^2p$.  The encoder attaining the transport term is
+\[
+ q_\mu=F_\mu^{-1}\circ F_{N(0,25)}.
+\]
+
+Every optimizer is centered.  Indeed, if $c=\E q(X)$ and $q_c=q-c$, then
+$q_c(X)$ is merely a translate of $q(X)$, so its MMSE is unchanged, whereas
+\[
+ \E(q_c(X)-X)^2=\E(q(X)-X)^2-c^2.
+\]
+
+\section{An exact global encoder has no affine interval}
+
+Wu and Verd\'u prove that, for a strictly positive real-analytic source
+density, every global encoder is strictly increasing, unbounded, piecewise
+real analytic, and has a real-analytic left inverse on $\R$; see
+\cite[Theorem 2]{WuVerdu2011}.  The next statement strengthens the usual
+``not piecewise affine'' consequence in the present nonlinear regime.
+
+\begin{theorem}[No affine germ]\label{thm:no-affine-germ}
+For the canonical parameters, no exact global encoder is affine on a
+nonempty open source interval.  In particular, it has neither an exactly
+affine tail nor any exact finite-band piecewise-affine representation.
+\end{theorem}
+
+\begin{proof}
+Let $H:\R\to\R$ be the real-analytic left inverse supplied by
+\cite{WuVerdu2011}, so $H(q(x))=x$.  Suppose that
+$q(x)=ax+b$ on a nonempty open interval $I$.  Strict increase implies
+$a>0$, and $q(I)$ is open.  On $q(I)$,
+\[
+ H(s)=\frac{s-b}{a}.
+\]
+The identity theorem for real-analytic functions forces this equality on
+all of $\R$.  Since $H\circ q=\mathrm{id}$, $q(x)=ax+b$ globally.
+
+It remains to exclude a globally affine optimum.  Centering reduces it to
+$q_\lambda(x)=\lambda x$.  Its Bayes decoder is
+\[
+ h_\lambda(y)=\frac{25\lambda^2}{1+25\lambda^2}y,
+\]
+and its exact cost is
+\begin{align}
+ F(\lambda)
+  &=(1-\lambda)^2+\frac{25\lambda^2}{1+25\lambda^2},\label{eq:affcost}\\
+ F(\lambda)-\frac{24}{25}
+  &=\frac{(25\lambda^2-25\lambda+1)^2}
+          {25(1+25\lambda^2)}\ge0.                \label{eq:afffactor}
+\end{align}
+Thus the best affine value is $24/25$.  On the other hand, the admissible
+pair
+\[
+ q(x)=5\sgn x,\qquad h(y)=5\sgn y
+\]
+has
+\[
+ J\le
+ 2\left(1-\sqrt{\frac2\pi}\right)+100\Phi(-5)
+ =0.4042595435514571\ldots<\frac{24}{25}.
+\]
+Hence a global affine encoder is impossible, completing the proof.
+\end{proof}
+
+\begin{remark}
+The theorem does not conflict with the accuracy of staircase or slopey
+quantizer computations.  Such classes are dense enough to approximate the
+optimal cost.  It says only that no finite member, and no exactly affine tail
+attachment, is the continuum optimizer itself.
+\end{remark}
+
+\section{Posterior--Maxwell fixed points are nonunique}
+
+For a fixed decoder $h$, define
+\[
+ R_h(s)=\E_Z[(s-h(s+Z))^2],\qquad
+ C_h(x,s)=K(s-x)^2+R_h(s).
+\]
+A team-global pair necessarily obeys
+\begin{equation}
+ h(y)=\E[q(X)\mid q(X)+Z=y],\qquad
+ q(x)\in\arg\min_s C_h(x,s)                    \label{eq:pbp}
+\end{equation}
+for almost every $x$.  Smooth branches satisfy
+\[
+ x=s+\frac{R_h'(s)}{2K},
+\]
+and jumps satisfy equal-cost Maxwell conditions.  These equations are
+necessary, but the following explicit computation proves that they are far
+from sufficient.
+
+\begin{theorem}[Three exact affine mutual best responses]
+The full-function-space equations \eqref{eq:pbp} have at least three
+positive affine fixed points.  They are
+\[
+ \lambda_\pm=\frac{5\pm\sqrt{21}}{10}
+\]
+and the unique positive root $\lambda_0$ of
+\[
+ 25\lambda_0^3+\lambda_0-1=0,
+ \qquad \lambda_0=0.303196045538564\ldots.
+\]
+Their costs are respectively
+\[
+ J(\lambda_-)=J(\lambda_+)=\frac{24}{25},\qquad
+ J(\lambda_0)=2-3\lambda_0+\lambda_0^2
+ =1.182339705414531\ldots.
+\]
+All three are nonglobal.
+\end{theorem}
+
+\begin{proof}
+Take $q(x)=\lambda x$ and $h(y)=\beta y$.  Bayes matching gives
+\[
+ \beta=\frac{25\lambda^2}{1+25\lambda^2}.
+\]
+For this fixed decoder,
+\[
+ C_h(x,s)=K(s-x)^2+(1-\beta)^2s^2+\beta^2,
+\]
+so its unique pointwise global minimizer is
+\[
+ s=\frac{K}{K+(1-\beta)^2}x.
+\]
+Combining the two response equations yields
+\[
+ (1-\lambda)(1+25\lambda^2)^2=25\lambda,
+\]
+or, equivalently,
+\[
+ (25\lambda^2-25\lambda+1)(25\lambda^3+\lambda-1)=0.
+\]
+The cost assertions follow from \eqref{eq:affcost}; at the cubic root,
+$\beta=1-\lambda_0$.
+\end{proof}
+
+This supplies a direct counterexample to an unrestricted uniqueness claim
+for the coupled integral equations in \cite[Theorem III.4]{Telsang2025}.
+That proof also states that uniform scalar rescaling of a norm can make a
+Lipschitz quotient smaller, which is false, and invokes a local inverse
+function theorem for global uniqueness.  The three roots above avoid any
+interpretive issue: each is a Bayes response and a pointwise global
+first-controller response, yet the costs differ.
+
+\begin{corollary}
+Exact posterior matching, exact pointwise Bellman minimization, Maxwell
+matching, and local invertibility of a branch Jacobian do not prove team
+globality or uniqueness.
+\end{corollary}
+
+\section{The output-law convex envelope collapses}
+
+The action-variable convex envelope used in a fixed-decoder Maxwell problem
+must be distinguished from convexification over output laws.
+
+\begin{theorem}[Convex-envelope obstruction]\label{thm:clconv}
+On $(\Ptwo,W_2)$, the greatest lower-semicontinuous convex functional below
+\[
+ \mu\longmapsto\mmse(\mu,\mu+Z)
+\]
+is identically zero:
+\[
+ \boxed{\clconv\bigl(\mmse(\cdot,\cdot+Z)\bigr)\equiv0.}
+\]
+\end{theorem}
+
+\begin{proof}
+For a fixed decoder $h$, its squared-error risk is affine in the input law
+$\mu$.  MMSE is the infimum of these affine functionals, hence concave.  It
+is nonnegative, and $\mmse(\delta_x,\delta_x+Z)=0$ for every $x$.
+
+Let $G$ be convex, $W_2$-lower-semicontinuous, and $G\le\mmse$.  Then
+$G(\delta_x)\le0$.  Convexity gives
+\[
+ G\left(\sum_i p_i\delta_{x_i}\right)
+ \le\sum_i p_iG(\delta_{x_i})\le0
+\]
+for every finitely supported law.  Such laws are $W_2$-dense in $\Ptwo$;
+lower semicontinuity therefore gives $G(\mu)\le0$ for every $\mu$.  Since
+the zero functional itself is an admissible minorant, it is the greatest
+one.
+\end{proof}
+
+Consequently, convexifying the MMSE term in \eqref{eq:law} leaves only
+\[
+ \inf_\mu \frac1{25}W_2^2(N(0,25),\mu)=0,
+\]
+which cannot certify a value near $0.1669$.  This theorem does \emph{not}
+invalidate the legitimate fixed-decoder construction
+\[
+ A_h(s)=Ks^2+R_h(s),\qquad A_h^{**},
+\]
+whose subgradient gives the Maxwell response.  It shows only that this
+pointwise Bellman device cannot be promoted to a law-space convex converse.
+
+\section{The core and infinite tail cannot be separated exactly}
+
+\begin{proposition}[Analytic nonlocality]\label{prop:tail}
+Let $\mu,\nu\in\Ptwo$.  If their Gaussian-smoothed densities agree on a
+nonempty open observation interval, then $\mu=\nu$.  The same conclusion
+holds if their Bayes posterior-mean decoders agree on a nonempty open
+interval.
+\end{proposition}
+
+\begin{proof}
+The difference $\varphi*\mu-\varphi*\nu$ is real analytic.  If it vanishes
+on an open interval, it vanishes on $\R$.  Fourier transformation then gives
+\[
+ \widehat\varphi\,(\widehat\mu-\widehat\nu)=0.
+\]
+The Gaussian multiplier never vanishes, so $\mu=\nu$.
+
+If the posterior means agree on an interval, Tweedie's identity says that
+the two logarithmic derivatives agree there.  Hence
+$p_\mu=Cp_\nu$ on that interval.  Analytic continuation gives the same
+identity globally, normalization gives $C=1$, and the first part applies.
+\end{proof}
+
+Thus an exact ``finite core plus independently attached tail'' argument is
+not available: changing a genuine tail component changes the posterior
+decoder throughout the core.  A finite-core Jacobian may still be a useful
+numerical preconditioner, but its directed inverse bounds must include the
+whole tail remainder.
+
+\section{Exact all-competitor identity and the missing inequality}
+
+For a matched candidate $T$, let $p_T=\varphi*(T_\#\gamma_5)$,
+$h_T(y)=y+(\log p_T)'(y)$, and
+\[
+ R_T(t)=\E_Z[(t-h_T(t+Z))^2].
+\]
+Define its pointwise Bellman slack
+\[
+ \delta_x^T(t)=K(t-x)^2+R_T(t)
+ -K(T(x)-x)^2-R_T(T(x)).
+\]
+For any competitor $S$, the fixed-decoder projection identity is
+\begin{equation}
+ J(S)-J(T)=\E\,\delta_X^T(S(X))
+ -\FI(p_S\Vert p_T),                              \label{eq:relative}
+\end{equation}
+where
+\[
+ \FI(p_S\Vert p_T)
+ =\int p_S\left|(\log p_S)'-(\log p_T)'\right|^2.
+\]
+The retained relative-ground-state/test-function duality rewrites the
+suboptimality gap as
+\begin{equation}
+ J(T)-J^*=\sup_{f\in C_c^\infty}
+ \E_X\sup_t\{\mathcal B_f^T(t)-\delta_X^T(t)\}.   \label{eq:alltest}
+\end{equation}
+Thus $T$ is global exactly when every test value on the right is nonpositive.
+This is a useful necessary-and-sufficient certificate format, but it does
+not evaluate itself: proving the inequalities for all tests is precisely the
+unrestricted comparison problem still missing from the candidate branch.
+
+Equation \eqref{eq:relative} also explains why the withdrawn shortcut
+\[
+ \FI(\varphi*\mu\Vert\varphi*\nu)\le W_2^2(\mu,\nu)
+\]
+cannot be used.  It is false even for nearby symmetric binary laws.  Bounds,
+including the earlier $9/80$ claim, that depended on that inequality are not
+retained here.
+
+\section{Replayed directed value bracket}
+
+The preserved certificate bundle contains two independent directed
+computations.  Both were replayed in the present continuation.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}
+>{\raggedright\arraybackslash}p{0.43\linewidth}
+>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\toprule
+Result & Directed endpoint & Status \\
+\midrule
+Quaternary perfect-matching converse
+& $J^*\ge
+0.11319156777866570195306673268\ldots$
+& Arb postprocessor passed at 160 bits; clean bound $J^*\ge0.11319$ \\
+Odd monotone rearranged policy
+& $J<
+0.166923482662341909107098346\ldots$
+& Arb replay passed at 192 bits; clean bound $J^*<0.166923482662342$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Therefore the reproducible certified bracket in this bundle is
+\begin{equation}
+ \boxed{0.11319\le J^*<0.166923482662342.}          \label{eq:bracket}
+\end{equation}
+The upper policy is an admissible finite atomic/monotone-rearranged policy,
+not the exact optimizer.  A separate directed derivative certificate shows
+that the underlying $4001$-cell table is not Bellman stationary under its
+atomic interpretation.  Likewise, the lower endpoint is a converse, not an
+evaluation of $J^*$.
+
+\section{Continuation of the interrupted \texorpdfstring{$4096$}{4096}-cell calculation}
+
+The interrupted computation was reconstructed and continued with an
+odd-monotone positive-increment parametrization.  These results are binary64
+diagnostics, not interval certificates.
+
+At $401$ Simpson nodes, constrained refinement gave
+\[
+ J_{4096,401}=0.16694421318010441,
+\]
+with projected increment-gradient norm about $6.9\times10^{-8}$.  Repeating
+the objective evaluation with $601$, $801$, and $1201$ nodes gave
+\[
+ 0.16694474833750353,\quad
+ 0.16694475123288083,\quad
+ 0.16694475124500838,
+\]
+revealing a $401$-node quadrature bias of approximately $5.38\times10^{-7}$.
+This candidate is worse than the certified upper policy in
+\eqref{eq:bracket}.
+
+A candidate-calibrated phase-tree lower surrogate contacts the finite-step
+objective at the reference.  No tested hostile start beat contact.  At
+normalized $L^2$ radius $0.05$, the smallest observed gaps were approximately
+\[
+ L_{\rm score}-L_{\rm ref}=1.81\times10^{-4},\qquad
+ L_{\rm rank8}-L_{\rm ref}=2.00\times10^{-4}.
+\]
+Distant local minima found from the three-level, zero, and five-level starts
+were approximately $0.21144$, $0.27343$, and $0.32325$.  This is favorable
+local evidence.  It is not an outside-ball proof: only finitely many starts
+and rays were tested, one boundary solve was interrupted, arithmetic and
+quadrature were floating, and no directed transfer from the $4096$-step
+class to the unrestricted continuum class has been proved.
+
+Theorem~\ref{thm:no-affine-germ} makes the scope especially clear: even a
+perfect global solve inside a finite step or piecewise-affine class cannot
+itself be the exact continuum policy.
+
+\section{Why the finite-injury selector is not a classical policy name}
+
+The finite hierarchy supports a deterministic finite-injury construction:
+relative to the effective compact-envelope primitives, it outputs rational
+staircases whose coordinates eventually stabilize to some exact global
+optimizer $g^\Delta$.  This is a meaningful exact selection theorem, and it
+does not require uniqueness or oddness.  Its output is, however,
+limit-computable ($\Delta^0_2$): no computable bound is known for the final
+revision of a requested precision coordinate.
+
+There is no general promotion from this fact to an ordinary computable
+Cauchy name.  A computable infinite binary tree can have paths but no
+computable path.  On Cantor space, for such a tree $\mathcal T$, the
+computable continuous functional
+\[
+ F(x)=\sum_{n\ge0}2^{-n-1}
+ \mathbf 1_{\{x\upharpoonright n\notin\mathcal T\}}
+\]
+has $\Argmin F=[\mathcal T]$, with no computable minimizer, while the
+leftmost surviving nodes form a coordinatewise finite-injury approximation
+to a limit-computable optimizer.  Lexicographic tie-breaking, nested
+computable compact sets, and vanishing regularization all fail without an
+effective diameter or convergence modulus.
+
+This generic obstruction does not prove that the fixed Witsenhausen
+optimizer is noncomputable.  It proves that the existing finite-injury
+argument alone cannot supply the ordinary intrinsic policy requested.  A
+promotion would require Witsenhausen-specific positive information, such as
+an effectively isolated branch, a computable shrinking modulus, or a
+directed degree/zero packet for one global component.
+
+\section{Tail statement: retained only conditionally}
+
+The formal adjacent-band expansion remains algebraically consistent under
+its consecutive critical-tail closure.  With
+\[
+ \eta=\sqrt{25/26},
+\]
+the leading ratio $q_*>1$ solves
+\[
+ (q+\eta)^2(q+1)=25(1+\eta)^2q^2(q-1),
+\]
+giving
+\[
+ q_*=1.07729338968120\ldots.
+\]
+The associated correction is
+\[
+ C_n=q_*C_{n-1}+2.00350347798\ldots L_n+o(L_n),
+\qquad
+ L_n^2=2\log C_n-0.6496161542\ldots+o(1).
+\]
+What has not been proved is the unconditional promotion of an arbitrary
+global optimizer to the literal consecutive critical skeleton needed to
+iterate this recurrence.  Even if that promotion were completed, the
+asymptotic recurrence would be a necessary tail law, not a specification of
+the central connector or an all-competitor globality proof.  Proposition
+\ref{prop:tail} further requires that the tail and core be solved as one
+analytic object.
+
+\section{Proof-status ledger}
+
+\begin{center}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}
+>{\raggedright\arraybackslash}p{0.74\linewidth}@{}}
+\toprule
+Status & Statement \\
+\midrule
+\endfirsthead
+\toprule
+Status & Statement \\
+\midrule
+\endhead
+Exact / primary
+& Existence; output-law reduction; monotone transport; strict increase,
+  unboundedness, piecewise real analyticity, and a real-analytic left
+  inverse. \\
+Exact / this audit
+& No affine germ; three explicit affine posterior--Bellman fixed points;
+  zero convex minorant of output-law MMSE; analytic core--tail nonlocality. \\
+Exact / certificate bundle
+& Directed bracket \eqref{eq:bracket}; exact relative-Fisher/Bellman and
+  all-test identities; limit-computable finite-injury selection, subject to
+  its stated effective compact-envelope primitives. \\
+Floating evidence
+& The $4096$-cell local contact and tested radius-$0.05$ hostile gaps. \\
+Conditional
+& The $q_*$ tail recurrence and its first correction, conditional on the
+  literal consecutive critical-tail closure. \\
+Withdrawn / false
+& Relative Fisher $\le W_2^2$ after Gaussian convolution; the dependent
+  $9/80$ converse; unrestricted uniqueness of the PbP fixed point; any
+  claim that a finite piecewise-affine or exactly affine-tail policy is the
+  continuum optimizer. \\
+Open
+& An ordinary computable or intrinsically specified global output law;
+  exact $J^*$; a proof of every unrestricted all-test inequality for one
+  independently constructed branch; uniqueness or a complete optimizer
+  classification. \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{Exact remaining completion obligation}
+
+Uniqueness is not needed.  A classical completion through the present
+framework would be obtained by constructing one independently specified
+whole-line branch $T_*$ and proving all three items:
+\begin{enumerate}
+\item \textbf{Exact self-consistency:}
+  $h_*(y)=\E[T_*(X)\mid T_*(X)+Z=y]$.
+\item \textbf{Exact global first response:}
+  $T_*(x)\in\arg\min_t\{K(t-x)^2+R_{h_*}(t)\}$, including every Maxwell
+  crossing and the coupled infinite tail.
+\item \textbf{Team-global comparison:}
+  every test in \eqref{eq:alltest} is nonpositive, or an equivalent
+  directed lower certificate proves $J(S)\ge J(T_*)$ for every measurable
+  competitor $S$.
+\end{enumerate}
+The first two items alone are insufficient by the three affine
+counterexamples.  The third item has not been certified for the numerical
+branch.  Accordingly, the mathematically correct conclusion of this
+continuation is not ``the original problem is completely solved.''  It is
+that the interrupted route has been reconstructed, its strongest bounds
+replayed, two impossible proof shortcuts eliminated, and the remaining
+global certificate isolated without ambiguity.
+
+\begin{thebibliography}{9}
+
+\bibitem{Witsenhausen1968}
+H. S. Witsenhausen,
+``A counterexample in stochastic optimum control,''
+\emph{SIAM Journal on Control}, 6(1):131--147, 1968.
+\href{https://doi.org/10.1137/0306011}{doi:10.1137/0306011}.
+
+\bibitem{WuVerdu2011}
+Y. Wu and S. Verd\'u,
+``Witsenhausen's counterexample: A view from optimal transport theory,''
+in \emph{Proceedings of the 50th IEEE CDC--ECC}, 2011, pp. 5732--5737.
+\href{https://skoge.folk.ntnu.no/prost/proceedings/cdc-ecc-2011/data/papers/1145.pdf}{paper},
+\href{https://doi.org/10.1109/CDC.2011.6160829}{doi:10.1109/CDC.2011.6160829}.
+
+\bibitem{Telsang2025}
+B. Telsang, S. Djouadi, and C. D. Charalambous,
+``General decentralized stochastic optimal control via change of measure:
+Applications to the Witsenhausen counterexample,'' 2025.
+\href{https://arxiv.org/abs/2509.11013}{arXiv:2509.11013v1}.
+
+\bibitem{AjorlouJadbabaie2016}
+A. Ajorlou and A. Jadbabaie,
+``Local optimality of almost piecewise-linear quantizers for Witsenhausen's
+counterexample,'' 2016.
+\href{https://arxiv.org/abs/1604.03806}{arXiv:1604.03806}.
+
+\end{thebibliography}
+
+\end{document}

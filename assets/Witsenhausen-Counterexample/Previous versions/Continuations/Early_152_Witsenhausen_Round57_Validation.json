@@ -1,0 +1,202 @@
+{
+  "round": 57,
+  "status": "PASS fresh extraction, complete byte verification and directed independent replays",
+  "archive": "Witsenhausen_Round57_Proofs_and_Code.zip",
+  "archive_sha256": "8cfbedfba65de868de236e17e2da736fe56f9b80d1a8167c8ad53c4a14e734b3",
+  "archive_bytes": 82147206,
+  "archive_members": 3928,
+  "bound_members": 3927,
+  "predecessor_members_retained_unchanged": 3758,
+  "all_bound_files_unchanged_after_replay": true,
+  "checks": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round57/verify_archive_contents.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "7f84b1fd41785ccabda5516efd1a53865442647f5b7c9d5436da6ab415511270",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round57/root/check_round57_bindings.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "fa28cce3cabb5ac9af992141604488ac4b799acf96519afd0c13e9884f58bbd3",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round57/compact_topology/check_global_core_constants.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b4a2494c33bf82c434df2411ed05c8e00caeddc6af30388b4ec1094ce9e5a7d0",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round57/variable_core/check_buffer_and_weight_constants.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "4551d323bd9eba5aa77a7bd3609c26e44fbac622df288ad91d32298662bac2d3",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round56/root/check_round56_ledger_and_barrier.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ba7dbe0d69d4e9d8e470b75bf9590d1dcdbc9caa49b86389466da0c96b933307",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-fopenmp",
+        "round57/finite_hierarchy/certify_finite_bayes_example.cpp",
+        "-l:libmpfr.so.6",
+        "-o",
+        "/tmp/wits_r57_replay_fy77qnzk/check_0"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "In file included from round57/finite_hierarchy/certify_finite_bayes_example.cpp:4:\nround57/finite_hierarchy/../../round54/incumbent/certify_bounded_mmse.cpp: In function \u2018int round54_original_main(int, char**)\u2019:\nround57/finite_hierarchy/../../round54/incumbent/certify_bounded_mmse.cpp:124:1: warning: control reaches end of non-void function [-Wreturn-type]\n  124 | }\n      | ^\n",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/tmp/wits_r57_replay_fy77qnzk/check_0",
+        "160"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "8e416a0a8217006ea1dab4c395dd8b0436c423e86be73cc6f8c77cbeb841157c",
+      "stderr": "",
+      "exact_json_match": "round57/finite_hierarchy/Finite_Bayes_Global_Example_MPFR_160.json"
+    },
+    {
+      "command": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-fopenmp",
+        "round57/numeric_coupling/check_finite_bayes_independent.cpp",
+        "-l:libmpfr.so.6",
+        "-o",
+        "/tmp/wits_r57_replay_fy77qnzk/check_1"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "In file included from round57/numeric_coupling/check_finite_bayes_independent.cpp:4:\nround57/numeric_coupling/../../round54/incumbent/certify_bounded_mmse.cpp: In function \u2018int unused_historical_main(int, char**)\u2019:\nround57/numeric_coupling/../../round54/incumbent/certify_bounded_mmse.cpp:124:1: warning: control reaches end of non-void function [-Wreturn-type]\n  124 | }\n      | ^\n",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/tmp/wits_r57_replay_fy77qnzk/check_1",
+        "160"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "945aff2d97e098b9970d51a25b733bd9383cb0188e7be0ac4d93c42c48bca831",
+      "stderr": "",
+      "exact_json_match": "round57/numeric_coupling/Finite_Bayes_Cartesian_Independent_MPFR_160.json"
+    },
+    {
+      "command": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-fopenmp",
+        "round57/numeric_coupling/certify_continuous_mass_cover.cpp",
+        "-l:libmpfr.so.6",
+        "-o",
+        "/tmp/wits_r57_replay_fy77qnzk/check_2"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "In file included from round57/numeric_coupling/certify_continuous_mass_cover.cpp:4:\nround57/numeric_coupling/../../round54/incumbent/certify_bounded_mmse.cpp: In function \u2018int unused_historical_main(int, char**)\u2019:\nround57/numeric_coupling/../../round54/incumbent/certify_bounded_mmse.cpp:124:1: warning: control reaches end of non-void function [-Wreturn-type]\n  124 | }\n      | ^\n",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/tmp/wits_r57_replay_fy77qnzk/check_2",
+        "round57/numeric_coupling/Continuous_Mass_Cover_Exact_Input.txt",
+        "160"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c14b02053b538d165ef0b90c748338c5060a012161ce85e416973e6d98752782",
+      "stderr": "",
+      "exact_json_match": "round57/numeric_coupling/Continuous_Mass_Cover_MPFR_160.json"
+    },
+    {
+      "command": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-fopenmp",
+        "round57/root/check_continuous_mass_worst_leaf_independent.cpp",
+        "-l:libmpfr.so.6",
+        "-o",
+        "/tmp/wits_r57_replay_fy77qnzk/check_3"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "In file included from round57/root/check_continuous_mass_worst_leaf_independent.cpp:4:\nround57/root/../../round54/incumbent/certify_bounded_mmse.cpp: In function \u2018int unused_r54_main(int, char**)\u2019:\nround57/root/../../round54/incumbent/certify_bounded_mmse.cpp:124:1: warning: control reaches end of non-void function [-Wreturn-type]\n  124 | }\n      | ^\n",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/tmp/wits_r57_replay_fy77qnzk/check_3",
+        "round57/numeric_coupling/Continuous_Mass_Cover_Exact_Input.txt",
+        "58",
+        "192"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d598d0f06af43c0df31518b04ddcf2832d33e0b61cb130396516260d0edc0581",
+      "stderr": "",
+      "exact_json_match": "round57/root/Continuous_Mass_Worst_Leaf_Independent_MPFR_192.json"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round57/root/check_continuous_mass_cover_independent.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "2993ebe8085d37060ec8dd008e983bfef0712c3bd3e87c8720a22495be8cb091",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round57/root/check_round57_bindings.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "fa28cce3cabb5ac9af992141604488ac4b799acf96519afd0c13e9884f58bbd3",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round57/verify_archive_contents.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "7f84b1fd41785ccabda5516efd1a53865442647f5b7c9d5436da6ab415511270",
+      "stderr": "",
+      "exact_json_match": null
+    }
+  ],
+  "two_original_goals_solved": false,
+  "scope": "Replays listed exact checks, including both finite-policy enumerators and an independent continuous-mass worst-leaf calculation. It does not reprove historical analytic premises or turn floating literature diagnostics into certificates."
+}

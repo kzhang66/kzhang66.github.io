@@ -1,0 +1,96 @@
+{
+  "status": "binary64 finite transition locator; not a matched whole-line branch or interval certificate",
+  "script": "wits_tail_continuation_selfcontained.py",
+  "script_sha256": "eacc591e656ea097eeab0e621c471deedd8dc2a29ddf05afc8b5a5971c150ff6",
+  "command": "python witsenhausen_recovered/wits_tail_continuation_selfcontained.py --additional 6 --gh-order 80 --audit-gh-order 120 --band-order 18 --maxfev 160",
+  "model": {
+    "K": 0.04,
+    "sigma_X": 5.0,
+    "sigma_Z": 1.0,
+    "qstar": 1.07729338968122,
+    "sstar": 2.00350347797836,
+    "ellstar": -0.6496161542336713,
+    "terminal_affine_slope": 0.035522142452005245,
+    "moving_window_cells": 2,
+    "chebyshev_coefficients_per_cell": 6
+  },
+  "recovered_count6_start": {
+    "source_start": 81.31504055223266,
+    "source_outer": 172.639477871,
+    "action_first_left_contact": 87.11130688917716,
+    "action_outer_contact": 181.8881156372688
+  },
+  "accepted_steps": [
+    {"added": 1, "A": 192.12983517038117, "C": 202.26706026066086, "projected_linf": 5.89893e-10, "dense_return_linf": 0.00286352, "sampled_min_derivative": 0.0183437, "C_ratio": 1.11242153, "A_over_C": 0.949881977},
+    {"added": 2, "A": 213.635717138, "C": 224.485608972, "projected_linf": 5.10084e-10, "dense_return_linf": 0.00592445, "sampled_min_derivative": 0.0173888, "C_ratio": 1.10986010, "A_over_C": 0.951667762},
+    {"added": 3, "A": 237.436692255, "C": 248.767250588, "projected_linf": 2.15714e-10, "dense_return_linf": 0.0180094, "sampled_min_derivative": 0.0166740, "C_ratio": 1.10817349, "A_over_C": 0.954453175},
+    {"added": 4, "A": 262.751182948, "C": 274.841182521, "projected_linf": 1.44623e-8, "dense_return_linf": 0.0374899, "sampled_min_derivative": 0.0161285, "C_ratio": 1.10474962, "A_over_C": 0.956010961},
+    {"added": 5, "A": 289.0100746972849, "C": 302.4709569238529, "projected_linf": 1.06223e-9, "dense_return_linf": 0.0534807, "sampled_min_derivative": 0.0154070, "C_ratio": 1.10053382, "A_over_C": 0.955496943}
+  ],
+  "last_accepted_switches": [
+    81.31504055223266,
+    93.7189512127151,
+    107.12998434653952,
+    121.63017534009199,
+    137.31655560584954,
+    154.3121374493805,
+    172.51873314625078,
+    192.12999011530445,
+    213.63553594602956,
+    237.46668469706134,
+    262.74712079944186,
+    289.0100746972849
+  ],
+  "last_accepted_coefficients": [
+    [87.27576055589312, 0.16983813631937272, 0.005392219495648417, 0.000007749892229980158, 0.0, 0.0],
+    [100.16680742961657, 0.1796134457643655, 0.006507104439449078, 0.00002906033144388694, 0.0, 0.0],
+    [114.10434369178914, 0.19003240242111252, 0.007804969569197006, 0.00006114628300312032, 0.0, 0.0],
+    [129.17133429250467, 0.201276660692135, 0.00932578459339566, 0.00011122089397788781, 0.0, 0.0],
+    [145.46151882272585, 0.21377572501807082, 0.011125416946595955, 0.00016847749518270028, 0.0, 0.0],
+    [163.08222953807407, 0.22427697002798178, 0.012990898481742423, 0.000277184399455445, -0.00008137427269143788, -0.0000017500168920128396],
+    [182.04722272553698, 0.23602867105702593, 0.015185875531788734, 0.0003938090084854322, -0.00008636395569088965, -0.000013596755976178189],
+    [202.50110379905283, 0.2540148380234084, 0.018358318334404992, 0.0005799121823343988, -0.000113301170323858, -0.00002542491775277999],
+    [224.74214002691738, 0.2799123415475898, 0.022798509627670677, 0.0008206743092423429, -0.0002026590358957958, -0.00002588003459941971],
+    [249.05212944543942, 0.29550396767019793, 0.02602688775567983, 0.0009945098020753063, -0.0002623764206087588, -0.00002730570431937214],
+    [275.11330148102633, 0.2995611340689747, 0.028002400406825063, 0.001284066327635696, -0.0003075816390862666, -0.00006852840841620237]
+  ],
+  "last_accepted_final_C": 302.4709569238529,
+  "dense_residual_audit": {
+    "sampling": "257 interior Chebyshev points on each of the outer two cells",
+    "band_quadrature_36_noise_parameter_180": [0.037484942650337416, 0.053559356881748954],
+    "band_quadrature_48_noise_parameter_240": [0.0374849612340995, 0.05355952551332166],
+    "outer_cell_worst": {
+      "signed_return_residual": 0.05355952551332166,
+      "chebyshev_coordinate": -0.8361092437401494,
+      "source": 264.8992484874094,
+      "action": 274.87434715901907
+    }
+  },
+  "frozen_connector_audit_at_last_accepted_step": {
+    "source_switch": 237.46668469706134,
+    "left_action": 225.04544301333138,
+    "right_action": 248.78142278500655,
+    "left_contact_return_residual": 0.005457428938370867,
+    "right_contact_return_residual": 0.035667658674924496,
+    "maxwell_area_mean_residual": -0.5989000908247917,
+    "quadrature": "48-point source cells, noise parameter 240, 32-point gap rule",
+    "interpretation": "the projected two-cell equations do not preserve the newly frozen preceding Maxwell gap"
+  },
+  "failed_next_step": {
+    "nominal_C": 331.7903440980404,
+    "hybr_projected_linf": 0.438505,
+    "dense_return_linf": 0.153583,
+    "sampled_min_derivative": 0.0138309,
+    "accepted": false,
+    "lm_improved": false
+  },
+  "degree_increase_test": {
+    "coefficients_per_cell": 8,
+    "result": "did not repair continuation; projected residual stalled at 0.00263587 on the third added cell",
+    "interpretation": "failure is not explained solely by quintic polynomial degree"
+  },
+  "unrepresented_bridges": {
+    "inner": "the self-contained replay lacks the lost fixed transition from the high-resolution q-star graft at source 37.413026737160436/action 38.79096491885888 to source 81.31504055223266/action 87.11130688917716",
+    "outer": "the accepted co-varied locator stops at action C=302.4709569238529, below the directed asymptotic onset C>=443"
+  }
+}

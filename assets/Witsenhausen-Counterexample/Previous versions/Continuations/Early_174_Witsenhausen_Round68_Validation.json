@@ -1,0 +1,17 @@
+{
+  "archive_bytes": 614751104,
+  "archive_file": "Witsenhausen_Round68_Proofs_and_Code.zip",
+  "archive_sha256": "39138a384c09ad6f4af21f1e170d7b13af2925a910c9a4251936fad8b59c1f27",
+  "content_manifest_sha256": "7a88bb373e6f4961e1555b300b6447e67578d499d8940fc3918ae986f542e137",
+  "historical_members_preserved": 8167,
+  "new_members_including_content_manifest": 409,
+  "old_archive_sha256": "c1325ef894b99b8517c340d54f081b0da6734ba0157557ecb555fb58a2e3b2fd",
+  "report_sha256": "86a13a8ababfff30590f75fe89d11bdef489481ccf2135ee8d041220523a96d3",
+  "round": 68,
+  "state_sha256": "996af01fdbe5e76217c48f66925f95dbaaae09ea2e5aeff965444fc8fbc46f1f",
+  "status": "PASS historical byte preservation, new member SHA checks and scope ledger",
+  "total_members": 8576,
+  "two_original_goals_solved": false,
+  "unrestricted_endpoints_changed": true,
+  "verification_scope": "Packaging integrity plus separately scoped proof/numerical receipts. No claim of fresh full-history numerical replay or machine formalization."
+}

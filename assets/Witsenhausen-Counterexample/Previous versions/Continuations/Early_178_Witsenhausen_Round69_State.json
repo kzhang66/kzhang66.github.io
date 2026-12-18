@@ -1,0 +1,381 @@
+{
+  "accepted_global_ledger": {
+    "checker_file": "round68/root/check_refined_score_ledger.py",
+    "checker_sha256": "8669e5630d63c114d3d8616b063fb6dbb0841e135d41e2026f037500ec69120d",
+    "cover_before_new_rounding_debt_exact": "2091677530351859784549352321/12884901888000000000000000000",
+    "domains": 1014,
+    "gain_in_lower_over_Round65_exact": "52356540949224426749/1099511627776000000000000",
+    "gain_in_lower_over_Round67_exact": "3/2500000000",
+    "gain_in_upper_over_Round65_exact": "1/50000000000000",
+    "lower_cover_file": "round66/cover/Complete_Cover_16355_Independent_Receipt.json",
+    "lower_cover_sha256": "9dd823b325391bdd1f28685c8f5c53fe8395ce4089b2bf866932e58ef91ecfa2",
+    "lower_decimal_down": "0.16233609050271998014839306481493016",
+    "lower_exact": "2091684599009035541349352321/12884901888000000000000000000",
+    "method_ceiling_file": "round66/cover/Fine625_Jointly_Interlaced_Ceiling_Receipt.json",
+    "method_ceiling_scope": "Ceiling on unchanged two-phase separate-decoder surrogate after transfers, even with cross-phase order; not an upper bound on J* or on stronger common-decoder methods.",
+    "method_ceiling_sha256": "c646384b876e6100359f759f20aef305304765ea0e9ff7ff2622dd92aaa02cd5",
+    "new_tail_level_difference_in_lattice_units": "927/65, not an integer",
+    "original_Gamma_upper_exact": "14400157/500000",
+    "original_lower_decimal_down": "0.16233609050271998014839306481493016",
+    "original_lower_exact": "2091684599009035541349352321/12884901888000000000000000000",
+    "original_upper_decimal_up": "0.16692231009561098058723244277352933",
+    "original_upper_exact": "57354069026673583580852337349/343597383680000000000000000000",
+    "phase_domain_counts": {
+      "fine": 455,
+      "midpoint": 559
+    },
+    "phase_minima_exact": {
+      "fine": "22478146853/137438953472",
+      "midpoint": "44956456597/274877906944"
+    },
+    "receipt_path": "round68/root/Refined_Score_Global_Ledger_Receipt.json",
+    "receipt_sha256": "39bfb3d21140a60acd68c09f644dca7c565a71986256dfac91c6fee39b344aa8",
+    "remaining_gap_decimal_up": "0.0045862195928910004388393779585991676",
+    "remaining_gap_exact": "4727439159297907434608826367/1030792151040000000000000000000",
+    "round": 68,
+    "rounding_debt_reduction_exact": "2743/5000000000",
+    "rounding_upper_exact": "3117318593943599/3000000000000000000",
+    "scope": "Inherited complete source/action and original-only Gamma premises. Only the score integration changes the unrestricted lower; upper unchanged.",
+    "scope_chain": "L_all <= J_star <= U_new < L_lattice <= J_star_lattice",
+    "score_audit_file": "round68/audit_score/Independent_Score_Audit_Receipt.json",
+    "score_audit_sha256": "6a625dd58fb4bd6832385ed947321a0baae436220bf2f1f66d1d540d6f81d423",
+    "source_factor_exact": "499959313869/500000000000",
+    "source_loss_exact": "161834883/1000000000000",
+    "status": "PASS retained full-domain ledger with finer directed score integration; original goals unresolved",
+    "strictly_improved_domains_over_Round65": 312,
+    "unchanged_surrogate_method_ceiling_decimal_up": "0.16336809410659023360329507770560061",
+    "unchanged_surrogate_method_ceiling_exact": "8419927456771864696789831159/51539607552000000000000000000",
+    "upper_certificate_file": "round66/root/Central_Descent_Independent_Receipt.json",
+    "upper_certificate_sha256": "ce914461726de3bd9280b36e954ed513bce4c41f95bb458afca8eec6e6bbd272",
+    "upper_decimal_up": "0.16692231009561098058723244277352933",
+    "upper_exact": "57354069026673583580852337349/343597383680000000000000000000",
+    "upper_policy_file": "round66/outer/Central_Descent_Encoder_Exact_Rationals.json",
+    "upper_policy_sha256": "3de32ce42181830a9b273c113911bfa9b8783c9e5fde349449813578dc83275c"
+  },
+  "accepted_global_ledger_round": 68,
+  "archive_delivery": {
+    "base_archive_sha256": "39138a384c09ad6f4af21f1e170d7b13af2925a910c9a4251936fad8b59c1f27",
+    "full_archive": "Witsenhausen_Round69_Proofs_and_Code.zip",
+    "parts": [
+      "Witsenhausen_Round69_Proofs_and_Code.zip.part001",
+      "Witsenhausen_Round69_Proofs_and_Code.zip.part002"
+    ],
+    "parts_manifest": "Witsenhausen_Round69_Archive_Parts.json",
+    "reassembly_script": "Witsenhausen_Round69_Reassemble.py",
+    "recovery_kit": "Witsenhausen_Round69_Recovery_Kit.zip",
+    "update_archive": "Witsenhausen_Round69_Update.zip"
+  },
+  "bound_scope_resolution": {
+    "correct_chain": "L_new <= J_star <= U_incumbent < L_lattice <= J_star_lattice",
+    "feasible_upper_exact": "57354069026673583580852337349/343597383680000000000000000000",
+    "incumbent_tail_level_difference_in_lattice_units": "927/65, not an integer",
+    "lattice_spacing": "13/2",
+    "scope_error_corrected": "The lattice lower must not be presented as an unrestricted lower.",
+    "translated_lattice_lower_exact": "657044442417884474690974376778542993/3868562622766813359059763200000000000",
+    "unrestricted_lower_exact": "2091684599009035541349352321/12884901888000000000000000000"
+  },
+  "branch_manifests": {
+    "round69/audit_covariance/Covariance_Independent_Audit_Manifest.json": "95b68323d4b4b293a34ccbaf0f03f6b6cb56e2baf82f131d7beb1d8a1f00f95c",
+    "round69/audit_hybrid/Audit_Hybrid_Manifest.json": "0a71ee63cc31193413bd74179720676b6c693d23de20e254bde0e0759f56df92",
+    "round69/audit_pair/Pair_Consensus_Audit_Manifest.json": "bda686082914a6f55b2ec7af946793d376868436c75352314c66f7c66c1ba2de",
+    "round69/audit_path/Finite_Path_Risk_Audit_Manifest.json": "f0c81332f276587335e03f8749cd1324bd316fc0b771adc4996008b54cf43648",
+    "round69/covariance/Covariance_Branch_Manifest.json": "230af5a89ce72242a7afc4c100c407e3a1ecf3988cbbd428a024e32ab2dc4233",
+    "round69/global_variational/Global_Variational_Manifest.json": "af6860f6bc0a4bc1d4302fe338a24288669f3aba12a4d8909ffd4f130fb797a8",
+    "round69/hybrid_strength/Hybrid_Strength_Manifest.json": "1e2c75d0a32eff8dd57bffd26e0992289e3723ab91e94734e22fbe7dc776edca",
+    "round69/joint_cover/Joint_Cover_Manifest.json": "784fa357838cf52ee51f636c2268a027f64f7428d1926d6e3ccb3b8113db170d",
+    "round69/joint_cover_audit/Joint_Cover_Audit_Manifest.json": "35353508bdd05c25ce8dfadb3177cdb64f0a417f6bcbf2dca7347184fc518d3b",
+    "round69/literature/Literature_Manifest.json": "6a45959d2414510ba5203a4d25fcf315c1563a10a1cd8fa6dc1d317c6e4f28e1",
+    "round69/path_diagnostic/Path_Risk_Manifest.json": "2c96d19174380f3f0013b7ad6ae5f305c3e51b23026d74c34131f7d5ea53dc19",
+    "round69/root/Root_Results_Manifest.json": "0641e8eaeb02fd3121cd10620287bb88bd8f93bb031016f829d96218079ec19c",
+    "round69/structure/Structure_Manifest.json": "2314a0ff4c5799d1d6f4476b942ecd5775273ecc9627cc62912854f0b00db4f6"
+  },
+  "canonical_problem": {
+    "control_weight": "1/25",
+    "noise_variance": "1",
+    "source_variance": "25"
+  },
+  "explicit_upper_policy": {
+    "absolute_action_bound": "927/20",
+    "both_complete_source_and_observation_tails": true,
+    "coordinate_convention": "exact rational strings",
+    "decoder": "The exact new Bayes decoder is admissible; certified upper uses the complete retained R56 Bayes decoder with disjoint central and terminal finite changes.",
+    "file": "round66/outer/Central_Descent_Encoder_Exact_Rationals.json",
+    "is_unrestricted_optimizer": false,
+    "pieces": 7236,
+    "source_tail_actions": [
+      "-927/20",
+      "927/20"
+    ],
+    "source_tail_cutoffs": [
+      "-83/2",
+      "83/2"
+    ],
+    "strict_gain_over_Round65": "1/50000000000000",
+    "symmetry_or_stationarity_assumed": false,
+    "upper_audit": "round66/root/Central_Descent_Independent_Receipt.json"
+  },
+  "historical_integrity_receipt": "round69/root/History_Unchanged_Receipt.json",
+  "key_document_hashes": {
+    "round69/audit_covariance/First_Response_Slope_Mask_Independent_Audit.md": "18974f66d2c80375a76a57deb120be098d9d59ae8844aed2d5e2fd3fef8df09a",
+    "round69/audit_hybrid/Hybrid_Improvements_Independent_Audit.md": "8e4ee9d9bca950e1cc78b1099f6b0b4ba7f86ac13884128fd577d602f0372336",
+    "round69/audit_pair/Pair_Consensus_Independent_Audit.md": "acfbe7130ca6f1d698d22eb1f950b191a4ffa5083cac5fe7a8099b6f3782f34c",
+    "round69/covariance/First_Response_Slope_Mask_Exclusion.md": "49584368d0ac53420a4817feec7a05b68d09ffc75fbce745091298cfe4ecbb18",
+    "round69/global_variational/Finite_Source_Shift_Enlarged_Original_Mask.md": "b5efd349cda27fcc993b360095b32c46978d133253854d64ab18d2af68b08e9a",
+    "round69/joint_cover/Joint_Posterior_Resource_Result.md": "1a9d7399cf73f3cffb540564584d1e950ca9537e5181996dc4dc92d46fcd50c4",
+    "round69/joint_cover_audit/Joint_Cover_Independent_Audit.md": "5ebb55cc101523aca1f72d51579ec5d21092d8e4c4ee47bba089f38ca97d644e",
+    "round69/literature/Expanded_Primary_Literature_And_Model_Scope.md": "a732b1c2282873fe0cac455412fcfcad737c8c0718b727051f2497ceb2748876",
+    "round69/literature/Root_Covariance_Transfer_Independent_Audit.md": "9a9b36a06135968638acce05fb044dd9a25f59c33367efae3c3143bcf5c28e28",
+    "round69/literature/Smooth_Energy_Totality_Independent_Audit.md": "81c790320c8ade3e65aa6e66d935742e475dd4f624f88eea966275d967928cec",
+    "round69/path_diagnostic/Exact_Finite_Path_Risk_And_Hybrid_Obstruction.md": "03af173f52601d86c1212b54a1d727856e6705438e451ee0135da5b25fbf6772",
+    "round69/root/Finite_Phase_Independent_Audit.md": "0c080380ab3b18382535227f8958fb164a4aa9199905b71a8504fc83bd693c4b",
+    "round69/root/Path_Weight_Ceiling_Independent_Audit.md": "357d2d256bea6dfcaf2993f09ffdf6fd0860ae70dd58e356a8136a866e662ce0",
+    "round69/root/Perspective_Field_Weight_Independent_Audit.md": "709d52e5d2636aade631d04cf09bc5997c243483e70d62374068d158e4770160",
+    "round69/root/Perspective_Field_Weight_Optimization.md": "94ed31e118424891803725b4720aa692c8781a45833e1cd7b91c6be05f154fd8",
+    "round69/root/Root_Covariance_Action_Transfer.md": "105cd5982a90a7e5fa11143fe2d884fb4fba4452c32894e3195d3642fc866f24",
+    "round69/structure/Smooth_Energy_Constrained_Total_Reconstruction.md": "258ebf0916b53076e220910a4d810a4e3c8376d6456ac5cd68d4e5e0e89e3cf1"
+  },
+  "new_results": {
+    "conditional_cell5": {
+      "all35_resources_covered": true,
+      "gain_over_R68_exact": "3278237/1099511627776",
+      "lower_exact": "180819467193/1099511627776",
+      "scope": "Finite conditional cell5 only; unchanged unrestricted ledger.",
+      "worst_q": [
+        -2
+      ]
+    },
+    "energy_constrained_total_evaluator": {
+      "Gamma_cap": "14400157/500000",
+      "practical": false,
+      "same_coordinate_count": true,
+      "scope": "Same admissible geometry and tilt box, total W2 evaluator relative to real input oracles; retained structural foundations.",
+      "skeleton_Gamma_strict_upper": "11/4",
+      "skeleton_second_moment_strict_upper": "26"
+    },
+    "finite_path_weight_obstruction": {
+      "all_old_weights_at_least_four_fifths_obstructed": true,
+      "core_cost_lower": "23484305142597209521866880703/140737488355328000000000000000",
+      "core_cost_upper": "23486453167435388024840730303/140737488355328000000000000000",
+      "ideal_hybrid_at_four_fifths_upper": "115965207575883388024840730303/703687441776640000000000000000",
+      "old_S_exact": "45155641801/274877906944",
+      "path_q": -2,
+      "scope": "Specific retained finite-mixture method, even with exact common core Bayes risk; not an original-policy upper or general method ceiling."
+    },
+    "joint_posterior_resource_cover": {
+      "complete_grid_boxes": 4320,
+      "complete_resource_classes": 35,
+      "independent_factor_minima": 21336,
+      "independent_posterior_floor_checks": 5296662,
+      "independent_resource_minima": 2667,
+      "new_excluded_pairs": 764,
+      "new_witnesses": 2667,
+      "remaining_target_pairs": 14731,
+      "selected_new_classes": [
+        -10,
+        -1,
+        4
+      ],
+      "unconditional_posterior_survivors_not_reduced_by_pair_count": 1033
+    },
+    "literature": {
+      "exhaustive_search_claim": false,
+      "expanded_2026_sources": true,
+      "new_canonical_exact_optimizer_theorem_admitted": false
+    },
+    "original_finite_shift_mask": {
+      "action_halfwidth": "193/2500",
+      "independent_margin": "1330847920555/2305843009213693952",
+      "mask_sha256": "f0dee5f06a01f0e6ac1e0402354ceae3b9aa0160f6dca3eb495779a714a9a982",
+      "scope": "Original-mask necessary-condition violation, complete source tails; no global endpoint.",
+      "shift": "7/10"
+    },
+    "original_first_response_mask": {
+      "C_lower": "1249163/50000",
+      "Q_lower_independent": "335510353817/17592186044416",
+      "action_halfwidth": "31/400",
+      "centered_multiplier": "49/100",
+      "margin_independent": "10062097674910978409/4294967296000000000000",
+      "mask_sha256": "ba799092c10e0c3eeb08f89bbb0061e623b946a80bc031bc15a89a484cf271be",
+      "phase_Q_upper": "1045549431/62500000000",
+      "scope": "Original optimizer mask only, arbitrary source tails. Not an exclusion of old proxy path9055; no complete mask cover."
+    },
+    "pair_consensus": {
+      "complete_cell_improvement": false,
+      "independent_factor_minima": 11,
+      "independent_reverse_transitions": 1737065,
+      "lower_exact": "180822380365/1099511627776",
+      "q": -1
+    },
+    "perspective_formulation": {
+      "current_use": "Reduced-direction concavity explanation and active-path experiments; exact unrounded objective only.",
+      "new_general_route": false,
+      "prior_execution": "Round68 full-field G=(1-a)F,a,consensus search"
+    },
+    "root_covariance_action_transfer": {
+      "bound": "abs(sqrt(Q(T))-sqrt(Q(V))) <=50||T-V||infinity",
+      "canonical_constant": "50",
+      "scope": "Actual bounded-error coupling required; old concavity proxy selection does not provide it.",
+      "source_error_extension": "add eta for uniform source-label error"
+    },
+    "substantial_weight_searches": {
+      "full_field_run": {
+        "best_lower_diagnostic": 0.15653283709988478,
+        "calls": 434,
+        "convergence_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "file": "Full_Weight_Joint_q-2_a0.75.json",
+        "initial_lower_diagnostic": 0.15539431030456444,
+        "seconds": 231.7760682106018,
+        "weight": 0.75
+      },
+      "interrupted_mixture_run": {
+        "final_frozen_witness": null,
+        "log": "mixture_q-2.log",
+        "reason": "Inferior to accepted new field; near0.9 weight cannot overcome proved path barrier"
+      },
+      "perspective_run": {
+        "file": "Perspective_Field_q-2_a0.8.json",
+        "lower_diagnostic": 0.1627101530281529,
+        "selected_weight": 0.99
+      },
+      "scope": "Conditional cell5 selected q=-2 only; no original problem solved",
+      "status": "Completed unsuccessful numerical searches; no method ceiling and no accepted endpoint",
+      "weighted_runs": [
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.7.json",
+          "iterations": 90,
+          "lower_diagnostic": 0.1517904392328056,
+          "seconds": 26.43470048904419,
+          "weight": 0.7
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.75.json",
+          "iterations": 90,
+          "lower_diagnostic": 0.155260387281769,
+          "seconds": 25.442137956619263,
+          "weight": 0.75
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.75_stage1.json",
+          "iterations": 80,
+          "lower_diagnostic": 0.1556240540616207,
+          "seconds": 23.029107332229614,
+          "weight": 0.75
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.75_stage2.json",
+          "iterations": 80,
+          "lower_diagnostic": 0.15567370198163796,
+          "seconds": 28.44312334060669,
+          "weight": 0.75
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.75_stage3.json",
+          "iterations": 80,
+          "lower_diagnostic": 0.15573740017920565,
+          "seconds": 27.650123834609985,
+          "weight": 0.75
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.75_stage4.json",
+          "iterations": 80,
+          "lower_diagnostic": 0.15586557856988134,
+          "seconds": 27.237862586975098,
+          "weight": 0.75
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.75_stage5.json",
+          "iterations": 80,
+          "lower_diagnostic": 0.15592615231822649,
+          "seconds": 29.87540292739868,
+          "weight": 0.75
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.75_warm.json",
+          "iterations": 100,
+          "lower_diagnostic": 0.15539431020060984,
+          "seconds": 86.97278690338135,
+          "weight": 0.75
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.7_stage1.json",
+          "iterations": 80,
+          "lower_diagnostic": 0.1521839880937968,
+          "seconds": 25.00253176689148,
+          "weight": 0.7
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.7_stage2.json",
+          "iterations": 80,
+          "lower_diagnostic": 0.15241556897878988,
+          "seconds": 24.50278401374817,
+          "weight": 0.7
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.7_stage3.json",
+          "iterations": 80,
+          "lower_diagnostic": 0.1525822859821293,
+          "seconds": 25.307431936264038,
+          "weight": 0.7
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.7_stage4.json",
+          "iterations": 80,
+          "lower_diagnostic": 0.15263916020206064,
+          "seconds": 37.5294451713562,
+          "weight": 0.7
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.7_stage5.json",
+          "iterations": 80,
+          "lower_diagnostic": 0.15270243571760586,
+          "seconds": 26.793612241744995,
+          "weight": 0.7
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.7_warm.json",
+          "iterations": 100,
+          "lower_diagnostic": 0.15202684394847832,
+          "seconds": 56.84216809272766,
+          "weight": 0.7
+        },
+        {
+          "file": "Weighted_Field_Direction_q-2_a0.8.json",
+          "iterations": 90,
+          "lower_diagnostic": 0.15860454380053823,
+          "seconds": 25.31455397605896,
+          "weight": 0.8
+        }
+      ]
+    }
+  },
+  "original_goals": {
+    "identified_exact_unrestricted_global_optimizer": "UNRESOLVED",
+    "practical_exact_finite_coordinate_containing_class": "UNRESOLVED"
+  },
+  "prior_full_archive_sha256": "39138a384c09ad6f4af21f1e170d7b13af2925a910c9a4251936fad8b59c1f27",
+  "prior_round": 68,
+  "prior_state_sha256": "996af01fdbe5e76217c48f66925f95dbaaae09ea2e5aeff965444fc8fbc46f1f",
+  "report": "Witsenhausen_Round69_Report.md",
+  "report_sha256": "1e35a8389a0fbe5185df12e3d5e0d6118bb876dd18fad71a981782d75d6f6906",
+  "retained_smallest_containing_coordinate_count": "952560000000000250001",
+  "round": 69,
+  "round69_unrestricted_endpoint_gain_exact": "0",
+  "two_original_goals_solved": false,
+  "unresolved_obligations": [
+    "Practical exact independently specified optimizer-containing family; current count remains about 9.53e20.",
+    "Original minimizing outer data and verified unrestricted optimizer.",
+    "Complete original-policy mask cover or justified transfer of new original-only constraints to existing proxies.",
+    "Stronger common-risk coverage of all reduction cells and complete original transfers.",
+    "Field/coupling improvements below old weight 0.8 that beat the retained conditional bound; failed searches are not ceilings."
+  ],
+  "unrestricted_endpoint_changed": false,
+  "verification_limits": [
+    "Independent numerical and analytic reviews are scoped to their receipts.",
+    "No fresh machine formalization or numerical replay of all prior foundations.",
+    "Two precision runs sharing an implementation are not independent implementations.",
+    "Floating search values and LP model uppers are diagnostics unless separately certified."
+  ],
+  "work_dates_utc": [
+    "2026-10-01"
+  ]
+}

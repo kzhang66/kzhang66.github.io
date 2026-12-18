@@ -1,0 +1,382 @@
+{
+  "accepted_global_ledger": {
+    "checker_file": "round65/root/check_final_global_ledger.py",
+    "checker_sha256": "6e417118230ed54e487207bdeaa0f2f82b329e652ae8bde13850bbaeda01c836",
+    "domains": 1014,
+    "gain_in_lower_over_Round64_exact": "0",
+    "gain_in_upper_over_Round64_exact": "7/10000000000000000000",
+    "lower_cover_file": "round65/cover/Complete_Cover_Join_Receipt.json",
+    "lower_cover_sha256": "c5c716be6868d3f339e24e9faa0879cee15e3ff1dfff8654bbfee97e1e97134d",
+    "lower_decimal_down": "0.16228847250612350317326587603505079",
+    "lower_exact": "8364284183179147270393549909/51539607552000000000000000000",
+    "new_tail_level_difference_in_lattice_units": "927/65, not an integer",
+    "original_lower_decimal_down": "0.16228847250612350317326587603505079",
+    "original_lower_exact": "8364284183179147270393549909/51539607552000000000000000000",
+    "original_upper_decimal_up": "0.16692231009563098058723244277352933",
+    "original_upper_exact": "57354069026680455528525937349/343597383680000000000000000000",
+    "phase_minima_exact": {
+      "fine": "179773971193/1099511627776",
+      "midpoint": "89886757449/549755813888"
+    },
+    "receipt_path": "round65/root/Final_Global_Ledger_Receipt.json",
+    "receipt_sha256": "26864f9264da337c178179aa10e17da752ed7c0c9b1ebe4a218766bb0510c318",
+    "remaining_gap_decimal_up": "0.00463383758950747741396656673847853",
+    "remaining_gap_exact": "4776523416458421177706813867/1030792151040000000000000000000",
+    "replaced_domains": 1,
+    "round": 65,
+    "rounding_upper_exact": "3118964393943599/3000000000000000000",
+    "scope": "The full lower cover is unchanged except a stronger fine899 leaf; the global lower is unchanged. The upper improves by a certified finite feasible move, not by an assumed stationarity/global optimum.",
+    "scope_chain": "L_all <= J_star <= U_new < L_lattice <= J_star_lattice",
+    "source_factor_exact": "499959313869/500000000000",
+    "source_loss_exact": "161834883/1000000000000",
+    "status": "PASS exact unrestricted ledger and scope; both requested original goals remain unresolved",
+    "unchanged_domains": 1013,
+    "upper_certificate_file": "round65/outer/Terminal_Inward_Descent_Receipt.json",
+    "upper_certificate_sha256": "f4b494730783c27266155b2f9f23b40d822cdcf93662e4c85de41d3e7885a2f0",
+    "upper_decimal_up": "0.16692231009563098058723244277352933",
+    "upper_exact": "57354069026680455528525937349/343597383680000000000000000000",
+    "upper_policy_file": "round65/outer/Terminal_Inward_Encoder_Exact_Rationals.json",
+    "upper_policy_sha256": "283cf9b421a676e794a46a82104599427d54a9d497f5dee6a724664a62194b1c"
+  },
+  "bound_scope_resolution": {
+    "correct_chain": "L_new <= J_star <= U_incumbent < L_lattice <= J_star_lattice",
+    "feasible_upper_exact": "57354069026680455528525937349/343597383680000000000000000000",
+    "incumbent_tail_level_difference_in_lattice_units": "927/65, not an integer",
+    "lattice_spacing": "13/2",
+    "scope_error_corrected": "The lattice lower must not be presented as an unrestricted lower.",
+    "translated_lattice_lower_exact": "657044442417884474690974376778542993/3868562622766813359059763200000000000",
+    "unrestricted_lower_exact": "8364284183179147270393549909/51539607552000000000000000000"
+  },
+  "canonical_problem": {
+    "control_weight": "1/25",
+    "noise_variance": "1",
+    "source_variance": "25"
+  },
+  "explicit_upper_policy": {
+    "absolute_action_bound": "927/20",
+    "both_complete_source_and_observation_tails": true,
+    "coordinate_convention": "exact rational strings",
+    "decoder": "Exact new Bayes decoder is admissible; upper follows from a finite cost decrease using the exact old full Bayes decoder and the inherited upper.",
+    "file": "round65/outer/Terminal_Inward_Encoder_Exact_Rationals.json",
+    "pieces": 292,
+    "previous_policy": {
+      "absolute_action_bound": "232/5",
+      "both_complete_source_and_observation_tails": true,
+      "coordinate_convention": "exact rational strings",
+      "decoder": "exact Bayes posterior mean; upper proved via explicit hybrid comparison decoder",
+      "file": "round56/global_certificate/Two_Tail_Improved_Encoder_Exact_Rationals.json",
+      "hybrid_observation_cutoff": "421/10",
+      "pieces": 292,
+      "source_tail_actions": [
+        "-232/5",
+        "232/5"
+      ],
+      "source_tail_cutoffs": [
+        "-83/2",
+        "83/2"
+      ],
+      "strict_gain_over_Round55": "1/25000000000000000",
+      "symmetry_or_stationarity_assumed": false,
+      "upper_audit": "round56/audit/Two_Tail_Upper_Independent_Receipt.json"
+    },
+    "source_tail_actions": [
+      "-927/20",
+      "927/20"
+    ],
+    "source_tail_cutoffs": [
+      "-83/2",
+      "83/2"
+    ],
+    "strict_gain_over_Round64": "7/10000000000000000000",
+    "symmetry_or_stationarity_assumed": false,
+    "upper_audit": "round65/root/Terminal_Descent_Independent_Receipt.json"
+  },
+  "key_document_hashes": {
+    "round65/cover/Cell11_Common_Core_Independent_Audit.md": "4e9e95bdb04a88ab7ff988e93eaae029d94e9dfb0042f2f7bb91a7bca5e85bd0",
+    "round65/cover/Cluster_Window_Error_Independent_Audit.md": "15114b99eaaf3ed816a413fb3bf88270674df0754565705ccb975c205d91d81c",
+    "round65/cover/Exact_Cluster_Disjunction_And_Centroid_Resources.md": "0c7ca36a2176fe98aa90ae862b608b182d2b796b88c6b994a1144af80d48f497",
+    "round65/literature/Cluster_Window_Independent_Audit.md": "11574fad0951ff41e73a259db66b1386dc8f33ea9c1e39f97b2ef4478eb94d7c",
+    "round65/literature/Local_Instrument_Deficit_And_Translation_Obstruction.md": "59fc3bb015c6a04529669692d39ca346c2691260c000ea51b89a76186b048495",
+    "round65/literature/Primary_Literature_Continuity.md": "bfc18943cac0de0a53855f1029039ac86d8d2b6b1d26d122ad0a6a6afb763325",
+    "round65/literature/README.md": "e1d04898c116e196b8a487e58986301e9e2a98ae694dd2ff52cb56dffd98de22",
+    "round65/literature/Zhu_Full_PDF_Recheck_And_Independent_Counterchecks.md": "deab0a0aa3f2eb211a48347fbdbd50d382c77b7971e4ecd3bcc8e8dbb6a8762c",
+    "round65/nonlinear/Convex_Tilt_Total_Outer_Chart.md": "e6eafb0ba6e5da9a247445bb197b8ff51eaa63f96d39999d2a106f54a8c3f6f5",
+    "round65/nonlinear/Full_Band_Connector_2e8_Independent_Audit.md": "39239a8fdf48153c2983112c9206a53cca4c51697aa9a3d9c5fabc1a65f6cb65",
+    "round65/nonlinear/Logistic_Levelset_Curvature_Independent_Audit.md": "ed3bd97a3ed2162d1691c1292e49b37e573694e6fd01fdef7b577fb5e76985a9",
+    "round65/nonlinear/Primitive_Logarithmic_Entry_At_2e8_Independent_Audit.md": "8c9ee87d71ff83b3e5f006f4b52e855f8133ed447ac04dea133478988398bb7d",
+    "round65/nonlinear/Stationary_Chart_And_Total_Positivity_Audit.md": "3ee668db84037282c7aceb343dab5fe6babe7f127da7a9813d99c484ca142999",
+    "round65/nonlinear/Terminal_77D_Functional_Independent_Audit.md": "2bf4592c07f64fb08bdec640c1ada2f7feaca003ee962a422d01daf6b7961ea9",
+    "round65/nonlinear/Terminal_Inward_Descent_Independent_Audit.md": "863ac658d1df7c67d6e4f5e6f2d677d47a4912a98d4f2fcca62772f97f861ac8",
+    "round65/outer/Executed_77D_Convex_Tilt_Inner_Value.md": "55e659a9942b50f121cee9658bd6641f516d2c863260b8433e6bee82907a2376",
+    "round65/outer/README.md": "fef3a19d793d8ff0f7d51bc2ec133e79caa34c8aaa8ddf1369db4a0d0fc525e6",
+    "round65/outer/Terminal_Inward_Descent_Proof.md": "c6225e7561a0c639e75904684d799e603c41d8683a9e8dc3a8f912703f6a9e9d",
+    "round65/outer/Terminal_Released_77_Coordinate_Class.md": "291c0e8346f7cd8d367ab7bbf5d782686c85d7ecf899c4dd214b2e5b0b049ced",
+    "round65/outer/adaptive_onset/Adaptive_Onset_At_One_Billion.md": "39be0f00850d387b3b6773781aef91c983aa71980cdf632ad299c2e5076dac65",
+    "round65/outer/adaptive_onset/Onset_Interface_Independent_Audit.md": "8a1cc65fde3566fb2b20da964e5588bea12268049d6177ebca1d94659d51912e",
+    "round65/outer/adaptive_onset/README.md": "13af32f015c44a1c5283b2d9e1ed5102568fe336d97fae05ca858f835c0541d6",
+    "round65/path/Step_Flux_And_Certified_Cell11.md": "03e4d943fb8cdfedc3a770f5fb8404ccb390ae42fbcea7cb40716d34646368c7",
+    "round65/path/Wholefactor_Consensus_Diagnostic.md": "fcf1825673cd7d54f45c79a1367306de5b25f7b3a062a536bc937f255e2872d1",
+    "round65/root/Additional_Report_Sections.md": "25c2bf1f1e91f76511d29cc0058e933b47fddf26c6d7b81f878ad1c4fee6b50b",
+    "round65/root/Convex_Tilt_And_Bridge_Independent_Audit.md": "a55f7c0166e7f4c215cb885b9fdbe60488b526a0b22f8319be645db315df336e",
+    "round65/root/Lowered_Entry_And_Adaptive_Independent_Audit.md": "262201a5904feca646ff0e48cdfb6e6e29a9c371fcfcbdefd2010bd0ec3546ec",
+    "round65/stationary_core/Logistic_Level_Spread_Full_Posterior_Curvature.md": "c71a1927ddc269ceaaba2677621fb19c158dadc8ebd9fa42f544a63b09523dcd",
+    "round65/stationary_core/Onset_Reduction_Addendum.md": "4ea72f52325e2e4eaca8a5384f2a791276175deb80b28216736eac6327d55efc",
+    "round65/stationary_core/Original_First_Response_Excludes_Rare_Bridges.md": "b49033eca9196054ff9ecab9707040f5a2cb58b7a755b6038f09fc209b3e24ee",
+    "round65/stationary_core/Original_Full_Band_And_Connector_At_2e8.md": "d917070f4a38afdf2568086b9dc273d588b6e959c85b5814a9fadf9898866b62",
+    "round65/stationary_core/Primitive_Entry_Cross_Check.md": "3647c90078f72c2250be461684127e4688cb0b828ea004dfd4df0d70ba511c30",
+    "round65/stationary_core/README.md": "0d9a679ebd0f7ae984c46ffae2e4ffd1971ad07d26c48c654a84c9c4f42c0b39"
+  },
+  "literature_continuity": {
+    "checked_utc": "2026-09-30",
+    "note": "round65/literature/Primary_Literature_Continuity.md",
+    "scope": "Targeted primary checks and preserved strategy maps; not exhaustive. Full Zhu PDF newly accessible; disputed claims were not imported."
+  },
+  "new_results": {
+    "cluster_window_uniform_accuracy": {
+      "all_observation_tails_included": true,
+      "clusters_per_cell": 5,
+      "conditional_cells": 15,
+      "independent_audit": "round65/cover/Cluster_Window_Error_Independent_Audit.md",
+      "independent_receipt": "round65/cover/Cluster_Window_Error_Independent_Audit.json",
+      "inherited_theorem": "R37 ordered-window MMSE hierarchy; not claimed new in R65",
+      "source_count": 88,
+      "status": "Accepted full-observation finite-core approximation error; functional not globally minimized",
+      "uniform_error_upper_exact": "1761231529407/1000000000000000000",
+      "whole_source_tail_risk_included": false
+    },
+    "directed_common_core_cell11": {
+      "all_observation_tails_accounted": true,
+      "exact_lower": "5810981633741/35184372088832",
+      "exclusion_of_old_surrogate_S_itself": false,
+      "global_original_endpoint_changed": false,
+      "independence": "Distinct source-nodal factorization at200bits versus edge-linear plus node-square factorization at120/180bits",
+      "integration": "Exact erfi integrals of compact step fluxes; directed coefficient floors; integer DP",
+      "lower_above_old_surrogate_cutoff": true,
+      "original_source_tails_included": false,
+      "producer_receipt": "round65/path/Cell_Flux_Directed_cell11_p200_bits120.json",
+      "receipt": "round65/cover/Cell11_Nodal_Flux_Independent_Receipt.json",
+      "source_count": 88,
+      "status": "Independent directed lower over every globally ordered action vector in entire cell11 mask"
+    },
+    "exact_conditional_cluster_cover": {
+      "centroid_integer_DP_checks": 150,
+      "independent_old_oracle_calls": 32433,
+      "interval_exclusion_calls": 14034,
+      "localization_excluded": 93,
+      "new_fine899_lower_exact": "11278870495/68719476736",
+      "original_global_lower_changed": false,
+      "other_original_leaves_retained": 1013,
+      "partition_cells": 630,
+      "proof": "round65/cover/Exact_Cluster_Disjunction_And_Centroid_Resources.md",
+      "receipt": "round65/cover/Cluster_Cover_Independent_Receipt.json",
+      "retained_label_marginals_checked": 11719,
+      "status": "Complete cover of fine899 old-surrogate sublevel <=103/625 only",
+      "surviving_cells": 15,
+      "whole_factor_excluded": 522
+    },
+    "finite_terminal_descent": {
+      "exact_old_incumbent_stationary": false,
+      "global_upper_gain_exact": "7/10000000000000000000",
+      "independent_replay": "round65/root/Terminal_Descent_Independent_Receipt.json",
+      "inward_shift": "1/20",
+      "new_encoder_is_unrestricted_optimizer": false,
+      "proof": "round65/outer/Terminal_Inward_Descent_Proof.md",
+      "receipt": "round65/outer/Terminal_Inward_Descent_Receipt.json",
+      "status": "Accepted finite feasible improvement of the exact retained encoder",
+      "uniform_conditional_derivative_lower": "7/50"
+    },
+    "hard_cell5_hybrid_diagnostic": {
+      "best_after_three_field_order_alternations": 0.16436891230932815,
+      "cutoff_target": 0.1648,
+      "description": "Whole-factor and frozen-flux mixing retains old factor correlations; order agreement at tested field does not prove joint optimality.",
+      "global_joint_field_order_dual_ceiling_proved": false,
+      "last_fixed_order_multiplier_field_game_mixture_upper": 0.1643708818490273,
+      "status": "Floating diagnostic only, no original endpoint change"
+    },
+    "local_instrument_information_deficit": {
+      "arbitrarily_small_frozen_translation_gap": true,
+      "deficit": "sum_i integral E_pi[p_i Var_pi(h_u | local_action_statistic_i)] dy",
+      "proof": "round65/literature/Local_Instrument_Deficit_And_Translation_Obstruction.md",
+      "status": "Exact non-universality theorem for fixed local instrument families, not a lower bound on canonical optimizer gap",
+      "strict_five_source_two_policy_gap_lower": "1/250000"
+    },
+    "logistic_level_curvature": {
+      "conditional_Q_second_derivative_lower": "2.018998",
+      "conditional_action_cutoff": 400000,
+      "conditional_inputs": [
+        "D>b/50",
+        "r(b)<b/100",
+        "h(b+9b/200)<=b+150000/b^2"
+      ],
+      "containing_coordinate_count_lowered": false,
+      "gap_min": 100,
+      "midpoint_distance_min": 2,
+      "old_exp25_curvature_requirement_removed": true,
+      "original_primitive_onset_lowered": false,
+      "proof": "round65/stationary_core/Logistic_Level_Spread_Full_Posterior_Curvature.md",
+      "status": "Exact full-posterior curvature lemma; conditional smaller-scale implication only"
+    },
+    "lowered_adaptive_containing_count": {
+      "B": "10^9",
+      "H": "10^11",
+      "M": "10^6",
+      "centered_moment_scale": 90000,
+      "central_degree": "6*10^22",
+      "full_response_squared_upper": "327/500",
+      "independent_audit": "round65/root/Lowered_Entry_And_Adaptive_Independent_Audit.md",
+      "infinite_tail_entrance": "exp(150)",
+      "local_degree": 40,
+      "lower_support_offset": 270000,
+      "practical": false,
+      "proof": "round65/outer/adaptive_onset/Adaptive_Onset_At_One_Billion.md",
+      "receipt": "round65/outer/adaptive_onset/Adaptive_One_Billion_Scalar_Receipt.json",
+      "status": "Accepted original-containing reconstruction under retained structural premises and new original entry audit",
+      "total_all_input_evaluator_proved_for_this_chart": false,
+      "total_real_coordinates_upper": "6*10^22+250001"
+    },
+    "lowered_original_geometry": {
+      "arbitrary_input_tail_contraction_onset_lowered": false,
+      "connector_exp12_factor_removed": true,
+      "early_slope_upper": "3232/(b*d)",
+      "forward_field_constant": 160000,
+      "full_band_Q_second_derivative_lower": "2079/1000",
+      "full_band_slope_upper": "1/25",
+      "new_onset": "200000000",
+      "old_onset": "10^12",
+      "primitive_proof": "round65/nonlinear/Primitive_Logarithmic_Entry_At_2e8_Independent_Audit.md",
+      "proof": "round65/stationary_core/Original_Full_Band_And_Connector_At_2e8.md",
+      "receipt": "round65/stationary_core/Original_Onset_2e8_Receipt.json",
+      "status": "Accepted original full-band/connector theorem under retained original foundations"
+    },
+    "newly_accessible_Zhu_full_PDF_audit": {
+      "prior_symmetry_connected_support_Hermite_and_cheap_control_scope_failures_retained": true,
+      "proof": "round65/literature/Zhu_Full_PDF_Recheck_And_Independent_Counterchecks.md",
+      "status": "Precise primary-source recheck; no missing canonical sufficiency theorem supplied"
+    },
+    "original_first_response_bridge_exclusion": {
+      "B_min": 10000,
+      "bridge_mass_cap": "exp(-3*B^2)",
+      "feasible_cost_improvement_lower": "epsilon*B^2/20",
+      "proof": "round65/stationary_core/Original_First_Response_Excludes_Rare_Bridges.md",
+      "regret_lower": "B^2/10",
+      "status": "Explicit best-response failure for the R64 quadratic-index example with sufficiently small bridge",
+      "uniform_rank_bound_for_remaining_original_laws": false
+    },
+    "terminal_released_77D_tilt": {
+      "all_13_masses_vary": true,
+      "all_profiles_vary_in_allowed_bins": true,
+      "convexifier_B": 2304,
+      "coordinate_count": 77,
+      "independent_functional_audit": "round65/nonlinear/Terminal_77D_Functional_Independent_Audit.md",
+      "independent_replay": "round65/root/Outer77_Independent_Receipt.json",
+      "inner_lower_strict": "0.16692200446524",
+      "inner_upper_strict": "0.1669223100956310",
+      "inner_width_upper": "0.000000306",
+      "outer_stationarity_proved": false,
+      "proof": "round65/outer/Executed_77D_Convex_Tilt_Inner_Value.md",
+      "status": "Executed directed full-class unique convex inner value certificate; bounded restricted class only",
+      "terminal_intervals": [
+        "[-46.4,-46.15]",
+        "[46.15,46.4]"
+      ],
+      "tilt": "a=g/4608",
+      "unrestricted_containment": false
+    },
+    "total_convex_tilt_reconstruction": {
+      "all_computable_outer_inputs": true,
+      "applies_to_smaller_R64_adaptive_chart": false,
+      "dimension_reduced": false,
+      "exact_minimizing_outer_input_identified": false,
+      "independent_audit": "round65/root/Convex_Tilt_And_Bridge_Independent_Audit.md",
+      "moment_boundary_promise_required": false,
+      "practical": false,
+      "proof": "round65/nonlinear/Convex_Tilt_Total_Outer_Chart.md",
+      "real_coordinate_count": "ceil(6*exp(300))+5",
+      "status": "Accepted conditional total whole-law evaluator for OLD original-containing head/carrier class"
+    }
+  },
+  "original_goals": {
+    "identified_exact_unrestricted_global_optimizer": "UNRESOLVED",
+    "practical_exact_finite_coordinate_containing_class": "UNRESOLVED"
+  },
+  "previous_R64_containing_coordinate_count": "6*10^28+250001",
+  "prior_round": {
+    "archive": "Witsenhausen_Round64_Proofs_and_Code.zip",
+    "archive_sha256": "f00692ee3d8a044f1fa253f182142e2721859b0d0305f8c71aeb9fe7958fa83e",
+    "preserve_all_members_unchanged": 6519,
+    "round": 64,
+    "state": "Witsenhausen_Round64_State.json"
+  },
+  "resolved_prior_subgates": [
+    "Exact-original uniform physical tail entry at an explicit enormous scale",
+    "Actual complete-law local tail operator and contraction at a fixed full head on the stated independent domain",
+    "Globally defined CDF-Lipschitz repair into thin fixed Lipschitz buffer domain",
+    "Complete-law global endpoint head-CDF to tail-CDF response at fixed finite interfaces",
+    "Exact finite-data head-plus-tail containment at an explicit astronomical degree; no unknown full function input remains",
+    "Uniform complete tail-response norm below one on an independent narrower convex original-capturing class, at the retained enormous entry scale.",
+    "Whole-law strict convexity on fibres specified by finitely many clipped-head moments, allowing all tail masses and profiles to vary.",
+    "Two-seed exact convex-fibre finite-data reconstruction; no separately specified head or tail function.",
+    "Original full-band and connector implications at the retained primitive cutoff 10^12.",
+    "Two carrier numbers per sign remove the old seed-cubed shadowing penalty; original-capturing entry exp(150).",
+    "Total finite-arithmetic evaluation of bounded interval moment fibres for actual computable moments, including boundary fibres.",
+    "Constructive total finite-arithmetic evaluation and unique-law computation for unbounded whole-law fibres at interior finite inputs; original captured data are interior under retained premises.",
+    "Additive decoder-consensus inequality retains inherited whole-fibre risks and prices complete unbounded tails.",
+    "Two incommensurable actual-source shifts span the full common-decoder orthogonal complement.",
+    "Adaptive finite-band mass/support/moment coordinates replace the global exp(300) head degree, with exact original capture under retained premises.",
+    "Direct entry reseeding removes the old discrete labels and establishes an effective value search for the old compact class.",
+    "A rare reservoir plus continuous bridge gives a quadratic negative-index obstruction at a fixed large action radius.",
+    "Connected finite-source path tests recover complete common risk and admit candidate-local adaptation with width-two dynamic programming.",
+    "Directed outer moment-box lower bounds allow55 changing coordinates with all functional profiles in the specified bounded fixed-mass class.",
+    "Exact backward min-marginals propose short order conflicts that are independently certified by the untouched forward oracle.",
+    "Total convex-tilt evaluation supplies a unique computable law for every computable input of the old independent carrier/head chart, without a moment-interior promise.",
+    "All13 masses and profiles in the inward terminal bounded class admit a77-coordinate convexifier and an executed unique tilted-inner value bracket.",
+    "A finite inward movement of both terminal actions strictly improves the retained exact encoder, with complete source/noise accounting.",
+    "Exact cluster disjunction leaves15 conditional cells and verified centroid resources; inherited ordered-window risk has uniformly tiny error on these cells.",
+    "An exact conditional-posterior-variance deficit proves why arbitrary local-table optimization need not be globally exact.",
+    "Logistic posterior level spread removes the old exp25 premise from the full-band curvature step, conditionally on its separate field and endpoint inputs."
+  ],
+  "retained_smallest_containing_coordinate_count": "6*10^22+250001",
+  "round": 65,
+  "two_original_goals_solved": false,
+  "unresolved_obligations": [
+    "A practical exact finite-coordinate original-containing family; new sufficient count6*10^22+250001 is not practical.",
+    "Original-only practical central structure or a uniform small-rank/nonlinear chart theorem.",
+    "Effective total reconstruction for the reduced R65 adaptive family and a practical implementation.",
+    "Exact minimizing outer data and all-competitor unrestricted optimality.",
+    "Genuine global minimization of common-posterior or cluster-state bounds on a complete original-policy cover, including source/action transfers.",
+    "Further practical reduction beyond the new2e8 original geometric onset and1e9 adaptive onset; original-only central structure is still required."
+  ],
+  "verification_limits": {
+    "analytic": "Independent mathematical audits and exact/directed scalar gates, not machine formalization. Original capture and tail-carrier premises remain explicit.",
+    "complete_order_replay": "32,433 calls to unchanged historical factor/interval oracle validate630-cell cover/localization and all retained-label marginals. All1014 global leaves retained.",
+    "finite_data": "Total all-input evaluator is for the old astronomical chart; reduced R65 adaptive count6*10^22+250001 is separate; neither is practical.",
+    "historical_integrity": "All6519 Round64 members preserved byte-for-byte.",
+    "numerical": "Only finite terminal descent changes an unrestricted endpoint this round. Inner tilt bounds, common-core cells, and floating games have distinct restricted scopes.",
+    "packaging_replay_scripts": [
+      "round65/nonlinear/check_convex_tilt_chart.py",
+      "round65/stationary_core/check_bridge_gate.py",
+      "round65/stationary_core/check_logistic_curvature.py",
+      "round65/literature/check_local_instrument_deficit.py",
+      "round65/literature/check_zhu_recheck.py",
+      "round65/literature/check_cluster_window_independent.py",
+      "round65/cover/check_centroid_bounds.py",
+      "round65/cover/check_complete_join.py",
+      "round65/outer/check_outer_manifest.py",
+      "round65/root/check_final_global_ledger.py",
+      "round65/root/check_round65_scope.py",
+      "round65/outer/adaptive_onset/check_adaptive_one_billion.py",
+      "round65/nonlinear/check_primitive_entry_2e8.py",
+      "round65/stationary_core/check_onset_2e8.py"
+    ],
+    "separately_replayed_checkers": [
+      "round65/root/check_outer77_independent.py",
+      "round65/root/check_terminal_descent_independent.py",
+      "round65/cover/check_cluster_cover.py",
+      "round65/path/certify_cell_flux.py",
+      "round65/cover/audit_cell11_nodal_flux.py"
+    ]
+  },
+  "work_dates_utc": [
+    "2026-09-30"
+  ]
+}

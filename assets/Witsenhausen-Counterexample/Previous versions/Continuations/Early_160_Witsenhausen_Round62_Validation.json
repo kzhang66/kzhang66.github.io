@@ -1,0 +1,104 @@
+{
+  "archive_bytes": 89594427,
+  "archive_members": 5883,
+  "archive_sha256": "9dcdb74c3e36562fb3f6c34282fb44a3e91da2a1436fcc9b59ca2bb310b2c04a",
+  "both_original_goals_solved": false,
+  "content_bound_members": 5882,
+  "existing_retained_local_files_checked": 5811,
+  "expensive_replay_scope": "No new canonical order replay in Round62. The unchanged lower is inherited from the bound Round61 complete 1,014-domain certificate with its fresh 470-witness replay; the old tables and original transfer remain dependencies.",
+  "fresh_exact_replays": [
+    {
+      "exit_code": 0,
+      "script": "round62/alternative_global/check_finite_rank_convexification.py",
+      "script_sha256": "bfa0dd189b40e4444ab2b4bebaa6c28e34d16a0bc1ae309233a73704cd5b14a8",
+      "stderr": "",
+      "stdout": "{\n  \"passed\": 23,\n  \"failed\": 0,\n  \"coordinate_count\": 77,\n  \"q\": \"[0.447738918932068471507405257916387424741859323712651993106214265676970145647 +/- 5.03e-76]\",\n  \"gamma_squared\": \"[1340243.796949931121434236060404964539918980117196698307672763516353361223385 +/- 3.75e-70]\",\n  \"B\": 2500000,\n  \"B_required_enclosure\": \"[2426830.06805086242446940283800426430071611836353659752666890447442937582265 +/- 5.59e-69]\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round62/alternative_global/check_narrow_tail_audit_scalars.py",
+      "script_sha256": "c4a86b35061c7a2e0b11acd5cf0827b31f3044aee9f26738149e0eaf94087755",
+      "stderr": "",
+      "stdout": "{\n  \"passed\": 13,\n  \"failed\": 0,\n  \"gap_main_upper_enclosure\": \"[0.3397211021505376344186021505376344086021505376344086021505376344086021505376 +/- 6.03e-77]\",\n  \"first_trace_log_upper_enclosure\": \"[-533.5729513543974435623944288633273191310985832299848680475789764066398182113 +/- 3.55e-74]\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round62/foundations/check_convexifier_independent.py",
+      "script_sha256": "28758461eecb9d59615dd31044fd6c332b7e6c774a8baeb6671348642d6a258c",
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"arithmetic\": \"Exact Python Fraction and positive Taylor remainder bound; no Arb imports\",\n  \"q_squared_diagnostic\": 0.2004722817942995,\n  \"gamma_squared_diagnostic\": 1340271.9006714611,\n  \"coefficient_ellipse_radii\": [\n    1,\n    4,\n    8,\n    11,\n    13\n  ],\n  \"B\": 2500000,\n  \"checks\": [\n    \"q_squared<81/400\",\n    \"Gamma_squared<1375000\",\n    \"B*(1-9/20)=1375000\"\n  ],\n  \"scope\": \"Constants for the restricted thirteen-bin finite-rank convexifier only; no evaluated oracle or unrestricted bound\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round62/foundations/check_local_piecewise_independent.py",
+      "script_sha256": "36cd9b35261cb65066c5f1e7fbde75a5d4bd9bfaf3183e6796760e7c3c7625f8",
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"arithmetic\": \"Python exact Fraction only; no Gaussian floating integrals\",\n  \"scope\": \"Independent support, Mills-ratio and local-kernel scalar checks; analytic proof audited separately; restricted class only\",\n  \"pieces_checked\": 292,\n  \"bins_checked\": 13,\n  \"reference_rho_over_mass_bound\": \"2\",\n  \"robust_rho_over_mass_bound\": \"8\",\n  \"degree\": 4,\n  \"coordinates_including_redundant_mass\": 78,\n  \"q_squared_rational_upper\": \"1678595080264219949/7205759403792793600\",\n  \"q_squared_decimal_diagnostic\": 0.23295186339148122\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round62/global_certificate/check_exact_decomposition.py",
+      "script_sha256": "ff21970c286a47c9c7eb97b37884b7f12674b5fa8fbc30624a3642ece4ce2988",
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"PASS exact positive source-marginal replay\",\n  \"source_marginals\": 88,\n  \"factors\": 78,\n  \"max_factor_support\": 11,\n  \"scope\": \"Verifies only universal admissibility of fixed fractional genie. No posterior matching, risk quadrature or global lower optimization certified.\",\n  \"input_file\": \"round62/global_certificate/Posterior_Matched_Fractional_Genie_Exact.json\",\n  \"input_sha256\": \"eea5416d71dcac325614c9e570ece576d6400bb3a0a6533547e8cf7ca07ae8bb\",\n  \"checker_sha256\": \"ff21970c286a47c9c7eb97b37884b7f12674b5fa8fbc30624a3642ece4ce2988\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round62/global_certificate/check_hybrid_finite_channel.py",
+      "script_sha256": "5c7cba1f6b36689303d0ce1ef529700ecace40b90de55f1f075fc5845d0affe5",
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"PASS exact complete discrete-channel hybrid comparison; NOT canonical Gaussian channel\",\n  \"source_points\": [\n    \"-2\",\n    \"-1/2\",\n    \"1/2\",\n    \"2\"\n  ],\n  \"actions\": [\n    \"-1\",\n    \"0\",\n    \"1\"\n  ],\n  \"maps\": 81,\n  \"decoder_boxes\": 4096,\n  \"box_side\": \"1/8\",\n  \"pointwise_checks\": 331776,\n  \"true_global_value\": \"299/5050\",\n  \"old_genie_global_value\": \"1481/39600\",\n  \"hybrid_global_lower\": \"1399/25600\",\n  \"strict_improvement\": \"43717/2534400\",\n  \"strictly_improved_boxes\": 4096,\n  \"box_cover_verification\": \"Cartesian product of every adjacent interval in exact partition[-1,1], separately at all3 observation outcomes\",\n  \"script_sha256\": \"5c7cba1f6b36689303d0ce1ef529700ecace40b90de55f1f075fc5845d0affe5\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round62/literature/check_transfer_constants.py",
+      "script_sha256": "ce69e38d918a4beacf9ccd9065ded1bbe7ddcff32a47ab03a62358d0def952bf",
+      "stderr": "",
+      "stdout": "{\"status\": \"PASS\", \"checks_count\": 15, \"receipt\": \"round62/literature/Transfer_Constants_Receipt.json\"}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round62/narrow_tail/check_narrow_tail_scalars.py",
+      "script_sha256": "dad110f24d3257ac88c94957e305158fe4a88fa7c26cd708ed73eda90e62c07a",
+      "stderr": "",
+      "stdout": "{\"status\": \"PASS\", \"checks\": 17}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round62/narrow_tail/kernel_audit/check_kernel_scalars.py",
+      "script_sha256": "4ceebe778ed104694af1dc8773da4df5b0a39fe0eabfc4ff2980d2f25dfd5e5b",
+      "stderr": "",
+      "stdout": "{\"status\": \"PASS\", \"checks\": 12, \"receipt\": \"round62/narrow_tail/kernel_audit/Kernel_Scalar_Receipt.json\"}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round62/practical_coordinates/check_piecewise_moments.py",
+      "script_sha256": "e3a6dd1431d1f73ef7872c2b4d78c4f1fbf162db2eb4819c5b864d8c93d001b3",
+      "stderr": "",
+      "stdout": "{\n  \"precision_bits\": 256,\n  \"incumbent_second_moment\": \"[28.125617647136344601089989550000412751534234085180870288619187745925467622 +/- 5.38e-73]\",\n  \"uniform_degree\": 4,\n  \"uniform_coordinate_count_including_redundant_mass\": 78,\n  \"uniform_q_enclosure\": \"[0.447738918932068471507405257916387424741859323712651993106214265676970145647 +/- 5.09e-76]\",\n  \"adaptive_degrees\": [\n    4,\n    4,\n    4,\n    4,\n    4,\n    4,\n    4,\n    4,\n    4,\n    4,\n    4,\n    4,\n    4\n  ],\n  \"adaptive_coordinate_count_including_redundant_mass\": 78,\n  \"adaptive_q_enclosure\": \"[0.447738918932068471507405257916387424741859323712651993106214265676970145647 +/- 5.09e-76]\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round62/practical_coordinates/check_whole_law_assembly.py",
+      "script_sha256": "2287ead2070ee7e15be1f3d730c5ae8f98561a11aefd22f1ce39fd60a5a4c15b",
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"scope\": \"Scalar and dependency checks only; conditional analytic assembly separately audited. No practical or executable global solution.\",\n  \"symbolic_degree\": \"ceil(6*exp(6*10^9+2000))\",\n  \"continuous_coordinate_count\": \"N+3\",\n  \"independent_carrier_seeds\": 2,\n  \"redundant_entry_labels\": 2,\n  \"entry_label_maximum\": 30000000000,\n  \"head_ratio_rational\": \"39296875/25745372\",\n  \"exponential_margin\": \"5909/6050\",\n  \"polynomial_margin_at_10\": \"997339/6050\",\n  \"polynomial_derivative_margin_at_10\": \"233053/6050\",\n  \"combined_response_squared\": \"33/50\"\n}\n"
+    },
+    {
+      "exit_code": 0,
+      "script": "round62/root/check_round62_scope.py",
+      "script_sha256": "98c9dbf1243d3f2a936dc964a6bf597fb1c7c97e796665ade06c58da9a8508be",
+      "stderr": "",
+      "stdout": "{\"status\": \"PASS\", \"checks\": 17, \"canonical_bounds_changed\": false, \"both_goals_solved\": false}\n"
+    }
+  ],
+  "new_binding_checks": 197,
+  "new_historical_leaves_with_retained_member_provenance": 0,
+  "previous_archive_sha256": "665605c61692ba5b9ea07c6eaa3575902a2424512c59d332238d8962157d00d5",
+  "previous_members_preserved_unchanged": 5811,
+  "receipt_files_rewritten_differently_by_replay": [],
+  "round": 62,
+  "status": "PASS preservation, bindings, archive integrity, small fresh exact replays",
+  "unrestricted_lower_changed": false,
+  "unrestricted_upper_changed": false
+}

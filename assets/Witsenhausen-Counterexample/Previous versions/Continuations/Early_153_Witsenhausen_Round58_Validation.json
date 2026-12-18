@@ -1,0 +1,241 @@
+{
+  "round": 58,
+  "status": "PASS fresh extraction, all-byte verification and scoped exact/directed replays",
+  "archive": "Witsenhausen_Round58_Proofs_and_Code.zip",
+  "archive_sha256": "db1e68e592fe1475fd32bd7bce5972df9a845545d71631b728d1bf6f7b0dbf77",
+  "archive_bytes": 82628675,
+  "archive_members": 4037,
+  "bound_members": 4036,
+  "predecessor_members_retained_unchanged": 3928,
+  "all_bound_files_unchanged_after_replay": true,
+  "checks": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/verify_archive_contents.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d9bda4b970205ac7800051d11a0a2e56222e07fdb000b044f4122c48dcf35be7",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/root/check_round58_bindings.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c1b9dd1136dc68a3c61eb95b946baf2af03084efebbad41e330bec0be7e5a27e",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round56/root/check_round56_ledger_and_barrier.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ba7dbe0d69d4e9d8e470b75bf9590d1dcdbc9caa49b86389466da0c96b933307",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/root/check_compact_baseline.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1ec95984f2438e7479694ee56922009f81a892ee77c2831762f17aa0e5bd6608",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/root/check_report_numbers_independent.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "aca12cb96b9b13f796fa19fb2168ba4139d5308707bb4cff9dc39de0ca99ab4a",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/tail_constants/check_binary_curvature_constants.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1c1d96da2e8e7f26cb6d2b5d87cbcecf0eb98b0ab79aeecf6c85b9d108b1c6f9",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/tail_constants/check_explicit_carrier_domain.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d84718f171b1fa1e5021e849d97ae0d2a29a71c7f2dae95c3b941ba4857e599e",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/local_coordinates/check_local_coordinate_bounds.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "366fd72cb458be93fcc71790c170015bca25dca66d0197841e6e1368da4d9c88",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/common_decoder/check_window_constant.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "74b6d6254d1b7449b58d59d519c154f44d73ba9248d79502113fc91e4f6cf6d8",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/root/check_posterior_oracle_independent.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "899b61ee0a1c50641e24fc4b9477bfade169edb6124f1acfa829e85025d460af",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/global_comparison/check_main_pair_certificate.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ce8bd9bbc04a01e28ae052f89101fa5691ba30656fbf1560a1afaa98738ff2a5",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/global_comparison/check_centered_main_pair_certificate.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "df6bc07f000fc83e587ac27864cd0d89d85c2c53489f51666fd610af95e4e150",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/local_coordinates/mass_audit/check_main_pair_independently.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "359883a68e40d27d6abccd0e863a8e1ce368b9c1866e3330bf76438374359af0",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/tail_constants/verify_manifest.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "096730acfb5edceb7435345c1d9718b32c5546942a93007a1fe1f363173cea0e",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/tail_constants/check_explicit_profile_moments.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1220bbb03f6c5d92a5c86b175eee9bc62521e525df2c13bc07c7e3f9c1f5a1b4",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/tail_constants/check_centered_likelihood_parameters.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c52b4bfce7a48767414e3c65aa68811729bfe9231b66ac27ca65ccba44dfa37e",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/tail_constants/check_head_guard_and_sums.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "f0bc914f90b19af3e86d4a70100c6381da1bad1f48b4d4b6e0fc8147f785b10b",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-fopenmp",
+        "round58/transfer/certify_atomic_transfer_scalar.cpp",
+        "-l:libmpfr.so.6",
+        "-o",
+        "/tmp/r58_directed_replay_d52b6j_w/atomic"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "In file included from round58/transfer/certify_atomic_transfer_scalar.cpp:3:\nround58/transfer/../../round54/incumbent/certify_bounded_mmse.cpp: In function \u2018int unused_r54_main(int, char**)\u2019:\nround58/transfer/../../round54/incumbent/certify_bounded_mmse.cpp:124:1: warning: control reaches end of non-void function [-Wreturn-type]\n  124 | }\n      | ^\n",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/tmp/r58_directed_replay_d52b6j_w/atomic",
+        "192"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3e342bc080d4d529ac6c9ab8d6f1e9c0be2a80da8da0a01d65b14f1ece1800ff",
+      "stderr": "",
+      "exact_json_match": "round58/transfer/Atomic_Transfer_Scalar_MPFR_192.json"
+    },
+    {
+      "command": [
+        "/tmp/r58_directed_replay_d52b6j_w/atomic",
+        "256"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6b334c13e86915d4ecf56cf5588640804c1f7b9b59fd0fd7892fc556fabb5b51",
+      "stderr": "",
+      "exact_json_match": "round58/transfer/Atomic_Transfer_Scalar_MPFR_256.json"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/root/check_round58_bindings.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c1b9dd1136dc68a3c61eb95b946baf2af03084efebbad41e330bec0be7e5a27e",
+      "stderr": "",
+      "exact_json_match": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "round58/verify_archive_contents.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d9bda4b970205ac7800051d11a0a2e56222e07fdb000b044f4122c48dcf35be7",
+      "stderr": "",
+      "exact_json_match": null
+    }
+  ],
+  "two_original_goals_solved": false,
+  "scope": "Replays listed checks. The Gaussian hull integration is a floating independent diagnostic; binary/atomic scalar checks are directed or exact. The already completed compact-baseline MPFR runs are byte-bound and their inputs/endpoints rechecked, not recomputed here. Historical analytic premises and a complete posterior cover are not proved by this replay."
+}

@@ -1,0 +1,904 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+
+\title{Conditional Fisher--Bellman ground-state closure\\
+\large Exact tail residuals and the unresolved weighted coercivity in the canonical Witsenhausen problem}
+\author{Continuation proof note}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $T$ be a matched Bellman candidate for the scalar Witsenhausen
+problem, let $p$ be its output density, and let $\rho=(\log p)'$.
+The exact all-competitor certificate is indexed by compact score tests
+$f$.  We show that it has a literal ground-state parametrization.  If
+$u>0$ and $f=2(\log u)'$, then
+\[
+ \cB_f=-4\varphi*\frac{(pu')'}{pu}.
+\]
+Consequently globality is one nonlocal Schr\"odinger--Bellman inequality
+for every positive $u$ which is constant off a compact set.  We also give
+an exact one-function primal closure: the unrestricted value is the
+infimum of a scalar ground-state Bellman functional, and its stationary
+points satisfy $u^2=p$ and the matched posterior/free-boundary equations.
+
+The main no-go theorem isolates a channel missed by the presently known
+universal $q_*$ tail.  Every nonzero compact test produces a nonzero
+entire Bellman field, but that field and all of its derivatives are
+Gaussian-flat at both tails.  It therefore has zero coefficient in every
+algebraic tail expansion.  More strongly, after any prescribed finite
+collection of continuous numerical observations, there are two compact
+tests whose full Bellman fields are distinct but whose observation vectors
+are exactly equal.  This is an exact Borsuk--Ulam statement, not a
+dimension heuristic.  Thus a finite UCP table together with the universal
+algebraic $q_*$ tail data cannot, by itself, close the all-test inequality.
+It can become a proof only after adding an independent uniform residual
+estimate, an exact analytic output germ, or an equivalent global
+branch-exclusion theorem.  The result is a scoped obstruction; it does not
+assert that no validated finite computation with such extra estimates can
+succeed, and it does not claim the canonical optimizer or value.
+\end{abstract}
+
+\section{Exact all-test setup}
+
+Let $X\sim N(0,\sigma^2)$, $Z\sim N(0,1)$, and $K>0$.  For a monotone
+matched Bellman candidate $T$, write
+\[
+ p(y)=\E\varphi(y-T(X)),\qquad
+ \rho(y)=(\log p)'(y),\qquad h(y)=y+\rho(y).
+\]
+Its frozen-decoder risk and Bellman slack are
+\begin{align*}
+ R_h(t)&=\E_Z[t-h(t+Z)]^2,\\
+ \delta_x(t)&=K(x-t)^2+R_h(t)
+ -\{K(x-T(x))^2+R_h(T(x))\}\geq0.
+\end{align*}
+For $f\in C_c^\infty(\R)$ put
+\begin{equation}
+ \cB_f(t)=\int_\R\varphi(y-t)
+ \{-2f'(y)-2\rho(y)f(y)-f(y)^2\}\,dy.
+ \label{eq:B}
+\end{equation}
+The exact Fisher--Bellman theorem gives
+\begin{equation}
+ T\text{ is globally optimal}
+ \quad\Longleftrightarrow\quad
+ \E_X\sup_t\{\cB_f(t)-\delta_X(t)\}\leq0
+ \quad\text{for every }f\in C_c^\infty(\R).
+ \label{eq:alltest}
+\end{equation}
+We take \eqref{eq:alltest} as the starting point; the results below
+describe exactly what its test side contains.
+
+\section{Ground-state parametrization}
+
+Let
+\[
+ \mathcal U_c=\{u\in C^\infty(\R):u>0\text{ and }u'
+ \text{ has compact support}\}.
+\]
+The two constants approached by $u$ at the two ends need not agree.
+
+\begin{theorem}[Exact compact ground-state transform]
+\label{thm:ground}
+Modulo multiplication of $u$ by a positive constant, the maps
+\[
+ f\longmapsto u_f(y)=
+ \exp\left\{\frac12\int_0^y f(s)\,ds\right\},
+ \qquad
+ u\longmapsto f_u=2u'/u
+\]
+are inverse bijections between $C_c^\infty(\R)$ and $\mathcal U_c$.
+For the corresponding pair,
+\begin{equation}
+ \boxed{
+ \cB_{f_u}(t)
+ =-4\int_\R\varphi(y-t)
+ \frac{u''(y)+\rho(y)u'(y)}{u(y)}\,dy
+ =-4\varphi*\frac{(pu')'}{pu}(t).}
+ \label{eq:ground-transform}
+\end{equation}
+Hence \eqref{eq:alltest} is equivalent to the same inequality with
+$\cB_f$ replaced by the right side of \eqref{eq:ground-transform}, for
+every $u\in\mathcal U_c$.
+\end{theorem}
+
+\begin{proof}
+The bijection follows directly by differentiating $\log u_f$; compact
+support of $f$ is equivalent to constancy of $u_f$ on both exterior
+half-lines.  With $f=2u'/u$,
+\begin{align*}
+ -2f'-2\rho f-f^2
+ &=-4\frac{u''}{u}+4\frac{(u')^2}{u^2}
+   -4\rho\frac{u'}u-4\frac{(u')^2}{u^2}\\
+ &=-4\frac{u''+\rho u'}u
+ =-4\frac{(pu')'}{pu}.
+\end{align*}
+Substitution in \eqref{eq:B} proves the formula and the equivalence.
+\end{proof}
+
+The transform is the diffusion ground-state transform for
+$L_pu=u''+\rho u'=p^{-1}(pu')'$.  It makes clear that the all-test family
+is not a finite list of KKT multipliers: it contains every compact
+positive ground-state deformation.
+
+\section{A one-function exact value closure}
+
+The same substitution gives a useful global, rather than merely
+stationary, formulation.  For a regular score $f$ define
+\begin{equation}
+ \mathscr W(f)=1+\E_X\inf_{t\in\R}
+ \left\{K(X-t)^2+
+ \int\varphi(y-t)[2f'(y)+f(y)^2],dy\right\}.
+ \label{eq:Wf}
+\end{equation}
+For a positive $u$, define $\mathscr E(u)=\mathscr W(2u'/u)$ whenever
+the displayed integrals are finite.  Thus
+\begin{equation}
+ \boxed{
+ \mathscr E(u)=1+\E_X\inf_t
+ \left\{K(X-t)^2+4\varphi*\frac{u''}{u}(t)\right\}.}
+ \label{eq:Eu}
+\end{equation}
+
+\begin{theorem}[Exact Schr\"odinger--Bellman primal closure]
+\label{thm:primal}
+On any standard dense admissible score class on which fixed-decoder
+best responses exist,
+\begin{equation}
+ \boxed{J^*=\inf_f\mathscr W(f)=\inf_{u>0}\mathscr E(u),}
+ \label{eq:value}
+\end{equation}
+where the second infimum identifies positive scalar multiples of $u$.
+If the minimizing selector $T_f$ is unique almost everywhere and
+$p_f=\varphi*(T_f)_\#\gamma_\sigma$, then
+\begin{equation}
+ D\mathscr W(f)[\eta]
+ =2\int_\R p_f(y)\{f(y)-(\log p_f)'(y)\}\eta(y)\,dy.
+ \label{eq:firstvar}
+\end{equation}
+Consequently every interior stationary point obeys
+\begin{equation}
+ f=(\log p_f)',\qquad u^2=c\,p_f,
+ \label{eq:matching}
+\end{equation}
+and its selector is exactly a matched posterior/Bellman fixed point.
+Global minimizers of \eqref{eq:value} correspond to globally optimal
+matched pairs.
+\end{theorem}
+
+\begin{proof}
+Write an arbitrary decoder as $g(y)=y+f(y)$.  Gaussian integration by
+parts gives
+\begin{align*}
+ R_g(t)&=\E[-Z-f(t+Z)]^2\\
+ &=1+\int\varphi(y-t)[2f'(y)+f(y)^2],dy.
+\end{align*}
+Therefore $\mathscr W(f)$ is exactly the encoder-best-response value
+$\cV(g)$.  Taking the infimum over all decoders and their measurable
+encoder best responses is the original team infimum, proving the first
+equality in \eqref{eq:value}.  The ground-state substitution and
+$2f'+f^2=4u''/u$ prove the second one.
+
+For \eqref{eq:firstvar}, the envelope theorem first freezes the unique
+selector.  If $p_f$ is its output density, the derivative is
+\[
+ 2\int p_f(\eta'+f\eta)
+ =2\int(-p_f'+fp_f)\eta,
+\]
+which is \eqref{eq:firstvar}.  Arbitrary compact variations give
+\eqref{eq:matching}.  At matching, the decoder is the posterior mean by
+Tweedie's identity.  The final assertion follows either from the original
+team formulation or from the exact identity
+\[
+ \mathscr W(f)=\inf_S
+ \left\{J(S)+
+ \|f-(\log p_S)'\|_{L^2(p_S)}^2\right\}.
+\]
+\end{proof}
+
+Theorem~\ref{thm:primal} is an exact branch equation, but not an analytic
+solution of it: $\mathscr E$ remains nonconvex because the pointwise
+Bellman minimizer can switch branches.  In particular, stationarity in
+\eqref{eq:matching} is person-by-person optimality and is not a substitute
+for the global infimum in \eqref{eq:value}.
+
+\section{The Gaussian-flat compact channel}
+
+The universal canonical tail theorem supplies algebraic asymptotic data
+for the action skeleton.  The next result proves that the all-test map has
+an infinite-dimensional channel completely beyond those orders.
+
+\begin{theorem}[Every compact test is nontrivial but flat to all tail orders]
+\label{thm:flat}
+Assume $p>0$ is smooth and let $f\in C_c^\infty((-M,M))$.  Put
+\[
+ G_f=-2f'-2\rho f-f^2,
+ \qquad A_f=2\|f'\|_{L^1}
+ +2\|\rho\|_{L^\infty[-M,M]}\|f\|_{L^1}
+ +\|f\|_{L^2}^2.
+\]
+For $|t|\ge M$,
+\begin{equation}
+ |\cB_f(t)|
+ \le\frac{A_f}{\sqrt{2\pi}}
+ \exp\left\{-\frac{(|t|-M)^2}{2}\right\}.
+ \label{eq:flat0}
+\end{equation}
+For every integer $k\ge0$ there is an explicit polynomial $P_k$,
+depending only on $k$, such that
+\begin{equation}
+ |\cB_f^{(k)}(t)|
+ \le\frac{A_f}{\sqrt{2\pi}}
+ P_k(|t|+M)
+ \exp\left\{-\frac{(|t|-M)^2}{2}\right\}.
+ \label{eq:flatk}
+\end{equation}
+In particular, $t^N\cB_f^{(k)}(t)\to0$ on both tails for every
+$N,k$.  Nevertheless,
+\begin{equation}
+ \boxed{\cB_f\equiv0\quad\Longleftrightarrow\quad f\equiv0.}
+ \label{eq:injective}
+\end{equation}
+Thus every nonzero compact test gives a nonzero analytic field with zero
+coefficient in every algebraic tail expansion.
+\end{theorem}
+
+\begin{proof}
+For $y\in[-M,M]$ and $|t|\ge M$,
+$|t-y|\ge|t|-M$.  Since $\|G_f\|_1\le A_f$, convolution gives
+\eqref{eq:flat0}.  The $k$th Gaussian derivative is
+$\varphi^{(k)}(s)=(-1)^kH_k(s)\varphi(s)$, where $H_k$ is the
+probabilists' Hermite polynomial.  Bounding $|H_k(t-y)|$ by a polynomial
+in $|t|+M$ gives \eqref{eq:flatk}.
+
+If $\cB_f=\varphi*G_f$ vanishes identically, injectivity of Gaussian
+convolution on compactly supported distributions gives $G_f=0$.  Hence
+\[
+ 2f'+2\rho f+f^2=0.
+\]
+On either exterior interval $f=0$.  Uniqueness for this smooth Riccati
+initial-value problem, continued from any exterior endpoint of the
+support, gives $f=0$ everywhere.  The converse is immediate.
+\end{proof}
+
+The estimate is at the same center-to-tail Stokes scale already found by
+the exact central Laplace-transform analysis: compact information reaches
+a remote action $t$ through a Gaussian factor, not through a power of
+$t^{-1}$.  Adding more algebraic terms to the $q_*$ recurrence therefore
+cannot reveal this channel.
+
+\section{Exact finite-observation nonidentification}
+
+The preceding conclusion is not limited to linear samples.  Fix
+$M>0$ and let $E\subset C_c^\infty((-M,M))$ be a finite-dimensional
+subspace.  Let $\mathscr O$ be any continuous map from the corresponding
+Bellman fields (with, for example, the compact-open $C^k$ topology) into
+$\R^m$.  Its coordinates may be nonlinear interval targets, values and
+derivatives at chosen nodes, moments, or finite tail matching data.
+
+\begin{theorem}[Borsuk--Ulam collision for every finite observation map]
+\label{thm:BU}
+Choose $E$ with $\dim E=m+1$.  For every $\eps>0$ there is a nonzero
+$f\in E$ such that
+\begin{equation}
+ \boxed{\mathscr O(\cB_{\eps f})
+ =\mathscr O(\cB_{-\eps f}),
+ \qquad
+ \cB_{\eps f}\ne\cB_{-\eps f}.}
+ \label{eq:collision}
+\end{equation}
+Both fields obey the Gaussian-flat estimates of
+Theorem~\ref{thm:flat} and therefore have identical (zero) algebraic tail
+jets of every order.
+\end{theorem}
+
+\begin{proof}
+On the unit sphere $S^m\subset E$, define
+\[
+ F(f)=\mathscr O(\cB_{\eps f})-
+       \mathscr O(\cB_{-\eps f}).
+\]
+This is a continuous odd map $S^m\to\R^m$.  Borsuk--Ulam gives a point
+with $F(f)=0$.  On the other hand, the quadratic terms cancel exactly:
+\begin{equation}
+ \cB_{\eps f}-\cB_{-\eps f}
+ =-4\eps\,\varphi*(f'+\rho f).
+ \label{eq:difference}
+\end{equation}
+If the right side vanished, Gaussian injectivity would imply
+$f'+\rho f=0$, or $(pf)'=0$.  Compact support then forces $pf=0$, and
+$p>0$ forces $f=0$, contradicting $f\in S^m$.  Thus the fields are
+distinct.  The last claim follows from Theorem~\ref{thm:flat}.
+\end{proof}
+
+There is also a useful infinitesimal form.  The derivative
+\begin{equation}
+ D\cB_0[f]=-2\varphi*(f'+\rho f)
+ \label{eq:linear}
+\end{equation}
+is injective on $C_c^\infty$, hence has infinite rank.  Given any finite
+set of continuous linear observations $\ell_1,\ldots,\ell_m$, there is a
+nonzero $f$ for which every $\ell_j(D\cB_0[f])=0$ while
+$D\cB_0[f]\ne0$.  Therefore no estimate of the form
+\[
+ \|D\cB_0[f]\|_{\mathsf X}
+ \le C\sum_{j=1}^m|\ell_j(D\cB_0[f])|
+\]
+can hold on the full compact-test space for any genuine norm
+$\|\cdot\|_{\mathsf X}$.
+
+\section{A positive remote-tail domination theorem}
+
+The flat channel is not merely an obstruction: its Gaussian size permits
+an exact residual estimate once the remote Bellman geometry is quantified.
+We state the estimate abstractly so that every hypothesis has a directed
+meaning in an interval proof.
+
+First center the response gain.  Gaussian integration by parts under the
+candidate density gives
+\begin{equation}
+ \E\cB_f(T(X))=-\|f\|_{L^2(p)}^2.
+ \label{eq:baseline}
+\end{equation}
+Therefore, with
+\begin{equation}
+ \mathscr G_f(x)=
+ \sup_t\{\cB_f(t)-\delta_x(t)\}-\cB_f(T(x))\ge0,
+ \label{eq:Gx}
+\end{equation}
+one has the exact budget identity
+\begin{equation}
+ \boxed{\Gamma_T(f)=-\|f\|_{L^2(p)}^2+E\mathscr G_f(X).}
+ \label{eq:budget}
+\end{equation}
+
+Consider a remote action branch $I_j$ used on a source interval $A_j$.
+For within-branch moves assume the directed quadratic Bellman bound
+\begin{equation}
+ \delta_x(t)\ge a_j|t-T(x)|^2
+ \quad(x\in A_j,\ t\in I_j),\qquad a_j>0.
+ \label{eq:within}
+\end{equation}
+At a switching source $s_j$ between adjacent branches, assume that every
+cross-branch competitor in the designated two-sided switching
+neighborhood obeys
+\begin{equation}
+ \delta_x(t)\ge m_j|x-s_j|,
+ \qquad m_j>0,
+ \label{eq:cross}
+\end{equation}
+and that the Gaussian source density there is at most $w_j$.  Finally let
+$C_j$ be a lower bound for the absolute value of every candidate and
+competing action in that remote block.  These hypotheses are precisely
+the finite-scale curvature, envelope-crossing-slope, density, and action
+location bounds produced by a validated tail cone.
+
+For a differentiable scalar field $b$, put
+\[
+ \beta_j(b)=\sup_{|t|\ge C_j}|b(t)|,
+ \qquad
+ \lambda_j(b)=\sup_{t\in I_j}|b'(t)|.
+\]
+
+\begin{theorem}[Directed remote response bound]
+\label{thm:remote}
+Under \eqref{eq:within}--\eqref{eq:cross}, the contribution to
+$\E\mathscr G_f(X)$ from within-branch responses in $A_j$ is at most
+\begin{equation}
+ \mathbb P(X\in A_j)\frac{\lambda_j(\cB_f)^2}{4a_j}.
+ \label{eq:withingain}
+\end{equation}
+The total contribution from the two sides of the adjacent switch $s_j$
+is at most
+\begin{equation}
+ \frac{4w_j}{m_j}\,\beta_j(\cB_f)^2.
+ \label{eq:crossgain}
+\end{equation}
+The same bounds hold after summing over any finite or countable family of
+disjoint remote source blocks.
+\end{theorem}
+
+\begin{proof}
+For $t\in I_j$, the mean-value theorem and \eqref{eq:within} give
+\[
+ \cB_f(t)-\cB_f(T(x))-\delta_x(t)
+ \le \lambda_j|t-T(x)|-a_j|t-T(x)|^2
+ \le\frac{\lambda_j^2}{4a_j}.
+\]
+Integration proves \eqref{eq:withingain}.
+
+Across a switch, the perturbing bias between the two remote branches is
+at most $2\beta_j$.  At source distance $r=|x-s_j|$, the positive
+response gain is therefore at most $(2\beta_j-m_jr)_+$.  On one side its
+integral is bounded by
+\[
+ w_j\int_0^{2\beta_j/m_j}(2\beta_j-m_jr)\,dr
+ =\frac{2w_j\beta_j^2}{m_j}.
+\]
+Adding the two sides proves \eqref{eq:crossgain}.  Nonnegativity permits
+monotone convergence when the blocks are countable.
+\end{proof}
+
+For compact tests, every term in Theorem~\ref{thm:remote} is explicitly
+small in the action radius without differentiating $f$.  Indeed,
+integration by parts in \eqref{eq:B} gives the derivative-free formula
+\begin{equation}
+ \cB_f(t)=\int\varphi(y-t)
+ \{2(t-y-\rho(y))f(y)-f(y)^2\}\,dy.
+ \label{eq:derivativefree}
+\end{equation}
+Fix $f$ supported in $[-M,M]$, let
+\[
+ r=\|f\|_{L^2(p)},\quad
+ p_M=\min_{|y|\le M}p(y)>0,\quad
+ \rho_M=\max_{|y|\le M}|\rho(y)|.
+\]
+Cauchy--Schwarz gives
+\begin{equation}
+ \|f\|_{L^1(dy)}\le \sqrt{\frac{2M}{p_M}}\,r,
+ \qquad
+ \|f\|_{L^2(dy)}^2\le\frac{r^2}{p_M}.
+ \label{eq:normconvert}
+\end{equation}
+Consequently, for $|t|\ge C>M$,
+\begin{equation}
+ |\cB_f(t)|
+ \le\frac{e^{-(|t|-M)^2/2}}{\sqrt{2\pi}}
+ \left[
+ 2(|t|+M+\rho_M)\sqrt{\frac{2M}{p_M}}\,r
+ +\frac{r^2}{p_M}
+ \right].
+ \label{eq:energytail}
+\end{equation}
+Differentiating the Gaussian kernel in
+\eqref{eq:derivativefree} gives an analogous explicit bound for
+$|\cB_f'(t)|$, with one additional polynomial factor in $|t|+M$.
+
+\begin{corollary}[Uniform compact-test tail residual]
+\label{cor:residual}
+Assume a validated canonical tail cone supplies, for all sufficiently
+remote $j$,
+\[
+ C_j\to\infty,\qquad
+ \inf_j a_j>0,qquad
+ m_j\ge c_m C_j^{-d},qquad
+ w_j\le c_w C_j^e
+\]
+for some finite $d,e$; geometric growth $C_{j+1}/C_j\to q_*>1$ is more
+than sufficient.  Fix $M,R<\infty$.  Uniformly over all
+$f\in C_c^\infty([-M,M])$ with $\|f\|_{L^2(p)}\le R$, the sum of all
+within-branch and adjacent-switch response gains beyond action radius
+$C_N$ is
+\begin{equation}
+ \E\mathscr G_f(X)\big|_{\mathrm{remote},N}
+ \le \eta_N(M,R)\,\|f\|_{L^2(p)}^2,
+ \qquad \eta_N(M,R)\downarrow0,
+ \label{eq:eta}
+\end{equation}
+where $\eta_N$ is an explicit convergent Gaussian series obtained from
+\eqref{eq:withingain}, \eqref{eq:crossgain}, and
+\eqref{eq:energytail}.
+\end{corollary}
+
+\begin{proof}
+For $r\le R$, the bracket in \eqref{eq:energytail} is at most $r$ times
+an explicit polynomial in $C_j,M,R,p_M^{-1},\rho_M$.  The same is true
+for the derivative bound.  Squaring and inserting in
+\eqref{eq:withingain}--\eqref{eq:crossgain} gives $r^2$ times a polynomial
+in $C_j$ multiplied by $e^{-(C_j-M)^2}$.  The series converges under the
+stated polynomial geometric bounds, and its tail tends to zero.  Taking
+that series tail as $\eta_N$ proves \eqref{eq:eta}.
+\end{proof}
+
+Combining \eqref{eq:budget} and Corollary~\ref{cor:residual} gives a
+genuine positive closure theorem for this test class: if a directed
+compact-center computation proves
+\[
+ \E\mathscr G_f(X)\big|_{\mathrm{center},N}
+ \le[1-\eta_N(M,R)]\|f\|_{L^2(p)}^2
+\]
+for every compact test in the prescribed $(M,R)$ ball, then all of its
+remote within-band and adjacent-switch responses are already included and
+$\Gamma_T(f)\le0$.  The remote infinite tail is therefore not an
+obstruction for a fixed bounded compact-test class once an effective tail
+cone is available.
+
+This does not yet close the canonical all-test theorem.  The presently
+proved $q_*$ result has asymptotic, rather than directed-onset, remainders,
+and the exact certificate ranges over unbounded $M$ and $R$.  Tests whose
+support travels with the remote layers and genuinely delocalized score
+modes need a second weighted-space estimate.  What the corollary supplies
+is the missing positive fact on the compact channel: its beyond-all-orders
+effect is not only identifiable but quantitatively summable.
+
+\section{Auditing the two remaining quantifiers}
+
+We now ask whether the low-cost and tail theorems already discharge the
+two hypotheses left in Corollary~\ref{cor:residual}: directed tail
+constants and a bounded test class.  The answer is mixed.  A universal
+energy radius follows from the current upper bound.  A universal finite
+support radius does not follow from a value bracket, and scaling cannot
+repair that fact.  The tail theorem supplies eventual switch constants,
+but its stated $o(1)$ remainders do not supply a numerical onset or a
+strong-convexity constant on every remote occupied tube.
+
+\subsection{A low-cost bound gives a universal score-energy radius}
+
+Let $U$ be any feasible upper bound and let $S$ be a global optimizer.
+The first-stage term gives
+\begin{equation}
+ \E|X-S(X)|^2\le U/K,qquad
+ \E|S(X)|^2\le
+ M_U:=\left(\sigma+\sqrt{U/K}\right)^2.
+ \label{eq:MU}
+\end{equation}
+The following elementary posterior estimate is useful because it depends
+only on a second moment.
+
+\begin{lemma}[Uniform posterior growth from a second moment]
+\label{lem:postgrowth}
+If $V$ has law $\mu$, $\E V^2\le M$, and
+$h_\mu(y)=\E[V\mid V+Z=y]$, then
+\begin{equation}
+ |h_\mu(y)|
+ \le2|y|+2(\sqrt2+1)\sqrt M.
+ \label{eq:postgrowth}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $R=\sqrt{2M}$ and $q=\mu([-R,R])\ge1/2$.  In the posterior numerator,
+the region $|v|\le2(|y|+R)$ contributes at most $2(|y|+R)$ after division
+by the denominator.  On its complement,
+$|y-v|\ge |y|+R$, while the denominator contribution from $[-R,R]$ is
+at least $q\varphi(|y|+R)$.  The remaining numerator is therefore at
+most $\E|V|/q\le2\sqrt M$.  Adding the bounds proves
+\eqref{eq:postgrowth}.
+\end{proof}
+
+Let $T$ be the candidate, assume its cost is also at most $U$, and let
+$p_T,p_S$ be the two output densities.  Their relative score is
+\[
+ f_*(y)=\partial_y\log\frac{p_S(y)}{p_T(y)}
+       =h_S(y)-h_T(y).
+\]
+Applying Lemma~\ref{lem:postgrowth} twice and integrating under the
+candidate output gives the completely explicit bound
+\begin{equation}
+ \boxed{
+ \|f_*\|_{L^2(p_T)}^2
+ \le R_U^2:=32(M_U+1)
+ +32(\sqrt2+1)^2M_U.}
+ \label{eq:RU}
+\end{equation}
+Indeed, $|f_*(y)|\le4|y|+4(\sqrt2+1)\sqrt{M_U}$ and
+$\E_{p_T}Y^2\le M_U+1$.  At the current canonical upper bound
+\[
+ U=0.166924377605763583885168471395819639,
+\]
+one obtains
+\begin{equation}
+ M_U<49.602,\qquad R_U<104.27.
+ \label{eq:numericR}
+\end{equation}
+Thus the norm-radius quantifier can be reduced, very coarsely but
+rigorously, for the only score needed in a contradiction argument: the
+relative score of a better global optimizer.
+
+The constants in the compact-test residual can likewise be made
+candidate-independent on the low-cost class.  Applying the same
+half-mass argument to the output convolution gives, on $|y|\le M$,
+\begin{equation}
+ p_T(y)\ge\frac12\varphi(M+\sqrt{2M_U}),\qquad
+ |\rho_T(y)|\le3M+2(\sqrt2+1)\sqrt{M_U}.
+ \label{eq:uniformcompactconstants}
+\end{equation}
+Thus $p_M^{-1}$ and $\rho_M$ in \eqref{eq:energytail} require no
+unvalidated numerical posterior table once $U$ and the test support are
+fixed.  The resulting constants are very pessimistic, but directed.
+
+The same estimates give uniform integrability after one uses Bellman
+optimality.  From comparison with the action $t=0$,
+\[
+ K|x-S(x)|^2\le Kx^2+R_{h_S}(0).
+\]
+Equation \eqref{eq:postgrowth} bounds $R_{h_S}(0)$ in terms of $M_U$,
+so $|S(x)|\le2|x|+C_U$ with an explicit $C_U$.  Hence all global output
+laws have a common Gaussian tail envelope, and
+\begin{equation}
+ \sup_{S\text{ global}}
+ \int_{|y|>M}|h_S(y)-h_T(y)|^2p_S(y)\,dy
+ \le\epsilon_U(M),\qquad \epsilon_U(M)\downarrow0,
+ \label{eq:uniformtail}
+\end{equation}
+with an elementary explicit Gaussian expression.
+
+\subsection{Why no support cutoff follows from the present value bracket}
+
+Let
+\[
+ \Delta=J(T)-J^*\ge0.
+\]
+If $S$ is global, the exact completed-square formula gives
+\begin{equation}
+ \Gamma_T(f)
+ =\sup_Q\{J(T)-J(Q)-
+ \|f-g_Q\|_{L^2(p_Q)}^2\},qquad
+ \sup_f\Gamma_T(f)=\Delta.
+ \label{eq:gapagain}
+\end{equation}
+At $f_*=g_S$, the value is $\Delta$.  If $\chi_M$ is a smooth cutoff,
+then evaluating the supremum at the same $S$ gives
+\begin{equation}
+ \Gamma_T(\chi_Mf_*)
+ \ge\Delta-|(1-\chi_M)f_*\|_{L^2(p_S)}^2
+ \ge\Delta-\epsilon_U(M).
+ \label{eq:truncatewitness}
+\end{equation}
+Thus every strict gap has a compact witness, and
+\eqref{eq:uniformtail} supplies a cutoff once a positive lower bound on
+$\Delta$ is known.
+
+But a standard bracket $L\le J^*\le J(T)=U$ gives only
+\begin{equation}
+ 0\le\Delta\le U-L;
+ \label{eq:wrongside}
+\end{equation}
+it gives no positive lower bound on $\Delta$.  Every finite cutoff leaves
+$\epsilon_U(M)>0$ and therefore cannot exclude a violation with
+$0<\Delta\le\epsilon_U(M)$.  Nor can one normalize or amplify such a
+violation by replacing $f$ with $\lambda f$: equation
+\eqref{eq:gapagain} says
+\begin{equation}
+ \Gamma_T(\lambda f)\le\sup_g\Gamma_T(g)=\Delta
+ \qquad\text{for every }\lambda.
+ \label{eq:noamplify}
+\end{equation}
+The functional is not homogeneous---its defining field contains both
+$\lambda$ and $-\lambda^2$ terms---and its largest possible violation is
+exactly the unknown globality gap.  Hence $R$ admits an a priori reduction,
+but no finite $M$ depending only on the current upper/lower bracket can be
+justified by truncation and scaling.  A weighted tail-space domination or
+an independent isolation gap is necessary.
+
+\subsection{Which branch constants follow from the $q_*$ theorem}
+
+The exact tail asymptotics do imply eventual constants.  With
+$\eta=(1+K)^{-1/2}$, the established relations give
+\begin{equation}
+ \frac{C_j}{C_{j-1}}\to q_*>1,qquad
+ \frac{J_j}{C_j}\to
+ j_*:=\eta(1-q_*^{-1})=0.0703544688\ldots .
+ \label{eq:tailconstants}
+\end{equation}
+Choose, for example,
+\[
+ q_0=(1+q_*)/2>1,qquad j_0=j_*/2>0.
+\]
+Then for all sufficiently remote $j$,
+$C_j/C_{j-1}\ge q_0$ and $J_j\ge j_0C_j$.
+For two adjacent optimized Bellman envelopes, the envelope theorem gives
+the exact source derivative of their difference:
+\begin{equation}
+ \frac d{dx}\{V_-(x)-V_+(x)\}
+ =2K\{t_+(x)-t_-(x)\}.
+ \label{eq:envelopeslope}
+\end{equation}
+Consequently, in a sufficiently small switching neighborhood on which the
+action separation remains at least $j_0C_j/2$, one may take
+\begin{equation}
+ m_j=Kj_0C_j,qquad
+ w_j\le(\sigma\sqrt{2\pi})^{-1}.
+ \label{eq:derivedswitch}
+\end{equation}
+Thus the geometric action radii, polynomial switch slopes, and source
+density constants required by Theorem~\ref{thm:remote} are consequences
+of the globally valid tail theorem.
+
+Two pieces are not yet directed.  First, the displayed tail relations
+contain $o(1)$ errors with no certified modulus or onset index.  They prove
+that some $N$ exists but do not give a number $N$ at which a finite interval
+calculation can be joined to the tail.  This is logically unavoidable from
+the statements alone: changing any one arbitrarily late finite term of a
+sequence preserves all the stated asymptotics.  Second, the current theorem
+gives strong inverse steepness on the microscopic owner layers, but it does
+not state a uniform lower bound
+\[
+ K+\tfrac12R''(t)\ge a_0>0
+\]
+on every full remote same-basin competitor tube, including hidden
+microgaps.  Monotonicity of the inverse gives only nonnegativity.  Therefore
+\eqref{eq:within} cannot yet be assigned one directed constant for all
+remote within-band moves from the persisted theorem as written.
+
+The exact additional tail object is now precise: an interval cone with a
+numerical entry index, invariant bounds on the ratio and derivative
+remainders, the switch separation in \eqref{eq:derivedswitch}, and a
+positive full-tube inverse-slope bound.  Once supplied, it instantiates the
+Gaussian residual series in Corollary~\ref{cor:residual}; the universal
+asymptotic formulas alone do not.
+
+\subsection{Weighted estimates for the true cross-score}
+
+Compact support is unnecessary for an \emph{absolute} remote-tail
+estimate when the test is the score of a hypothetical better optimizer.
+For $f_*=h_S-h_T$, the decoder form gives the exact identity
+\begin{equation}
+ \cB_{f_*}(t)=R_{h_T}(t)-R_{h_S}(t).
+ \label{eq:crossrisk}
+\end{equation}
+More directly, \eqref{eq:derivativefree} and
+Lemma~\ref{lem:postgrowth} imply a candidate-independent polynomial bound.
+
+\begin{lemma}[Polynomial Bellman field for every low-cost cross-score]
+\label{lem:polyfield}
+If both controlled laws have second moment at most $M_U$, then there is an
+explicit $C_U<\infty$ such that their relative score satisfies
+\begin{equation}
+ |\cB_{f_*}(t)|+|\cB_{f_*}'(t)|
+ \le C_U(1+t^2),qquad t\in\R.
+ \label{eq:polyfield}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $c_U=2(\sqrt2+1)\sqrt{M_U}$.  Lemma~\ref{lem:postgrowth} gives
+\[
+ |\rho_T(y)|\le3|y|+c_U,qquad
+ |f_*(y)|\le4|y|+2c_U.
+\]
+In \eqref{eq:derivativefree}, set $y=t+Z$.  Then
+$|t-y-\rho_T(y)|\le3|t|+4|Z|+c_U$.  Gaussian moments through order two
+bound $|\cB_{f_*}(t)|$ by an explicit quadratic polynomial.
+Differentiating \eqref{eq:derivativefree} under the integral gives
+\begin{equation}
+ \cB_{f_*}'(t)=\E_Z\!\left[
+ Z\{2(t-(t+Z)-\rho_T(t+Z))f_*(t+Z)-f_*(t+Z)^2\}
+ +2f_*(t+Z)\right].
+ \label{eq:Bprime}
+\end{equation}
+Gaussian moments through order three give the same quadratic bound after
+enlarging $C_U$.
+\end{proof}
+
+If $A_j/C_j\to h_*>0$, the actual switching density and branch mass have
+Gaussian bounds
+\[
+ \gamma_\sigma(A_j)\le C e^{-cC_j^2},qquad
+ \mathbb P(X\in A_j\text{ branch})\le C e^{-cC_j^2}.
+\]
+Combining these bounds, \eqref{eq:polyfield}, and the eventual switch
+constant \eqref{eq:derivedswitch} makes the cross-switch series in
+Theorem~\ref{thm:remote} converge without any support cutoff.  If a
+positive full-tube $a_j$ is additionally available with at most polynomial
+inverse, the within-branch series converges as well.  Hence
+\begin{equation}
+ \sup_{S\text{ global, }J(S)\le U}
+ \E\mathscr G_{f_*}(X)\big|_{\mathrm{remote},N}
+ \le\varepsilon_U^{\mathrm{abs}}(N),qquad
+ \varepsilon_U^{\mathrm{abs}}(N)\downarrow0.
+ \label{eq:absoluteweighted}
+\end{equation}
+This is a weighted, noncompact-support tail estimate.  It is stronger than
+mere truncation, but it is still absolute rather than coercive.
+
+The distinction is decisive.  Since the unknown gap $\Delta$ may be
+smaller than every prescribed positive
+$\varepsilon_U^{\mathrm{abs}}(N)$, exact globality requires a relative
+energy estimate.  Let $\Omega_j$ be output windows adapted to the remote
+branches and put
+\begin{equation}
+ e_j(f)=\int_{\Omega_j}p_T(y)f(y)^2\,dy.
+ \label{eq:blockenergy}
+\end{equation}
+An adequate weighted closure would be a directed block inequality
+\begin{equation}
+ \boxed{
+ \sum_{j\ge N}\E\mathscr G_f(X)\big|_j
+ \le
+ \sum_{j\ge N}\chi_j e_j(f)
+ +\sum_{i\ne j}a_{ij}\sqrt{e_i(f)e_j(f)},}
+ \label{eq:weightedneeded}
+\end{equation}
+with a weighted Schur bound
+\begin{equation}
+ \sup_i\left\{\chi_i+
+ \sum_{j\ne i}|a_{ij}|\sqrt{\omega_i/\omega_j}\right\}<1
+ \label{eq:schur}
+\end{equation}
+for some positive weights $\omega_j$.  Together with
+\eqref{eq:budget}, this spends strictly less than the tail part of the
+negative score energy and is insensitive to the size of $\Delta$.
+
+Neither the global radius \eqref{eq:RU} nor the pointwise growth bound
+\eqref{eq:polyfield} implies \eqref{eq:weightedneeded}.  They control the
+total and the maximum possible block energy, but not the response gain per
+unit of an arbitrarily small block energy.  Separated Gaussian mixtures
+with a vanishing remote component show the logical gap: their second
+moments and posterior linear-growth constants remain uniformly bounded
+while their relative-score energy can be concentrated in an arbitrarily
+remote output window.  Any relative gain estimate must use the matched
+Bellman geometry, not only those low-cost bounds.
+
+The persisted tail analysis reports favorable adjacent-boundary response
+and asymptotically negligible nonadjacent rows; those calculations are not
+reproved here and are not used as unconditional hypotheses of this note.
+Likewise, an isolated within-band constant-decoder model suggests a strict
+response factor, but remains only a model diagnostic.  What is not proved
+is a uniform full-mode version covering within-band shapes, new actions,
+hidden microgaps, and the neutral delocalized phase coordinate.  Equation
+\eqref{eq:weightedneeded}, with the Schur margin \eqref{eq:schur}, is the
+exact weighted norm/curvature inequality at which the noncompact-support
+closure currently stops.
+
+\section{What this proves, and what it does not}
+
+The exact consequence for the canonical program is the following.
+
+\begin{corollary}[No closure from finite observations plus algebraic tail data alone]
+\label{cor:nogo}
+Suppose a proposed all-competitor proof uses only
+\begin{enumerate}
+ \item a finite collection of continuous numerical observations of the
+ compact-center Bellman/test field, and
+ \item any finite or infinite algebraic asymptotic expansion of the
+ universal $q_*$ tail,
+\end{enumerate}
+with no independent norm bound on the unobserved compact-test residual.
+Those data do not identify the full field $\cB_f$ and hence do not, by
+themselves, verify the quantifier over all $f$ in \eqref{eq:alltest}.
+An exact closure must additionally supply at least one of:
+\begin{enumerate}
+ \item a directed uniform residual estimate in a function norm;
+ \item an exact analytic output/return germ, which determines the
+ Gaussian-flat Stokes channel by analytic continuation;
+ \item a global contraction acting on the completed score space; or
+ \item an equivalent global branch-classification or finite-hierarchy
+ isolation theorem.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Every algebraic tail observable is identically zero on the nontrivial
+compact channel of Theorem~\ref{thm:flat}.  Theorem~\ref{thm:BU} shows
+that adjoining any prescribed finite continuous observation vector still
+does not identify that channel.  Therefore the missing continuum cannot
+be inferred from those data alone.  Each listed additional item supplies
+information not contained in the two assumed data classes.
+\end{proof}
+
+Corollary~\ref{cor:nogo} is deliberately scoped.  It does not say that a
+finite computer-assisted proof is impossible: interval arithmetic plus
+validated derivative, analytic, or operator-norm bounds is precisely an
+independent residual estimate.  Nor does it say that distinct fields in
+Theorem~\ref{thm:BU} necessarily have opposite globality signs.  What it
+rules out is the inference that a finite table and arbitrarily many
+algebraic tail coefficients have already exhausted the exact all-test
+space.  They have not; the remaining channel is nonzero, infinite
+dimensional, and beyond all algebraic tail orders.
+
+For the current canonical attack, the exact one-function functional
+\eqref{eq:Eu} is the cleanest branch equation, while
+Corollary~\ref{cor:nogo} identifies the irreducible missing estimate.  A
+claim of optimizer identification, exact value, or uniqueness still
+requires an actual sign proof for \eqref{eq:alltest}, or an equivalent
+global exclusion theorem.
+
+\end{document}

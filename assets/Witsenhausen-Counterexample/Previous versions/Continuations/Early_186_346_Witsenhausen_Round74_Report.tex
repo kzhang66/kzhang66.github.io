@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newtheorem{theorem}{Theorem}
+\title{Witsenhausen continuation: Round 74\\\large Contractive reconstruction and exact encoder rigidity}
+\author{Research continuation and independent proof checks}
+\date{2 October 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\textbf{Status: neither requested global goal is solved.} This continuation turns
+Round 73's conditional nine-band uniqueness result into a specified reconstruction
+algorithm, proves a much smaller contraction factor, and establishes exact
+core-to-tail uniqueness and a stronger obstruction to algebraic policy classes.
+It does not prove that an unrestricted optimizer has the required band geometry,
+construct its unknown complete exterior, or choose its globally optimal parameters.
+
+The canonical problem is
+\[
+ X\sim N(0,25),\quad Z\sim N(0,1),\quad K=\frac1{25},\qquad
+ J(T)=K\E(T(X)-X)^2+\mmse(T(X)\mid T(X)+Z).
+\]
+Equivalently, after monotone transport,
+\(J(\mu)=KW_2(N(0,25),\mu)^2+\mmse(\mu)\).
+This transport formulation and the analytic-inverse framework have prior literature
+precedent in Wu--Verd\'u (2011); the results below build on that framework and
+the explicitly retained Round 73 estimates.
+
+\textbf{The inherited unrestricted numerical interval is unchanged:}
+\begin{align*}
+ L&=\frac{2091684599009035541349352321}
+ {12884901888000000000000000000},\\
+ U&=\frac{57354069026673583580852337349}
+ {343597383680000000000000000000}.
+\end{align*}
+Thus, rounded outward,
+\[
+ 0.16233609050271998\le J^*\le0.166922310095610981.
+\]
+These endpoints are carried forward from the recovered Round 73 record. This
+round checks their exact ordering and gap; it does not independently replay the
+entire historical numerical lower-bound chain.
+
+\section{An explicit reconstruction on the same conditional fiber}
+Fix nine disjoint action intervals \(I_i\subset[-28,28]\), each of width at most
+\(1/4\), their positive masses \(m_i\), and the complete exterior action law.
+The exterior has no mass between the bands. The corresponding consecutive
+Gaussian source cells \(C_i\) lie in \([-30,30]\) and each have width at least
+four. Fix the first three moments in every band. Assume this class is nonempty,
+centered, and has total second moment at most 50. Singleton bands, if present,
+are already fixed and are removed from the variable representation.
+
+Let \(F\) be the full CDF restricted to these bands,
+\(s_i=\max_{x\in C_i}\varphi_5(x)\), and
+\[
+ \|D\|_H^2=\sum_i\frac1{s_i}\int_{I_i}D(u)^2\,du.
+\]
+Differences of feasible CDFs satisfy
+\(\int_{I_i}u^jD(u)\,du=0\), \(j=0,1,2\).
+Write \(J=G+R\), where \(G=KW_2^2\) and \(R=\mmse\).
+
+\begin{theorem}[Uniform contraction]
+Given \(F\), compute its full Bayes decoder \(h_F\), and perform the
+frozen-decoder update
+\[
+ B(F)=\arg\min_{V\text{ in the fixed fiber}}
+ \left\{G(V)+\int r_{h_F}(u)\,d\mu_V(u)\right\},\quad
+ r_h(u)=\E_Z(u-h(u+Z))^2.
+\]
+This update has an explicit isotonic/finite-dual evaluator described below.
+It satisfies
+\[
+ \boxed{\ \|B(F)-B(E)\|_H\le q\|F-E\|_H,\qquad
+ q=\frac{22801}{1605632}<0.014201.\ }
+\]
+Consequently it converges from any feasible start to the unique exact minimizer
+\(F_*\) of this specified fiber. For exact updates,
+\[
+ \|F_n-F_*\|_H\le\sqrt7\,q^n,
+\]
+which is below \(10^{-10}\) after six updates. Moreover,
+\[
+ 0\le J(F_n)-J(F_*)\le
+ \frac{519885601}{63536102604800}\,
+ \|F_n-F_{n-1}\|_H^2.                 \tag{1}
+\]
+\end{theorem}
+
+Six counts exact outer updates, not total computational operations. The inputs
+include the complete exterior, and each update requires Gaussian integration
+and a finite convex solve. Equation (1) certifies a restricted objective gap;
+it does not give a gap to the unrestricted \(J^*\).
+
+\textbf{Proof of the improved curvature constant.}
+At an intermediate law let \(p=\mu*\varphi\) and \(h=\E[U\mid U+Z]\).
+The exact risk Hessian and transport lower curvature are
+\[
+ R''[D,D]=-2\left\|\sum_i\int_{I_i}f_i(u)D(u)\,du\right\|_{L^2(dy)}^2,
+ \qquad G''[D,D]\ge2K\|D\|_H^2,
+\]
+where
+\[
+ f_i(u)(y)=\frac{[1+(u-h(y))(y-u)]\varphi(y-u)}{\sqrt{p(y)}}.
+\]
+The improved estimate uses three elementary changes to Round 73.
+
+First, Gaussian posterior tilting gives
+\( |h(y)-y|\le\sqrt{y^2+50}\).
+For \(z=y-u\) and \(|u|\le28\), the Euclidean triangle inequality yields
+\[
+ |u-h(u+z)|\le |z|+\sqrt{(u+z)^2+50}
+ \le\sqrt{u^2+50}+2|z|<29+2|z|.
+\]
+Using the retained complete-Gaussian weighted Hermite bounds
+\(\|\mathrm{He}_4\|<8\), \(\|Z\mathrm{He}_4\|<27\), and
+\(\|\mathrm{He}_3\|<4\), with their density factors, gives
+\[
+ \sup_{u\in I_i}\|f_i'''(u)\|_2\le\frac{302}{\sqrt{m_i}},
+ \qquad 302=29\cdot8+2\cdot27+4\cdot4.
+\]
+These are the weighted Gaussian norms defined in the included Round 73 proof,
+not unweighted statements substituted for that proof.
+
+Second, for a positive source cell \([a,b]\) one has \(a\le26\) and
+\[
+ \frac{m_i}{s_i}\ge\int_0^4e^{-28t/25}\,dt
+ =\frac{25}{28}(1-e^{-112/25})>\frac78.
+\]
+The last inequality follows from a finite Taylor certificate
+\(e^{112/25}>50\). Reflection handles negative cells. A cell straddling zero
+has \(m_i/s_i\ge2e^{-2/25}>7/8\). Hence \(s_i/m_i<8/7\).
+
+Third, interpolate the Hilbert-valued \(f_i\) at the three Gauss--Legendre
+points \(c_i,c_i\pm\delta_i\sqrt{3/20}\). Its quadratic interpolant vanishes
+when integrated against \(D\). The divided-difference remainder gives
+\[
+ \left\|\int_{I_i}f_iD\right\|_2
+ \le \frac{302}{\sqrt{m_i}}\|D\|_{L^2(I_i)}
+       \sqrt{\frac{\delta_i^7}{100800}}.
+\]
+Indeed, the squared integral of the monic cubic
+\(t^3-3\delta_i^2t/20\) is \(\delta_i^7/2800\); the derivative remainder
+contributes \((3!)^{-2}\). The Banach-valued divided-difference formula
+justifies the vector remainder without a vector mean-value theorem.
+Summing the bounds proves
+\[
+ -R''[D,D]\le2\rho\|D\|_H^2,\qquad
+ \rho=\frac{72}{7}\frac{302^2}{4^7\,100800}
+      =\frac{22801}{40140800}<K.                 \tag{2}
+\]
+Subtract the two update variational inequalities. Strong monotonicity of
+\(\nabla G\), together with the bilinear form of (2), gives
+\(2K\|B(F)-B(E)\|_H\le2\rho\|F-E\|_H\).
+The CDF diameter is at most \(\sqrt7\), giving the iteration bound.
+Strong convexity of \(J\) and the update residual give
+\(J(F_n)-J(F_*)\le\rho^2\|F_n-F_{n-1}\|_H^2/(K-\rho)\), which is (1).
+
+\section{The update can be evaluated without an unknown functional argmin}
+Let \(Q=\Phi_5^{-1}\), and let \(\Psi'=Q\). Up to a fixed constant,
+\[
+ G(F)=2K\sum_i\int_{I_i}[\Psi(F(u))-uF(u)]\,du.
+\]
+The first three moment constraints become three linear constraints
+\(\int_{I_i}u^jF(u)\,du=c_{ij}\), \(j=0,1,2\), per band.
+For multipliers \(\lambda_{ij}\), put
+\[
+ v_i(u)=u+\frac{r_h'(u)}{2K}
+        -\frac{\lambda_{i0}+\lambda_{i1}u+\lambda_{i2}u^2}{2K}.
+\]
+If \([\alpha_i,\beta_i]\) is the fixed source-rank interval, the minimizer
+with these multipliers is
+\[
+ F_i(u)=\operatorname{clip}_{[\alpha_i,\beta_i]}
+       \Phi_5\big(\Iso(v_i)(u)\big).              \tag{3}
+\]
+Here \(\Iso\) is ordinary nondecreasing isotonic regression: integrate
+\(v_i\), take the greatest convex minorant, and differentiate it almost
+everywhere. Pooling a constant block sets \(Q(F)\) equal to the average
+of \(v_i\), proving (3).
+
+Thus each update consists of complete Gaussian integration, nine scalar convex
+envelopes, and a concave dual solve in at most 27 real variables. Interior
+moment data give finite attained multipliers. Boundary moment data determine
+a unique law on at most two atoms in that band; these bands are removed first.
+For an effective implementation one supplies a certified interior margin or
+the boundary support certificate, a feasible start, and effective exterior
+integral access. No undecidable boundary/interior test on arbitrary computable
+reals is assumed. An inexact update with primal--dual gap \(\delta\) has
+\(H\)-error at most \(\sqrt{\delta/K}\); such errors accumulate geometrically.
+
+\textbf{A prescribed-parameter version.} The companion proof also turns the
+Round 73 tilted 27-coordinate family into a contractive evaluator. Let \(P\)
+project onto the three polynomial CDF modes in each band, and let \(a(F)\)
+be the orthonormal coordinates of
+\(c_F(u)=F(u)-\alpha_i-m_i/2\) on \(I_i\), where \(\alpha_i\) is the
+fixed mass to the left of that band.
+For \(\|v\|\le2\), minimize
+\(J(F)+\lambda\|a(F)-v\|^2\), with
+\(\lambda=383328/7\), over the fixed-band, fixed-mass, fixed-exterior class
+with mean zero and second moment at most 50. The fixed-metric contraction is
+\[
+ q_A=\frac{1617333301207}{15387103821824}<0.105110.
+\]
+Its conservative \(H\)-error bound reaches \(10^{-10}\) in 14 exact updates.
+Each update has a 29-variable finite convex dual, under the explicitly stated
+relative-Slater and effective-data conditions. Full details and finite dual
+search bounds are in the companion proof.
+
+For a minimizer \(F^\dagger\) of this restricted band problem, choose
+\(v=a(F^\dagger)\). Adding the nonnegative penalty preserves its minimality
+and makes the reconstruction unique. This proves conditional family containment.
+It does not supply the correct geometry, exterior, or minimizing \(v\).
+
+\section{Exact core agreement determines the complete optimal encoder}
+For any finite-second-moment law, Gaussian posterior tilting gives
+\(|h(y)|\le2|y|+\sqrt{\E U^2}\). Consequently
+\[
+ r(z)=z^2-2z\int h(y)\varphi(y-z)\,dy
+           +\int h(y)^2\varphi(y-z)\,dy
+\]
+is entire, by locally uniform Gaussian domination. At an original optimum,
+pointwise encoder best response implies
+\[
+ c(T(x))=x\quad\text{a.s.},\qquad c(z)=z+\frac{r'(z)}{2K}.       \tag{4}
+\]
+
+\begin{theorem}[Core rigidity]
+If two optimal encoders agree on any source set of positive probability,
+they agree almost surely on the entire source line.
+\end{theorem}
+To prove this, subtract (4). Unless \(r_1'-r_2'\) is identically zero, its
+real zeros form a countable set; (4) then places the source agreement set
+inside the image of a countable set, contradicting atomlessness. Thus
+\(r_1-r_2=C\) globally.
+
+Bayes optimality under \(\mu_1\) gives
+\(\int r_1\,d\mu_1\le\int r_2\,d\mu_1\), so \(C\le0\).
+Bayes optimality under \(\mu_2\) gives \(C\ge0\). Hence \(C=0\).
+The squared-loss orthogonality identity now forces
+\(\int(h_1-h_2)^2p_1\,dy=0\).
+The decoders coincide. The identity \(h_i-y=p_i'/p_i\), normalization,
+and Gaussian convolution injectivity imply \(\mu_1=\mu_2\).
+Optimal encoders have monotone representatives, which are uniquely determined
+almost surely by their law and the atomless source. This proves the theorem.
+
+Exact local oddness therefore implies global oddness, by comparison with the
+reflected optimizer. No local oddness hypothesis has been proved for an
+unrestricted optimizer. Also, exact knowledge of a positive-probability encoder
+portion is infinite-dimensional information; it cannot be replaced by 27 moments.
+
+\section{No algebraic portion can belong to a canonical global optimizer}
+Suppose a stationary encoder obeys a nonzero polynomial relation
+\(A(x,T(x))=0\) on a source-positive set. The entire function
+\(A(c(z),z)\) must vanish identically: otherwise the same countable-zero-set
+argument contradicts (4). Hence \(c\) is an entire algebraic function.
+Polynomial root bounds give polynomial growth for \(c\) outside a disk,
+and Cauchy's estimates then make \(c\) a polynomial.
+
+Since \(r'=2K(c-z)\), the risk is a polynomial too. But its real-axis bound
+\(0\le r(u)\le27u^2+12+3\E U^2\) forces degree at most two. Thus \(c\)
+is affine, and (4) forces \(T\) to be globally affine. A constant \(c\)
+cannot satisfy (4) for an atomless source.
+
+For the canonical model the exact affine identity is
+\[
+ J(ax+b)-\frac{24}{25}
+ =\frac{(5a^2-5a+1/5)^2}{1+25a^2}+\frac{b^2}{25}\ge0.
+\]
+Since the retained upper bound is below \(0.167\), a global optimizer cannot
+have any algebraic portion of positive probability. In particular, no finite
+or countable piecewise-polynomial, piecewise-rational, or piecewise-algebraic
+encoder is exactly optimal. This does not rule out a finite-parameter
+transcendental construction and gives no quantitative gap for the saved cubic
+or piecewise-affine candidates.
+
+\section{Numerical investigations and remaining obligations}
+The companion numerical work examines the complete decoder-response operator
+near the saved candidate. Floating calculations give largest response-to-transport
+ratios about \(0.964849\), \(0.016138\), \(6.24\times10^{-5}\), and
+\(1.15\times10^{-7}\) when fixing zero, one, two, and three additional moments
+per band, respectively. These are conditional, local, finite-quadrature
+calculations. They are not used in the theorem or an unrestricted endpoint.
+
+A separate 45-feature operator theorem supplies a full-observation remainder
+for every fixed-boundary shape direction. Its explicit candidate matrix and
+curvature gates remain numerically unverified by directed intervals. A
+separate nine-mean test fixes an atomic exterior; regardless of its numerical
+verification, that class cannot contain an exact original optimizer because
+(4) excludes action atoms. Both investigations retain their limited scopes.
+
+The continuation establishes a concrete evaluator for the inner shape problem.
+The missing global work is still: prove capture of at least one unrestricted
+optimizer by a useful band class; construct its full exterior from prescribed
+finite data; and select the remaining geometry, masses, and coordinates by
+comparison with every original competitor. The contraction, exact rigidity,
+and finite numerical Hessians do not discharge these obligations.
+
+\textbf{Verification and recovery.} The proof package contains the full new
+derivations, separate analytical audits, exact rational constant checks, numerical
+code and outputs, and the specific Round 73 proof inputs used here. The six- and
+14-update bounds are checked by exact rational powers. Neither proof-assistant
+formalization nor a fresh complete historical numerical audit is claimed.
+
+\textbf{Primary reference.} Y. Wu and S. Verd\'u, ``Witsenhausen's counterexample:
+A view from optimal transport theory,'' CDC--ECC 2011, pp. 5732--5737.
+\href{https://doi.org/10.1109/CDC.2011.6160829}{doi:10.1109/CDC.2011.6160829}.
+
+\end{document}

@@ -1,0 +1,201 @@
+{
+  "accepted_global_ledger": {
+    "domains": 1014,
+    "gain_over_Round60_decimal_down": "0.00009869760227207730710233590798452",
+    "gain_over_Round60_exact": "21703832266351991193/219902325555200000000000",
+    "gain_over_Round61_decimal": "0",
+    "gain_over_Round61_exact": "0",
+    "lower_decimal_down": "0.16228525788858214828227852624452983",
+    "lower_exact": "8364118503052636064181706159/51539607552000000000000000000",
+    "original_lower_decimal_down": "0.16228525788858214828227852624452983",
+    "original_lower_exact": "8364118503052636064181706159/51539607552000000000000000000",
+    "original_upper_decimal_up": "0.16692231009563098128723244277352933",
+    "original_upper_exact": "2294162761067218230761764237/13743895347200000000000000000",
+    "phase_minima_exact": {
+      "fine": "179770157863/1099511627776",
+      "midpoint": "89885129317/549755813888"
+    },
+    "receipt_path": "round61/global_oracle/Complete_Cover_Independent_Receipt.json",
+    "receipt_sha256": "d1fb62332064b0369fff1ebf20d4f70371d1768b1242c6ad18956c6e9145ed23",
+    "remaining_gap_decimal_up": "0.00463705220704883300495391652899950",
+    "remaining_gap_exact": "955967403797729204699638919/206158430208000000000000000000",
+    "replaced_domains": 470,
+    "round": 62,
+    "rounding_upper_exact": "3118964393943599/3000000000000000000",
+    "source_factor_exact": "499959313869/500000000000",
+    "source_loss_exact": "161834883/1000000000000",
+    "status": "Both unrestricted endpoints unchanged from Round61; both original goals unresolved.",
+    "unchanged_domains": 544,
+    "upper_decimal_up": "0.16692231009563098128723244277352933",
+    "upper_exact": "2294162761067218230761764237/13743895347200000000000000000"
+  },
+  "bound_scope_resolution": {
+    "correct_chain": "L_new <= J_star <= U_incumbent < L_lattice <= J_star_lattice",
+    "feasible_upper_exact": "2294162761067218230761764237/13743895347200000000000000000",
+    "incumbent_tail_level_difference_in_lattice_units": "928/65, not an integer",
+    "lattice_spacing": "13/2",
+    "scope_error_corrected": "The lattice lower must not be presented as an unrestricted lower.",
+    "translated_lattice_lower_exact": "657044442417884474690974376778542993/3868562622766813359059763200000000000",
+    "unrestricted_lower_exact": "8364118503052636064181706159/51539607552000000000000000000"
+  },
+  "canonical_problem": {
+    "control_weight": "1/25",
+    "noise_variance": "1",
+    "source_variance": "25"
+  },
+  "explicit_upper_policy": {
+    "absolute_action_bound": "232/5",
+    "both_complete_source_and_observation_tails": true,
+    "coordinate_convention": "exact rational strings",
+    "decoder": "exact Bayes posterior mean; upper proved via explicit hybrid comparison decoder",
+    "file": "round56/global_certificate/Two_Tail_Improved_Encoder_Exact_Rationals.json",
+    "hybrid_observation_cutoff": "421/10",
+    "pieces": 292,
+    "source_tail_actions": [
+      "-232/5",
+      "232/5"
+    ],
+    "source_tail_cutoffs": [
+      "-83/2",
+      "83/2"
+    ],
+    "strict_gain_over_Round55": "1/25000000000000000",
+    "symmetry_or_stationarity_assumed": false,
+    "upper_audit": "round56/audit/Two_Tail_Upper_Independent_Receipt.json"
+  },
+  "key_document_hashes": {
+    "round62/alternative_global/Finite_Rank_Convexification_And_Complete_Moment_Box_Oracle.md": "2673fe945cd55c29ecf108aa8aad89191a13acb9c12cffbe16b9c437033e57a3",
+    "round62/alternative_global/Narrow_Convex_Tail_Response_Independent_Audit.md": "3868a1f15b25b40ae2c1e7b0668549318db4a5baf018d265615f72bc78d4eeda",
+    "round62/alternative_global/README.md": "d7da1450fb858676835c4c31f9cfea55fe77144ba7e1fbe625c5f479bfd94d7b",
+    "round62/foundations/Finite_Rank_Convexifier_Independent_Audit.md": "42f5de7d61541a216ae9acd655dbac3cd3837e6877d8d9b0dff70ebbe97bff65",
+    "round62/foundations/Local_Piecewise_Moments_Independent_Audit.md": "02620ae4cb42047327b5421dbb9064d7070e402df2d4b54ef5fbd3d9bb49f77f",
+    "round62/foundations/Narrow_Convex_Tail_Independent_Audit.md": "e684426197e49e6f959a850f2594991ce35ade2b5ce044935613df67e180fa54",
+    "round62/foundations/Round61_Finite_Data_Adversarial_Audit.md": "25060193eaa6d1524791f09ae5fe4316f289c0271b82502a3dc2393cb291e451",
+    "round62/foundations/Sharper_Local_Posterior_Kernel_Bound.md": "8a0e06ffb52a8500ff5600348b77e2c63b6f52f8c0eee97da40eddb3dfa7abb7",
+    "round62/foundations/Whole_Law_Convex_Fibre_Assembly_Independent_Audit.md": "f03ab17aa31f0c362b010f67a04a0e19181483d841b574b52c4e833651f5b2ab",
+    "round62/global_certificate/Hybrid_Common_Decoder_Box_And_Fibre_Oracle.md": "3a35f9b1964291a8dbf47e86286499e9aed544ebf50d111864470eae410d0b27",
+    "round62/global_certificate/README.md": "74312fb12eb9d97969256cb69576540db59813d7a76b5c4373e0b4e8a5d4fabe",
+    "round62/literature/Common_Posterior_Mass_Simplex_Oracle.md": "ed36457cf8e60fdef10ed6f205d04428421d772300d1b760bd2be88c7360e17e",
+    "round62/literature/Entropic_Transport_Bias_And_Transfer.md": "696b9925008b2fcaeb31f958867cff34f6d655aa6d372d9efd540c8659fdbda0",
+    "round62/literature/Primary_Literature_Continuity.md": "64a9229908e25145802a8873c131da8eca805b7a47cfd54ae0d2aaf656112933",
+    "round62/narrow_tail/Narrow_Convex_CDF_Tail_Response.md": "38d43a9b8eb87d19ee0fb84da900c69d32a3dd838d94d24a276c8d8796a97e30",
+    "round62/narrow_tail/README.md": "ba13359aa95611c92ff5fa3e7e71c9268374c82afc16cca9c66c3a06b763e1da",
+    "round62/narrow_tail/kernel_audit/Sections_3_To_5_Independent_Kernel_Audit.md": "53aaad8fb19d5ad03fdc1ee0e74e8f38957837f4f76cadb9a16ad5fe254002bd",
+    "round62/practical_coordinates/Local_Mass_Piecewise_Moment_Convexity.md": "a40df8edb252482fe018d0f53542fa5269534b8af9288685390baf0bfdfc1534",
+    "round62/practical_coordinates/README.md": "e71d8a999634b593e200336dd2b3fc3ad3cb187ffb7b6cf1c03875112776a955",
+    "round62/practical_coordinates/Whole_Law_Convex_Fibre_Finite_Data_Assembly.md": "c16e0b6ac938b1c1c11925112f916ef0679d36b5d36098afa2926435c6ba2a4c",
+    "round62/root/Entropic_Transfer_Independent_Audit.md": "ac89a750d900e5be8fbc1dbc998a87863bf286d6bae9d6d235f53cc8b8ad7cc9",
+    "round62/root/Local_Convexifier_And_Hybrid_Oracle_Audit.md": "86b7a77f6db60ce0b942d9e0ba9cf8af18a2384a6e69e820d6792c5952531f2a"
+  },
+  "literature_continuity": {
+    "checked_utc": "2026-09-29",
+    "note": "round62/literature/Primary_Literature_Continuity.md",
+    "scope": "Targeted primary-method check; not exhaustive. R36/R37 windows, R41/R44 fractional genies, R53 rounding, R58 TV/posterior boxes, R59 restricted secants and R60/R61 reductions preserved."
+  },
+  "new_results": {
+    "common_posterior_mass_simplex_oracle": {
+      "grid_sites": 4881,
+      "original_transfer_debt": "0.00008951047840625",
+      "proof": "round62/literature/Common_Posterior_Mass_Simplex_Oracle.md",
+      "simplex_dimension": 4880,
+      "status": "Valid unevaluated synthesis with retained rounding and TV bounds"
+    },
+    "entropic_proxy_bias_and_transfer": {
+      "global_regularized_minimum_evaluated": false,
+      "globally_convex_for_positive_regularizer": false,
+      "proof": "round62/literature/Entropic_Transport_Bias_And_Transfer.md",
+      "small_e_lower_bias": ".895 epsilon for 0<epsilon<=.32",
+      "status": "CLOSED for the mutual-information-normalized complete proxy",
+      "upper_bias_allowance": "(epsilon/2)[1+log(1+404/epsilon)]"
+    },
+    "hybrid_decoder_box_fibre_oracle": {
+      "canonical_ledger_changed": false,
+      "finite_channel_toy_boxes": 4096,
+      "finite_channel_toy_exact_checks": 331776,
+      "finite_channel_toy_maps": 81,
+      "proof": "round62/global_certificate/Hybrid_Common_Decoder_Box_And_Fibre_Oracle.md",
+      "status": "CLOSED inequality and completeness architecture; canonical cover NOT computed"
+    },
+    "independent_convex_full_tail_response": {
+      "anchor_width": "M/a^2, M=exp(3*10^9+320)",
+      "arbitrary_law_stationarity_assumed": false,
+      "entry_scale": "E=exp(3*10^9+1000)",
+      "norm_squared_upper": "41/100",
+      "proof": "round62/narrow_tail/Narrow_Convex_CDF_Tail_Response.md",
+      "status": "CLOSED conditional on retained original-tail and scalar-carrier theorems"
+    },
+    "local_piecewise_moment_reconstruction": {
+      "bin_halfwidth": "1/4",
+      "bins": 13,
+      "contains_exact_292_piece_incumbent": true,
+      "contains_unrestricted_optimizer": false,
+      "independent_coordinates": 77,
+      "proof": "round62/practical_coordinates/Local_Mass_Piecewise_Moment_Convexity.md",
+      "q_upper": "0.447739",
+      "status": "CLOSED restricted support-and-mass class",
+      "total_coordinates": 78
+    },
+    "restricted_global_finite_rank_convexifier": {
+      "coordinate_count": 77,
+      "proof": "round62/alternative_global/Finite_Rank_Convexification_And_Complete_Moment_Box_Oracle.md",
+      "scalar_receipt": "round62/alternative_global/Finite_Rank_Convexification_Scalar_Receipt.json",
+      "status": "CLOSED at stated 13-bin class; convex box oracle not evaluated"
+    },
+    "retained_Round61_finite_data_audit": {
+      "proof": "round62/foundations/Round61_Finite_Data_Adversarial_Audit.md",
+      "status": "No new substantive defect found in stated conditional theorem; algorithmic gates remain"
+    },
+    "whole_law_convex_fibre_reconstruction": {
+      "entry_label_cap": 30000000000,
+      "full_response_squared_upper": "33/50",
+      "moment_coordinates": "ceil(6 E^2)+1",
+      "practical": false,
+      "proof": "round62/practical_coordinates/Whole_Law_Convex_Fibre_Finite_Data_Assembly.md",
+      "real_carrier_seeds": 2,
+      "real_coordinates": "ceil(6 E^2)+3",
+      "redundant_entry_labels": 2,
+      "status": "CLOSED as an exact mathematical specification under retained structural inputs; not an implemented oracle",
+      "unknown_function_parameters": false
+    }
+  },
+  "original_goals": {
+    "identified_exact_unrestricted_global_optimizer": "UNRESOLVED",
+    "practical_exact_finite_coordinate_containing_class": "UNRESOLVED"
+  },
+  "prior_round": {
+    "archive": "Witsenhausen_Round61_Proofs_and_Code.zip",
+    "archive_sha256": "665605c61692ba5b9ea07c6eaa3575902a2424512c59d332238d8962157d00d5",
+    "preserve_all_members_unchanged": 5811,
+    "round": 61,
+    "state": "Witsenhausen_Round61_State.json"
+  },
+  "resolved_prior_subgates": [
+    "Exact-original uniform physical tail entry at an explicit enormous scale",
+    "Actual complete-law local tail operator and contraction at a fixed full head on the stated independent domain",
+    "Globally defined CDF-Lipschitz repair into thin fixed Lipschitz buffer domain",
+    "Complete-law global endpoint head-CDF to tail-CDF response at fixed finite interfaces",
+    "Exact finite-data head-plus-tail containment at an explicit astronomical degree; no unknown full function input remains",
+    "Uniform complete tail-response norm below one on an independent narrower convex original-capturing class, at the retained enormous entry scale.",
+    "Whole-law strict convexity on fibres specified by finitely many clipped-head moments, allowing all tail masses and profiles to vary.",
+    "Two-seed exact convex-fibre finite-data reconstruction; no separately specified head or tail function."
+  ],
+  "round": 62,
+  "two_original_goals_solved": false,
+  "unresolved_obligations": [
+    "Reduce original tail onset and prove sufficiently small head support/mass enclosures; the bounded 77-coordinate example is not an unrestricted containing class.",
+    "Provide a practical certified evaluator for the whole-law convex-fibre minimization and control variation of the finite carrier parameters.",
+    "Identify the exact minimizing finite data and prove comparison with every original competitor.",
+    "For the hybrid global lower route, compute a complete canonical decoder-box/source-action cover with separated risk/effort terms and all original transfer debts.",
+    "Do not treat fixed-witness genie recovery, toy finite-channel improvements, regularized feasible costs, or restricted-bin lower bounds as unrestricted certificates."
+  ],
+  "verification_limits": {
+    "analytic": "Independent mathematical audits and explicit exact/directed scalar checks, not machine formalization. Original band/connector geometry and scalar-carrier results remain retained hypotheses.",
+    "complete_order_replay": "No new canonical order replay in Round62. The unchanged lower is inherited from the bound Round61 complete 1,014-domain certificate with its fresh 470-witness replay; the old tables and original transfer remain dependencies.",
+    "finite_data": "Whole-law convex-fibre minimization is uniquely specified but not implemented as a finite-arithmetic oracle. Astronomical dimension is not practical containment.",
+    "historical_integrity": "All Round61 archive members preserved byte-for-byte. Newly needed historical leaves, if any, require retained individual-member hashes; no upgrade of partially recovered archives is claimed.",
+    "numerical": "Exact finite-channel toy checks and floating canonical fixed-witness screens have no automatic unrestricted transfer. Both exact canonical endpoints are unchanged."
+  },
+  "work_dates_utc": [
+    "2026-09-29"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "archive_bytes": 1421195,
+  "archive_members": 68,
+  "archive_sha256": "b80528e134d0c813209b365498cc38ad7748f0420081109532cfa97843a74384",
+  "branch_hash_comparisons": 62,
+  "branch_manifests_verified": 8,
+  "historical_archive_members_verified": 9296,
+  "manifest_sha256": "4e2aee1b43aaf15c3cdf3e667e3efa47526f048c6324e81832c355b3672483cf",
+  "neither_original_goal_solved": true,
+  "payload_files_verified": 67,
+  "report_sha256": "48fd0eeadf87bd7ab39240bf34458ed6ce0ef4fd37ff7b33986c737eeeaef805",
+  "round": 73,
+  "state_sha256": "17e9c345367903767f3fb19b0eab433727d947b67d1f6f5dda36b8bdfd463a55",
+  "status": "PASS",
+  "unrestricted_bounds_changed": false
+}

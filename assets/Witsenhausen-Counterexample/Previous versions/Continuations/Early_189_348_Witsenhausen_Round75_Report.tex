@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mmse}{\operatorname{mmse}}
+\title{Witsenhausen continuation: Round 75\\\large Global exclusions, ordered risk, and whole-law recovery}
+\author{Research continuation with independent mathematical and arithmetic checks}
+\date{3 October 2026}
+\begin{document}
+{\Large\bfseries Witsenhausen continuation: Round 75\par}
+{\large Global exclusions, ordered risk, and whole-law recovery\par}
+{\small 3 October 2026\quad Research continuation and independent checks\par}
+\vspace{6pt}
+\textbf{Neither requested global problem is solved.} This round proves a
+global exclusion of three narrow central action bands, develops a full-observation
+neighboring-band risk inequality with an explicit error bound, and makes the
+core-to-whole-law uniqueness result quantitatively effective. None of these
+results supplies a useful finite class proved to contain an unrestricted
+optimizer, or identifies an exact globally optimal policy. The remaining gaps
+are stated explicitly below.
+
+The original problem throughout is
+\[
+ X\sim N(0,25),\quad Z\sim N(0,1),\quad K=1/25,\qquad
+ J(T)=K\E(T(X)-X)^2+\mmse(T(X)\mid T(X)+Z).
+\]
+The retained unrestricted interval is unchanged:
+\[
+ \boxed{\quad0.16233609050271998\ \le J^*\le\ 0.166922310095610981.\quad}
+\]
+Its exact endpoints are recorded in the companion state file. They are inherited
+from the prior checkpoint; the historical lower-bound chain was not replayed in
+full this round. Write $U$ for its exact upper endpoint.
+
+\section{A global exclusion with arbitrary band positions}
+Let $B$ be the union of at most three arbitrary real intervals of width at most
+$1/4$. Allow any measurable encoder, any decoder, and unrestricted source tails.
+If $T(x)\in B$ for almost every $x\in[-30,30]$, then
+\[
+ J(T)\ge
+ \frac{6716677059370424106081}{40000000000000000000000}
+ >0.1679>U. \tag{1}
+\]
+Allowing an exceptional core source set of probability at most $10^{-6}$ still
+gives a lower bound exceeding $0.16778>U$. The exact rational value is in the
+proof package. No symmetry, monotonicity, fixed band centers, or consecutive
+source assignments are assumed.
+
+\textbf{Proof mechanism.} Partition $[-30,30]$ into 6,000 cells of width $1/100$.
+On each cell, a certified constant density below the Gaussian density defines a
+dominated submeasure $\nu$. Move each cell's mass to its center $z_i$. An exact
+integer dynamic program over \emph{all} consecutive scalar-quantization
+partitions gives the three-center distortion bound
+\[
+ D_3\ge d:=\frac{4978149}{1048576}.
+\]
+Nearest-center assignments in one dimension justify the exhaustive partition
+reduction. Each block cost is floored downward in exact integer arithmetic.
+For band midpoints $C$, the pointwise inequality
+\[
+ \operatorname{dist}(z(x),C)\le |x-T(x)|+\frac18+\frac1{200}
+ =|x-T(x)|+\frac{13}{100}
+\]
+and Minkowski's inequality transfer the discrete bound to the exact Gaussian
+source. If an exceptional set has probability at most $\epsilon$, projection
+of the centers into $[-30,30]$ yields
+\[
+ J(T)\ge\frac1{25}\left(\sqrt{(d-3600\epsilon)_+}
+                  -\frac{13}{100}\right)_+^2. \tag{2}
+\]
+An independent implementation reproduced all nine dynamic-program outputs.
+A separate rational Taylor/Machin calculation verified every Gaussian weight,
+and all integer-overflow and transfer inequalities passed independent checks.
+
+\newpage
+\textbf{Sharper consequences.} Every policy with $J(T)\le U$ places more than
+\[
+ \epsilon_0=
+ \frac{550946732069209073914492997}{75000000000000000000000000000000}
+ \approx7.3459564\times10^{-6}
+\]
+of its core source probability outside every union of three quarter-width
+action bands. With zero exceptions, the same argument excludes three bands
+of width up to the exact value
+\[
+ \frac{131077051614801}{500000000000000}\approx0.26215410323.
+\]
+
+This does not prove a nine-band geometry. The corresponding effort-only lower
+bounds for four, five and seven quarter-width bands are about $0.10018$,
+$0.06581$ and $0.03371$, respectively, and are insufficient. These are
+conditional geometry bounds, not new unrestricted lower endpoints.
+
+\section{A full-observation neighboring-band risk inequality}
+For a finite positive measure $\eta$, let $R(\eta)$ denote its homogeneous Bayes
+squared-error risk under unit Gaussian noise. Suppose
+$\mu=\sum_{i=1}^n\mu_i$, with positive component measures whose supports are
+ordered from left to right. Then
+\[
+ \boxed{\ R(\mu)\ge C(\mu):=
+ \sum_{i=1}^{n-1}R(\mu_i+\mu_{i+1})-
+ \sum_{i=2}^{n-1}R(\mu_i).\ } \tag{3}
+\]
+This has coefficient one, includes the whole observation line, and does not
+reveal a label to the actual decoder.
+
+For fixed observation $y$, write $p_i$ for the component output density,
+$\pi_i=p_i/\sum_jp_j$, $P_i=\sum_{j\le i}\pi_j$, and $d_i=h_{i+1}-h_i\ge0$
+for the gap between component posterior means. The between-component variance is
+\[
+ \sum_iP_i(1-P_i)d_i^2+
+ 2\sum_{i<j}P_i(1-P_j)d_id_j.
+\]
+It dominates $\sum_i\pi_i\pi_{i+1}d_i^2/(\pi_i+\pi_{i+1})$:
+all cross terms are nonnegative, and with
+$a=\pi_i$, $b=\pi_{i+1}$, $l=P_i-a$, $r=1-P_{i+1}$,
+\[
+ P_i(1-P_i)-\frac{ab}{a+b}
+ =\frac{lb^2+ra^2}{a+b}+lr\ge0.
+\]
+Integrating proves (3) and gives a numerically stable positive-form remainder.
+
+If $\operatorname{supp}\mu_i\subset[l_i,r_i]$ with mass $m_i$, set
+$d_{ij}=l_j-r_i>0$ and $D_{ij}=r_j-l_i$ for nonadjacent pairs. Then
+\[
+ 0\le R(\mu)-C(\mu)
+ \le\frac12\sum_{j\ge i+2}D_{ij}^2\sqrt{m_im_j}
+                      e^{-d_{ij}^2/8}. \tag{4}
+\]
+The proof uses the posterior pair-variance identity and the Gaussian affinity
+bound obtained by exponentially weighted Cauchy--Schwarz. A sharper bound uses
+the likelihood of an intermediate component. For the preserved exact rational
+candidate, its 13 actual occupied groups satisfy the independently checked
+full-line bound $0<R(\mu)-C(\mu)<2\times10^{-16}$. This certifies only the
+difference at that one policy, not either total cost or a globally minimized
+value. An earlier 11-group diagnostic used an invalid partition and is withdrawn.
+
+\textbf{Why (3) does not finish the global problem.} Its minimum over all
+source-consistent policies has not been computed or certified. Moreover, fine
+bins of width $\delta$ give $0\le C(\mu)\le2\delta^2$, so grid refinement alone
+can collapse the bound. For three or more genuinely separated positive-mass
+components, the omitted remainder is strictly positive. An arbitrarily tiny
+remainder is insufficient for an exact optimality claim.
+
+\newpage
+\section{Effective whole-law recovery, with severe conditioning}
+Consider centered laws $\mu=T_\#N(0,25)$ with $\E T(X)^2\le50$ and the
+original-optimizer-valid envelope $|T(x)|\le2|x|+8$. The package rederives this
+envelope directly by averaging the pointwise best-response comparison over
+the optimizer's own action law. Let $h_\mu$ be the complete
+Bayes decoder and $r_\mu(u)=\E_Z(u-h_\mu(u+Z))^2$ its frozen risk.
+
+For two laws in this class, the exact excess-risk identity is
+\[
+ S:=\int(p_\mu+p_\nu)(h_\mu-h_\nu)^2
+   =\int(r_\nu-r_\mu)\,d(\mu-\nu). \tag{5}
+\]
+If $\sup_{|u|\le B}|r'_\mu(u)-r'_\nu(u)|\le\varepsilon_B$, explicit action
+tail bounds $\tau_0,\tau_2$ give
+\[
+ S\le2B\varepsilon_B+4\tau_2(B)+416\tau_0(B). \tag{6}
+\]
+Here, for $t>8$ and $a=(t-8)/10$,
+\[
+ \tau_0(t)=\min\{1,2Q(a)\},\qquad
+ \tau_2(t)=\min\{50,(200a+320)\varphi(a)+328Q(a)\}.
+\]
+The proof package combines entire-function continuation from any fixed core,
+(5)--(6), output-score integration, and positive bandlimited smoothing with
+Gaussian deconvolution. This yields explicit finite scalar inequalities
+turning uniform accuracy of $r'$ on the core into a whole-law $W_2$ guarantee.
+It repairs the instability on the larger merely-second-moment class by using
+the stronger original-valid Gaussian tail envelope.
+
+The currently proved constants are far from practical. For the core $[-1,1]$,
+the supplied sufficient budgets are:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Desired $W_2$ error & Sufficient uniform core error & Approximate decimal digits\\
+\midrule
+$0.1$ & $\exp(-60{,}568{,}365{,}868)$ & $26.3$ billion\\
+$0.01$ & $\exp(-7{,}178{,}517{,}820{,}702)$ & $3.12$ trillion\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are conservative sufficient bounds, not lower bounds on necessary
+precision. Rational logarithm and tail calculations independently verify the
+saved parameter choices. No law was reconstructed by this calculation.
+
+Crucially, an \emph{entire core function} remains the input. This theorem does
+not recover that function from 27 moments or finitely many samples. It cannot
+be composed with the fixed-exterior contraction to remove the unknown exterior
+without another coupled uniqueness and reconstruction theorem.
+
+\section{The exact obligations still missing}
+The useful prescribed class must first be proved to contain an unrestricted
+optimizer, including its complete exterior. Its parameters must then be
+selected globally against all original competitors. Neither a conditional
+contraction, a stationary fixed point, a near-exact risk surrogate, nor an
+effective but impractical infinite-data inverse fulfills those obligations.
+
+The companion archive preserves detailed proofs, both quantization programs,
+independent audits, exact receipts, floating diagnostics clearly labeled as
+such, and the unchanged exact value ledger. The audits are independent checks
+within this session; they are not formal proof-assistant verification or
+external peer review.
+\end{document}

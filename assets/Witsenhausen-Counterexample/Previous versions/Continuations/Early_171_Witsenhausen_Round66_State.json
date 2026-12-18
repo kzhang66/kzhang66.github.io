@@ -1,0 +1,426 @@
+{
+  "accepted_global_ledger": {
+    "checker_file": "round66/root/check_final_global_ledger.py",
+    "checker_sha256": "3a5e0e46a27e0b0d87e18730a442a56fbc3ae1e9fb6d668337e39feb63ab6a7c",
+    "cover_before_new_rounding_debt_exact": "2091677530351859784549352321/12884901888000000000000000000",
+    "domains": 1014,
+    "gain_in_lower_over_Round65_exact": "52355221535271095549/1099511627776000000000000",
+    "gain_in_upper_over_Round65_exact": "1/50000000000000",
+    "lower_cover_file": "round66/cover/Complete_Cover_16355_Independent_Receipt.json",
+    "lower_cover_sha256": "9dd823b325391bdd1f28685c8f5c53fe8395ce4089b2bf866932e58ef91ecfa2",
+    "lower_decimal_down": "0.16233608930271998014839306481493016",
+    "lower_exact": "2091684583547153275749352321/12884901888000000000000000000",
+    "method_ceiling_file": "round66/cover/Fine625_Jointly_Interlaced_Ceiling_Receipt.json",
+    "method_ceiling_scope": "Ceiling on unchanged two-phase separate-decoder surrogate after transfers, even with cross-phase order; not an upper bound on J* or on stronger common-decoder methods.",
+    "method_ceiling_sha256": "c646384b876e6100359f759f20aef305304765ea0e9ff7ff2622dd92aaa02cd5",
+    "new_tail_level_difference_in_lattice_units": "927/65, not an integer",
+    "original_Gamma_upper_exact": "576007/20000",
+    "original_lower_decimal_down": "0.16233608930271998014839306481493016",
+    "original_lower_exact": "2091684583547153275749352321/12884901888000000000000000000",
+    "original_upper_decimal_up": "0.16692231009561098058723244277352933",
+    "original_upper_exact": "57354069026673583580852337349/343597383680000000000000000000",
+    "phase_domain_counts": {
+      "fine": 455,
+      "midpoint": 559
+    },
+    "phase_minima_exact": {
+      "fine": "22478146853/137438953472",
+      "midpoint": "44956456597/274877906944"
+    },
+    "receipt_path": "round66/root/Final_Global_Ledger_Receipt.json",
+    "receipt_sha256": "f8bc1789c735c215215888bd10b0eeff970b22cc10b60a950345ae7dfa0f49de",
+    "remaining_gap_decimal_up": "0.00458622079289100043883937795859917",
+    "remaining_gap_exact": "4727440396248488682608826367/1030792151040000000000000000000",
+    "round": 66,
+    "rounding_debt_reduction_exact": "2737/5000000000",
+    "rounding_upper_exact": "3117322193943599/3000000000000000000",
+    "scope": "Retains inherited complete source/action transfer premises. Full lower cover plus stronger original-only rounding bound and a separate feasible upper decrease. No stationarity or global optimality asserted.",
+    "scope_chain": "L_all <= J_star <= U_new < L_lattice <= J_star_lattice",
+    "score_audit_file": "round66/root/Octic_Score_Independent_Receipt.json",
+    "score_audit_sha256": "5e0800ede3fe23dd7a5c0c66ce824324f6a767695ffb6a6a6564e2c842a03098",
+    "source_factor_exact": "499959313869/500000000000",
+    "source_loss_exact": "161834883/1000000000000",
+    "status": "PASS exact complete-domain ledger and separate scope checks; original goals unresolved",
+    "strictly_improved_domains_over_Round65": 312,
+    "unchanged_surrogate_method_ceiling_decimal_up": "0.16336809410659023360329507770560061",
+    "unchanged_surrogate_method_ceiling_exact": "8419927456771864696789831159/51539607552000000000000000000",
+    "upper_certificate_file": "round66/root/Central_Descent_Independent_Receipt.json",
+    "upper_certificate_sha256": "ce914461726de3bd9280b36e954ed513bce4c41f95bb458afca8eec6e6bbd272",
+    "upper_decimal_up": "0.16692231009561098058723244277352933",
+    "upper_exact": "57354069026673583580852337349/343597383680000000000000000000",
+    "upper_policy_file": "round66/outer/Central_Descent_Encoder_Exact_Rationals.json",
+    "upper_policy_sha256": "3de32ce42181830a9b273c113911bfa9b8783c9e5fde349449813578dc83275c"
+  },
+  "bound_scope_resolution": {
+    "correct_chain": "L_new <= J_star <= U_incumbent < L_lattice <= J_star_lattice",
+    "feasible_upper_exact": "57354069026673583580852337349/343597383680000000000000000000",
+    "incumbent_tail_level_difference_in_lattice_units": "927/65, not an integer",
+    "lattice_spacing": "13/2",
+    "scope_error_corrected": "The lattice lower must not be presented as an unrestricted lower.",
+    "translated_lattice_lower_exact": "657044442417884474690974376778542993/3868562622766813359059763200000000000",
+    "unrestricted_lower_exact": "2091684583547153275749352321/12884901888000000000000000000"
+  },
+  "branch_manifests": [
+    {
+      "path": "round66/audit_common/Audit_Common_Manifest.json",
+      "sha256": "ee2c6f963e4922874553623bd266d68a1277b8c2d9455b214f97858680709b61"
+    },
+    {
+      "path": "round66/audit_density/Audit_Density_Manifest.json",
+      "sha256": "616b0f549def4f3ca9b8efe72bfc0344af50bb446dde885f4926599aa6fa2b66"
+    },
+    {
+      "path": "round66/audit_game/Audit_Game_Manifest.json",
+      "sha256": "632dd1f61846db67976d9170c8936fefa50a39f3c10e77ab8fae42cee7ee48ee"
+    },
+    {
+      "path": "round66/cover/Cover_Branch_Manifest.json",
+      "sha256": "bdf01b97fe7cb3e53bcabb257b63d2de34a031b4d2a248fbbfc2a3f1500b5426"
+    },
+    {
+      "path": "round66/cover/Producer_16352_Manifest.json",
+      "sha256": "50eadecff8e7a5cb68bb57a431072f5bff1a933232f0bc1a9bd4e78b95b62c15"
+    },
+    {
+      "path": "round66/cover/Producer_16355_Manifest.json",
+      "sha256": "9e0415480e056a67947e354229d8939ba782374a7c7d7f50624de6800c8c1878"
+    },
+    {
+      "path": "round66/cover/Producer_Manifest.json",
+      "sha256": "23220e86df529cf1deacea974c7268b467aba32acc58afe3bfb4ae88b065331e"
+    },
+    {
+      "path": "round66/global_common/Global_Common_Manifest.json",
+      "sha256": "7f196b530ce552c169e66ae97da6c23695032dc04bbef058de0bbd0480c750ba"
+    },
+    {
+      "path": "round66/literature/Literature_Manifest.json",
+      "sha256": "4b3ab56c606f15203392e2faf6e9fc6bb0fcbf6619e5af6aa681256618ac41d0"
+    },
+    {
+      "path": "round66/nonlinear/Nonlinear_Manifest.json",
+      "sha256": "69f84d2dbc0b2eed6aba133d7aa7dbd1e20c29fa32d8e9671e3ff2dc81e72c10"
+    },
+    {
+      "path": "round66/outer/Outer_Manifest.json",
+      "sha256": "60b9c65728b34add31ff298bab0c1f851d7dfe02c361d02ae97e2bf8a829eac5"
+    },
+    {
+      "path": "round66/score_consequence/Score_Consequence_Manifest.json",
+      "sha256": "9c5ef202ab1d8b46f67fc041ddef073fc019ff0eb3218793e10d487c6eb93c66"
+    },
+    {
+      "path": "round66/score_extension/Score_Extension_Manifest.json",
+      "sha256": "3de329877971ec6b38a52afc44fee1aa6c754aed7a7eb562f183a21f6dad1819"
+    },
+    {
+      "path": "round66/structure/Structure_Manifest.json",
+      "sha256": "a93bf77b1128eea2695f3853817c809aab422c7b90d74f2c0a71f0f31c5ccfef"
+    }
+  ],
+  "canonical_problem": {
+    "control_weight": "1/25",
+    "noise_variance": "1",
+    "source_variance": "25"
+  },
+  "explicit_upper_policy": {
+    "absolute_action_bound": "927/20",
+    "both_complete_source_and_observation_tails": true,
+    "coordinate_convention": "exact rational strings",
+    "decoder": "The exact new Bayes decoder is admissible; certified upper uses the complete retained R56 Bayes decoder with disjoint central and terminal finite changes.",
+    "file": "round66/outer/Central_Descent_Encoder_Exact_Rationals.json",
+    "is_unrestricted_optimizer": false,
+    "pieces": 7236,
+    "source_tail_actions": [
+      "-927/20",
+      "927/20"
+    ],
+    "source_tail_cutoffs": [
+      "-83/2",
+      "83/2"
+    ],
+    "strict_gain_over_Round65": "1/50000000000000",
+    "symmetry_or_stationarity_assumed": false,
+    "upper_audit": "round66/root/Central_Descent_Independent_Receipt.json"
+  },
+  "key_document_hashes": {
+    "round66/audit_common/Cell5_Hybrid_Independent_Audit.md": "aa7bc9b8e995cf262cdb4f08c6948e94dc10e18d10ed587afee876a2426e406b",
+    "round66/audit_common/Posterior_Box_Ranges_And_Localization.md": "0bef8cfb536786ce285474af76e6cbae9c3d4d7cf5bc844eacf4bb511b73e45d",
+    "round66/audit_common/README.md": "84228f3360c6de0fe72e85bddc124016237bd0e489cd13d76ba30e27f8179ebe",
+    "round66/audit_density/Convex_Density_Energy_Independent_Audit.md": "5a4a950b5380c0484903245e40b8d2c9cfcf43e084069af9ee1085393d1e520b",
+    "round66/audit_density/Finite_Energy_Rank_Obstruction_Independent_Audit.md": "79eba622ceaaaff0235fe7dc74fb393e0fac5a67be519ae9333fbd52e641c117",
+    "round66/audit_density/Score_Stein_Kernel_Independent_Audit.md": "ca0757b049064871eb2082df31821221812f4b22551b524984c8de6d910f1916",
+    "round66/audit_game/Pair_Local_Testing_Game_Independent_Audit.md": "b149bfddf615c1246d186001b979d34f825d1431903e1674404491e5211af9c4",
+    "round66/audit_game/README.md": "3d4a3282c1e462ed6c5848e525acef5ee2d53605e86c7908336b62175a47410f",
+    "round66/cover/Conditional_Noise_Variance_After_Score_Coarsening.md": "06fa0e0163bb1a340a0aee7934ba3c249023d810cfc47eebd0f6875d8ac43202",
+    "round66/cover/Continuous_Action_Source_Lift_And_Debt_Interface.md": "153cc3a19240fffe737b1844a6d58cbff28dcea85f437772557c28388c8948be",
+    "round66/cover/Cover_Progress_And_Method_Ceiling.md": "3250444c75972352671389839afe2dbb93cd757539ea2b1f601c994044bf2760",
+    "round66/cover/Sextic_Exploration_History.md": "f3f9f053b455f24cc773608aeea5026cd958a0f0fb9c6cd2ff012565bce4482f",
+    "round66/cover/Sextic_Gaussian_Score_Envelope.md": "3826087e6104a848b5db7a21eeaf5d32827213305ae4b1c5093de4b7dfd2769d",
+    "round66/cover/Sextic_Root_Isolation_Source_Note.md": "320781339a52c6f9884d4ec6bddb66bcc6076956e2409ee0cfdc2df27276088a",
+    "round66/global_common/Continuous_Pair_Local_Game_Ceiling.md": "bf1ab33ae145252dbdd9aeb9a8e4475b373c45f17bd4f72fef44178ac2ca9d82",
+    "round66/global_common/Directed_Hybrid_Cell5.md": "99dd2fc40b68727dd1020ae79e04d90dc4bcfe75ca2f15d8b4244c1b8da61d6d",
+    "round66/global_common/Grounded_Matrix_Testing_Game_Upper.md": "b091f939d8a9674888533444e701ef1ff820e2fe910e05876f1615ee5afe2297",
+    "round66/global_common/README.md": "4b0fa32b4016d8c7d3ecea20bb51ba5c34074e6f85ece4b980adabc032cfac0f",
+    "round66/literature/Finite_Coordinate_Interface_Independent_Review.md": "f0d35e4d0ede6d0079fb36f5fc48d5773a70806da0dabbed3b305e1a330da708",
+    "round66/literature/Gaussian_Source_Contraction_Independent_Audit.md": "d070c39b82582565781c7e6591aa36a0e62820f595a795e11b595ca1bd20f277",
+    "round66/literature/Heat_Flow_Curvature_And_Compression_Budget.md": "96f47818dfcb75d0647460a801e32598bd5a1c038b812c45bf3ed916b669e70b",
+    "round66/literature/Primary_Literature_Continuity.md": "461dde7349860bd3e095f6dce6750ccca624cf38e21319c24f6630b8e92ea7b6",
+    "round66/nonlinear/Adaptive_Total_Tilt_Reconstruction.md": "93ac81e2a5f746d7163492b67b0420c45d612816fd9d1e95d3ac5baa255b010c",
+    "round66/nonlinear/Adaptive_Totality_Effectivity_Audit.md": "8259b834fb583c77828fb472070b1f85729c3f9efcc4465ceb7917c0124c9768",
+    "round66/nonlinear/Convex_Density_Energy_And_Smooth_Rank_Obstruction.md": "83a530ba06c5a12704a1def0be1b5930801c6b04319902b2d19f7e5abbe9d66f",
+    "round66/nonlinear/Energy_Topology_Local_Unbounded_Index.md": "2bb77f63c80aed5674e9d70c47fd86b11a92b8a7f0e005dfb8f5132b2396c041",
+    "round66/nonlinear/Original_Index_Route_Status.md": "7996e2e55e430222ba5e4e0ef82d1267715b58333bb00e9085696393833ca65c",
+    "round66/outer/Central_Finite_Descent_Proof.md": "f619044b6e30d0eebde15e689f1cbecf16e6032bcb9dc7be1b513223f21c0483",
+    "round66/outer/Exact_Reference_Inner_Law_Does_Not_Solve_Outer.md": "54e39563cab3d0ad947d5d3e42cb946ed5476bbad9c73bd0047969ecfed63644",
+    "round66/outer/README.md": "c9ce1f6f70b6eaf79806aa156bd9002dca3bda630d8cedbb51828110f2ab4582",
+    "round66/root/Adaptive_Totality_Independent_Audit.md": "6572b9cac2bd64a244ba55c62771d1d2ad22ebbe8aa8f9d854e530240544eb97",
+    "round66/score_consequence/Stein_Coarsening_Consequences_And_Remaining_Gap.md": "c6f0695cd8c4c8ac1040f06c875a3b5ee9d747d7bce979c9f513ac6bdf95e93e",
+    "round66/score_extension/Octic_Gaussian_Score_Envelope.md": "13dd8834b549e88b90f0634429709e0b345d7dedf71b3f7de9a8e6839316633e",
+    "round66/score_extension/Quantitative_Source_Covariance_Next_Route.md": "d107f79a8c7ee0af75d1f1d06bad21765cd379e0e329115b135de3b65290337a",
+    "round66/score_extension/README.md": "543452b475a901323a0e8bad175c41b02d44f4e91bc702db9f4a04a2e6f458e0",
+    "round66/structure/Gaussian_Source_Contraction_Information_Inequality.md": "160b4fb1fcdcede17fd20c626d181ddc2e794f38f2486af2db074be8c5fbe188",
+    "round66/structure/Incumbent_Source_Contraction_Diagnostic.md": "dcf7a6dfc96bf333e8966fbb18c5865dece63709d92fbdfc0b60de8b667a52ff",
+    "round66/structure/README.md": "47cc473f66ae9eececb110392a4b6172b1af93fd318a23742af263201897e156"
+  },
+  "new_results": {
+    "adaptive_total_evaluator": {
+      "all_computable_tilts_including_moment_boundary": true,
+      "arbitrary_rectangular_geometry_inputs": false,
+      "convexifier": "G=6*(16*(2H)^2*C_h^2+1), H=1e11",
+      "global_outer_optimizer_identified": false,
+      "input_domain": "Explicit finite closed admissible geometry domain times the full normalized tilt cube",
+      "local_normalization": "ell_j*Q_j with reflected negative primitives",
+      "real_coordinate_count_upper": "60000000000000000250001",
+      "small_practical_chart": false,
+      "status": "PROVED_UNDER_RETAINED_ORIGINAL_CAPTURE_AND_RESPONSE_FOUNDATIONS",
+      "unique_whole_law_computable_in_W2": true
+    },
+    "cell5_shared_risk_hybrid": {
+      "audit": "round66/audit_common/Cell5_Hybrid_Independent_Receipt.json",
+      "exact_lower": "180727082341/1099511627776",
+      "independent_integrator": "Positive Taylor panels with explicit remainder; reverse integer order recursion",
+      "scope": "Entire conditional cell5; 0.9 inherited whole-factor risk plus 0.1 shared finite-core flux. Not a complete original-policy cover.",
+      "target_0_1648_reached": false
+    },
+    "central_finite_descent": {
+      "accepted_gain_exact": "1/50000000000000",
+      "changed_source_pieces": 5131,
+      "encoder_pieces": 7236,
+      "independent_root_precision_bits": 200,
+      "inherits_R63_risk_Taylor_certificates": true,
+      "receipt": "round66/root/Central_Descent_Independent_Receipt.json",
+      "stationarity_or_optimality": false
+    },
+    "coarsened_score_variance": {
+      "claim": "Var(Z|E[Z|Y])<=1 a.s.; score marginal has Stein kernel in[0,1] and Poincare constant<=1",
+      "full_observation_pointwise_variance_le_one": false,
+      "historical_priority_claim": false,
+      "independent_audit": "round66/audit_density/Score_Stein_Kernel_Independent_Audit.md",
+      "new_numerical_gain": false,
+      "proof": "round66/cover/Conditional_Noise_Variance_After_Score_Coarsening.md"
+    },
+    "complete_cover_refinement": {
+      "distinct_improved_domains": 312,
+      "domains": 1014,
+      "independent_factor_DP_calls": 2800,
+      "independent_integer_order_maxima": 350,
+      "independent_witness_replays": 350,
+      "receipt": "round66/cover/Complete_Cover_16355_Independent_Receipt.json",
+      "scope": "All original complete-cover domains retained; replaces only independently stronger leaves."
+    },
+    "conditional_posterior_masks": {
+      "complete_posterior_box_cover": false,
+      "four_anchor_halfwidth_1_40_labels": 835,
+      "four_anchor_halfwidth_1_4_labels": 866,
+      "nine_anchor_halfwidth_1_40_labels": 680,
+      "original_cell5_labels": 993,
+      "proof": "round66/audit_common/Posterior_Box_Ranges_And_Localization.md"
+    },
+    "continuous_pair_testing_game_ceiling": {
+      "both_observation_tails_included": true,
+      "independent_audit_scope": "Full200/400panel replay with different integrator; continuous functional proof, exact mixture/linear response/tails, and18 sampled endpoints. Not a second full3200endpoint replay.",
+      "independent_receipt": "round66/audit_game/Continuous_Game_Independent_Audit_Receipt.json",
+      "independent_recomputed_upper_exact": "1647913154445413/10000000000000000",
+      "old_surrogate_sublevel_imposed": false,
+      "original_endpoint_changed": false,
+      "producer_directed_endpoint_checks": 3200,
+      "receipt": "round66/global_common/Continuous_Pair_Flux_Upper_final_b1600.json",
+      "scope": "All observation-dependent pair-action local balanced fluxes on the full real observation line, minimized over the complete cell5 coordinate mask. Does not cover additional global posterior labels, old-surrogate sublevel restrictions, resource penalties, or a wholefactor hybrid. Not a canonical or core objective upper.",
+      "target_0_1648_unreachable_in_this_family": true,
+      "upper_exact": "1647913154445406/10000000000000000",
+      "whole_factor_hybrid_or_global_posterior_labels_covered": false
+    },
+    "fine625_localization": {
+      "factor_calls": 24,
+      "interval_oracle_calls": 183,
+      "label_count": 2148,
+      "old_surrogate_sublevel": "S<=0.1648",
+      "receipt": "round66/cover/Fine625_Localization_Independent_Receipt.json",
+      "unrestricted_exclusion": false
+    },
+    "finite_density_energy_negative_index": {
+      "added_to_adaptive_inner_domain": false,
+      "baseline_Gamma_strict_upper": "28.446",
+      "baseline_J_strict_upper": "0.166923",
+      "constructed_Gamma_strict_upper": "28.502",
+      "energy_convexity_and_sharp_cells": "Retained R44; not new",
+      "local_convergence": "W2 plus strong L2 convergence of transformed-CDF derivatives around explicit competitive NONSTATIONARY baseline",
+      "negative_dimension": "floor(R^2/(720*pi))-2 for R>=120000",
+      "scope": "Centered R-supported strict competitive cost sublevel, absolutely continuous laws; excludes no original-only or nonlinear chart",
+      "status": "FINITE_ENERGY_EXTENSION_OF_RETAINED_QUADRATIC_INDEX_OBSTRUCTION",
+      "why_not_added": "Old atomic skeletons and atomic upper approximants have infinite density energy"
+    },
+    "finite_pair_testing_game_ceilings": {
+      "200": {
+        "original_endpoint_changed": false,
+        "receipt": "round66/global_common/Pair_Flux_Game_Upper_final_p200.json",
+        "scope": "Only the 200/other stated panel game of pair-action-dependent constant compact fluxes. No ceiling for continuously varying or refined-panel fields; no canonical upper or lower.",
+        "upper_exact": "1641458207653775/10000000000000000"
+      },
+      "400": {
+        "original_endpoint_changed": false,
+        "receipt": "round66/global_common/Pair_Flux_Game_Upper_final_p400.json",
+        "scope": "Only the 200/other stated panel game of pair-action-dependent constant compact fluxes. No ceiling for continuously varying or refined-panel fields; no canonical upper or lower.",
+        "upper_exact": "1646063296715188/10000000000000000"
+      }
+    },
+    "inner_exactness_not_outer_stationarity": {
+      "explicit_inner_coordinate_count": 78,
+      "outer_gradient_nonzero": true,
+      "proof": "round66/outer/Exact_Reference_Inner_Law_Does_Not_Solve_Outer.md",
+      "scope": "An engineered exact inner law does not identify minimizing outer data."
+    },
+    "literature": {
+      "R44_energy_convexity_and_sharp_profiles_retained_not_new": true,
+      "complete_new_canonical_solution_found": false,
+      "improves_original_Gamma": false,
+      "manifest": "round66/literature/Literature_Manifest.json",
+      "scalar_heat_flow_H_t_upper": "4/(e*t^2)"
+    },
+    "octic_score_rounding_improvement": {
+      "Gamma_strict_upper": "28.80035",
+      "original_only_transfer": "S<=J and Gamma=26-50m+25S",
+      "precisions_bits": [
+        160,
+        240,
+        200
+      ],
+      "receipt": "round66/root/Octic_Score_Independent_Receipt.json",
+      "root_replay_mesh": "1/2000",
+      "rounding_debt_gain_exact": "2737/5000000000",
+      "supersedes_not_adds_to_sextic_gain": true,
+      "universal_C_upper": "3108449/500000000"
+    },
+    "original_source_contraction": {
+      "infinitesimal_limit_is_retained_phase_condition": true,
+      "linear_counterexamples_prevent_sufficiency": true,
+      "proof": "round66/structure/Gaussian_Source_Contraction_Information_Inequality.md",
+      "scope": "Necessary finite-r Gaussian source-contraction inequality for an original global optimizer; no sufficient criterion or endpoint change."
+    },
+    "score_coarsening_limit": {
+      "binary_channel_ratio": "S/m ~ a^2/2, unbounded",
+      "exact_missing_term": "S=m+E Var(v|N)-E[barv(1-barv)]",
+      "new_numerical_gain": false,
+      "original_optimizer_specific_improvement_excluded": false,
+      "proof": "round66/score_consequence/Stein_Coarsening_Consequences_And_Remaining_Gap.md",
+      "same_degree_polynomial_tests_redundant": true
+    },
+    "unchanged_surrogate_architecture_ceiling": {
+      "cross_phase_order_included": true,
+      "decimal_up": "0.16336809410659023360329507770560061",
+      "exact": "8419927456771864696789831159/51539607552000000000000000000",
+      "joint_source_count": 176,
+      "receipt": "round66/cover/Fine625_Jointly_Interlaced_Ceiling_Receipt.json",
+      "scope": "Ceiling on unchanged two-phase separate-decoder surrogate after transfers, even with cross-phase order; not an upper bound on J* or on stronger common-decoder methods."
+    }
+  },
+  "original_goals": {
+    "identified_exact_unrestricted_global_optimizer": "UNRESOLVED",
+    "practical_exact_finite_coordinate_containing_class": "UNRESOLVED"
+  },
+  "prior_round": {
+    "archive": "Witsenhausen_Round65_Proofs_and_Code.zip",
+    "archive_bytes": 125666262,
+    "archive_sha256": "6b785769bba9a42a7074cf76f8815e6fc7301b890e7bfae7cd4a386fcd664524",
+    "preserve_all_members_unchanged": 6731,
+    "round": 65,
+    "state": "Witsenhausen_Round65_State.json"
+  },
+  "resolved_prior_subgates": [
+    "Exact-original uniform physical tail entry at an explicit enormous scale",
+    "Actual complete-law local tail operator and contraction at a fixed full head on the stated independent domain",
+    "Globally defined CDF-Lipschitz repair into thin fixed Lipschitz buffer domain",
+    "Complete-law global endpoint head-CDF to tail-CDF response at fixed finite interfaces",
+    "Exact finite-data head-plus-tail containment at an explicit astronomical degree; no unknown full function input remains",
+    "Uniform complete tail-response norm below one on an independent narrower convex original-capturing class, at the retained enormous entry scale.",
+    "Whole-law strict convexity on fibres specified by finitely many clipped-head moments, allowing all tail masses and profiles to vary.",
+    "Two-seed exact convex-fibre finite-data reconstruction; no separately specified head or tail function.",
+    "Original full-band and connector implications at the retained primitive cutoff 10^12.",
+    "Two carrier numbers per sign remove the old seed-cubed shadowing penalty; original-capturing entry exp(150).",
+    "Total finite-arithmetic evaluation of bounded interval moment fibres for actual computable moments, including boundary fibres.",
+    "Constructive total finite-arithmetic evaluation and unique-law computation for unbounded whole-law fibres at interior finite inputs; original captured data are interior under retained premises.",
+    "Additive decoder-consensus inequality retains inherited whole-fibre risks and prices complete unbounded tails.",
+    "Two incommensurable actual-source shifts span the full common-decoder orthogonal complement.",
+    "Adaptive finite-band mass/support/moment coordinates replace the global exp(300) head degree, with exact original capture under retained premises.",
+    "Direct entry reseeding removes the old discrete labels and establishes an effective value search for the old compact class.",
+    "A rare reservoir plus continuous bridge gives a quadratic negative-index obstruction at a fixed large action radius.",
+    "Connected finite-source path tests recover complete common risk and admit candidate-local adaptation with width-two dynamic programming.",
+    "Directed outer moment-box lower bounds allow55 changing coordinates with all functional profiles in the specified bounded fixed-mass class.",
+    "Exact backward min-marginals propose short order conflicts that are independently certified by the untouched forward oracle.",
+    "Total convex-tilt evaluation supplies a unique computable law for every computable input of the old independent carrier/head chart, without a moment-interior promise.",
+    "All13 masses and profiles in the inward terminal bounded class admit a77-coordinate convexifier and an executed unique tilted-inner value bracket.",
+    "A finite inward movement of both terminal actions strictly improves the retained exact encoder, with complete source/noise accounting.",
+    "Exact cluster disjunction leaves15 conditional cells and verified centroid resources; inherited ordered-window risk has uniformly tiny error on these cells.",
+    "An exact conditional-posterior-variance deficit proves why arbitrary local-table optimization need not be globally exact.",
+    "Logistic posterior level spread removes the old exp25 premise from the full-band curvature step, conditionally on its separate field and endpoint inputs.",
+    "Total unique whole-law evaluation for the reduced adaptive family on explicit admissible geometry times the full tilt cube, including moment boundaries.",
+    "Strict finite Gaussian density-energy caps do not remove the retained quadratic negative-index obstruction on the competitive ambient class, even locally in the derivative energy topology.",
+    "Complete refinement of312 original cover leaves plus an octic Gaussian score certificate strictly strengthens the unrestricted lower.",
+    "An exact jointly interlaced witness proves that the unchanged separate-decoder surrogate cannot close the unrestricted gap."
+  ],
+  "retained_smallest_containing_coordinate_count": "6*10^22+250001",
+  "round": 66,
+  "two_original_goals_solved": false,
+  "unresolved_obligations": [
+    "A practical exact original-containing finite-coordinate family; 6*10^22+250001 coordinates and enormous constants remain impractical.",
+    "Original-only central structure or another practical nonlinear chart; finite density-energy alone does not control the ambient negative index.",
+    "Exact minimizing outer data and an unrestricted all-competitor global-optimality certificate.",
+    "A complete original-policy lower cover preserving enough shared-decoder information, with all source/action transfers.",
+    "Effective smooth feasible skeletons for every admissible geometry before intersecting the adaptive total evaluator with a finite density-energy cap.",
+    "Practical implementation and quantitative complexity of the total adaptive evaluator."
+  ],
+  "verification_limits": {
+    "analytic": "Mathematical proofs and independent functional audits, not machine formalization; retained original capture, response and transfer foundations remain premises.",
+    "complete_order_replay": "350 newly independently replayed order witnesses across312 distinct improved leaves:2800 historical factor DPs and350 arbitrary-integer order maxima; all1014 original domains retained. Fine625 localization, joint surrogate witness, and cell5 hybrid have separately scoped audits.",
+    "finite_data": "Totality holds on the explicit admissible geometry domain and full tilt cube, not every arbitrary geometry box. No practical runtime or outer optimizer identified.",
+    "historical_integrity": "All6731 Round65 archive members preserved byte-for-byte; provenance of older recovered leaves retains its original limitations.",
+    "numerical": "Directed score envelopes, finite descent, exact cover/order and conditional-risk checks have distinct explicit scopes. Floating diagnostics are not accepted endpoints.",
+    "packaging_replay_scripts": [
+      "round66/nonlinear/check_adaptive_total_tilt.py",
+      "round66/structure/check_source_contraction.py",
+      "round66/literature/check_heat_flow_budget.py",
+      "round66/outer/check_outer_manifest.py",
+      "round66/score_extension/check_score_extension_manifest.py",
+      "round66/root/audit_octic_score.py",
+      "round66/root/audit_sextic_envelope.py",
+      "round66/global_common/check_global_common_scope.py",
+      "round66/root/check_final_global_ledger.py",
+      "round66/root/check_round66_scope.py"
+    ],
+    "runtime_versions": "round66/root/Runtime_Versions.json; third-party dependencies not vendored.",
+    "separately_replayed_checkers": [
+      "round66/root/audit_central_descent.py",
+      "round66/nonlinear/check_density_energy_obstruction.py",
+      "round66/score_extension/certify_octic_score.py",
+      "round66/cover/certify_sextic_envelope.py",
+      "round66/audit_common/check_cell5_hybrid_independent.py",
+      "round66/audit_game/check_testing_game_independent.py",
+      "round66/audit_game/check_continuous_game_independent.py"
+    ],
+    "testing_game_replay": "Full independent220-bit200/400panel replay; continuous3200endpoint180-bit producer gate plus independent functional, exact mixture/linear-response,220-bit tail and18sampled-endpoint audit. Testing-game ceilings are not control-objective upper bounds."
+  },
+  "work_dates_utc": [
+    "2026-09-30"
+  ]
+}

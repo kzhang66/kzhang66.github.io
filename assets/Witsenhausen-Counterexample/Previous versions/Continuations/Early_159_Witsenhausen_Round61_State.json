@@ -1,0 +1,180 @@
+{
+  "accepted_global_ledger": {
+    "domains": 1014,
+    "gain_over_Round60_decimal_down": "0.00009869760227207730710233590798452",
+    "gain_over_Round60_exact": "21703832266351991193/219902325555200000000000",
+    "lower_decimal_down": "0.16228525788858214828227852624452983",
+    "lower_exact": "8364118503052636064181706159/51539607552000000000000000000",
+    "original_lower_decimal_down": "0.16228525788858214828227852624452983",
+    "original_lower_exact": "8364118503052636064181706159/51539607552000000000000000000",
+    "original_upper_decimal_up": "0.16692231009563098128723244277352933",
+    "original_upper_exact": "2294162761067218230761764237/13743895347200000000000000000",
+    "phase_minima_exact": {
+      "fine": "179770157863/1099511627776",
+      "midpoint": "89885129317/549755813888"
+    },
+    "receipt_path": "round61/global_oracle/Complete_Cover_Independent_Receipt.json",
+    "receipt_sha256": "d1fb62332064b0369fff1ebf20d4f70371d1768b1242c6ad18956c6e9145ed23",
+    "remaining_gap_decimal_up": "0.00463705220704883300495391652899950",
+    "remaining_gap_exact": "955967403797729204699638919/206158430208000000000000000000",
+    "replaced_domains": 470,
+    "round": 61,
+    "rounding_upper_exact": "3118964393943599/3000000000000000000",
+    "source_factor_exact": "499959313869/500000000000",
+    "source_loss_exact": "161834883/1000000000000",
+    "status": "Unrestricted lower improved; feasible upper unchanged. Both original goals unresolved.",
+    "unchanged_domains": 544,
+    "upper_decimal_up": "0.16692231009563098128723244277352933",
+    "upper_exact": "2294162761067218230761764237/13743895347200000000000000000"
+  },
+  "bound_scope_resolution": {
+    "correct_chain": "L_new <= J_star <= U_incumbent < L_lattice <= J_star_lattice",
+    "feasible_upper_exact": "2294162761067218230761764237/13743895347200000000000000000",
+    "incumbent_tail_level_difference_in_lattice_units": "928/65, not an integer",
+    "lattice_spacing": "13/2",
+    "scope_error_corrected": "The lattice lower must not be presented as an unrestricted lower.",
+    "translated_lattice_lower_exact": "657044442417884474690974376778542993/3868562622766813359059763200000000000",
+    "unrestricted_lower_exact": "8364118503052636064181706159/51539607552000000000000000000"
+  },
+  "canonical_problem": {
+    "control_weight": "1/25",
+    "noise_variance": "1",
+    "source_variance": "25"
+  },
+  "explicit_upper_policy": {
+    "absolute_action_bound": "232/5",
+    "both_complete_source_and_observation_tails": true,
+    "coordinate_convention": "exact rational strings",
+    "decoder": "exact Bayes posterior mean; upper proved via explicit hybrid comparison decoder",
+    "file": "round56/global_certificate/Two_Tail_Improved_Encoder_Exact_Rationals.json",
+    "hybrid_observation_cutoff": "421/10",
+    "pieces": 292,
+    "source_tail_actions": [
+      "-232/5",
+      "232/5"
+    ],
+    "source_tail_cutoffs": [
+      "-83/2",
+      "83/2"
+    ],
+    "strict_gain_over_Round55": "1/25000000000000000",
+    "symmetry_or_stationarity_assumed": false,
+    "upper_audit": "round56/audit/Two_Tail_Upper_Independent_Receipt.json"
+  },
+  "key_document_hashes": {
+    "round61/foundations/Envelope_Repair_And_C1_Obstruction_Independent_Audit.md": "595dd5259db7b0acd1ab8cb56a8387d8158fab6f3cc4fb3864afeeccb0015c1e",
+    "round61/foundations/Explicit_Finite_Data_Assembly_Independent_Audit.md": "8b978090615764324b47454015082e4a7b095c1c49280a5da9a44e0b8b9bacf5",
+    "round61/foundations/Global_Moment_Fibre_Convexity_Independent_Audit.md": "a5c0a52c782a2aa9d068d47522a76774e7236d9bd77b066aca4ca6310bda91a3",
+    "round61/foundations/Projected_Gradient_Moment_Fibre_Independent_Audit.md": "067bc2360e8deb17515e15853fffa254b18ad3407a2601863c68150a5b70fa50",
+    "round61/foundations/Round60_Adversarial_Tail_And_Entry_Audit.md": "765536d2d89ba02dd35b3b1819474c753453efd15f9e291860af1e14a6eeb036",
+    "round61/foundations/Thin_Buffer_Retraction_Independent_Audit.md": "ec8d9a5f9946f8b2690e5852b0146a848de19457517e07f876abc87bbfcd19cd",
+    "round61/foundations/Variable_Head_Tail_Response_Independent_Audit.md": "2ee6332e5bf59c7e6a870ffdd992d992fc6286e22c5f9408018126d9a1c7620d",
+    "round61/foundations/Wide_Mean_Obstruction_And_Conditional_Bridges_Audit.md": "bbec571ef7c578043f96129542c5a3940244eaa5ff722e496464fe0701c9baef",
+    "round61/global_oracle/Continued_Complete_Order_Cover.md": "86de6dd71bdda1164967096f14919582f47382d1f8e8516d55673a2bbe14711f",
+    "round61/head_coordinates/Convex_CDF_Tail_Coercivity_Gate.md": "b5b7dc772548aa9ab06cf63463d30c3137cc99b90ec3f0c25ea91c875913a125",
+    "round61/head_coordinates/Explicit_Whole_Policy_Finite_Data_Assembly.md": "6e7b7c4ceff919a0a5e3478260991ae924dd69d1d94826c19836c8f50293202d",
+    "round61/head_coordinates/README.md": "b10cfbb143f11c5d2b2b521064ad5f303349c42ac13e6e2583df32691ae4874f",
+    "round61/head_coordinates/Thin_Buffer_CDF_Lipschitz_Retraction.md": "8e298fd865a0ce0e141dee4c69918b6fc1781f2e18e97bd0aaad82121555da89",
+    "round61/literature/No_Continuous_Exact_C1_Buffer_Retraction.md": "322a9b175263681902ffa0712c078c930fbab33f10fdfa8d7f3a902e7e4ee6c7",
+    "round61/literature/Primary_Methods_And_Historical_Continuity.md": "8b206eac6ba623e15cee9f28aa2c34f50211943f4a22ba91f494ba9335972814",
+    "round61/literature/Thin_Buffer_Lipschitz_Envelope_Repair.md": "98fcf657f318645ba9ca1bf65108bc85362d676bebcbda107b8f8c934fcaaa38",
+    "round61/root/Contractive_Evaluator_For_A_Fixed_Exterior_Moment_Fibre.md": "49cbf2efb5494f2c0bbfd75448f965ae648779b19bf96b3c597e00fd35f021d5",
+    "round61/spectral_head/Global_Moment_Fibre_Convexity_For_A_Fixed_Exterior.md": "c27ee2551fb318d8cfeacbdb19823f9a124ccfec09071f1dcb5e6e88511ff689",
+    "round61/spectral_head/README.md": "81e18acf322225a3c36e859d99ae5bcfc277f9539e797f54bebdcb32b6d9eafa",
+    "round61/spectral_head/Variable_Tail_Convexity_Bridges_And_Mean_Width_Gate.md": "aab4ce8cc51b2c529a5f320c68bd4e42341582a250840f58cb2d133af11d6964",
+    "round61/spectral_head/Wide_Mean_Convex_Hull_Response_Obstruction.md": "c3df2e3b4e3063b117584d7e382aca8ce96d951b3e000f1baf09a7b8bb2a6acf",
+    "round61/tail_sensitivity/Actual_Variable_Head_Tail_Lipschitz_Theorem.md": "f92d67cbb0a95a15b2f4e6096a65c66d1c171123483d87d310630f644dd16ea1",
+    "round61/tail_sensitivity/Fixed_W1infinity_Buffer_Extension.md": "3f1fa7dbe150eed87cf99aa952247b3b21ad46a50c31686445f7a577b58abd8a",
+    "round61/tail_sensitivity/Global_Head_CDF_To_Complete_Risk_Response.md": "8a51ce7cc1db2d6093de85f04569666322399bb4015263afa98ee5b3545e3927",
+    "round61/tail_sensitivity/README.md": "6468f8b902e69cb61577610f008577e7144f48c2747186096869a90b509200c1"
+  },
+  "literature_continuity": {
+    "checked_utc": "2026-09-29",
+    "note": "round61/literature/Primary_Methods_And_Historical_Continuity.md",
+    "scope": "Targeted primary-source check, not exhaustive. Earlier R48 and R55-R58 reductions retained and explicitly credited."
+  },
+  "new_results": {
+    "actual_variable_head_tail_CDF_response": {
+      "constant": "10^50 S^8 exp((H+B)^2+10+8B^2/15) <= exp(100 S^2)",
+      "fixed_interface_only": true,
+      "proof": "round61/tail_sensitivity/Actual_Variable_Head_Tail_Lipschitz_Theorem.md",
+      "status": "CLOSED on the stated independent repaired domain",
+      "tail_exponent": "1/100"
+    },
+    "contractive_moment_fibre_evaluator": {
+      "projection_implementation_supplied": false,
+      "proof": "round61/root/Contractive_Evaluator_For_A_Fixed_Exterior_Moment_Fibre.md",
+      "status": "CLOSED when fixed exterior has positive mass on both sides"
+    },
+    "exact_finite_data_containment_at_impractical_scale": {
+      "additional_coordinates": "Two independent signed carrier seeds, ten source boundaries, sixteen buffer endpoints, two first means, and finite entrance labels",
+      "common_Chebyshev_degree": "ceil(24300 E^2)",
+      "entry_scale": "E=exp(3*10^9+1000)",
+      "practical": false,
+      "proof": "round61/head_coordinates/Explicit_Whole_Policy_Finite_Data_Assembly.md",
+      "real_interface_coordinate_count": 30,
+      "status": "CLOSED under retained original structural/entry results and independently audited R60-R61 domain theorems",
+      "unknown_function_parameters": false
+    },
+    "moment_fibre_convexity": {
+      "arbitrary_mean_radius61_moment_count_for_q_below_half": 5359,
+      "centered_radius61_moment_count_for_q_below_half": 4196,
+      "fixed_exterior_essential": true,
+      "proof": "round61/spectral_head/Global_Moment_Fibre_Convexity_For_A_Fixed_Exterior.md",
+      "status": "CLOSED for compact variation with fixed complete exterior"
+    },
+    "thin_buffer_repair": {
+      "domain": "Arbitrary raw compact buffer laws, including atoms/gaps; output physical W1,infinity",
+      "fixes_original_exactly": true,
+      "proof": "round61/head_coordinates/Thin_Buffer_CDF_Lipschitz_Retraction.md",
+      "status": "CLOSED"
+    },
+    "unrestricted_lower_improvement": {
+      "domains": 1014,
+      "newly_replayed_domains": 470,
+      "receipt": "round61/global_oracle/Complete_Cover_Independent_Receipt.json",
+      "status": "CLOSED at the inherited complete-source/table-transfer scope"
+    },
+    "wide_mean_convex_hull_obstruction": {
+      "does_not_refute_sharper_original_barriers": true,
+      "proof": "round61/spectral_head/Wide_Mean_Convex_Hull_Response_Obstruction.md",
+      "status": "CLOSED for the explicitly constructed competitive laws"
+    }
+  },
+  "original_goals": {
+    "identified_exact_unrestricted_global_optimizer": "UNRESOLVED",
+    "practical_exact_finite_coordinate_containing_class": "UNRESOLVED"
+  },
+  "prior_round": {
+    "archive": "Witsenhausen_Round60_Proofs_and_Code.zip",
+    "archive_sha256": "4d179c8c894e1a2ef7070052694a7538327b1a62ad07c2b8e14ae4a2ae6c50cc",
+    "preserve_all_members_unchanged": 4285,
+    "round": 60,
+    "state": "Witsenhausen_Round60_State.json"
+  },
+  "resolved_prior_subgates": [
+    "Exact-original uniform physical tail entry at an explicit enormous scale",
+    "Actual complete-law local tail operator and contraction at a fixed full head on the stated independent domain",
+    "Globally defined CDF-Lipschitz repair into thin fixed Lipschitz buffer domain",
+    "Complete-law global endpoint head-CDF to tail-CDF response at fixed finite interfaces",
+    "Exact finite-data head-plus-tail containment at an explicit astronomical degree; no unknown full function input remains"
+  ],
+  "round": 61,
+  "two_original_goals_solved": false,
+  "unresolved_obligations": [
+    "Reduce the exact containing family to a practical coordinate count and evaluator.",
+    "Identify the exact unrestricted minimizing member and prove comparison against every competitor.",
+    "Prove a uniform tail response norm below one on a sharper convex original-capturing class, if pursuing the moment-fibre extension; the broad mean convex hull is inadequate.",
+    "For an effective global finite-parameter search, supply its actual search and certification; mere finite containment is insufficient."
+  ],
+  "verification_limits": {
+    "analytic": "Independent mathematical audits and explicit scalar checks, not machine formalization. Retained original structural primitives and original-source transfer remain proof dependencies.",
+    "artifact_integrity_repair": "The first fresh replay rejected 23 stale witness snapshots whose saved bytes did not match the producer manifest. Rejected metadata and files are retained as rejected provenance; a final-only producer regenerated separate repair witnesses before the accepted full 470-witness replay. No hash or target gate was weakened.",
+    "complete_order_replay": "Fresh independent exact reviewer replayed 470 new order witnesses: 3,760 integer fibre DPs and 470 integer order maxima; complete 1,014-domain join and unchanged original-source debts. Prior Gaussian interval tables and transfer proofs remain inherited. Packaging does not rerun this expensive replay or claim a second arithmetic engine.",
+    "fixed_exterior": "Moment-fibre theorems keep the complete exterior fixed. Their global tail extension is not asserted.",
+    "numerical": "The phase target 0.1635 is not the original lower endpoint. Only the transferred exact fraction in the ledger is unrestricted."
+  },
+  "work_dates_utc": [
+    "2026-09-29"
+  ]
+}

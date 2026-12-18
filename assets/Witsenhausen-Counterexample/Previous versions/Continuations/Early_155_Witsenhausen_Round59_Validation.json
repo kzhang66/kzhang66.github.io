@@ -1,0 +1,105 @@
+{
+  "round": 59,
+  "status": "PASS",
+  "two_original_goals_solved": false,
+  "archive_sha256": "c3be33fdf79044ea0bfbda1412d717bb407e3b8be583fb03bc44443d428654cd",
+  "bound_members": 4161,
+  "archive_members": 4162,
+  "predecessor_members_preserved_byte_for_byte": 4037,
+  "predecessor_archive_sha256": "db1e68e592fe1475fd32bd7bce5972df9a845545d71631b728d1bf6f7b0dbf77",
+  "complete_new_lattice_reproduction": "Fresh C++ builds; six MPFR runs at two precisions; all 54 phase DP runs reproduced exactly.",
+  "slab_reproduction": "Fresh exact interval LDL from saved directed integrals; no new quadrature run.",
+  "historical_scope": "Every predecessor byte preserved. Historical numerical and analytic premises retained, not all independently reproved.",
+  "mathematical_scope": "Restricted comparisons and conditional tail inputs only. Neither original unrestricted exact goal solved.",
+  "selected_fresh_checks": [
+    {
+      "script": "round59/root/check_round59_bindings.py",
+      "sha256": "8026016134f70530a16b07bdeb5239514771de6be58c7940d24eb8cb394c71ae",
+      "exit_code": 0,
+      "elapsed_seconds": 0.053,
+      "stdout": "{\"status\": \"PASS\", \"selected_documents\": 47, \"local_hash_bindings_checked\": 270, \"canonical_ledger\": \"unchanged\", \"two_original_goals_solved\": false}\n",
+      "stderr": ""
+    },
+    {
+      "script": "round59/tail_closure/verify_manifest.py",
+      "sha256": "98fa911097436fa0d40dda43100cf3f2862594ab47ad30fa7ab752629571cff9",
+      "exit_code": 0,
+      "elapsed_seconds": 0.024,
+      "stdout": "{\"status\": \"PASS\", \"bindings\": 20, \"scope\": {\"original_optimizer_entry\": false, \"final_contraction_matrix\": false, \"exact_practical_containment\": false, \"unrestricted_global_optimizer\": false, \"new_global_cost_bound\": false}}\n",
+      "stderr": ""
+    },
+    {
+      "script": "round59/alternative_route/final_report_audit/check_final_report_independent.py",
+      "sha256": "2143c1c8bbae9f88a85062fb4e47f67fbdce6673d327e91a2e359652565ef520",
+      "exit_code": 0,
+      "elapsed_seconds": 0.031,
+      "stdout": "{\n  \"status\": \"PASS: final-report claims, exact joins, outward numbers and stated scopes agree with the bound sources.\",\n  \"limitations\": \"Not a fresh proof of all historical primitives, not a rerun of all directed integrations. Archive predecessor-byte preservation requires separate final archive validation.\",\n  \"report_sha256\": \"149400de91d8fbd494d2fcdb1c1c2ba60a85b8f074e027c74366575bbca19d1f\",\n  \"audit_sha256\": \"4bd13abfa03ee63ed63f7acc5f93a2c78dd571b531dface5dd5098a8c1af2a3a\",\n  \"unrestricted_lower_exact\": \"32652467450645350844710339/201326592000000000000000000\",\n  \"unrestricted_upper_exact\": \"2294162761067218230761764237/13743895347200000000000000000\",\n  \"lattice_raw_exact\": \"339909862161235541586382593213/1980704062856608439838598758400\",\n  \"lattice_four_allowances_exact\": {\n    \"cdf_interpolation_debt_exact\": \"824060721288857/720575940379279360\",\n    \"adjacent_pair_tail_debt_exact\": \"1956231377/576460752303423488\",\n    \"between_phase_debt_exact\": \"1/1600\",\n    \"complete_original_source_tail_allowance_exact\": \"1/100000000000\"\n  },\n  \"whole_unbounded_translated_lattice_lower_exact\": \"657044442417884474690974376778542993/3868562622766813359059763200000000000\",\n  \"lattice_exclusion_margin_exact\": \"176484885563046213618113866423083677977/60446290980731458735308800000000000000000\",\n  \"phase_count\": 27,\n  \"equal_monge_cubic_values_and_paths\": 27,\n  \"cubic_risk_transitions\": 3478479066,\n  \"slab_retained_quadratic\": \"(1/100) alpha^T A_c alpha in original coordinates\",\n  \"slab_all_seven_interval_lower_pivots_positive\": true,\n  \"compact_scalar_seed_interval\": [\n    2000,\n    3000\n  ],\n  \"tail_observation_remainder_threshold_only\": 35000,\n  \"no_gap_501_onset\": \"eventual, fixed-earlier-cell dependent\",\n  \"both_original_exact_goals_solved\": false,\n  \"retained_receipt_file_bindings_checked\": 31\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "round59/coupled_mass/reproduce_slab.py",
+      "sha256": "3fd49ac9a72efc46d937b1ed88433ae40ab6357639c55b4f97a884c267960d60",
+      "exit_code": 0,
+      "elapsed_seconds": 0.067,
+      "stdout": "{\"status\": \"PASS: restricted full-amplitude seven-coordinate slab matrix strictly positive definite\", \"lower_pivots\": [0.23767299877430087, 1.0039670415741402, 0.020587075584962453, 0.016455937180367853, 0.6417294641252406, 0.7446489927829422, 0.9546071374586771]}\n{\"status\": \"PASS\", \"recomputed_producers\": false, \"scope\": \"Exact symmetric R58 reference, fixed 14 conditional component laws; |alpha_1|,|alpha_2|<=1/5, every other |alpha_j|<=1; optimal centering and all translations included. No unrestricted global comparison.\", \"retained_centered_transport_fraction\": \"1/100\"}\n",
+      "stderr": ""
+    },
+    {
+      "script": "round59/structural_entry/check_phase_and_weighted_green.py",
+      "sha256": "6b86a4d665491679654bea391aeab5e2fa2624b73c3ce362c792a7d32d592021",
+      "exit_code": 0,
+      "elapsed_seconds": 0.032,
+      "stdout": "{\"status\": \"PASS\", \"phase_log_ratio_upper_strict\": \"3193527/13720000\", \"weighted_green_norm_upper_strict\": 11, \"impulse_cases\": 5, \"delayed_defect_cases\": 3}\n",
+      "stderr": ""
+    },
+    {
+      "script": "round59/tail_closure/check_tail_mixture_constants.py",
+      "sha256": "bc5ba390c016f7c99c1e62581dc46755a09aebad0fbec58f71b7cfc27e9b8722",
+      "exit_code": 0,
+      "elapsed_seconds": 0.029,
+      "stdout": "{\"status\": \"PASS\", \"checks\": 63, \"receipt\": \"/tmp/wits_r59_fresh_archive_62b4c442/round59/tail_closure/Tail_Mixture_Rational_Receipt.json\"}\n",
+      "stderr": ""
+    },
+    {
+      "script": "round59/alternative_route/check_radial_algebra.py",
+      "sha256": "46304786c09038f52c8a33e161b46ab93b4bcce3b819cfaeaf417a7aedd0d01e",
+      "exit_code": 0,
+      "elapsed_seconds": 0.033,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"scope\": \"Exact algebra only; no canonical family/global certificate evaluated.\",\n  \"gaussian_derivative_polynomials_P0_to_P12\": [\n    [\n      1\n    ],\n    [\n      0,\n      1\n    ],\n    [\n      1,\n      0,\n      2\n    ],\n    [\n      0,\n      7,\n      0,\n      6\n    ],\n    [\n      7,\n      0,\n      46,\n      0,\n      24\n    ],\n    [\n      0,\n      127,\n      0,\n      326,\n      0,\n      120\n    ],\n    [\n      127,\n      0,\n      1740,\n      0,\n      2556,\n      0,\n      720\n    ],\n    [\n      0,\n      4369,\n      0,\n      22404,\n      0,\n      22212,\n      0,\n      5040\n    ],\n    [\n      4369,\n      0,\n      102164,\n      0,\n      290292,\n      0,\n      212976,\n      0,\n      40320\n    ],\n    [\n      0,\n      243649,\n      0,\n      2080644,\n      0,\n      3890484,\n      0,\n      2239344,\n      0,\n      362880\n    ],\n    [\n      243649,\n      0,\n      8678422,\n      0,\n      40258860,\n      0,\n      54580248,\n      0,\n      25659360,\n      0,\n      3628800\n    ],\n    [\n      0,\n      20036983,\n      0,\n      256498082,\n      0,\n      770328948,\n      0,\n      805657608,\n      0,\n      318540960,\n      0,\n      39916800\n    ],\n    [\n      20036983,\n      0,\n      1009938042,\n      0,\n      6929621724,\n      0,\n      14883550632,\n      0,\n      12534759936,\n      0,\n      4261576320,\n      0,\n      479001600\n    ]\n  ],\n  \"bernstein_basis_exact_cases\": 9,\n  \"endpoint_remainder_exact_cases\": 49,\n  \"quartic_improvement_algebraic_example\": {\n    \"old_test_margin\": \"-1/8\",\n    \"local_margin\": \"1/10\",\n    \"quartic_endpoint_margin\": \"3/40\"\n  },\n  \"cube7_boundary_simplices\": 10080,\n  \"cube7_initial_vertex_evaluations\": 128,\n  \"proof_sha256\": \"aead4734ade32ee700c3dedfa4316fe7bdd8733dacc60f58db8b9e60fdbfde55\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "round59/root/check_radial_algebra_independently.py",
+      "sha256": "40ed0a22db4ae0bde07959b4a7817eab443a2d35a3fe286e135d903f38ddedf2",
+      "exit_code": 0,
+      "elapsed_seconds": 0.083,
+      "stdout": "{\n  \"status\": \"PASS exact rational algebra checks; not a canonical Gaussian cost certificate\",\n  \"paired_regret_and_radial_bounds_checked\": 1440,\n  \"rational_channel_cases\": 40,\n  \"derivative_polynomials_through_P\": 20,\n  \"P2\": [\n    1,\n    0,\n    2\n  ],\n  \"P4\": [\n    7,\n    0,\n    46,\n    0,\n    24\n  ],\n  \"exact_nonnegative_gap_formula\": \"b0*z^d*r^(2d+2)*z*(1-r^2)/((1-z)*(1-r^2*z))\",\n  \"largest_test_upper_minus_exact\": \"158442475468617/3170761932800000\",\n  \"scope\": \"Tests algebra independently in symmetric rational channels. Analytic Gaussian integrability, transport comparison, and every canonical boundary direction require the separate proofs/certificates.\",\n  \"source_sha256\": \"40ed0a22db4ae0bde07959b4a7817eab443a2d35a3fe286e135d903f38ddedf2\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "round59/alternative_route/tail_audit/check_tail_jet_margins_independent.py",
+      "sha256": "88647557cab211943d833a09b7857281bd1bffcc5046dcaa6e96470345a1a5f7",
+      "exit_code": 0,
+      "elapsed_seconds": 0.024,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"scope\": \"Independent exact scalar margins; mathematical audit remains conditional on explicitly listed profile/fibre hypotheses.\",\n  \"positive_margin_count\": 28,\n  \"margins\": {\n    \"survival_ratio_below_1_per_1000\": \"198001/200001000\",\n    \"relative_mass_first_below_1_per_24\": \"317/199800\",\n    \"relative_mass_second_below_1_per_600\": \"317/4995000\",\n    \"log_mass_mixed_below_1_per_288\": \"1/14400\",\n    \"new_mass_at_least_98_percent\": \"901/100000\",\n    \"own_submass_16_from_15\": \"17/6000\",\n    \"lower_omitted_gap_vs_1_per_400\": \"900522931/1937500000000\",\n    \"lower_gap_increases_with_z\": \"62467/1000000\",\n    \"lower_gap_decreases_with_t\": \"900127/15500000\",\n    \"future_support_shift_absorbed\": \"61/100\",\n    \"moving_component_mean_bound\": \"1/15000000\",\n    \"fixed_buffer_mean_bound\": \"1/15000000\",\n    \"component_second_moment_below_1_per_1000\": \"14003929687/14062500000000\",\n    \"fixed_buffer_Jensen_exponent\": \"493/10000\",\n    \"head_polynomial_coefficient\": \"436922027575085997/31250000000000\",\n    \"future_polynomial_coefficient\": \"5454957/3125000\",\n    \"summed_mixture_coefficient\": \"12498824/625\",\n    \"own_likelihood_constant_60\": \"324999887/120000000000\",\n    \"lower_observation_window_separation\": \"449/50000\",\n    \"upper_observation_window_separation\": \"9/10000\",\n    \"posterior_D_majorant_constant\": \"4939/2500\",\n    \"action_square_majorant_constant\": \"74588319/25000000\",\n    \"risk_integrand_constant\": \"718000000000\",\n    \"power7_tail_factor2\": \"512829/10000000\",\n    \"Gaussian_tail_factor5\": \"11722/15625\",\n    \"tail_coefficient_below_one\": \"19997/20000\",\n    \"tail_scaled_moment_below_33\": \"51/100\",\n    \"balanced_moment_below_5a2\": \"91959967\"\n  },\n  \"tail_coefficient\": \"3/20000\",\n  \"sharper_observation_remainder_threshold\": 35000,\n  \"sharper_threshold_exact_integer_inequality\": \"PASS\",\n  \"sources\": {\n    \"round59/tail_closure/Log_Survival_Coordinates_And_Complete_Local_Mixture_Jets.md\": \"280230fb3147a344c0e0eeb13143a63486ab4f95a220ef19691410126ab9ac93\",\n    \"round59/tail_closure/Complete_Observation_Risk_Jets_Without_A_Global_Density_Constant.md\": \"eca4e7088283f28ee08d18ce467b2eb523201192c60410460dfdca8acae7ce75\"\n  },\n  \"audit_sha256\": \"c29e4c1ace5c6491c3b412f9a7c03e85b4fb46a92edb4e9b7baa5852c795e12c\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "round59/alternative_route/tail_audit/check_wide_tilt_independent.py",
+      "sha256": "b82d552ed8ac4e392f557bd2207c95c18051a2b9ba4ede35d4dafd866d6d0ea6",
+      "exit_code": 0,
+      "elapsed_seconds": 0.027,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"scope\": \"Wide-tilt scalar and component-jet formulas; no full risk/contraction certificate.\",\n  \"source_sha256\": \"df24d9a06fe2a8585b82caacd79b600173100ccac8557b28eecb7c391b93ad09\",\n  \"audit_sha256\": \"f6a057000d3ca76c2587db431203382e7ae3ab675fe3ce2b586bcf328e69c9d9\",\n  \"strict_component_checks\": 15\n}\n",
+      "stderr": ""
+    },
+    {
+      "script": "round59/posterior_cover/reproduce_cover.py",
+      "sha256": "12f3adb3fb2dc0dfccc102fe255a9cf9afd783fb1b20efdc6d6f90e54d08db25",
+      "exit_code": 0,
+      "elapsed_seconds": 40.134,
+      "stdout": "{\n  \"status\": \"PASS fresh C++ builds, both MPFR precisions, every phase and both exact DP algorithms\",\n  \"comparison_count\": 60,\n  \"scalar_runs\": 6,\n  \"complete_DP_runs\": 54,\n  \"files\": {\n    \"round59/posterior_cover/certify_cdf_and_binary.cpp\": \"c8d1dd5c36223584d8b39dd4125a8d448638071fada717c4fd71c04674cbd46d\",\n    \"round59/posterior_cover/certify_lattice_tail.cpp\": \"20d3e01a0f86651c796cd015bd39ce16e3f92e1d6fd87073306508f8ecc93140\",\n    \"round59/posterior_cover/solve_monge_cdf.cpp\": \"c848370504e578bf6389b8c0673c658aeb503e5a4f7ce9f44d92311d2345638b\"\n  },\n  \"retained_interval_engine_sha256\": \"e81d52c3ffd684befc353e505e9518ba3da454f364a3aba3fc91bc1532f00f91\",\n  \"exact_integer_engine\": \"signed128-bit C++ and separate Python path replays\",\n  \"independent_MPFR_engine\": false,\n  \"seconds\": 40.10299825668335\n}\n",
+      "stderr": ""
+    }
+  ],
+  "elapsed_seconds": 43.705
+}

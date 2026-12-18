@@ -1,0 +1,425 @@
+{
+  "round": 60,
+  "work_dates_utc": [
+    "2026-09-28",
+    "2026-09-29"
+  ],
+  "canonical_problem": {
+    "source_variance": "25",
+    "noise_variance": "1",
+    "control_weight": "1/25"
+  },
+  "original_goals": {
+    "practical_exact_finite_coordinate_containing_class": "UNRESOLVED",
+    "identified_exact_unrestricted_global_optimizer": "UNRESOLVED"
+  },
+  "two_original_goals_solved": false,
+  "accepted_global_ledger": {
+    "status": "Unrestricted endpoints unchanged. Lattice exclusion is restricted; new tail theorems and dual obstructions are not global optimality certificates.",
+    "original_lower_exact": "32652467450645350844710339/201326592000000000000000000",
+    "original_lower_decimal_down": "0.16218656028631007097517619033654530",
+    "original_upper_exact": "2294162761067218230761764237/13743895347200000000000000000",
+    "original_upper_decimal_up": "0.16692231009563098128723244277352933",
+    "remaining_gap_exact": "976314746547434196443076419/206158430208000000000000000000",
+    "remaining_gap_decimal_up": "0.00473574980932091031205625243698402",
+    "upper_improvement_over_Round55_exact": "1/25000000000000000",
+    "domains": 1014,
+    "phase_minima_exact": {
+      "fine": "179660553789/1099511627776",
+      "midpoint": "179662806723/1099511627776"
+    },
+    "two_original_goals_solved": false,
+    "original_goals": {
+      "practical_exact_finite_coordinate_containing_class": "UNRESOLVED",
+      "identified_exact_unrestricted_global_optimizer": "UNRESOLVED"
+    },
+    "files": {
+      "round55/Final_Global_Ledger.json": "d7b2bad22d0247e9355941cfb74de12e4c68668fd73f04e2683c91138d3e8b59",
+      "round56/audit/Two_Tail_Upper_Independent_Receipt.json": "a857b39e9d749fafb62b910e0e6583340b88eff81ca71a839caca5a4e8f594db",
+      "round56/global_certificate/Two_Tail_Improved_Encoder_Exact_Rationals.json": "552dbb29ae47645fba8d8dd6116111cdcefc87ed746fbbea70c263d1c8c38382",
+      "round56/root/check_round56_ledger_and_barrier.py": "a8b74086462cbefd98d11a64805229fa53c003491756f8b5489f869239209793"
+    },
+    "scope": "New atomic approximation, scalar tail reference, bounded reductions and restricted mass comparisons are not exact unrestricted solutions.",
+    "round": 60,
+    "retained_ledger_path": "round56/Final_Global_Ledger.json",
+    "retained_ledger_sha256": "ac20c3cc4173b4a80a12a7ccda3cfdf244c08533d12208eb765240c3cf66e374"
+  },
+  "explicit_upper_policy": {
+    "file": "round56/global_certificate/Two_Tail_Improved_Encoder_Exact_Rationals.json",
+    "coordinate_convention": "exact rational strings",
+    "pieces": 292,
+    "source_tail_cutoffs": [
+      "-83/2",
+      "83/2"
+    ],
+    "source_tail_actions": [
+      "-232/5",
+      "232/5"
+    ],
+    "absolute_action_bound": "232/5",
+    "decoder": "exact Bayes posterior mean; upper proved via explicit hybrid comparison decoder",
+    "hybrid_observation_cutoff": "421/10",
+    "strict_gain_over_Round55": "1/25000000000000000",
+    "both_complete_source_and_observation_tails": true,
+    "symmetry_or_stationarity_assumed": false,
+    "upper_audit": "round56/audit/Two_Tail_Upper_Independent_Receipt.json"
+  },
+  "bound_scope_resolution": {
+    "unrestricted_lower_exact": "32652467450645350844710339/201326592000000000000000000",
+    "feasible_upper_exact": "2294162761067218230761764237/13743895347200000000000000000",
+    "translated_lattice_lower_exact": "657044442417884474690974376778542993/3868562622766813359059763200000000000",
+    "lattice_spacing": "13/2",
+    "correct_chain": "L_unrestricted <= J_star <= U_incumbent < L_lattice <= J_star_lattice",
+    "incumbent_tail_level_difference_in_lattice_units": "928/65, not an integer",
+    "scope_error_corrected": "The lattice lower must not be presented as an unrestricted lower."
+  },
+  "new_results": [
+    {
+      "name": "Uniform exact-original whole-rank physical tail entry",
+      "status": "PROVED AND INDEPENDENTLY REVIEWED, retaining stated historical original-tail prerequisites",
+      "common_scale": "exp(3*10^9+1000)",
+      "centered_physical_C1_bound": "<10^-240",
+      "log_survival_cut_bound": "<4*10^-250",
+      "source": "round60/structural_entry/Uniform_Original_Physical_Entry_And_Thin_Buffers.md",
+      "scope": "Both independently phased tails; preceding carrier scale and all four buffers also qualify. No near-optimal cost-sublevel entry claim."
+    },
+    {
+      "name": "Actual complete-law local tail completion at a fixed head",
+      "status": "CONDITIONAL DOMAIN THEOREM with explicit independent thin-buffer hypotheses and reviewed operator blocks",
+      "minimum_reference_scale": "10^180",
+      "fixed_buffer_radius": "10^-200",
+      "weighted_solution_radius": "10^-60",
+      "contraction_constant": "<1/3",
+      "derivative_block_upper": [
+        [
+          "10^-75",
+          "10^6"
+        ],
+        [
+          "10^-75",
+          "10^-75"
+        ]
+      ],
+      "finite_tail_boundary_rows_per_sign": [
+        "E1",
+        "M1",
+        "H2"
+      ],
+      "source": "round60/tail_closure/Actual_Complete_Law_Weighted_Contraction.md",
+      "scope": "Head is a full arbitrary fixed function/law, not finite coordinates. Prescribed buffer endpoint matching and head/buffer Euler equations remain separate. Original optimizers satisfy the necessary matching when the theorem is applied to their own heads."
+    },
+    {
+      "name": "Unrestricted ordinary-objective compact and fixed-mass approximation transfer",
+      "status": "DIRECTED CERTIFIED APPROXIMATION, not exact containment",
+      "bounded_action_radius": 61,
+      "bounded_action_debt_upper": "0.000003326746",
+      "fixed_mass_free_position_dimension": 563,
+      "total_debt_upper": "0.000099805706",
+      "source": "round60/global_cover/Global_Cover_Receipt.json",
+      "global_family_minimum_evaluated": false
+    },
+    {
+      "name": "Full common-CDF Monge/sign-flip obstruction",
+      "status": "DIRECTED CERTIFIED strict-cost-sublevel counterexample",
+      "mixed_Hessian_signs": [
+        "negative",
+        "negative",
+        "positive"
+      ],
+      "source": "round60/global_cover/Full_CDF_Monge_Obstruction.md",
+      "scope": "Does not rule out other algorithms or nonlinear coordinates."
+    },
+    {
+      "name": "Mixed direct-stationarity/Sobolev lower model",
+      "status": "WELL-DEFINED FRAMEWORK under alpha>||lambda||_infinity^2; outer all-law infimum unevaluated",
+      "source": "round60/alternative_route/Mixed_Sobolev_Repair_Of_Direct_Stationarity_Dual.md",
+      "fixed_law_FEM_values_are_global_bounds": false
+    },
+    {
+      "name": "Fixed positive mixed-Ward exact-attainment obstructions",
+      "status": "INDEPENDENTLY REVIEWED SCOPED THEOREMS; no new numerical endpoint",
+      "uncalibrated": "Decoder tightness forces Gaussian law via entire continuation and logarithmic monodromy.",
+      "natural_tangent_calibration": "lambda=-alpha*T/2 has negative decoder spectrum on retained original tails.",
+      "bounded_calibrated_family": "Simultaneous tangency would require w(u)=alpha*u/2+O(1) in the pure-action Hessian kernel; direct complete-tail response excludes that growth.",
+      "scope": "Fixed positive alpha, stated admissible finite forms/variations, and retained original-tail prerequisites where used. No uniform numerical gap; limiting hierarchies and other dual architectures remain possible."
+    }
+  ],
+  "resolved_prior_subgates": [
+    "Exact-original uniform physical tail entry at an explicit enormous scale",
+    "Actual complete-law local tail operator and contraction at a fixed full head on the stated independent domain"
+  ],
+  "unresolved_obligations": [
+    "A practical exact finite-coordinate representation of a head containing an unrestricted optimizer",
+    "Compatible finite boundary conditions and all-branch/global comparison in that class",
+    "Identification of an exact unrestricted optimizer",
+    "An evaluated all-competitor global certificate closing the retained gap"
+  ],
+  "literature_continuity": "round60/root/Primary_Literature_Continuity.md",
+  "prior_round": {
+    "state_path": "Witsenhausen_Round59_State.json",
+    "state_sha256": "f88b9656a05d65f7a8200d57278db7df8df860fdf807664a3e78047bc8827ff0",
+    "archive_path": "Witsenhausen_Round59_Proofs_and_Code.zip",
+    "archive_sha256": "c3be33fdf79044ea0bfbda1412d717bb407e3b8be583fb03bc44443d428654cd",
+    "all_4162_archive_members_preserved_by_packager": true,
+    "prior_report": "Witsenhausen_Round59_Report.md",
+    "history_scope": "The prior state, literature, successful and failed routes, certificates, and original archived bytes remain preserved rather than rewritten."
+  },
+  "verification_limits": "Independent mathematical review and exact scalar arithmetic are not machine formalization. Directed MPFR replay uses the saved numerical implementation at two precisions, not a separately implemented arithmetic engine.",
+  "new_historical_dependency_provenance": {
+    "status": "PASS complete retained historical leaves match earlier individual-member SHA256 and byte counts",
+    "scope": "These complete leaf bytes are added unchanged for self-contained replay. The older recovery inventory reports CRC-verified individual recovery from truncated nested ZIPs. This check does not claim fresh source extraction, fresh CRC verification, or whole nested archive integrity.",
+    "historical_recovery_inventory_path": "round55/recovered_prefix/Recovery_Inventory.json",
+    "historical_recovery_inventory_sha256": "8e87521e39eb83a9e7772205187c3c6b601cd79c21dbf1c14cb0af22d34bd5e6",
+    "historical_outer_prefix_sha256": "88015b492c9efffad95cf02e5bf2648ffec85e96a1571ef209e6e591b4f0e348",
+    "file_count": 14,
+    "files": [
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round34_Work/Original_Policy_Screening_Transfer.md",
+        "bytes": 6616,
+        "sha256": "1d794ccb259539914f15093daf2b1be26bef49d670ce7c6314f5acf47e5bbdbe",
+        "source_leaf_member": "Witsenhausen_Round34_Work/Original_Policy_Screening_Transfer.md",
+        "source_nested_archive_member_chain": [
+          "prior/Witsenhausen_Round49_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round48_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round47_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round46_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round45_Proofs_and_Code.zip",
+          "Witsenhausen_Round44_Proofs_and_Code.zip",
+          "Witsenhausen_Round43_Proofs_and_Code.zip",
+          "Witsenhausen_Round42_Proofs_and_Code.zip",
+          "Witsenhausen_Round41_Proofs_and_Code.zip",
+          "Witsenhausen_Round40_Proofs_and_Code.zip",
+          "Witsenhausen_Round39_Proofs_and_Code.zip",
+          "Witsenhausen_Round38_Proofs_and_Code.zip",
+          "Witsenhausen_Round37_Proofs_and_Code.zip",
+          "Witsenhausen_Round36_Proofs_and_Code.zip",
+          "Witsenhausen_Round35_Proofs_and_Code.zip"
+        ],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round45_Work/entry/Full_Escape_Contact_Geometry_Global_Quadratic_Bound.md",
+        "bytes": 7161,
+        "sha256": "9589b5e30ec32b27d62fea4abada01481a84556244c4daff3cfdc1cb5aa753fe",
+        "source_leaf_member": "Witsenhausen_Round45_Work/entry/Full_Escape_Contact_Geometry_Global_Quadratic_Bound.md",
+        "source_nested_archive_member_chain": [
+          "prior/Witsenhausen_Round49_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round48_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round47_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round46_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round45_Proofs_and_Code.zip"
+        ],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round45_Work/entry/Gaussian_Cell_Collapse_and_Thin_Core_Bridge.md",
+        "bytes": 7039,
+        "sha256": "b3563dbd0175c7f224fe6cb764cd80abc3844af8d6e2cf6b66455643f5140b6c",
+        "source_leaf_member": "Witsenhausen_Round45_Work/entry/Gaussian_Cell_Collapse_and_Thin_Core_Bridge.md",
+        "source_nested_archive_member_chain": [
+          "prior/Witsenhausen_Round49_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round48_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round47_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round46_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round45_Proofs_and_Code.zip"
+        ],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round45_Work/entry/Large_Gap_Anchor_Entry_and_Jump_Separation.md",
+        "bytes": 5138,
+        "sha256": "ff943b9fc911655013079adbbd9a7c3c50ca88b680a64091e8f8755495343edb",
+        "source_leaf_member": "Witsenhausen_Round45_Work/entry/Large_Gap_Anchor_Entry_and_Jump_Separation.md",
+        "source_nested_archive_member_chain": [
+          "prior/Witsenhausen_Round49_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round48_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round47_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round46_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round45_Proofs_and_Code.zip"
+        ],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round45_Work/entry/Original_Logarithmic_Transition_and_Exponential_Core.md",
+        "bytes": 12378,
+        "sha256": "dad2c1b853d9670947fe094a4f8f0e713eb40026ee22ac695147947bdf86fac0",
+        "source_leaf_member": "Witsenhausen_Round45_Work/entry/Original_Logarithmic_Transition_and_Exponential_Core.md",
+        "source_nested_archive_member_chain": [
+          "prior/Witsenhausen_Round49_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round48_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round47_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round46_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round45_Proofs_and_Code.zip"
+        ],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round45_Work/entry/Original_Quantitative_Geometric_Phase_Entry.md",
+        "bytes": 8625,
+        "sha256": "12b752629192d21817f8a79282191670667387163bd68c3279f36d6a147b865b",
+        "source_leaf_member": "Witsenhausen_Round45_Work/entry/Original_Quantitative_Geometric_Phase_Entry.md",
+        "source_nested_archive_member_chain": [
+          "prior/Witsenhausen_Round49_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round48_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round47_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round46_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round45_Proofs_and_Code.zip"
+        ],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round45_Work/entry/Original_Smooth_Source_Plateaus_and_Core_Moments.md",
+        "bytes": 7930,
+        "sha256": "f55b741374679702ab43db4814659e5e898267109098e530122c914227ccc039",
+        "source_leaf_member": "Witsenhausen_Round45_Work/entry/Original_Smooth_Source_Plateaus_and_Core_Moments.md",
+        "source_nested_archive_member_chain": [
+          "prior/Witsenhausen_Round49_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round48_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round47_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round46_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round45_Proofs_and_Code.zip"
+        ],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round45_Work/entry/Original_Thin_Mass_Cores_from_Collapse_Curvature.md",
+        "bytes": 11881,
+        "sha256": "4ffc5464daaee15b6a6dcd31cc6f010773fdf3b2dc4b781f238ea488aed7f6ce",
+        "source_leaf_member": "Witsenhausen_Round45_Work/entry/Original_Thin_Mass_Cores_from_Collapse_Curvature.md",
+        "source_nested_archive_member_chain": [
+          "prior/Witsenhausen_Round49_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round48_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round47_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round46_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round45_Proofs_and_Code.zip"
+        ],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round45_Work/entry/Own_Anchor_Propagation_and_Profile_Classification.md",
+        "bytes": 10918,
+        "sha256": "0aa2c1a881c43472125d209ad1a386fe05829ce1daddb946afc5a1c5dbdb6a9a",
+        "source_leaf_member": "Witsenhausen_Round45_Work/entry/Own_Anchor_Propagation_and_Profile_Classification.md",
+        "source_nested_archive_member_chain": [
+          "prior/Witsenhausen_Round49_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round48_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round47_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round46_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round45_Proofs_and_Code.zip"
+        ],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round45_Work/entry/Posterior_Gap_Skipping_and_Contact_Closure.md",
+        "bytes": 8677,
+        "sha256": "a2b0eafcd396d58ac2dd1ab0e4bf7bd9bdffb5779c4c57d2534db677a4681d76",
+        "source_leaf_member": "Witsenhausen_Round45_Work/entry/Posterior_Gap_Skipping_and_Contact_Closure.md",
+        "source_nested_archive_member_chain": [
+          "prior/Witsenhausen_Round49_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round48_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round47_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round46_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round45_Proofs_and_Code.zip"
+        ],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round45_Work/global/Original_Full_Band_Convexity_and_Shape_Entry.md",
+        "bytes": 17099,
+        "sha256": "ea3468951e25f4f1836577ff5f5e5b3c6837eaa72675025feefafff04edd57bd",
+        "source_leaf_member": "Witsenhausen_Round45_Work/global/Original_Full_Band_Convexity_and_Shape_Entry.md",
+        "source_nested_archive_member_chain": [
+          "prior/Witsenhausen_Round49_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round48_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round47_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round46_Proofs_and_Code.zip",
+          "prior/Witsenhausen_Round45_Proofs_and_Code.zip"
+        ],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round50_Work/audit/origin/Witsenhausen_Round44_Work/tail/Anchor_Profile_Class_Uniqueness.md",
+        "bytes": 5074,
+        "sha256": "568e02cc96806d6287f448c227e8965c0485ad6bd1c315d3fce9fbe10d1d67c9",
+        "source_leaf_member": "Witsenhausen_Round50_Work/audit/origin/Witsenhausen_Round44_Work/tail/Anchor_Profile_Class_Uniqueness.md",
+        "source_nested_archive_member_chain": [],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round50_Work/audit/origin/Witsenhausen_Round44_Work/tail/Convex_Contact_Large_Deviation_Profiles.md",
+        "bytes": 10027,
+        "sha256": "30d4a87a80dace5888866b82f2fb466e9d9aca95d1eff17427009365a306f071",
+        "source_leaf_member": "Witsenhausen_Round50_Work/audit/origin/Witsenhausen_Round44_Work/tail/Convex_Contact_Large_Deviation_Profiles.md",
+        "source_nested_archive_member_chain": [],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      },
+      {
+        "path": "round55/recovered_prefix/Witsenhausen_Round50_Work/audit/origin/Witsenhausen_Round44_Work/tail/Tail_Escape_Profile_Inequality.md",
+        "bytes": 6253,
+        "sha256": "d0926f6475699992ec26e070ab0c780509a37cc486c4de3018e7092d9e0784c7",
+        "source_leaf_member": "Witsenhausen_Round50_Work/audit/origin/Witsenhausen_Round44_Work/tail/Tail_Escape_Profile_Inequality.md",
+        "source_nested_archive_member_chain": [],
+        "matches_retained_individual_member_sha256": true,
+        "fresh_source_extraction_verified": false
+      }
+    ]
+  },
+  "key_document_hashes": {
+    "round60/alternative_route/Alternative_Route_Manifest.json": "f9d2d612533b63eeb962405f66ed809bebf6497a99ca183201d08b9d64dd8485",
+    "round60/alternative_route/Calibrated_Tangency_And_Fixed_Cut_Tail_Obstruction.md": "8531cecc6bd9c2993e34173775e3e76921f57dc802358233be0e08d0b86af3e2",
+    "round60/alternative_route/Mixed_Sobolev_Repair_Of_Direct_Stationarity_Dual.md": "7f2da5ad545198095834e03b727f126a7fd8c460ed9b5c0702aefa1648479dbe",
+    "round60/alternative_route/README.md": "e84b7f9fd5e3478e690ae11158fe04a64ed0b611701daced01ea79c4930e537d",
+    "round60/foundations/Fixed_Head_Complete_Tail_Contraction_Independent_Audit.md": "9b5529a3cdf698b9a73d8ccc54b85aff274562137a9d7e0e56ba36fc5a97f5f3",
+    "round60/foundations/Foundations_Round60_Manifest.json": "75d11e388c4e78ff307744a4c75e077d1f5782916ed551a7a93c20be2d967718",
+    "round60/foundations/Independent_Foundations_And_Scope_Audit.md": "cae4ca626a059abae61703ceccd9d3613db189dbc8d1637d2eab89441b03ea6a",
+    "round60/foundations/Localized_Complete_Risk_Independent_Audit.md": "53f9205f3a35a20ca2abcf3b340aca9885c540485c77a76d6908b3af2c668980",
+    "round60/foundations/Mixed_Sobolev_And_Gaussian_Tightness_Independent_Audit.md": "d73a7b334b52869608734e21e66cd713f7c693e6b39d368647bda688cf2e0baf",
+    "round60/foundations/Original_Complete_Tilt_Independent_Audit.md": "87610a4d8868507378728489dda2d08d66046c03778498f1bcf2925143176609",
+    "round60/foundations/Original_Mean_Entry_And_Carrier_Jacobian_Independent_Audit.md": "c59e9e447ca9b7d538e2b610b84d417932961e7ca06e7177ead71959c1054bc7",
+    "round60/foundations/Original_Pair_Risk_Independent_Audit.md": "4d9c773927521f3071b6c0ee425f97f56ab93d6c54a15824a05fb93ba929ef2f",
+    "round60/foundations/Whole_Rank_Physical_C1_Capture_Independent_Audit.md": "a05523da9b286351d3c1139e78725364404d4efc17b5035de8fdf8c0785097dd",
+    "round60/global_cover/Full_CDF_Monge_Obstruction.md": "313b512a393eda450ea824e6209b97b0d0e2a61ed9d01d39457fc3e06fe0a891",
+    "round60/global_cover/Global_Cover_Manifest.json": "33db769326d6233a8e9bb61eab13b8fb0fa73814f807791aa2e504d37a72b355",
+    "round60/global_cover/README.md": "01ab3863c7d64ffd4f692afcf28096ccbdc53ba3f645c5247ab698e80fb10efa",
+    "round60/global_cover/Uniform_Frozen_Response_Compact_Transfer.md": "20202c66a9b97544dd57cf6921433f39de6d76198320589ea376eb20b14052ca",
+    "round60/report_review/Final_Report_Scope_And_Ledger_Review.md": "0894ef13b14ded8da4ec33c64d8be4e3b3d1f62ba2f0242b495ab36f495fa4c5",
+    "round60/root/Exact_Decoder_Tightness_And_Gaussian_Check.md": "11f5fe0c4bb52312ca1f69a2a4b8266107415d3904d1595d747fd21ac4c50dc7",
+    "round60/root/Independent_Global_Cover_Proof_Review.md": "ea341b3e7de2b191a4e9a894dca0d348ed841ca6fdb6eb2a5592ec3d6c44dda3",
+    "round60/root/NonGaussian_Strictness_Of_Fixed_Mixed_Ward_Dual.md": "1c47c26b3ec8fd20fbc0009c23f80a2edada28d71447dc1975c5f0134ea4e7b4",
+    "round60/root/Primary_Literature_Continuity.md": "e32b8c90ff8b6f8419d61cd09ad2dc241effe57be2899380156bb3a897790ffa",
+    "round60/root/Tangent_Calibration_Negative_Spectrum_On_Original_Tails.md": "47e3d5ba32b34d73ebe27e8baa84666e281b4a27be0394a1fd074decfbee584e",
+    "round60/root_review/Calibrated_Fixed_Cut_Tail_Independent_Audit.md": "a60e2f0aa0e661507891b207b6f4ae9702b980253b3ed96ab9cea8ceb9edb5ff",
+    "round60/root_review/Fixed_Mixed_Ward_Obstructions_Independent_Audit.md": "b8191bcae1d1e8f6f0b9652ebb01ff7015b899f900b3db58d04f31659e2d6983",
+    "round60/structural_entry/Complete_Original_Pair_Risk_Value_Bounds.md": "ee1fec9caa4d4ea07d37de6e1e5b8d089df9f0a4d2e283de574c195986a6343a",
+    "round60/structural_entry/Effective_Original_Carrier_Residual_And_Mean_Entry.md": "6672920b85d7f3a6ccdcbec295cf19c58a3b4854c6e14d89da6beaff4489dbfd",
+    "round60/structural_entry/Explicit_Original_Complete_Tilt_Entry.md": "2d7d526318ebb59225375d593e7ec6105e664954892cc9810dada26c3b08f56d",
+    "round60/structural_entry/README.md": "9774ab175f3fa69f0b201ba383a8a4921b4846c47cace0d645cbd9a55bec0fe9",
+    "round60/structural_entry/Structural_Entry_Manifest.json": "25c208d04261e21f7a8017f66aac5394b35007980e8aae5725d001eaed51ddea",
+    "round60/structural_entry/Uniform_Original_Physical_Entry_And_Thin_Buffers.md": "9051d024727fdf1afbb8f877dce4b4b7bcb87892445bd714b4cce09ff442caac",
+    "round60/tail_closure/Actual_Complete_Law_Weighted_Contraction.md": "60b62865189e4318ab6bcb83b2731a0e65ce8e39ef4c625080e15d74c16a3178",
+    "round60/tail_closure/Exact_Error_Rows_And_Forced_Binary_Cut_Solve.md": "96aaff7613a70687b0810cdf4033810a75aeadf1ae8fb731996e9a897550315e",
+    "round60/tail_closure/Explicit_Binary_Carrier_Jacobian.md": "9953998929513a6b7cf68324bb40cfcc2f179d537b1c183f61493860c7a19529",
+    "round60/tail_closure/Localized_Complete_Law_Risk_Response.md": "9e568f4a887e0c777ffb9c450b01681e455d5c59029c056d77722f568b4f3eb7",
+    "round60/tail_closure/README.md": "a320f2bbb09d31a91007d18c67658d8bea894ba09e7dbe5c10e71ea863a6d9cc",
+    "round60/tail_closure/Tail_Closure_Manifest.json": "1b5ecd9487f66ab8b29827dd614cb339449ce4c7dc3c2ed4e132b84baaa1fb4f",
+    "round60/tail_closure/branch_jacobian/Averaged_Euler_Row_Equivalence_And_Thin_Profile_Block.md": "90cdd3ff4a757a6ab0d9633d1f67e4a72aeaffd64fd5cefa119820f70042f672",
+    "round60/tail_closure/branch_jacobian/Complete_Observation_Action_Order_Four_Extension.md": "3fdc92e9b62219255b9d5b00389669ef62d93ba365a8af2d36a74194c3be6ab8",
+    "round60/tail_closure/branch_jacobian/Effective_Original_Whole_Rank_Physical_C1_Capture.md": "ec0738404c86fa4b187cda8ab5f696bbbf1908b24ceb066e13ef13c03c77ca48",
+    "round60/tail_closure/branch_jacobian/Exact_Branch_Jacobian_And_Physical_Profile_Bounds.md": "2a9b006fed8704666fbeb8ca286f2f81b409d2a98feb25887a7d34fa686bc3b6",
+    "round60/tail_closure/branch_jacobian/Explicit_Binary_Coarse_Risk_Response_Bounds.md": "f5d7c1d445948c710db43a71f11919066f32d9d2233612a8e4b8364a7ff5743a",
+    "Witsenhausen_Round60_Report.md": "87aeea36866a0e46dfc1d94f045d78a6fbbdc2f973ced1cf9bd06174e5f86c2e"
+  }
+}
