@@ -32,7 +32,7 @@ At the classical parameters, the computer-assisted argument in Section 6 gives a
 
 ## Compiling the manuscript
 
-Run `latexmk -pdf main.tex` from this directory with pdfLaTeX. Keep the eight PDF files in [figures](figures/). The bibliography is included in the source.
+Run `latexmk -pdf main.tex` from this directory with pdfLaTeX. Keep the ten PDF files in [figures](figures/). The bibliography is included in the source.
 
 ## Reproduction
 
