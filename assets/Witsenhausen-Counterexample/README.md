@@ -1,6 +1,5 @@
 # A Constructive Solution to Witsenhausen’s Counterexample
 
-**Working manuscript · v14**
 
 How can we construct a pair of globally optimal control laws when the first controller can use its action to communicate with the second? We study the original scalar Gaussian problem. We also ask how the geometry of an optimal signal determines the cost of implementing it with finitely many signal values, bounded gain or a fixed number of affine pieces.
 
