@@ -1,0 +1,111 @@
+Reproduction of the clean build on a second machine
+====================================================
+
+Date: 2026-12-18 (UTC).
+Run by Claude, an AI model made by Anthropic, at the author's request.
+Machine: fresh Linux x86-64 cloud sandbox, 2 cores, 15 GB RAM.
+
+Inputs
+------
+Archive Witsenhausen-v14-Lean-v1.tar.xz, assembled from parts/ at commit b59005f (unchanged at 061fbb6):
+  SHA-256 a0486243493388b80d0d0a237aa92a02f48c503c7032af2945f10a1b87ff5a1b, as in README.md.
+modules.json: SHA-256 331312deb3c218fe51d468e40bc8c768ad8d4f0a27eb201290c0dd0e047e4b66,
+  the value printed at the top of all-pairs/sections2-5.log.
+`python3 check.py inventory`: validated source hashes for 12166 modules.
+all-pairs/ at commit 061fbb6: `sha256sum -c SHA256SUMS` reported OK for all nine files.
+
+1. Toolchain and dependencies
+-----------------------------
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+  mathlib            c44e0c8ee63ca166450922a373c7409c5d26b00b
+  plausible          77e08eddc486491d7b9e470926b3dbe50319451a
+  LeanSearchClient   25078369972d295301f5a1e53c3e5850cf6d9d4c
+  importGraph        e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+  proofwidgets       c4919189477c3221e6a204008998b0d724f49904
+  aesop              5d50b08dedd7d69b3d9b3176e0d58a23af228884
+  Qq                 fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+  batteries          f5d04a9c4973d401c8c92500711518f7c656f034
+  Cli                02dbd02bc00ec4916e99b04b2245b30200e200d0
+Every dependency is at the revision pinned in Mathlib's own lake-manifest.json.
+
+2. Mathlib and its dependencies, compiled from source
+-----------------------------------------------------
+The prebuilt Mathlib cache was not reachable from the sandbox. In place of `lake exe cache get`,
+`lake build` was run on the 30 Mathlib modules that the project imports directly.
+Started 2026-12-18 16:16:46, finished 2026-12-18 17:39:22 (UTC).
+Modules built: 2529. Warnings: 0. Errors: 0. Last line: "Build completed successfully."
+These modules sufficed for every project module built below.
+
+3. Project modules, compiled from an empty build directory
+----------------------------------------------------------
+Command for each module, as in check.py and all-pairs/clean.py:
+    lean -j1 -t0 -s262144 -o build/<M>.olean <M>.lean      (cwd = src, LEAN_PATH = build + Lake paths)
+Driver: pbuild.py in this folder, with two workers.
+
+  Stage                                          new modules   wall time
+  label 3.1                                              201       432 s
+  labels 4.1 4.2 4.3 5.1 5.2 5.3 5.4 receiver            782      1180 s
+  +V14RefPrice +V11Wasserstein                           444      2622 s
+  total                                                 1427
+
+Failures: 0.
+Compiler output: empty for every module except Asymptotics, which printed the
+informational message "Try this: ring_nf" twice.
+Sum of the per-module compile times: 7937 s. Slowest module: PracSlice0_085 (67.7 s).
+The time and object size of each module are in times.tsv.
+
+4. Comparison with modules.json and with the clean build in all-pairs/
+----------------------------------------------------------------------
+a. Each of the 1427 freshly built .olean files has the SHA-256 recorded as object_sha256 in modules.json.
+b. The 983 object hashes listed in all-pairs/sections2-5.log equal the hashes of the files built here.
+c. all-pairs/Sections2-5.lean, run here with `lean -j1 -t0 -s262144`, printed output identical to the
+   TYPES AND AXIOMS block of stage 2345 in all-pairs/sections2-5.log (21156 characters after removing
+   the timestamp prefix). All 19 declarations depend on [propext, Classical.choice, Quot.sound] only.
+d. The same inspection for the two receiver declarations printed output identical to the block of
+   stage receiver in that log.
+e. all-pairs/verify.py, run against the modules built here, printed output identical byte for byte to
+   all-pairs/verification.log (SHA-256 60613d6621dce33b287e5e67ee7e2b45af68511f957fb867c9f0f5a176c6b846),
+   ending in "PASS 4 declarations".
+
+5. Output of Inspect.lean (verbatim)
+------------------------------------
+$ lake env python3 pbuild.py . inspect Inspect.lean
+Wits.Gaussian.Reference.Rule.Block.Half.eq_6_3 :
+  0.16692231009554064768261826809 < Wits.Gaussian.Reference.benchmark ∧
+    Wits.Gaussian.Reference.benchmark < 0.16692231009554064768261826810
+'Wits.Gaussian.Reference.Rule.Block.Half.eq_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.Reference.eq_6_4_left : 0 < Wits.Gaussian.Reference.benchmark - Wits.Gaussian.Reference.classical.optimum
+'Wits.Gaussian.Reference.eq_6_4_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.Reference.Rule.Block.Half.eq_6_6_right :
+  Wits.Gaussian.Reference.classical.optimum < 0.166922310095540647682618269
+'Wits.Gaussian.Reference.Rule.Block.Half.eq_6_6_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.Reference.Rule.Block.Half.upper_strict :
+  Wits.Gaussian.Reference.classical.optimum < Wits.Gaussian.Reference.benchmark ∧
+    Wits.Gaussian.Reference.benchmark < 0.16692231009554064768261826810
+'Wits.Gaussian.Reference.Rule.Block.Half.upper_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.Reference.Rule.Block.Half.full_scaled :
+  166922310095540647682618268095939 < Wits.Gaussian.Reference.benchmark * 10 ^ 33 ∧
+    Wits.Gaussian.Reference.benchmark * 10 ^ 33 < 166922310095540647682618268095960
+'Wits.Gaussian.Reference.Rule.Block.Half.full_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.V14.all_positive_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.V14.optimal_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.BitCost.lemma_4_3_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.Parameters.canonical_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.TableBound.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.Gain.weight_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.Wide.point_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.V11.theorem_S19_1_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.Observe.theorem_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.Sharp.theorem_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.Wide.corollary_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.Stage.theorem_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.Stage.corollary_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.V11.Swap.eq_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+6. Not covered
+--------------
+Labels 6.1-coarse and 6.1-conditional were not built. In particular, the declaration
+V14.Geo.OuterTrial.FineGate.classical_interval, and with it the lower bound on the optimal cost at the
+classical parameters, was not rebuilt here, and neither were the conditional declarations.
+This reproduction does not address whether the Lean statements match the statements in the manuscript.
+A check of axioms does not discharge the hypotheses of a conditional theorem.
