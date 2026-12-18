@@ -1,8 +1,6 @@
 # Previous versions
 
-[Research timeline](Timeline.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Signature checks](Verification.md)
-
-**Start with the [39 signed PDFs](Verification.md#signed-research-reports).** The earliest is [Round 74](Continuations/Early_187_Witsenhausen_Round74_Report.pdf), dated October 2, 2026 in its signed creation action. Readers can verify these signatures directly from the files. The [July 31 manuscript](Manuscripts/Early_006_witsenhausen_global_structure.pdf) has an earlier Library record and no embedded signature.
+[All 393 timestamps](Timeline.md#all-file-timestamps) · [Research timeline](Timeline.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Signature checks](Verification.md)
 
 The [earlier results](#earlier-results) include an April numerical experiment, the July 31 manuscript and the subsequent analysis of the scalar Gaussian problem. The original C27 series and manuscript versions follow below. The two series use different numbering. Dates refer to the last saved copy in New York. For files extracted from an archive, the date belongs to its parent archive.
 
@@ -142,7 +140,7 @@ C27 links to the original research note. The archived copies of C69 and C72 omit
 
 ## Earlier results
 
-The [source table](Earlier-sources.csv) distinguishes uploaded files, generated files and extracted copies. A signed PDF and its unsigned typesetting copy may have the same title. Use the signed copy for provenance checks. The results reflect the claims and limitations of each draft.
+The [source table](Earlier-sources.csv) distinguishes uploaded files, generated files and extracted copies. The [signed reports](Verification.md#signed-research-reports) include embedded creation times.
 
 ### Manuscripts
 
@@ -439,4 +437,3 @@ The [source table](Earlier-sources.csv) distinguishes uploaded files, generated 
 | [Witsenhausen_Policy_Recovery.md](Research-notes/Early_279_Witsenhausen_Policy_Recovery.md) | 2026-11-21 00:30 | N/A | Generated |
 | [661_results.csv](Research-notes/Early_280_661_results.csv) | 2026-12-17 00:32 | N/A | Parent archive |
 | [662_results.csv](Research-notes/Early_281_662_results.csv) | 2026-12-17 09:05 | N/A | Parent archive |
-

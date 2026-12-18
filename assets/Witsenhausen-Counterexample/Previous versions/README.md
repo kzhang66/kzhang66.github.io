@@ -1,23 +1,21 @@
 # Witsenhausen’s counterexample
 
-[Research timeline](Timeline.md) · [Index of 393 results](Index.md) · [All file dates and hashes](File-records.csv) · [Verify the signatures](Verification.md)
+[All 393 file dates](Timeline.md#all-file-timestamps) · [Current paper](../main.pdf) · [Research timeline](Timeline.md) · [Full index](Index.md)
 
-## Dated research records
+These working papers and research notes trace the study of optimal control laws and global bounds for the scalar Gaussian problem with $k=0.2$ and $\sigma=5$.
 
-The [July 31 manuscript](Manuscripts/Early_006_witsenhausen_global_structure.pdf) studies global optimality through controlled-state laws. The [October 2 report](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) studies contractive reconstruction and encoder rigidity. It is the earliest of [39 reports with verified OpenAI signatures](Verification.md#signed-research-reports). The signed creation dates run from October 2 through October 12, 2026.
+## Selected results
 
-| Original document | Creation time in UTC | Evidence |
+| Date saved in New York | Working paper or note | Topic |
 |---|---|---|
-| [Five-well numerical experiment](Research-notes/Early_003_wits_step3_results.json) | 2026-04-11 20:09:12.565787 | Library upload. The connection to the benchmark is inferred from the code and cost. |
-| [Global variational certificates](Manuscripts/Early_006_witsenhausen_global_structure.pdf) | 2026-07-31 19:17:24.401346 | Library record. The PDF has no embedded signature. |
-| [Round74 Report](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) | 2026-10-02 23:25:14.508391 | Signed creation action in the PDF. |
-| [Round94 Report](Continuations/Early_220_Witsenhausen_Round94_Report.pdf) | 2026-10-08 19:23:16.210899 | Signed creation action in the PDF. |
-| [Checked Continuation 2026-10-12](Continuations/Early_240_Witsenhausen_Checked_Continuation_2026-10-12.pdf) | 2026-10-12 03:42:36.534373 | Signed creation action in the PDF. |
+| 2026-04-11 16:09 | [Five-well experiment](Research-notes/Early_003_wits_step3_results.json) | Numerical evaluation of a candidate policy (uploaded results) |
+| 2026-07-31 15:17 | [Global variational certificates](Manuscripts/Early_006_witsenhausen_global_structure.pdf) | The affine phase and dual potentials |
+| 2026-08-03 04:03 | [A finite-source lower bound](Manuscripts/Early_028_certified_integrated_m4_pair_lower_bound_witsenhausen.pdf) | Pairwise comparisons for four source points |
+| 2026-09-13 21:56 | [Reconstruction across bands](Research-notes/Early_124_Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md) | Reduction of the global search |
+| 2026-10-02 19:25 | [Round 74](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) | Contractive reconstruction and encoder rigidity |
+| 2026-11-14 14:17 | [Continuation 25](Continuations/Early_267_Witsenhausen_Continuation25_20261114_Technical_Checkpoint.md) | Bounds on the unrestricted optimum |
+| 2026-11-20 20:22 | [Lower-bound certificate](Research-notes/Early_269_LOWER_BOUND_CERTIFICATE_0_163200397.md) | A lattice approximation and decoder correction |
+| 2026-12-13 12:54 | [Continuation 100](Continuations/C100.pdf) | Connecting the local analysis to a global lower bound |
+| 2026-12-13 14:00 | [Continuation 101](Continuations/C101.pdf) | A tighter interval and a selection rule |
 
-## What can be verified
-
-The signed creation action is part of the PDF’s C2PA claim. The original PDF bytes, claim signature and OpenAI signing chain can be checked with [Verify.py](Verify.py). The timestamp token digest also matched. The validator could not establish trust in the separate timestamp authority. [Detailed results](Credentials.csv) list each check.
-
-The Library dates are exported records. They are not signed by the PDF credentials. [Source records](Earlier-sources.csv) identify extracted files that inherit the parent archive’s dates. The [timeline](Timeline.md#file-dates-and-timestamp-receipts) includes separate OpenTimestamps receipts for two December manuscripts. GitHub records when these materials were published here. These dates do not establish authorship or first discovery.
-
-[Current paper](../main.pdf) · [SHA-256 checksums](SHA256SUMS)
+[File dates and SHA-256 hashes](File-records.csv) · [146 signed PDFs and timestamps](Verification.md#signed-research-reports) · [December timestamp receipts](Timeline.md#file-dates-and-timestamp-receipts)

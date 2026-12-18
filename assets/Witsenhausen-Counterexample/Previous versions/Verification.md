@@ -1,17 +1,20 @@
-# Checking the earlier results
+# File dates and PDF signatures
 
-The [Round 74 report](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) is the earliest signed document located here. Its signed creation action records 2026-10-02 23:25:14.508391 UTC. The timestamp token records 23:25:15.087873 UTC. The Library creation field is 23:25:17.005476 UTC. These are three different events.
+[All 393 timestamps](Timeline.md#all-file-timestamps) · [File records](File-records.csv) · [Signed reports](#signed-research-reports) · [Verification results](Credentials.csv)
 
-## What another reader can check
+The file records give creation and modification times from ChatGPT Library. [Earlier sources](Earlier-sources.csv) identify extracted files, which carry the dates of the parent archive. The [December receipts](Timeline.md#file-dates-and-timestamp-receipts) cover the v2 and v3 manuscripts.
 
-* [OpenAI Verify](https://openai.com/verify) accepts original PDFs for provenance checks. Use the original signed file, since printing or merging can remove credentials. The local procedure below avoids sending research files to a website.
-* [Credentials.csv](Credentials.csv) contains the checks for 95 additional PDFs. For 39 files, the OpenAI Media Service signing chain was trusted, the claim signature verified and the PDF data hash matched. The signed action includes the reported creation time. The timestamp digest matched, but the validator reported timeStamp.untrusted for the timestamp authority. Online OCSP fetching was skipped. The remaining 56 PDFs lacked a readable C2PA manifest, including the July 31 manuscript.
-* The Library dates in [File-records.csv](File-records.csv) are exported metadata. They are outside the signed claims. For an independent comparison, use viewer access to the original Library object, where available, and compare its service-returned dates and file digest. A newly uploaded copy has its own record. For extracted files, compare the parent archive separately using [Earlier-sources.csv](Earlier-sources.csv).
-* No matching receipt for the additional results was found among the 40 OpenTimestamps receipts checked in the repository. Existing v2 and v3 receipts concern those exact manuscript copies. No signature or hash here establishes authorship, novelty or correctness.
+Two Markdown notes (Early_008 and Early_115) use spaces between adjacent LaTeX braces for GitHub Pages. The file records retain both the original and published hashes.
+
+Of the 206 PDFs, 146 passed the OpenAI Media Service signing chain, claim signature and document hash checks. The [signed creation times](#signed-research-reports) come from the C2PA actions. Library dates are separate metadata.
+
+Two PDFs, [C69](Continuations/C069.pdf) and [C72](Continuations/C072.pdf), have private links removed. Their embedded signatures refer to the source files. The public copies differ from the signed bytes. The [CSV](Credentials.csv) retains the original action and token times for both. The other 58 PDFs, including the July 31 manuscript, have no readable C2PA manifest.
+
+The timestamp token digests matched. The validator reported `timeStamp.untrusted` for the separate timestamp authority. Online OCSP fetching was disabled.
 
 ## Reproduce locally
 
-Run these commands in this directory with Python 3 and curl. The script checks the 281 additional files against the inventory and reads the PDF credentials directly. It retrieves the two public [C2PA trust lists](https://github.com/c2pa-org/conformance-public/tree/main/trust-list). It does not upload documents. Inspect the source or use an independent C2PA reader.
+Run these commands in this directory with Python 3 and curl. The script checks the 393 research files against the inventory and reads the PDF credentials directly. It retrieves the two public [C2PA trust lists](https://github.com/c2pa-org/conformance-public/tree/main/trust-list). It does not upload documents. Inspect the source or use an independent C2PA reader.
 
     python3 -m pip install c2pa-python==0.39.2
     python3 Verify.py > rechecked.csv
@@ -22,52 +25,159 @@ Trust lists change. The SHA-256 digests used on December 18, 2026 were
     62673a9e68e30f953eda65b4171e980ee111e1f12385989b1230fdfe787bfae8  C2PA-TRUST-LIST.pem
     eca8347ee71e31d226e00c85b15aca356116fefe6c26ed8c0ee1f954115b1990  C2PA-TSA-TRUST-LIST.pem
 
-The existing 112 files remain in the repository. After merging with the original directory, run the full checksum check.
+To check all 393 research files in a local checkout, run the following command.
 
     sha256sum -c SHA256SUMS
 
 ## Signed research reports
 
-All times in this table are UTC. The creation action is part of the signed claim. The token column gives the time reported by the timestamp authority, whose trust chain remains unconfirmed. The final two columns reproduce Library metadata. Each link opens the exact signed PDF.
+All times are UTC. The signed creation action, timestamp token and Library record describe separate events.
 
-| Report | Signed creation action | Timestamp token | Library creation | Library modification |
+| Document | Signed creation action | Token time | Library creation | Library modification |
 |---|---|---|---|---|
-| [Round74 Report](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) | 2026-10-02 23:25:14.508391Z | 2026-10-02 23:25:15.087873Z | 2026-10-02 23:25:17.005476Z | 2026-10-02 23:25:17.005476Z |
-| [Round75 Report](Continuations/Early_190_Witsenhausen_Round75_Report.pdf) | 2026-10-03 01:44:03.279007Z | 2026-10-03 01:44:03.938923Z | 2026-10-03 01:44:06.122671Z | 2026-10-03 01:44:06.122671Z |
-| [Round76 Report](Continuations/Early_191_Witsenhausen_Round76_Report.pdf) | 2026-10-03 18:43:36.312209Z | 2026-10-03 18:43:36.867253Z | 2026-10-03 18:43:38.978738Z | 2026-10-03 18:43:38.978738Z |
-| [Round78 Report](Continuations/Early_194_Witsenhausen_Round78_Report.pdf) | 2026-10-04 02:48:32.305604Z | 2026-10-04 02:48:32.812861Z | 2026-10-04 02:48:34.504395Z | 2026-10-04 02:48:34.504395Z |
-| [Round79 Report](Continuations/Early_197_Witsenhausen_Round79_Report.pdf) | 2026-10-04 21:26:47.124614Z | 2026-10-04 21:26:47.497619Z | 2026-10-04 21:26:49.364561Z | 2026-10-04 21:26:49.364561Z |
-| [Round80 Literature Audit](Continuations/Early_198_Witsenhausen_Round80_Literature_Audit.pdf) | 2026-10-04 22:02:21.976922Z | 2026-10-04 22:02:22.390021Z | 2026-10-04 22:02:23.852401Z | 2026-10-04 22:02:23.852401Z |
-| [Round81 Report](Continuations/Early_203_Witsenhausen_Round81_Report.pdf) | 2026-10-05 04:24:44.023059Z | 2026-10-05 04:24:44.438615Z | 2026-10-05 04:24:46.008506Z | 2026-10-05 04:24:46.008506Z |
-| [Round82 Report](Continuations/Early_207_Witsenhausen_Round82_Report.pdf) | 2026-10-05 05:54:43.744455Z | 2026-10-05 05:54:44.169066Z | 2026-10-05 05:54:45.473556Z | 2026-10-05 05:54:45.473556Z |
-| [Round83 Report](Continuations/Early_208_Witsenhausen_Round83_Report.pdf) | 2026-10-05 15:04:33.370209Z | 2026-10-05 15:04:33.921659Z | 2026-10-05 15:04:36.672498Z | 2026-10-05 15:04:36.672498Z |
-| [Round84 Report](Continuations/Early_210_Witsenhausen_Round84_Report.pdf) | 2026-10-05 21:35:43.912066Z | 2026-10-05 21:35:44.343366Z | 2026-10-05 21:35:46.205410Z | 2026-10-05 21:35:46.205410Z |
-| [Round85 Report](Continuations/Early_211_Witsenhausen_Round85_Report.pdf) | 2026-10-06 02:56:08.980659Z | 2026-10-06 02:56:09.370223Z | 2026-10-06 02:56:11.366022Z | 2026-10-06 02:56:11.366022Z |
-| [Round86 Report](Continuations/Early_212_Witsenhausen_Round86_Report.pdf) | 2026-10-06 04:28:04.723588Z | 2026-10-06 04:28:05.116581Z | 2026-10-06 04:28:07.278895Z | 2026-10-06 04:28:07.278895Z |
-| [Round87 Report](Continuations/Early_213_Witsenhausen_Round87_Report.pdf) | 2026-10-06 15:53:19.689423Z | 2026-10-06 15:53:20.370909Z | 2026-10-06 15:53:25.664021Z | 2026-10-06 15:53:25.664021Z |
-| [Round88 Report](Continuations/Early_214_Witsenhausen_Round88_Report.pdf) | 2026-10-06 20:29:17.574477Z | 2026-10-06 20:29:17.988256Z | 2026-10-06 20:29:22.269747Z | 2026-10-06 20:29:22.269747Z |
-| [Round89 Report](Continuations/Early_215_Witsenhausen_Round89_Report.pdf) | 2026-10-06 23:37:11.874236Z | 2026-10-06 23:37:12.282310Z | 2026-10-06 23:37:16.625179Z | 2026-10-06 23:37:16.625179Z |
-| [Round90 Report](Continuations/Early_216_Witsenhausen_Round90_Report.pdf) | 2026-10-07 04:52:13.892660Z | 2026-10-07 04:52:14.509015Z | 2026-10-07 04:52:19.145902Z | 2026-10-07 04:52:19.145902Z |
-| [Round91 Report](Continuations/Early_217_Witsenhausen_Round91_Report.pdf) | 2026-10-08 03:11:44.665273Z | 2026-10-08 03:11:45.109814Z | 2026-10-08 03:11:51.201759Z | 2026-10-08 03:11:51.201759Z |
-| [Round92 Report](Continuations/Early_218_Witsenhausen_Round92_Report.pdf) | 2026-10-08 05:55:13.305594Z | 2026-10-08 05:55:13.695830Z | 2026-10-08 05:55:19.404811Z | 2026-10-08 05:55:19.404811Z |
-| [Round93 Report](Continuations/Early_219_Witsenhausen_Round93_Report.pdf) | 2026-10-08 17:24:14.147668Z | 2026-10-08 17:24:14.749681Z | 2026-10-08 17:24:22.589551Z | 2026-10-08 17:24:22.589551Z |
-| [Round94 Report](Continuations/Early_220_Witsenhausen_Round94_Report.pdf) | 2026-10-08 19:23:16.210899Z | 2026-10-08 19:23:16.796267Z | 2026-10-08 19:23:23.744648Z | 2026-10-08 19:23:23.744648Z |
-| [Round95 Report](Continuations/Early_221_Witsenhausen_Round95_Report.pdf) | 2026-10-08 20:15:36.885767Z | 2026-10-08 20:15:37.408084Z | 2026-10-08 20:15:43.867145Z | 2026-10-08 20:15:43.867145Z |
-| [Round96 Report](Continuations/Early_222_Witsenhausen_Round96_Report.pdf) | 2026-10-08 21:29:24.724726Z | 2026-10-08 21:29:25.286775Z | 2026-10-08 21:29:33.992019Z | 2026-10-08 21:29:33.992019Z |
-| [Round97 Report](Continuations/Early_223_Witsenhausen_Round97_Report.pdf) | 2026-10-08 22:05:30.027277Z | 2026-10-08 22:05:30.495606Z | 2026-10-08 22:05:44.829247Z | 2026-10-08 22:05:44.829247Z |
-| [Round98 Report](Continuations/Early_224_Witsenhausen_Round98_Report.pdf) | 2026-10-09 01:09:34.832542Z | 2026-10-09 01:09:35.245598Z | 2026-10-09 01:09:48.597720Z | 2026-10-09 01:09:48.597720Z |
-| [Round99 Report](Continuations/Early_225_Witsenhausen_Round99_Report.pdf) | 2026-10-09 04:03:03.647770Z | 2026-10-09 04:03:04.129701Z | 2026-10-09 04:03:18.566823Z | 2026-10-09 04:03:18.566823Z |
-| [Round100 Report](Continuations/Early_226_Witsenhausen_Round100_Report.pdf) | 2026-10-09 05:29:34.033984Z | 2026-10-09 05:29:34.510663Z | 2026-10-09 05:29:54.586773Z | 2026-10-09 05:29:54.586773Z |
-| [Round101 Report](Continuations/Early_227_Witsenhausen_Round101_Report.pdf) | 2026-10-09 15:34:17.177564Z | 2026-10-09 15:34:17.855109Z | 2026-10-09 15:34:22.722305Z | 2026-10-09 15:34:22.722305Z |
-| [Round102 Report](Continuations/Early_228_Witsenhausen_Round102_Report.pdf) | 2026-10-09 16:13:19.135914Z | 2026-10-09 16:13:19.996772Z | 2026-10-09 16:13:25.696444Z | 2026-10-09 16:13:25.696444Z |
+| [Round 74 Report](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) | 2026-10-02 23:25:14.508391Z | 2026-10-02 23:25:15.087873Z | 2026-10-02 23:25:17.005476Z | 2026-10-02 23:25:17.005476Z |
+| [Round 75 Report](Continuations/Early_190_Witsenhausen_Round75_Report.pdf) | 2026-10-03 01:44:03.279007Z | 2026-10-03 01:44:03.938923Z | 2026-10-03 01:44:06.122671Z | 2026-10-03 01:44:06.122671Z |
+| [Round 76 Report](Continuations/Early_191_Witsenhausen_Round76_Report.pdf) | 2026-10-03 18:43:36.312209Z | 2026-10-03 18:43:36.867253Z | 2026-10-03 18:43:38.978738Z | 2026-10-03 18:43:38.978738Z |
+| [Round 78 Report](Continuations/Early_194_Witsenhausen_Round78_Report.pdf) | 2026-10-04 02:48:32.305604Z | 2026-10-04 02:48:32.812861Z | 2026-10-04 02:48:34.504395Z | 2026-10-04 02:48:34.504395Z |
+| [Round 79 Report](Continuations/Early_197_Witsenhausen_Round79_Report.pdf) | 2026-10-04 21:26:47.124614Z | 2026-10-04 21:26:47.497619Z | 2026-10-04 21:26:49.364561Z | 2026-10-04 21:26:49.364561Z |
+| [Round 80 Literature Audit](Continuations/Early_198_Witsenhausen_Round80_Literature_Audit.pdf) | 2026-10-04 22:02:21.976922Z | 2026-10-04 22:02:22.390021Z | 2026-10-04 22:02:23.852401Z | 2026-10-04 22:02:23.852401Z |
+| [Round 81 Report](Continuations/Early_203_Witsenhausen_Round81_Report.pdf) | 2026-10-05 04:24:44.023059Z | 2026-10-05 04:24:44.438615Z | 2026-10-05 04:24:46.008506Z | 2026-10-05 04:24:46.008506Z |
+| [Round 82 Report](Continuations/Early_207_Witsenhausen_Round82_Report.pdf) | 2026-10-05 05:54:43.744455Z | 2026-10-05 05:54:44.169066Z | 2026-10-05 05:54:45.473556Z | 2026-10-05 05:54:45.473556Z |
+| [Round 83 Report](Continuations/Early_208_Witsenhausen_Round83_Report.pdf) | 2026-10-05 15:04:33.370209Z | 2026-10-05 15:04:33.921659Z | 2026-10-05 15:04:36.672498Z | 2026-10-05 15:04:36.672498Z |
+| [Round 84 Report](Continuations/Early_210_Witsenhausen_Round84_Report.pdf) | 2026-10-05 21:35:43.912066Z | 2026-10-05 21:35:44.343366Z | 2026-10-05 21:35:46.205410Z | 2026-10-05 21:35:46.205410Z |
+| [Round 85 Report](Continuations/Early_211_Witsenhausen_Round85_Report.pdf) | 2026-10-06 02:56:08.980659Z | 2026-10-06 02:56:09.370223Z | 2026-10-06 02:56:11.366022Z | 2026-10-06 02:56:11.366022Z |
+| [Round 86 Report](Continuations/Early_212_Witsenhausen_Round86_Report.pdf) | 2026-10-06 04:28:04.723588Z | 2026-10-06 04:28:05.116581Z | 2026-10-06 04:28:07.278895Z | 2026-10-06 04:28:07.278895Z |
+| [Round 87 Report](Continuations/Early_213_Witsenhausen_Round87_Report.pdf) | 2026-10-06 15:53:19.689423Z | 2026-10-06 15:53:20.370909Z | 2026-10-06 15:53:25.664021Z | 2026-10-06 15:53:25.664021Z |
+| [Round 88 Report](Continuations/Early_214_Witsenhausen_Round88_Report.pdf) | 2026-10-06 20:29:17.574477Z | 2026-10-06 20:29:17.988256Z | 2026-10-06 20:29:22.269747Z | 2026-10-06 20:29:22.269747Z |
+| [Round 89 Report](Continuations/Early_215_Witsenhausen_Round89_Report.pdf) | 2026-10-06 23:37:11.874236Z | 2026-10-06 23:37:12.282310Z | 2026-10-06 23:37:16.625179Z | 2026-10-06 23:37:16.625179Z |
+| [Round 90 Report](Continuations/Early_216_Witsenhausen_Round90_Report.pdf) | 2026-10-07 04:52:13.892660Z | 2026-10-07 04:52:14.509015Z | 2026-10-07 04:52:19.145902Z | 2026-10-07 04:52:19.145902Z |
+| [Round 91 Report](Continuations/Early_217_Witsenhausen_Round91_Report.pdf) | 2026-10-08 03:11:44.665273Z | 2026-10-08 03:11:45.109814Z | 2026-10-08 03:11:51.201759Z | 2026-10-08 03:11:51.201759Z |
+| [Round 92 Report](Continuations/Early_218_Witsenhausen_Round92_Report.pdf) | 2026-10-08 05:55:13.305594Z | 2026-10-08 05:55:13.695830Z | 2026-10-08 05:55:19.404811Z | 2026-10-08 05:55:19.404811Z |
+| [Round 93 Report](Continuations/Early_219_Witsenhausen_Round93_Report.pdf) | 2026-10-08 17:24:14.147668Z | 2026-10-08 17:24:14.749681Z | 2026-10-08 17:24:22.589551Z | 2026-10-08 17:24:22.589551Z |
+| [Round 94 Report](Continuations/Early_220_Witsenhausen_Round94_Report.pdf) | 2026-10-08 19:23:16.210899Z | 2026-10-08 19:23:16.796267Z | 2026-10-08 19:23:23.744648Z | 2026-10-08 19:23:23.744648Z |
+| [Round 95 Report](Continuations/Early_221_Witsenhausen_Round95_Report.pdf) | 2026-10-08 20:15:36.885767Z | 2026-10-08 20:15:37.408084Z | 2026-10-08 20:15:43.867145Z | 2026-10-08 20:15:43.867145Z |
+| [Round 96 Report](Continuations/Early_222_Witsenhausen_Round96_Report.pdf) | 2026-10-08 21:29:24.724726Z | 2026-10-08 21:29:25.286775Z | 2026-10-08 21:29:33.992019Z | 2026-10-08 21:29:33.992019Z |
+| [Round 97 Report](Continuations/Early_223_Witsenhausen_Round97_Report.pdf) | 2026-10-08 22:05:30.027277Z | 2026-10-08 22:05:30.495606Z | 2026-10-08 22:05:44.829247Z | 2026-10-08 22:05:44.829247Z |
+| [Round 98 Report](Continuations/Early_224_Witsenhausen_Round98_Report.pdf) | 2026-10-09 01:09:34.832542Z | 2026-10-09 01:09:35.245598Z | 2026-10-09 01:09:48.597720Z | 2026-10-09 01:09:48.597720Z |
+| [Round 99 Report](Continuations/Early_225_Witsenhausen_Round99_Report.pdf) | 2026-10-09 04:03:03.647770Z | 2026-10-09 04:03:04.129701Z | 2026-10-09 04:03:18.566823Z | 2026-10-09 04:03:18.566823Z |
+| [Round 100 Report](Continuations/Early_226_Witsenhausen_Round100_Report.pdf) | 2026-10-09 05:29:34.033984Z | 2026-10-09 05:29:34.510663Z | 2026-10-09 05:29:54.586773Z | 2026-10-09 05:29:54.586773Z |
+| [Round 101 Report](Continuations/Early_227_Witsenhausen_Round101_Report.pdf) | 2026-10-09 15:34:17.177564Z | 2026-10-09 15:34:17.855109Z | 2026-10-09 15:34:22.722305Z | 2026-10-09 15:34:22.722305Z |
+| [Round 102 Report](Continuations/Early_228_Witsenhausen_Round102_Report.pdf) | 2026-10-09 16:13:19.135914Z | 2026-10-09 16:13:19.996772Z | 2026-10-09 16:13:25.696444Z | 2026-10-09 16:13:25.696444Z |
 | [Continuation Checked Report](Continuations/Early_229_Witsenhausen_Continuation_Checked_Report.pdf) | 2026-10-09 20:08:53.063325Z | 2026-10-09 20:08:53.605747Z | 2026-10-09 20:08:55.184051Z | 2026-10-09 20:08:55.184051Z |
-| [Round104 Report](Continuations/Early_230_Witsenhausen_Round104_Report.pdf) | 2026-10-09 20:41:58.528135Z | 2026-10-09 20:41:58.998621Z | 2026-10-09 20:42:00.559153Z | 2026-10-09 20:42:00.559153Z |
-| [Round105 Report](Continuations/Early_231_Witsenhausen_Round105_Report.pdf) | 2026-10-09 21:26:52.119620Z | 2026-10-09 21:26:52.541262Z | 2026-10-09 21:26:54.363985Z | 2026-10-09 21:26:54.363985Z |
-| [Round106 Report](Continuations/Early_232_Witsenhausen_Round106_Report.pdf) | 2026-10-09 22:16:48.203986Z | 2026-10-09 22:16:48.706324Z | 2026-10-09 22:16:51.034685Z | 2026-10-09 22:16:51.034685Z |
-| [Round107 Report](Continuations/Early_233_Witsenhausen_Round107_Report.pdf) | 2026-10-10 02:56:43.947866Z | 2026-10-10 02:56:44.311464Z | 2026-10-10 02:56:46.657793Z | 2026-10-10 02:56:46.657793Z |
-| [Round108 Report](Continuations/Early_234_Witsenhausen_Round108_Report.pdf) | 2026-10-10 03:45:11.968128Z | 2026-10-10 03:45:12.377776Z | 2026-10-10 03:45:14.971124Z | 2026-10-10 03:45:14.971124Z |
-| [Round109 Report](Continuations/Early_235_Witsenhausen_Round109_Report.pdf) | 2026-10-10 05:22:53.463110Z | 2026-10-10 05:22:54.033215Z | 2026-10-10 05:23:09.810813Z | 2026-10-10 05:23:09.810813Z |
+| [Round 104 Report](Continuations/Early_230_Witsenhausen_Round104_Report.pdf) | 2026-10-09 20:41:58.528135Z | 2026-10-09 20:41:58.998621Z | 2026-10-09 20:42:00.559153Z | 2026-10-09 20:42:00.559153Z |
+| [Round 105 Report](Continuations/Early_231_Witsenhausen_Round105_Report.pdf) | 2026-10-09 21:26:52.119620Z | 2026-10-09 21:26:52.541262Z | 2026-10-09 21:26:54.363985Z | 2026-10-09 21:26:54.363985Z |
+| [Round 106 Report](Continuations/Early_232_Witsenhausen_Round106_Report.pdf) | 2026-10-09 22:16:48.203986Z | 2026-10-09 22:16:48.706324Z | 2026-10-09 22:16:51.034685Z | 2026-10-09 22:16:51.034685Z |
+| [Round 107 Report](Continuations/Early_233_Witsenhausen_Round107_Report.pdf) | 2026-10-10 02:56:43.947866Z | 2026-10-10 02:56:44.311464Z | 2026-10-10 02:56:46.657793Z | 2026-10-10 02:56:46.657793Z |
+| [Round 108 Report](Continuations/Early_234_Witsenhausen_Round108_Report.pdf) | 2026-10-10 03:45:11.968128Z | 2026-10-10 03:45:12.377776Z | 2026-10-10 03:45:14.971124Z | 2026-10-10 03:45:14.971124Z |
+| [Round 109 Report](Continuations/Early_235_Witsenhausen_Round109_Report.pdf) | 2026-10-10 05:22:53.463110Z | 2026-10-10 05:22:54.033215Z | 2026-10-10 05:23:09.810813Z | 2026-10-10 05:23:09.810813Z |
 | [Checked Continuation 2026-10-10](Continuations/Early_236_Witsenhausen_Checked_Continuation_2026-10-10.pdf) | 2026-10-10 16:18:35.323841Z | 2026-10-10 16:18:36.131775Z | 2026-10-10 16:18:38.235774Z | 2026-10-10 16:18:38.235774Z |
 | [Structural And Hessian Addendum 2026-10-10](Manuscripts/Early_238_Witsenhausen_Structural_And_Hessian_Addendum_2026-10-10.pdf) | 2026-10-10 17:29:39.947794Z | 2026-10-10 17:29:40.382195Z | 2026-10-10 17:29:42.961758Z | 2026-10-10 17:29:42.961758Z |
 | [Global Contact And Curvature 2026-10-10](Manuscripts/Early_239_Witsenhausen_Global_Contact_And_Curvature_2026-10-10.pdf) | 2026-10-10 18:25:38.746228Z | 2026-10-10 18:25:39.161762Z | 2026-10-10 18:25:44.104838Z | 2026-10-10 18:25:44.104838Z |
 | [Checked Continuation 2026-10-12](Continuations/Early_240_Witsenhausen_Checked_Continuation_2026-10-12.pdf) | 2026-10-12 03:42:36.534373Z | 2026-10-12 03:42:37.007010Z | 2026-10-12 03:42:38.374266Z | 2026-10-12 03:42:38.374266Z |
+| [C028](Continuations/C028.pdf) | 2026-11-25 01:56:20.744554Z | 2026-11-25 01:56:21.912298Z | 2026-11-25 01:56:24.003335Z | 2026-11-25 01:56:24.003335Z |
+| [C029](Continuations/C029.pdf) | 2026-11-25 03:20:19.548692Z | 2026-11-25 03:20:20.253467Z | 2026-11-25 03:20:22.331721Z | 2026-11-25 03:20:22.331721Z |
+| [C030](Continuations/C030.pdf) | 2026-11-25 04:23:24.671786Z | 2026-11-25 04:23:25.588663Z | 2026-11-25 04:23:27.601701Z | 2026-11-25 04:23:27.601701Z |
+| [C031](Continuations/C031.pdf) | 2026-11-25 05:11:08.276411Z | 2026-11-25 05:11:08.906205Z | 2026-11-25 05:11:10.418817Z | 2026-11-25 05:11:10.418817Z |
+| [C032](Continuations/C032.pdf) | 2026-11-25 06:10:08.044352Z | 2026-11-25 06:10:09.005682Z | 2026-11-25 06:10:10.189505Z | 2026-11-25 06:10:10.189505Z |
+| [C033](Continuations/C033.pdf) | 2026-11-25 07:59:32.449220Z | 2026-11-25 07:59:33.244742Z | 2026-11-25 07:59:34.941206Z | 2026-11-25 07:59:34.941206Z |
+| [C034](Continuations/C034.pdf) | 2026-11-25 18:29:29.399045Z | 2026-11-25 18:29:30.340505Z | 2026-11-25 18:29:31.810345Z | 2026-11-25 18:29:31.810345Z |
+| [C035](Continuations/C035.pdf) | 2026-11-25 19:59:54.941392Z | 2026-11-25 19:59:55.913403Z | 2026-11-25 19:59:57.494228Z | 2026-11-25 19:59:57.494228Z |
+| [C036](Continuations/C036.pdf) | 2026-11-25 21:56:02.169117Z | 2026-11-25 21:56:02.837693Z | 2026-11-25 21:56:04.162178Z | 2026-11-25 21:56:04.162178Z |
+| [C037](Continuations/C037.pdf) | 2026-11-26 00:26:39.395174Z | 2026-11-26 00:26:40.270068Z | 2026-11-26 00:26:42.528774Z | 2026-11-26 00:26:42.528774Z |
+| [C038](Continuations/C038.pdf) | 2026-11-26 02:08:17.062453Z | 2026-11-26 02:08:17.722897Z | 2026-11-26 02:08:19.316413Z | 2026-11-26 02:08:19.316413Z |
+| [C039](Continuations/C039.pdf) | 2026-11-26 03:17:33.058179Z | 2026-11-26 03:17:33.718371Z | 2026-11-26 03:17:34.807772Z | 2026-11-26 03:17:34.807772Z |
+| [C040](Continuations/C040.pdf) | 2026-11-26 04:54:38.842120Z | 2026-11-26 04:54:39.468452Z | 2026-11-26 04:54:40.865389Z | 2026-11-26 04:54:40.865389Z |
+| [C041](Continuations/C041.pdf) | 2026-11-26 06:58:10.376692Z | 2026-11-26 06:58:11.129187Z | 2026-11-26 06:58:12.723704Z | 2026-11-26 06:58:12.723704Z |
+| [C042](Continuations/C042.pdf) | 2026-11-26 19:01:47.811683Z | 2026-11-26 19:01:48.433454Z | 2026-11-26 19:01:50.364711Z | 2026-11-26 19:01:50.364711Z |
+| [C043](Continuations/C043.pdf) | 2026-11-26 19:52:30.206807Z | 2026-11-26 19:52:30.821944Z | 2026-11-26 19:52:35.179282Z | 2026-11-26 19:52:35.179282Z |
+| [C044](Continuations/C044.pdf) | 2026-11-26 20:45:57.985055Z | 2026-11-26 20:45:58.716454Z | 2026-11-26 20:46:00.755738Z | 2026-11-26 20:46:00.755738Z |
+| [C045](Continuations/C045.pdf) | 2026-11-26 21:36:57.086591Z | 2026-11-26 21:36:57.609559Z | 2026-11-26 21:36:59.248217Z | 2026-11-26 21:36:59.248217Z |
+| [C046](Continuations/C046.pdf) | 2026-11-26 23:38:19.611217Z | 2026-11-26 23:38:20.300670Z | 2026-11-26 23:38:22.550247Z | 2026-11-26 23:38:22.550247Z |
+| [C047](Continuations/C047.pdf) | 2026-11-27 03:11:58.554477Z | 2026-11-27 03:11:59.470676Z | 2026-11-27 03:12:01.522285Z | 2026-11-27 03:12:01.522285Z |
+| [C048](Continuations/C048.pdf) | 2026-11-27 04:24:58.808076Z | 2026-11-27 04:24:59.572740Z | 2026-11-27 04:25:03.248381Z | 2026-11-27 04:25:03.248381Z |
+| [C049](Continuations/C049.pdf) | 2026-11-27 06:18:27.838504Z | 2026-11-27 06:18:28.647683Z | 2026-11-27 06:18:31.098871Z | 2026-11-27 06:18:31.098871Z |
+| [C050](Continuations/C050.pdf) | 2026-11-27 07:46:57.738122Z | 2026-11-27 07:46:58.404276Z | 2026-11-27 07:47:00.558675Z | 2026-11-27 07:47:00.558675Z |
+| [C051](Continuations/C051.pdf) | 2026-11-27 17:50:20.280139Z | 2026-11-27 17:50:20.908564Z | 2026-11-27 17:42:21.859576Z | 2026-11-27 17:50:29.922299Z |
+| [C052](Continuations/C052.pdf) | 2026-11-27 18:50:43.721388Z | 2026-11-27 18:50:44.467180Z | 2026-11-27 18:50:46.146744Z | 2026-11-27 18:50:46.146744Z |
+| [C053](Continuations/C053.pdf) | 2026-11-27 22:16:19.458676Z | 2026-11-27 22:16:20.190629Z | 2026-11-27 22:16:22.187295Z | 2026-11-27 22:16:22.187295Z |
+| [C054](Continuations/C054.pdf) | 2026-11-27 23:50:13.489681Z | 2026-11-27 23:50:14.364983Z | 2026-11-27 23:50:22.998952Z | 2026-11-27 23:50:22.998952Z |
+| [C055](Continuations/C055.pdf) | 2026-11-28 02:17:37.960689Z | 2026-11-28 02:17:38.615232Z | 2026-11-28 02:17:40.078625Z | 2026-11-28 02:17:40.078625Z |
+| [C056](Continuations/C056.pdf) | 2026-11-28 03:41:05.957681Z | 2026-11-28 03:41:06.662915Z | 2026-11-28 03:41:07.932708Z | 2026-11-28 03:41:07.932708Z |
+| [C057](Continuations/C057.pdf) | 2026-11-28 06:20:22.432442Z | 2026-11-28 06:20:22.928920Z | 2026-11-28 06:20:25.344973Z | 2026-11-28 06:20:25.344973Z |
+| [C058](Continuations/C058.pdf) | 2026-11-28 19:02:55.244774Z | 2026-11-28 19:02:56.067860Z | 2026-11-28 19:02:58.515108Z | 2026-11-28 19:02:58.515108Z |
+| [C059](Continuations/C059.pdf) | 2026-11-28 20:08:11.205114Z | 2026-11-28 20:08:11.874772Z | 2026-11-28 20:08:13.402062Z | 2026-11-28 20:08:13.402062Z |
+| [C062](Continuations/C062.pdf) | 2026-11-29 06:56:53.867045Z | 2026-11-29 06:56:54.659393Z | 2026-11-29 06:56:57.976970Z | 2026-11-29 06:56:57.976970Z |
+| [C061](Continuations/C061.pdf) | 2026-11-29 06:56:53.981423Z | 2026-11-29 06:56:54.645068Z | 2026-11-29 03:45:03.981896Z | 2026-11-29 06:56:58.324039Z |
+| [C063](Continuations/C063.pdf) | 2026-11-29 07:59:31.233885Z | 2026-11-29 07:59:31.914533Z | 2026-11-29 07:59:33.261166Z | 2026-11-29 07:59:33.261166Z |
+| [C064](Continuations/C064.pdf) | 2026-11-29 18:13:10.693550Z | 2026-11-29 18:13:11.354295Z | 2026-11-29 18:13:12.916186Z | 2026-11-29 18:13:12.916186Z |
+| [C065](Continuations/C065.pdf) | 2026-11-29 19:06:48.669221Z | 2026-11-29 19:06:49.431264Z | 2026-11-29 19:06:51.275017Z | 2026-11-29 19:06:51.275017Z |
+| [C066](Continuations/C066.pdf) | 2026-11-29 21:10:35.135835Z | 2026-11-29 21:10:35.886187Z | 2026-11-29 21:10:39.231492Z | 2026-11-29 21:10:39.231492Z |
+| [C067](Continuations/C067.pdf) | 2026-11-29 22:06:11.511339Z | 2026-11-29 22:06:12.327415Z | 2026-11-29 22:06:14.048319Z | 2026-11-29 22:06:14.048319Z |
+| [C071](Continuations/C071.pdf) | 2026-12-02 06:40:02.993626Z | 2026-12-02 06:40:03.815645Z | 2026-12-02 06:40:05.742063Z | 2026-12-02 06:40:05.742063Z |
+| [C073](Continuations/C073.pdf) | 2026-12-03 18:21:51.369998Z | 2026-12-03 18:21:52.122992Z | 2026-12-03 18:21:54.804518Z | 2026-12-03 18:21:54.804518Z |
+| [C074](Continuations/C074.pdf) | 2026-12-03 19:21:04.641623Z | 2026-12-03 19:21:05.318133Z | 2026-12-03 19:21:08.309018Z | 2026-12-03 19:21:08.309018Z |
+| [C075](Continuations/C075.pdf) | 2026-12-03 21:24:13.186372Z | 2026-12-03 21:24:14.006728Z | 2026-12-03 21:24:15.812394Z | 2026-12-03 21:24:15.812394Z |
+| [C076](Continuations/C076.pdf) | 2026-12-03 23:01:23.987552Z | 2026-12-03 23:01:24.731497Z | 2026-12-03 23:01:27.599336Z | 2026-12-03 23:01:27.599336Z |
+| [C077](Continuations/C077.pdf) | 2026-12-04 00:13:20.114920Z | 2026-12-04 00:13:20.789040Z | 2026-12-04 00:13:22.640787Z | 2026-12-04 00:13:22.640787Z |
+| [C078](Continuations/C078.pdf) | 2026-12-04 03:01:13.413725Z | 2026-12-04 03:01:14.226444Z | 2026-12-04 03:01:15.959759Z | 2026-12-04 03:01:15.959759Z |
+| [C079](Continuations/C079.pdf) | 2026-12-04 04:04:50.244109Z | 2026-12-04 04:04:51.229364Z | 2026-12-04 04:04:53.185379Z | 2026-12-04 04:04:53.185379Z |
+| [C080](Continuations/C080.pdf) | 2026-12-04 05:18:18.009076Z | 2026-12-04 05:18:18.507646Z | 2026-12-04 05:04:29.429429Z | 2026-12-04 05:18:20.374225Z |
+| [C081](Continuations/C081.pdf) | 2026-12-04 06:07:53.406328Z | 2026-12-04 06:07:54.109569Z | 2026-12-04 06:07:56.536079Z | 2026-12-04 06:07:56.536079Z |
+| [C082](Continuations/C082.pdf) | 2026-12-04 06:59:24.401912Z | 2026-12-04 06:59:25.129028Z | 2026-12-04 06:59:27.766129Z | 2026-12-04 06:59:27.766129Z |
+| [C083](Continuations/C083.pdf) | 2026-12-04 17:09:08.888813Z | 2026-12-04 17:09:09.742582Z | 2026-12-04 17:09:11.695465Z | 2026-12-04 17:09:11.695465Z |
+| [C084](Continuations/C084.pdf) | 2026-12-05 20:45:24.144884Z | 2026-12-05 20:45:24.939685Z | 2026-12-05 20:45:27.830996Z | 2026-12-05 20:45:27.830996Z |
+| [C085](Continuations/C085.pdf) | 2026-12-05 22:10:08.136043Z | 2026-12-05 22:10:08.836595Z | 2026-12-05 22:10:10.613805Z | 2026-12-05 22:10:10.613805Z |
+| [C086](Continuations/C086.pdf) | 2026-12-06 00:28:35.056178Z | 2026-12-06 00:28:35.920879Z | 2026-12-06 00:28:40.808139Z | 2026-12-06 00:28:40.808139Z |
+| [C087](Continuations/C087.pdf) | 2026-12-06 01:49:04.832791Z | 2026-12-06 01:49:05.135781Z | 2026-12-06 01:49:10.772275Z | 2026-12-06 01:49:10.772275Z |
+| [C088](Continuations/C088.pdf) | 2026-12-10 19:09:04.143179Z | 2026-12-10 19:09:04.523450Z | 2026-12-10 19:04:22.717160Z | 2026-12-10 19:09:05.868207Z |
+| [C089](Continuations/C089.pdf) | 2026-12-10 20:05:58.875935Z | 2026-12-10 20:05:59.294423Z | 2026-12-10 20:06:00.411863Z | 2026-12-10 20:06:00.411863Z |
+| [C090](Continuations/C090.pdf) | 2026-12-10 21:04:01.424378Z | 2026-12-10 21:04:01.753772Z | 2026-12-10 21:04:02.354847Z | 2026-12-10 21:04:02.354847Z |
+| [C091](Continuations/C091.pdf) | 2026-12-10 22:15:13.966286Z | 2026-12-10 22:15:14.940771Z | 2026-12-10 22:15:16.782306Z | 2026-12-10 22:15:16.782306Z |
+| [C092](Continuations/C092.pdf) | 2026-12-11 04:27:17.490972Z | 2026-12-11 04:27:18.375580Z | 2026-12-11 04:27:20.489228Z | 2026-12-11 04:27:20.489228Z |
+| [C093](Continuations/C093.pdf) | 2026-12-12 06:47:10.912144Z | 2026-12-12 06:47:11.179955Z | 2026-12-12 06:47:11.744751Z | 2026-12-12 06:47:11.744751Z |
+| [C094](Continuations/C094.pdf) | 2026-12-12 07:20:19.341470Z | 2026-12-12 07:20:19.723267Z | 2026-12-12 07:20:20.527020Z | 2026-12-12 07:20:20.527020Z |
+| [C095](Continuations/C095.pdf) | 2026-12-12 18:56:25.058971Z | 2026-12-12 18:56:25.446837Z | 2026-12-12 18:56:26.230580Z | 2026-12-12 18:56:26.230580Z |
+| [C096](Continuations/C096.pdf) | 2026-12-12 19:59:25.167888Z | 2026-12-12 19:59:25.516222Z | 2026-12-12 19:59:26.284604Z | 2026-12-12 19:59:26.284604Z |
+| [C097](Continuations/C097.pdf) | 2026-12-13 00:15:50.997273Z | 2026-12-13 00:15:51.306791Z | 2026-12-13 00:15:52.023410Z | 2026-12-13 00:15:52.023410Z |
+| [C098](Continuations/C098.pdf) | 2026-12-13 04:16:48.944874Z | 2026-12-13 04:16:49.299518Z | 2026-12-13 04:16:50.079673Z | 2026-12-13 04:16:50.079673Z |
+| [C099](Continuations/C099.pdf) | 2026-12-13 05:25:37.615374Z | 2026-12-13 05:25:38.037822Z | 2026-12-13 05:25:38.827330Z | 2026-12-13 05:25:38.827330Z |
+| [C100](Continuations/C100.pdf) | 2026-12-13 17:54:49.273580Z | 2026-12-13 17:54:49.661968Z | 2026-12-13 17:54:50.216095Z | 2026-12-13 17:54:50.216095Z |
+| [C101](Continuations/C101.pdf) | 2026-12-13 19:00:03.520869Z | 2026-12-13 19:00:03.871621Z | 2026-12-13 19:00:04.753439Z | 2026-12-13 19:00:04.753439Z |
+| [Universal103](Research-notes/Universal103.pdf) | 2026-12-13 19:43:46.248618Z | 2026-12-13 19:43:46.633669Z | 2026-12-13 19:43:47.295564Z | 2026-12-13 19:43:47.295564Z |
+| [Optimal Policies](Research-notes/Optimal_Policies.pdf) | 2026-12-13 21:02:26.203281Z | 2026-12-13 21:02:26.522736Z | 2026-12-13 21:02:27.283547Z | 2026-12-13 21:02:27.283547Z |
+| [Evaluation and Algorithms](Research-notes/Evaluation_and_Algorithms.pdf) | 2026-12-13 21:49:21.969751Z | 2026-12-13 21:49:22.228483Z | 2026-12-13 21:49:22.737810Z | 2026-12-13 21:49:22.737810Z |
+| [Global Control Laws](Research-notes/Global_Control_Laws.pdf) | 2026-12-13 23:28:57.472776Z | 2026-12-13 23:28:57.912276Z | 2026-12-13 22:30:56.706963Z | 2026-12-13 23:28:58.917339Z |
+| [Benchmark](Research-notes/Benchmark.pdf) | 2026-12-14 02:53:00.087532Z | 2026-12-14 02:53:00.364061Z | 2026-12-14 02:53:01.094431Z | 2026-12-14 02:53:01.094431Z |
+| [Spacing](Research-notes/Spacing.pdf) | 2026-12-14 03:12:28.175800Z | 2026-12-14 03:12:28.465611Z | 2026-12-14 03:12:29.325618Z | 2026-12-14 03:12:29.325618Z |
+| [Two Sided](Research-notes/Two_Sided.pdf) | 2026-12-14 03:50:57.804350Z | 2026-12-14 03:50:58.064942Z | 2026-12-14 03:50:58.615237Z | 2026-12-14 03:50:58.615237Z |
+| [Link Ceiling](Research-notes/Link_Ceiling.pdf) | 2026-12-14 04:45:44.338182Z | 2026-12-14 04:45:44.625117Z | 2026-12-14 04:45:45.368830Z | 2026-12-14 04:45:45.368830Z |
+| [Optimal Control Laws](Research-notes/Optimal_Control_Laws.pdf) | 2026-12-14 05:14:53.114118Z | 2026-12-14 05:14:53.570497Z | 2026-12-14 05:14:54.202369Z | 2026-12-14 05:14:54.202369Z |
+| [Structure and Construction](Manuscripts/Structure_and_Construction.pdf) | 2026-12-14 05:24:32.464881Z | 2026-12-14 05:24:32.872667Z | 2026-12-14 05:24:33.573083Z | 2026-12-14 05:24:33.573083Z |
+| [Structure and Construction v2](Manuscripts/Structure_and_Construction_v2.pdf) | 2026-12-14 05:58:25.883395Z | 2026-12-14 05:58:26.311824Z | 2026-12-14 05:58:27.023824Z | 2026-12-14 05:58:27.023824Z |
+| [Structure and Construction Focused](Manuscripts/Structure_and_Construction_Focused.pdf) | 2026-12-14 06:38:58.621037Z | 2026-12-14 06:38:58.873468Z | 2026-12-14 06:38:59.671292Z | 2026-12-14 06:38:59.671292Z |
+| [Global Optimality Proof](Research-notes/Global_Optimality_Proof.pdf) | 2026-12-14 07:13:48.514327Z | 2026-12-14 07:13:48.791915Z | 2026-12-14 07:13:49.528561Z | 2026-12-14 07:13:49.528561Z |
+| [Structure and Construction v3](Manuscripts/Structure_and_Construction_v3.pdf) | 2026-12-14 07:32:08.052637Z | 2026-12-14 07:32:08.358141Z | 2026-12-14 07:32:09.068530Z | 2026-12-14 07:32:09.068530Z |
+| [Structure and Construction v4](Manuscripts/Structure_and_Construction_v4.pdf) | 2026-12-14 16:27:49.545023Z | 2026-12-14 16:27:50.045356Z | 2026-12-14 16:27:52.456844Z | 2026-12-14 16:27:52.456844Z |
+| [Structure and Construction v5](Manuscripts/Structure_and_Construction_v5.pdf) | 2026-12-14 17:00:19.068442Z | 2026-12-14 17:00:19.632767Z | 2026-12-14 17:00:29.824274Z | 2026-12-14 17:00:29.824274Z |
+| [Structure and Construction v6](Manuscripts/Structure_and_Construction_v6.pdf) | 2026-12-14 17:39:28.668093Z | 2026-12-14 17:39:29.039548Z | 2026-12-14 17:39:32.863397Z | 2026-12-14 17:39:32.863397Z |
+| [Structure and Construction v6 Supplement](Manuscripts/Structure_and_Construction_v6_Supplement.pdf) | 2026-12-14 17:39:30.415051Z | 2026-12-14 17:39:30.805546Z | 2026-12-14 17:39:34.890762Z | 2026-12-14 17:39:34.890762Z |
+| [Structure and Construction v6 Complete](Manuscripts/Structure_and_Construction_v6_Complete.pdf) | 2026-12-14 18:20:53.036672Z | 2026-12-14 18:20:53.682931Z | 2026-12-14 18:20:55.046684Z | 2026-12-14 18:20:55.046684Z |
+| [Structure and Construction v7 Complete](Manuscripts/Structure_and_Construction_v7_Complete.pdf) | 2026-12-14 18:45:18.462414Z | 2026-12-14 18:45:18.973686Z | 2026-12-14 18:45:20.717190Z | 2026-12-14 18:45:20.717190Z |
+| [Structure and Construction v8 Complete](Manuscripts/Structure_and_Construction_v8_Complete.pdf) | 2026-12-14 21:09:30.145361Z | 2026-12-14 21:09:30.576157Z | 2026-12-14 21:09:32.768474Z | 2026-12-14 21:09:32.768474Z |
+| [Structure and Construction v9 Complete](Manuscripts/Structure_and_Construction_v9_Complete.pdf) | 2026-12-15 02:38:52.954697Z | 2026-12-15 02:38:53.480421Z | 2026-12-15 02:38:54.409252Z | 2026-12-15 02:38:54.409252Z |
+| [A Solution v10](Manuscripts/A_Solution_v10.pdf) | 2026-12-15 07:20:31.945088Z | 2026-12-15 07:20:32.584082Z | 2026-12-15 07:20:34.576471Z | 2026-12-15 07:20:34.576471Z |
+| [A Solution v11](Manuscripts/A_Solution_v11.pdf) | 2026-12-15 16:29:58.948687Z | 2026-12-15 16:29:59.625563Z | 2026-12-15 16:30:01.078891Z | 2026-12-15 16:30:01.078891Z |
+| [A Solution v11a](Manuscripts/A_Solution_v11a.pdf) | 2026-12-15 17:39:29.270153Z | 2026-12-15 17:39:30.012450Z | 2026-12-15 17:39:31.639072Z | 2026-12-15 17:39:31.639072Z |
+| [A Solution v12](Manuscripts/A_Solution_v12.pdf) | 2026-12-16 03:11:41.108534Z | 2026-12-16 03:11:41.762669Z | 2026-12-16 03:11:44.279298Z | 2026-12-16 03:11:44.279298Z |
+| [A Solution v13](Manuscripts/A_Solution_v13.pdf) | 2026-12-16 04:30:22.009336Z | 2026-12-16 04:30:22.459719Z | 2026-12-16 04:30:26.167838Z | 2026-12-16 04:30:26.167838Z |
+| [Appendices v13](Manuscripts/Appendices_v13.pdf) | 2026-12-16 04:30:23.134799Z | 2026-12-16 04:30:23.444464Z | 2026-12-16 04:30:26.849457Z | 2026-12-16 04:30:26.849457Z |
+| [2026-12-18-0320Z-main](Manuscripts/v14/2026-12-18-0320Z-main.pdf) | 2026-12-18 03:20:38.335211Z | 2026-12-18 03:20:38.872224Z | 2026-12-17 04:16:55.978218Z | 2026-12-18 03:20:40.127283Z |
+| [2026-12-18-0320Z-appendices](Manuscripts/v14/2026-12-18-0320Z-appendices.pdf) | 2026-12-18 03:20:47.295880Z | 2026-12-18 03:20:47.605351Z | 2026-12-17 04:16:56.490395Z | 2026-12-18 03:20:48.974350Z |
+| [2026-12-18-0655Z-full](Manuscripts/v14/2026-12-18-0655Z-full.pdf) | 2026-12-18 06:54:59.981336Z | 2026-12-18 06:55:00.473017Z | 2026-12-17 04:16:55.437559Z | 2026-12-18 06:55:01.546875Z |
+| [2026-12-18-1540Z-full](Manuscripts/v14/2026-12-18-1540Z-full.pdf) | 2026-12-18 15:40:14.625482Z | 2026-12-18 15:40:15.159465Z | 2026-12-18 15:40:16.861236Z | 2026-12-18 15:40:16.861236Z |
+| [2026-12-18-1543Z-full](Manuscripts/v14/2026-12-18-1543Z-full.pdf) | 2026-12-18 15:43:19.298301Z | 2026-12-18 15:43:19.774405Z | 2026-12-18 15:43:21.000115Z | 2026-12-18 15:43:21.000115Z |
+| [2026-12-18-1612Z-full](Manuscripts/v14/2026-12-18-1612Z-full.pdf) | 2026-12-18 16:12:13.006619Z | 2026-12-18 16:12:13.488675Z | 2026-12-18 16:12:14.756813Z | 2026-12-18 16:12:14.756813Z |
+| [2026-12-18-1648Z-full](Manuscripts/v14/2026-12-18-1648Z-full.pdf) | 2026-12-18 16:48:52.735334Z | 2026-12-18 16:48:53.325671Z | 2026-12-18 16:48:55.457180Z | 2026-12-18 16:48:55.457180Z |
+| [2026-12-18-1718Z-full](Manuscripts/v14/2026-12-18-1718Z-full.pdf) | 2026-12-18 17:18:39.670457Z | 2026-12-18 17:18:40.153964Z | 2026-12-18 17:18:41.419854Z | 2026-12-18 17:18:41.419854Z |
+| [2026-12-18-1724Z-full](Manuscripts/v14/2026-12-18-1724Z-full.pdf) | 2026-12-18 17:24:12.776083Z | 2026-12-18 17:24:13.388446Z | 2026-12-18 17:24:14.737268Z | 2026-12-18 17:24:14.737268Z |
+| [2026-12-18-1851Z-full](Manuscripts/v14/2026-12-18-1851Z-full.pdf) | 2026-12-18 18:51:18.202445Z | 2026-12-18 18:51:18.838196Z | 2026-12-18 18:51:20.208960Z | 2026-12-18 18:51:20.208960Z |

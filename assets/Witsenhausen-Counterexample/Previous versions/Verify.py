@@ -18,7 +18,6 @@ out=csv.writer(sys.stdout)
 out.writerow(['archive_path','sha256','signer','signed_action_utc','timestamp_token_utc','signer_trusted','signature_valid','data_hash_match','timestamp_digest_valid','tsa_trusted','issues'])
 for row in csv.DictReader((root/'File-records.csv').open()):
     name=row['archive_path']
-    if not Path(name).name.startswith('Early_'):continue
     path=(root/name).resolve()
     if not path.is_relative_to(root):raise ValueError(name)
     digest=hashlib.sha256(path.read_bytes()).hexdigest()
