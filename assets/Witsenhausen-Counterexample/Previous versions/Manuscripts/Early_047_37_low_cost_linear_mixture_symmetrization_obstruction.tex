@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{seqsplit}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\gauss}{\gamma_5}
+
+\title{Linear-mixture symmetrization can increase the\\
+Witsenhausen law functional below the certified sublevel\\
+\large A 192-bit interval certificate}
+\author{Continuation note}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the canonical scalar Witsenhausen parameters $K=1/25$ and
+$X\sim N(0,25)$, write the reduced law functional as
+\[
+ \cF(\mu)=K W_2^2(\gamma_5,\mu)
+ +\mmse(U\mid U+Z),\qquad U\sim\mu,\quad Z\sim N(0,1).
+\]
+We give a centered asymmetric finite law $\mu$ satisfying the current
+rigorously certified sublevel bound
+\[
+ \cF(\mu)<U_*=0.166924377582014
+\]
+for which linear-mixture symmetrization is strictly harmful:
+\[
+ \cF\!\left(\frac{\mu+\mu^{\rm R}}2\right)-\cF(\mu)
+ >0.00018.
+\]
+The proof is a 192-bit Arb replay.  The exact one-dimensional quantile
+formula bounds the transport gain, while interval rectangles on only
+$[0,2]\cup[5,9]\cup[12,16]$ certify enough of the output label-Fisher
+penalty to dominate that gain.
+
+This is a low-sublevel counterexample to the last generic
+linear-symmetrization route: low cost and centering alone do not force
+$2K\Delta_W$ to dominate the label-Fisher penalty.  The displayed law is
+not claimed to be globally optimal, so the theorem does not decide symmetry
+or uniqueness of the unrestricted optimizer.  It proves that any successful
+argument must use additional optimizer-specific information, such as full
+Bellman contact or an equivalent all-competitor inequality.
+\end{abstract}
+
+\section{Exact symmetrization balance}
+
+For a centered law $\mu$, let
+\[
+ \mu^{\rm R}(A)=\mu(-A),\qquad
+ \bar\mu=\frac12(\mu+\mu^{\rm R}).
+\]
+If $p=\varphi*\mu$, then the reflected output density is
+$p^{\rm R}(y)=p(-y)$ and $\bar p=(p+p^{\rm R})/2$.  Define
+\begin{equation}
+ \Delta_W=W_2^2(\gauss,\mu)-W_2^2(\gauss,\bar\mu)\ge0.
+ \tag{1.1}
+\end{equation}
+Convexity of $W_2^2(\gauss,\cdot)$ under linear mixing gives the displayed
+nonnegativity.
+
+Put $s=p+p^{\rm R}$ and $\theta=p/s$.  The binary-label Fisher identity is
+\[
+ \cI(p)+\cI(p^{\rm R})
+ =\cI(s)+\int_\R s\frac{|\theta'|^2}{\theta(1-\theta)}\,dy.
+\]
+Reflection invariance and homogeneity therefore give
+\begin{equation}
+ \boxed{
+ \cF(\bar\mu)-\cF(\mu)
+ =-K\Delta_W+G(\mu),}
+ \qquad
+ G(\mu)=\frac12\int_\R
+ s\frac{|\theta'|^2}{\theta(1-\theta)}\,dy.
+ \tag{1.2}
+\end{equation}
+Thus the proposed generic symmetry route would require
+\begin{equation}
+ G(\mu)<K\Delta_W
+ \quad\hbox{for every centered asymmetric law with }\cF(\mu)\le U_*.
+ \tag{1.3}
+\end{equation}
+The certificate below proves the opposite strict inequality for an explicit
+law in exactly that sublevel.
+
+There is a convenient posterior form of $G$.  Let
+\[
+ h(y)=\E_\mu[U\mid U+Z=y].
+\]
+The Gaussian score identity gives $p'/p=h-y$, while the reflected posterior
+mean is $-h(-y)$.  Hence
+\begin{equation}
+ \boxed{
+ G(\mu)=\frac12\int_\R
+ \frac{p(y)p(-y)}{p(y)+p(-y)}
+ \bigl(h(y)+h(-y)\bigr)^2\,dy.}
+ \tag{1.4}
+\end{equation}
+This nonnegative integrand is even.
+
+\section{The explicit centered law}
+
+The frozen encoder table consists of source abscissae $x_i$, controlled
+states $t_i$, and midpoint cell boundaries
+\[
+ e_i=\frac{x_i+x_{i+1}}2,\qquad i=1,\ldots,1999.
+\]
+Each of the 2,000 source cells is split at $x_i$.  If $m_i$ is the
+conditional source mean of the whole cell and $m_{i,s}$ that of split
+subcell $s\in\{L,R\}$, assign the state
+\begin{equation}
+ t_{i,s}=t_i+\frac7{200}(m_{i,s}-m_i).
+ \tag{2.1}
+\end{equation}
+Let $w_{i,s}$ be the exact $N(0,25)$ mass of that subcell.  Conditional
+centering in every original cell shows that the controlled mean is
+unchanged by (2.1).  With
+\begin{equation}
+ m=\sum_{i,s}w_{i,s}t_{i,s},\qquad
+ u_{i,s}=t_{i,s}-m,
+ \tag{2.2}
+\end{equation}
+define the 4,000-atom law
+\begin{equation}
+ \mu=\sum_{i,s}w_{i,s}\delta_{u_{i,s}}.
+ \tag{2.3}
+\end{equation}
+
+The directed 192-bit balls are
+\begin{align}
+ m&\in
+ [2.436730163095912376287288208100948385806417867156
+ \times10^{-5}\ \pm5.20\times10^{-54}],
+ \tag{2.4}\\
+ \sum_{i,s}w_{i,s}u_{i,s}
+ &\in[0\ \pm6.94\times10^{-54}],
+ \tag{2.5}\\
+ \sum_{i,s}w_{i,s}u_{i,s}^3
+ &\in[0.251228147982892488910655806574775810760163502854770
+ \ \pm6.74\times10^{-52}].
+ \tag{2.6}
+\end{align}
+In particular, $\mu$ is centered and
+\begin{equation}
+ \E_\mu U^3>\frac14,
+ \tag{2.7}
+\end{equation}
+so $\mu\ne\mu^{\rm R}$.
+
+The original split-cell replay provides an explicit decoder whose certified
+cost upper endpoint is
+\[
+ 0.166924377605763583885168471395819638226587072442344785855.
+\]
+Translation centering preserves the second-stage loss path by path and
+decreases the first-stage loss by $Km^2$.  Arb gives
+\begin{align}
+ Km^2&\in
+ [2.375061555096572691847072577693071250622136928539
+ \times10^{-11}\ \pm7.03\times10^{-60}],
+ \tag{2.8}\\
+ \cF(\mu)&\le
+ 0.1669243775820129683342027444773489124496563599362
+ <U_*.
+ \tag{2.9}
+\end{align}
+The first inequality is valid because the matched posterior decoder can only
+improve on the certified explicit decoder.
+
+\section{Certified transport-gain upper bound}
+
+Let
+\begin{equation}
+ D=\E\bigl(X-T_c(X)\bigr)^2,
+ \tag{3.1}
+\end{equation}
+where $T_c$ is the centered split-cell source-to-state map.  This displayed
+coupling has marginals $\gauss$ and $\mu$, so
+\begin{equation}
+ W_2^2(\gauss,\mu)\le D.
+ \tag{3.2}
+\end{equation}
+The certificate evaluates exact truncated-Gaussian moments on every split
+cell and obtains
+\begin{equation}
+ D\in
+ [3.367729627694120393141772718615337501164583976250058
+ \ \pm1.93\times10^{-52}].
+ \tag{3.3}
+\end{equation}
+
+For completeness, the transport to $\bar\mu$ is evaluated without a
+numerical optimizer.  Sort
+\[
+ a_j=|u_{i,s}|,\qquad q_j=\frac{w_{i,s}}2,\qquad j=1,\ldots,4000,
+\]
+in increasing order, put $c_0=1/2$ and $c_j=c_{j-1}+q_j$, and set
+$z_j=\Phi^{-1}(c_j)$.  The positive and negative halves of $\bar\mu$ are
+reflections of one another, so the one-dimensional quantile formula reduces
+exactly to
+\begin{equation}
+ W_2^2(\gauss,\bar\mu)
+ =25+\sum_{i,s}w_{i,s}u_{i,s}^2
+ -20\sum_{j=1}^{4000}a_j
+ \bigl(\varphi(z_{j-1})-\varphi(z_j)\bigr),
+ \tag{3.4}
+\end{equation}
+with $\varphi(z_{4000})=0$.  Arb certifies every atom comparison in the
+sorting step and evaluates $z_j$ through the outward-rounded inverse
+complementary error function.  The result is
+\begin{equation}
+ W_2^2(\gauss,\bar\mu)
+ \in[3.2786855919840657202153382404441145344813205135
+ \ \pm5.46\times10^{-47}].
+ \tag{3.5}
+\end{equation}
+Combining (3.2)--(3.5) gives the rigorous one-sided bound
+\begin{align}
+ \Delta_W
+ &\le D-W_2^2(\gauss,\bar\mu)
+ \notag\\
+ &\le0.0890440357100546729264344781712229666832634629
+ <0.0891.
+ \tag{3.6}
+\end{align}
+
+\section{Certified output label-Fisher lower bound}
+
+No whole-line quadrature is needed.  The certificate retains only the
+positive-output set
+\begin{equation}
+ \mathcal R_+=[0,2]\cup[5,9]\cup[12,16]
+ \tag{4.1}
+\end{equation}
+and its reflection.  Each component of $\mathcal R_+$ is partitioned into
+boxes of width $1/100$, for a total of 1,000 positive boxes.
+
+On a box $B=[a,b]$ and for an atom ball $u\in[u^-,u^+]$, the extrema of
+$\varphi(y-u)$ are determined by the minimum and maximum distances between
+$B$ and $[u^-,u^+]$.  Summing the resulting positive interval bounds gives
+an enclosure of $p(B)$.  Posterior means are evaluated at the two endpoints.
+The exact Gaussian identity
+\begin{equation}
+ h'(y)=\operatorname{Var}(U\mid U+Z=y)\ge0
+ \tag{4.2}
+\end{equation}
+then encloses $h(B)$ from those endpoint values.  This is important: it
+preserves the cancellation in $h(y)+h(-y)$ rather than subtracting two broad
+posterior-mean boxes.
+
+For every retained box the interval for $h(y)+h(-y)$ stays strictly away
+from zero.  Taking the lower endpoint of the integrand in (1.4), multiplying
+by the rational box width, and doubling by exact evenness yields
+\begin{equation}
+ G(\mu)\ge G_{\mathcal R_+}(\mu)
+ \in[0.00374406464290313250982017471995858
+ \ \pm6.4\times10^{-58}].
+ \tag{4.3}
+\end{equation}
+In particular,
+\begin{equation}
+ \boxed{G(\mu)>0.003744>0.0037.}
+ \tag{4.4}
+\end{equation}
+
+\section{The low-sublevel counterexample}
+
+\begin{theorem}[failure of generic linear-mixture symmetrization]
+There exists a centered asymmetric finite law $\mu$ such that
+\begin{align}
+ \cF(\mu)&<0.166924377582014,
+ \tag{5.1}\\
+ \cF\!\left(\frac{\mu+\mu^{\rm R}}2\right)-\cF(\mu)
+ &>0.00018.
+ \tag{5.2}
+\end{align}
+More precisely, the certified one-sided balance is
+\begin{equation}
+ G(\mu)-K\Delta_W
+ \ge
+ [0.00018230321450094559276279559310965881869124490
+ \ \pm5.20\times10^{-48}].
+ \tag{5.3}
+\end{equation}
+Consequently the certified sublevel condition, even together with exact
+centering, does not imply $G(\mu)<K\Delta_W$ for asymmetric laws.
+\end{theorem}
+
+\begin{proof}
+Centering and asymmetry follow from (2.5)--(2.7), and the sublevel statement
+is (2.9).  Equations (3.6) and (4.3), with $K=1/25$, give
+\[
+ G(\mu)-K\Delta_W
+ \ge G_{\mathcal R_+}(\mu)
+ -\frac1{25}\bigl(D-W_2^2(\gauss,\bar\mu)\bigr),
+\]
+whose directed Arb ball is (5.3).  Insert this in the exact balance (1.2).
+\end{proof}
+
+\begin{remark}[logical scope]
+The law $\mu$ is an explicit feasible law, not a claimed unrestricted
+optimizer.  Therefore Theorem~5.1 does not produce a second global optimizer
+and does not disprove symmetry of every global optimizer.  What it rules out
+is precise: the strict domination needed in (1.3) is false on the complete
+certified sublevel.  A symmetry or uniqueness proof must use hypotheses that
+distinguish actual optimizers from arbitrary low-cost laws.  The natural
+remaining candidates are full Bellman contact, full first variation in all
+law directions, or an equivalent all-competitor dual slack inequality.
+\end{remark}
+
+\section{Replay manifest}
+
+The certificate is
+\begin{center}
+\texttt{output/certificates/\allowbreak
+certify\_low\_cost\_linear\_mixture\_symmetrization\_obstruction.py}.
+\end{center}
+The directed command is
+\begin{verbatim}
+cd output/certificates
+PYTHONPATH=../../external/python_deps python \
+  certify_low_cost_linear_mixture_symmetrization_obstruction.py \
+  ../../reconstructed_artifacts/ucp_2000_u0.dat \
+  ../../reconstructed_artifacts/ucp_2000_u1.dat \
+  ../../certify_ucp_split_descent.py \
+  --precision 192 --box-denominator 100
+\end{verbatim}
+The frozen hashes are
+\begin{align*}
+\text{encoder: }&
+\seqsplit{489a943b55ae6ea1fd2422b9a3d03992a104321e7d9574e7abdeb4c4abf235ba},\\
+\text{decoder: }&
+\seqsplit{a0ec9c181a4a4b6dd91ad4d8f7c90f6297ca266c4b1cb0beb23afe9aaa5bc4c1},\\
+\text{split replay: }&
+\seqsplit{bac8cd99684e2b75feced1705532ab279cc6204d71bca569d77c5bb08e19c60a},\\
+\text{certificate: }&
+\seqsplit{b5f8a8dc2652a6d163a4d5c34d8c16b5f88b71bf2d06d6aa867de09470a8ac95}.
+\end{align*}
+
+\end{document}

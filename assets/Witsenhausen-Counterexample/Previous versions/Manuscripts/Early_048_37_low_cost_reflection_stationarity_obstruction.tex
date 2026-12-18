@@ -1,0 +1,466 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{seqsplit}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\cF}{\mathcal F}
+
+\title{Low cost does not synchronize reflection phases\\
+\large A certified sublevel counterexample, exact translation descent,
+and a stationary double-well obstruction}
+\author{Continuation note}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the canonical scalar Witsenhausen parameters $K=1/25$ and
+$\sigma=5$, we strengthen the reflection-averaging obstruction all the
+way into the current rigorously certified low-cost sublevel.  The explicit
+4,000-cell split incumbent has a small but rigorously nonzero controlled
+mean.  Translating the controller and decoder in the exact invariant
+fashion lowers its cost by
+\[
+ 2.37506155509657269184707257769307125\ldots\times10^{-11},
+\]
+and certifies
+\[
+ J^*<0.166924377582014.
+\]
+The centered policy is strongly asymmetric.  Its pointwise odd midpoint
+with its reflection has cost greater than $89/500=0.178$.  This lower
+bound uses no optimized decoder and no floating-point quadrature: it is a
+192-bit Arb certificate based on exact truncated-Gaussian moments and a
+revealed-label posterior-variance inequality.
+
+We then separate two logically different uniqueness routes.  Low cost,
+centering, and the transport budget do not make the odd midpoint improving.
+Even adding exact first- and second-order stationarity at both ends of the
+\emph{reflection chord} is insufficient: from the certified witness we
+construct, by a one-dimensional coercive minimization, a distinct reflected
+pair of centered low-cost encoders whose chord has stationary local-minimum
+endpoints and a strict midpoint bulge exceeding
+$0.011075622417986$.  This pair is not asserted to satisfy the full
+Bellman obstacle or all-competitor inequalities.  Consequently the result
+does not disprove uniqueness of the global optimizer.  It proves that a
+low-sublevel/common-chord argument cannot establish uniqueness; the missing
+input must be genuinely transverse, namely full Bellman/global stationarity
+or an equivalent all-test certificate.
+\end{abstract}
+
+\section{Reduced problem and reflection chord}
+
+Let $X\sim N(0,25)$ and $Z\sim N(0,1)$ be independent.  For an encoder
+$T$ and its matched posterior decoder, write
+\begin{equation}
+ \cF(T)=K\E(X-T(X))^2+
+ \mmse(T(X)\mid T(X)+Z),\qquad K=\frac1{25}.
+ \tag{1.1}
+\end{equation}
+The reflected encoder and the odd midpoint are
+\begin{equation}
+ T^{\rm R}(x)=-T(-x),\qquad
+ S(x)=\frac{T(x)+T^{\rm R}(x)}2
+     =\frac{T(x)-T(-x)}2.
+ \tag{1.2}
+\end{equation}
+Put $A=(T-T^{\rm R})/2$.  Then $S$ is odd, $A$ is even, and the full
+common-source reflection line is
+\begin{equation}
+ T_\lambda=S+\lambda A,\qquad T_{-\lambda}=T_\lambda^{\rm R}.
+ \tag{1.3}
+\end{equation}
+If $T$ is centered, then $\E A=0$.  Since $X-S(X)$ is odd and $A(X)$
+is even,
+\begin{equation}
+ \boxed{
+ \E(X-T_\lambda(X))^2
+ =\E(X-S(X))^2+\lambda^2\E A(X)^2.}
+ \tag{1.4}
+\end{equation}
+Thus the midpoint saves exactly $K\lambda^2\E A^2$ in the first stage.
+The entire question is whether the MMSE bulge can exceed that saving.
+
+\section{An exact translation descent}
+
+The frozen 4,000-cell incumbent is obtained from the 2,000-cell table by
+splitting every source cell and using the states
+\begin{equation}
+ t_{i,s}=t_i+\frac7{200}(m_{i,s}-m_i).
+ \tag{2.1}
+\end{equation}
+Conditional centering gives
+$\sum_s\Pr(A_{i,s})(m_{i,s}-m_i)=0$, so splitting leaves the controlled
+mean unchanged.
+
+\begin{proposition}[pathwise translation identity]
+Let $m=\E T(X)$ and let $h$ be any decoder.  Define
+\begin{equation}
+ T_c(x)=T(x)-m,\qquad h_c(y)=h(y+m)-m.
+ \tag{2.2}
+\end{equation}
+Then
+\begin{align}
+ T_c(X)-h_c(T_c(X)+Z)&=T(X)-h(T(X)+Z),
+ \tag{2.3}\\
+ \E(X-T_c(X))^2&=\E(X-T(X))^2-m^2.
+ \tag{2.4}
+\end{align}
+Consequently the team cost drops by exactly $Km^2$.
+\end{proposition}
+
+\begin{proof}
+The first identity follows by direct substitution.  For the second, use
+$\E X=0$ and $\E(X-T)=-m$:
+\[
+ \E(X-T+m)^2=\E(X-T)^2+2m(-m)+m^2.
+\]
+\end{proof}
+
+The 192-bit outward-rounded replay gives
+\begin{align}
+ m&\in
+ [2.436730163095912376287288208100948385806417867156\times10^{-5}
+ \ \pm 8.75\times10^{-54}],\tag{2.5}\\
+ Km^2&\in
+ [2.37506155509657269184707257769307125062213692854\times10^{-11}
+ \ \pm2.40\times10^{-59}].\tag{2.6}
+\end{align}
+Subtracting this ball from the independently certified split-policy upper
+endpoint yields
+\begin{equation}
+ \cF(T_c)<
+ 0.1669243775820129683342027444773489124496563599362,
+ \tag{2.7}
+\end{equation}
+and in particular
+\begin{equation}
+ \boxed{J^*<0.166924377582014.}
+ \tag{2.8}
+\end{equation}
+
+\section{Certified failure of odd reflection averaging in the sublevel}
+
+Translation cancels from (1.2), so the odd midpoint of $T_c$ is exactly
+the midpoint of the uncentered table.  The certificate verifies the
+following positive-source/action containments for that midpoint $S$.
+\begin{center}
+\begin{tabular}{@{}ccll@{}}
+\toprule
+band & source interval & certified action interval & source mass\\
+\midrule
+$C$ & $[0,3.21]$ & $[-0.001,0.115]$ & $0.2395634085000788\ldots$\\
+$M$ & $[3.23,3.34]$ & $[3.279,3.284]$ & $0.00707288146007170\ldots$\\
+$O$ & $[3.36,9.86]$ & $[6.45,6.68]$ & $0.2264870449007059\ldots$\\
+$P$ & $[10.05,16.75]$ & $[13.19,13.43]$ & $0.02181153662756745\ldots$\\
+$Q$ & $[16.96,24.9]$ & $[20.26,20.54]$ & $0.000346604279624567\ldots$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every containment is checked on the exact common refinement of the 4,000
+split cells and their reflected cells.  The observed action hulls lie
+strictly inside the displayed rational intervals.
+
+\subsection{First-stage lower bound}
+
+If $x\in[a,b]$ and $S(x)\in[l,u]$, then
+\begin{equation}
+ (x-S(x))^2\ge \operatorname{dist}(x,[l,u])^2.
+ \tag{3.1}
+\end{equation}
+Integrating (3.1) on the five displayed source intervals, using exact
+truncated Gaussian moments, and doubling by oddness gives
+\begin{equation}
+ K\E(X-S(X))^2
+ \in[0.1208258235258100871190781160591265703\ldots
+ \ \pm8.04\times10^{-56}],
+ \tag{3.2}
+\end{equation}
+so in particular
+\begin{equation}
+ K\E(X-S(X))^2>\frac3{25}.
+ \tag{3.3}
+\end{equation}
+
+\subsection{Decoder-independent MMSE lower bound}
+
+Let $\mu_C,\mu_M,\mu_O$ be the three subprobability laws obtained by
+restricting the positive source to bands $C,M,O$, and let
+$p_+=\varphi*(\mu_C+\mu_M+\mu_O)$.  Reveal to the decoder whether the
+input came from this positive group, its negative reflection, or the
+remainder.  Side information can only decrease MMSE.
+
+For an arbitrary finite measure $\nu$ and $p_\nu=\varphi*\nu$, the
+unnormalized posterior variance is
+\begin{equation}
+ p_\nu(y)\operatorname{Var}_\nu(U\mid Y=y)
+ =\frac1{2p_\nu(y)}
+ \iint (u-v)^2\varphi(y-u)\varphi(y-v)\,d\nu(u)d\nu(v).
+ \tag{3.4}
+\end{equation}
+On a rational output box $I$ and action band $B$, put
+\begin{equation}
+ \varphi^-_{I,B}=\varphi\!\left(\max_{y\in I,u\in B}|y-u|\right),
+ \qquad
+ \varphi^+_{I,B}=\varphi(\operatorname{dist}(I,B)).
+ \tag{3.5}
+\end{equation}
+If $c,m,o$ are the three exact band masses and $d_{CM},d_{MO}$ are the
+displayed inter-band distances, retaining only the $C$--$M$ and $M$--$O$
+terms in (3.4) gives throughout $I$
+\begin{equation}
+ p_+(y)\operatorname{Var}(U\mid Y=y,+)
+ \ge
+ \frac{cm d_{CM}^2\varphi^-_{I,C}\varphi^-_{I,M}
+       +mo d_{MO}^2\varphi^-_{I,M}\varphi^-_{I,O}}
+      {c\varphi^+_{I,C}+m\varphi^+_{I,M}+o\varphi^+_{I,O}}.
+ \tag{3.6}
+\end{equation}
+Summing the constant lower bound (3.6) on the 500 boxes of width $1/100$
+covering $[1,6]$ yields
+\begin{equation}
+ \mmse_+>
+ 0.0297739137213328002411979292644120039.
+ \tag{3.7}
+\end{equation}
+The negative group contributes identically.  Therefore
+\begin{equation}
+ \mmse(S(X)\mid S(X)+Z)
+ >0.0595478274426656004823958585288240079>\frac{29}{500}.
+ \tag{3.8}
+\end{equation}
+
+\begin{theorem}[low-sublevel reflection obstruction]
+The explicit centered policy $T_c$ satisfies
+\begin{equation}
+ \cF(T_c)<0.166924377582014,
+ \tag{3.9}
+\end{equation}
+whereas its pointwise odd reflection midpoint satisfies
+\begin{equation}
+ \boxed{
+ \cF\!\left(\frac{T_c+T_c^{\rm R}}2\right)
+ >\frac3{25}+\frac{29}{500}=\frac{89}{500}=0.178.}
+ \tag{3.10}
+\end{equation}
+In fact, the directed Arb lower ball for the midpoint is
+\begin{equation}
+ [0.1803736509684756876014739745879505783\ldots
+ \ \pm6.85\times10^{-56}].
+ \tag{3.11}
+\end{equation}
+\end{theorem}
+
+This is stronger than an ambient reflection counterexample: the asymmetric
+endpoint lies inside the same certified sublevel that contains every global
+optimizer.  It shows that neither the numerical value of the sublevel nor
+the resulting transport budget
+\begin{equation}
+ \E(X-T(X))^2<4.17310943955035
+ \tag{3.12}
+\end{equation}
+can orient the reflection comparison.
+
+\section{Endpoint-stationary reflective double wells still exist}
+
+One might hope that the preceding failure disappears after imposing the
+stationarity identities that any pair of global endpoints must satisfy.
+It does not disappear if stationarity is imposed only along their common
+reflection chord.
+
+\begin{theorem}[exact stationary-chord obstruction]
+There exist two distinct centered finite-energy encoders $T_+$ and $T_-$
+with $T_-=T_+^{\rm R}$ such that
+\begin{enumerate}
+\item $\cF(T_+)=\cF(T_-)<0.166924377582014$;
+\item both endpoints are stationary local minima along their common-source
+reflection chord, including nonnegative endpoint second derivative;
+\item every point on that chord has cost at least the endpoint value, while
+the odd midpoint has cost greater than $0.178$;
+\item both endpoints obey the certified low-cost transport budget (3.12).
+\end{enumerate}
+Consequently exact endpoint stationarity and the double-well curvature
+budget, even when combined with low cost and centering, do not exclude a
+distinct reflected pair.
+\end{theorem}
+
+\begin{proof}
+Use the centered certified witness $T_c=S+A$ from Section~3 and define
+\[
+ f(\lambda)=\cF(S+\lambda A),\qquad \lambda\in\R.
+\]
+Reflection invariance gives $f(-\lambda)=f(\lambda)$.  Formula (1.4)
+shows that
+\[
+ f(\lambda)\ge K\lambda^2\E A^2,
+\]
+and $\E A^2>0$ because the endpoint and midpoint costs differ.  Hence
+$f$ is coercive.  It is continuous, and for this finite-cell family it is
+smooth: the Gaussian output density is a finite positive Gaussian mixture
+whose locations depend affinely on $\lambda$, so differentiation under the
+integral is dominated on compact $\lambda$-sets.
+
+Theorem~3.1 gives
+\[
+ f(1)<0.166924377582014<0.178<f(0).
+\]
+Thus a global minimizer $\lambda_*$ of $f$ exists and is nonzero.  Put
+\[
+ T_+=S+\lambda_*A,\qquad T_-=S-\lambda_*A.
+\]
+Then $f'(\pm\lambda_*)=0$ and $f''(\pm\lambda_*)\ge0$.  Their
+common-source chord is
+\[
+ (1-s)T_++sT_-=S+(1-2s)\lambda_*A,
+\]
+so its cost is $f((1-2s)\lambda_*)\ge f(\lambda_*)$.  Its midpoint cost
+is $f(0)>0.178$, while
+$f(\lambda_*)\le f(1)<0.166924377582014$.  This proves the strict bulge
+\begin{equation}
+ f(0)-f(\lambda_*)
+ >0.011075622417986.
+ \tag{4.1}
+\end{equation}
+Centering holds along the whole line because $\E S=\E A=0$.  Finally,
+the endpoint cost bounds its nonnegative first-stage term and gives
+(3.12).
+\end{proof}
+
+The MMSE bulge is even larger than (4.1).  Indeed (1.4) gives the exact
+identity
+\begin{equation}
+ \mmse(S)-\mmse(T_+)
+ =f(0)-f(\lambda_*)+K\lambda_*^2\E A^2.
+ \tag{4.2}
+\end{equation}
+The usual endpoint curvature conditions and zero-average curvature budget
+therefore coexist with a strict, quantitatively large MMSE barrier.
+
+\begin{remark}[precise scope]
+The minimizers in Theorem~4.1 minimize one exact reflection line.  They are
+not asserted to be monotone transports, matched Bellman fixed points, or
+stationary under directions transverse to that line.  Thus the theorem
+does not construct two global Witsenhausen optimizers.  Its force is
+logical: an endpoint-stationary common-chord estimate cannot finish the
+uniqueness proof.  Full pointwise Bellman contact and the unrestricted
+all-competitor inequalities contain genuinely additional information.
+\end{remark}
+
+\section{What remains available for a genuine uniqueness proof}
+
+There is one exact implication of the low sublevel for a hypothetical
+asymmetric global optimizer, but it is a bulge requirement rather than an
+exclusion.
+
+\begin{proposition}[the actual global reflective-pair constraint]
+Let $T$ be a centered global optimizer, put $T=S+A$ as in Section~1, and
+write
+\[
+ m_T=\mmse(T(X)\mid T(X)+Z),
+ \qquad
+ m_S=\mmse(S(X)\mid S(X)+Z).
+\]
+Then
+\begin{align}
+ \E(X-T(X))^2&=\E(X-S(X))^2+\E A^2,
+ \tag{5.1}\\
+ m_S-m_T&\ge K\E A^2,
+ \tag{5.2}\\
+ \E A^2&<4.17310943955035,
+ \qquad
+ \lVert T-T^{\rm R}\rVert_2<4.08563798668.
+ \tag{5.3}
+\end{align}
+If $T$ is asymmetric, (5.2) gives $m_S>m_T$.  Thus coexistence of a
+distinct reflected global pair requires a genuine decoder-risk barrier at
+the odd midpoint.
+\end{proposition}
+
+\begin{proof}
+Equation (5.1) is (1.4) at $\lambda=1$.  Globality makes $S$ an admissible
+competitor, so
+\[
+ K\E(X-T)^2+m_T\le K\E(X-S)^2+m_S,
+\]
+which is (5.2).  The certified upper bound and nonnegativity of MMSE give
+$\E(X-T)^2<0.166924377582014/K=4.17310943955035$; now (5.1) gives the
+bound on $\E A^2$, and $T-T^{\rm R}=2A$ gives the last inequality.
+\end{proof}
+
+Theorem~4.1 shows that all of (5.1)--(5.3), even together with exact
+endpoint stationarity on the same chord, are compatible with a reflected
+double well.  The proposition is therefore the strongest conclusion
+available from global comparison with the odd midpoint alone.
+
+For two hypothetical global optimizers $T_1,T_2$, endpoint stationarity is
+only the one-dimensional shadow of the full conditions
+\begin{equation}
+ T_i(x)\in\arg\min_t\{K(x-t)^2+R_i(t)\}\quad\text{a.e.},
+ \tag{5.4}
+\end{equation}
+together with the all-competitor relative-Fisher/slack inequality.  The
+certificates above prove the following separation.
+\begin{center}
+\begin{tabular}{@{}p{0.58\linewidth}p{0.30\linewidth}@{}}
+\toprule
+information used & uniqueness consequence\\
+\midrule
+low cost, centering, transport budget & insufficient (Theorem~3.1)\\
+the preceding plus exact endpoint first/second variation on the reflection
+chord & insufficient (Theorem~4.1)\\
+strict monotonicity, analytic inverse, obstacle contact, full global
+all-test inequalities & not decided by this note\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, any successful reflective-pair exclusion must use a
+transverse Bellman/global inequality.  A bound depending only on endpoint
+cost, $L^2$ transport, or the common-source Hessian cannot work, because
+all of those data are already present in Theorem~4.1.
+
+\section{Replay manifest}
+
+The directed commands are
+\begin{verbatim}
+PYTHONPATH=external/python_deps python \
+  output/certificates/certify_ucp_split_translation_descent.py \
+  reconstructed_artifacts/ucp_2000_u0.dat \
+  reconstructed_artifacts/ucp_2000_u1.dat \
+  certify_ucp_split_descent.py --precision 192
+
+PYTHONPATH=external/python_deps python \
+  output/certificates/certify_low_cost_reflection_midpoint_obstruction.py \
+  reconstructed_artifacts/ucp_2000_u0.dat \
+  certify_ucp_split_descent.py --precision 192
+\end{verbatim}
+The SHA-256 hashes are
+\begin{center}
+\begin{tabular}{@{}p{0.25\linewidth}p{0.68\linewidth}@{}}
+\toprule
+object & SHA-256\\
+\midrule
+translation certificate &
+\texttt{\seqsplit{30d2e9bbee559a3fd5ad2c17bc27e8f025193830700be1230a1f6f593e9cb7f4}}\\
+reflection-midpoint certificate &
+\texttt{\seqsplit{738ffdc97e81040e51ffad375dc195b4e0deb29b6a5107d8ceb86fd23871a4e5}}\\
+encoder table &
+\texttt{\seqsplit{489a943b55ae6ea1fd2422b9a3d03992a104321e7d9574e7abdeb4c4abf235ba}}\\
+decoder table &
+\texttt{\seqsplit{a0ec9c181a4a4b6dd91ad4d8f7c90f6297ca266c4b1cb0beb23afe9aaa5bc4c1}}\\
+frozen split replay &
+\texttt{\seqsplit{bac8cd99684e2b75feced1705532ab279cc6204d71bca569d77c5bb08e19c60a}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

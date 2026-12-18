@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FI}{\mathsf{FI}}
+\newcommand{\mmse}{\mathsf{mmse}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cB}{\mathcal B}
+
+\title{Exact-Value Dual Obstructions and a Certified\\
+Strict Descent for the Canonical Witsenhausen Incumbent}
+\author{Continuation memorandum}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the canonical scalar Witsenhausen problem, this note determines whether
+the current finite incumbent can be paired with an exact supporting dual
+certificate.  It cannot.  A decoder-independent plateau-splitting theorem
+shows that every finite-step encoder is strictly improvable even while its
+decoder is held fixed.  Applied with outward-rounded Arb arithmetic, the
+theorem produces a new explicit feasible policy.  An exact translation
+centering of that policy then gives
+\[
+ J^*<0.166924377582014,
+\]
+strictly below the preceding 2,000-cell certificate.  At the
+Schr\"odinger-dual level, complementary slackness forces a finite atomic
+law to use its canonical finite-Gaussian-mixture ground-state potential;
+that potential is asymptotically quadratic up to an exponentially small
+correction and cannot close the strict
+nonlinear canonical problem.  Dually, every finite shifted-quantile
+finite-source lower stage is strictly below the unrestricted value, so the
+exact monotone hierarchy can never terminate finitely.
+
+We also reduce the unrestricted Fisher--Bellman certificate to one fixed
+countable family of tests.  This identifies one precise missing object: an
+infinite, multiscale supporting certificate.  A finite atomic policy or a
+finite Gaussian-mixture potential cannot match the unrestricted optimum;
+at an injective non-atomic candidate, every fixed finite-dimensional tangent
+test space leaves genuine score directions uncontrolled unless it is paired
+with an independent uniform residual argument.  The note does not claim an
+exact optimizer or uniqueness.  Combining the feasible policy with the
+certified ternary converse developed in the continuation gives the current
+rigorous bracket
+\[
+ \frac9{80}\le J^*<0.166924377582014.
+\]
+\end{abstract}
+
+\section{Setup and the exact global obstacle}
+
+Let \(X\sim N(0,25)\), \(Z\sim N(0,1)\), independently, and put
+\(K=k^2=1/25\).  For an encoder \(T\) and decoder \(h\), write
+\[
+ J(T,h)=\E\{K(X-T(X))^2+(T(X)-h(T(X)+Z))^2\}.
+\]
+For a controlled-state law \(\mu\), let
+\(p_\mu=\varphi*\mu\) and
+\(h_\mu(y)=y+(\log p_\mu)'(y)\).  If a candidate \(T\) is matched to
+\(h=h_{T_\#\gamma_5}\), put
+\[
+ R_h(t)=\E_Z[t-h(t+Z)]^2
+\]
+and, when \(T\) is a Bellman best reply,
+\[
+ \delta_x(t)=K(x-t)^2+R_h(t)
+ -\{K(x-T(x))^2+R_h(T(x))\}\geq0.
+\]
+For \(p=p_{T_\#\gamma_5}\) and
+\(f\in C_c^\infty(\R)\), define
+\[
+ \cB_f(t)=\E_Z[-2f'(t+Z)-2(\log p)'(t+Z)f(t+Z)-f(t+Z)^2]
+\]
+and
+\[
+ \Gamma_T(f)=\E_X\sup_t\{\cB_f(t)-\delta_X(t)\}.
+\]
+The exact Fisher--Bellman comparison gives
+\begin{equation}
+ T\text{ is globally optimal}
+ \quad\Longleftrightarrow\quad
+ \Gamma_T(f)\leq0\quad\text{for every }f\in C_c^\infty(\R).
+ \label{eq:all-test}
+\end{equation}
+Moreover,
+\begin{equation}
+ \sup_f\Gamma_T(f)=J(T)-J^*.
+ \label{eq:gap}
+\end{equation}
+Thus a matching dual certificate must settle the full unrestricted gap; it
+is not merely a first-order stationarity check.
+
+\section{Every encoder plateau has a strict descent}
+
+The next result applies to an arbitrary decoder and does not use posterior
+matching, Bellman stationarity, monotonicity, or a numerical approximation.
+
+\begin{theorem}[decoder-independent plateau splitting]
+\label{thm:split}
+Let \(K>0\), let \(X\) have an atomless law with finite second moment, and
+let \(h\) have at most linear growth.  Suppose a finite-cost encoder \(T\)
+is equal to \(t_0\) on a measurable source set \(A\) of positive
+probability.  Then there is a bounded measurable perturbation supported on
+\(A\) and an \(\epsilon>0\) for which
+\[
+ J(T+\epsilon v,h)<J(T,h).
+\]
+Consequently no globally optimal encoder--decoder pair can have a
+positive-probability encoder plateau.  In particular, no finite or
+countably atomic controlled-state law can be globally optimal.
+\end{theorem}
+
+\begin{proof}
+Choose a bounded subset \(B\subset A\) of positive probability.  Since the
+source is atomless, it may be chosen so that
+\(\operatorname{Var}(X\mid B)>0\).  Put
+\[
+ m_B=\E[X\mid B],\qquad v(x)=(x-m_B)\mathbf1_B(x).
+\]
+The fixed-decoder risk
+\[
+ R_h(t)=\int (t-h(y))^2\varphi(y-t)\,dy
+\]
+is continuously differentiable; Gaussian domination justifies
+differentiation under the integral.  Therefore
+\begin{align*}
+ \left.\frac{d}{d\epsilon}J(T+\epsilon v,h)\right|_{\epsilon=0}
+ &=2K\E[(t_0-X)v(X)]+R_h'(t_0)\E v(X)\\
+ &=-2K\Pr(B)\operatorname{Var}(X\mid B)<0.
+\end{align*}
+The asserted strict inequality follows for every sufficiently small
+positive \(\epsilon\).
+
+For the atomic conclusion, some atom has a positive-probability preimage,
+and the preceding construction splits that preimage.  The same argument
+applies to a countably atomic law because at least one atom has positive
+mass.
+\end{proof}
+
+There is also a useful directed finite-step version.  If \(B\) is bounded,
+\(|v|\leq d\), and
+\(M\geq\sup_{|s-t_0|\leq d}|R_h''(s)|\), Taylor's theorem gives
+for \(0\leq\epsilon\leq1\)
+\begin{equation}
+ J(T+\epsilon v,h)-J(T,h)
+ \leq \Pr(B)\operatorname{Var}(X\mid B)
+ \{-2K\epsilon+(K+M/2)\epsilon^2\}.
+ \label{eq:quantitative}
+\end{equation}
+Hence the descent can always be given a nonzero explicit margin once a
+local interval bound on \(R_h''\) is available.
+
+\begin{corollary}[no exact closure at a finite incumbent]
+\label{cor:no-match}
+Let \(C_N\) be the rigorously evaluated cost of any finite-step feasible
+policy for the atomless Gaussian source.  Then \(J^*<C_N\).  Accordingly,
+no valid lower certificate---finite-source, Bellman--Kantorovich,
+Fisher-tangent, interval branch-and-bound, or otherwise---can equal \(C_N\).
+Every exact lower--upper match must use a non-atomic infinite policy.
+\end{corollary}
+
+The obstruction also acts on the lower side.  Recall the shifted-quantile
+finite-source laws
+\[
+ P_{m,r}=\frac1m\sum_{\ell=0}^{m-1}
+ \delta_{Q((\ell+r)/m)},\qquad
+ \underline J_m(P)=\int_0^1V(P_{m,r})\,dr,
+\]
+for an atomless source law \(P\) with quantile \(Q\).
+
+\begin{theorem}[every finite-source stage is strictly below the value]
+\label{thm:strict-hierarchy}
+Suppose the atomless-source Witsenhausen problem with \(K>0\) attains its
+value.  Then for every finite \(m\),
+\begin{equation}
+ \underline J_m(P)<V(P).
+ \label{eq:strict-hierarchy}
+\end{equation}
+Consequently the exact identity
+\(V(P)=\sup_n\underline J_{2^n}(P)\) is necessarily a genuinely infinite
+supremum: it cannot terminate at any finite dyadic level.
+\end{theorem}
+
+\begin{proof}
+Let \((T^*,h^*)\) be a globally optimal pair.  The source barycenter
+identity gives
+\[
+ V(P)=\int_0^1 C_{P_{m,r}}(T^*,h^*)\,dr,
+ \qquad
+ V(P_{m,r})\leq C_{P_{m,r}}(T^*,h^*),
+\]
+where \(C_R\) denotes the cost evaluated under source law \(R\).  If
+equality held in \eqref{eq:strict-hierarchy}, the nonnegative pointwise gap
+would integrate to zero.  Hence \((T^*,h^*)\) would be optimal for
+\(P_{m,r}\) for almost every \(r\).
+
+Put
+\[
+ \mu_r=\frac1m\sum_{\ell=0}^{m-1}
+ \delta_{T^*(Q((\ell+r)/m))}.
+\]
+Optimality under \(P_{m,r}\) makes \(h^*\) the posterior-mean decoder for
+\(\mu_r\).  This decoder is unique almost everywhere because
+\(p_r=\varphi*\mu_r\) is strictly positive.  The resulting
+\(p_r(y)\,dy\)-almost-everywhere equality with \(h^*\) is therefore a
+Lebesgue-almost-everywhere equality.  Hence, for every two indices in one
+full-measure set of good \(r\)'s, the canonical posterior means agree
+Lebesgue almost everywhere.  Tweedie's identity gives
+\((\log p_r)'=(\log p_s)'\) almost everywhere.  Since the log densities are
+smooth, their difference is constant; normalization gives \(p_r=p_s\).
+Taking Fourier transforms and cancelling the nowhere-zero Gaussian factor
+then gives \(\mu_r=\mu_s\).  Fixing one good index (equivalently, applying
+Fubini to the full-measure set of pairs) shows that \(\mu_r\) is one fixed
+finite atomic law \(\nu\) for almost every \(r\).
+
+Applying the shifted-quantile barycenter identity after the fixed map
+\(T^*\) yields
+\[
+ T^*_{\#}P=\int_0^1\mu_r\,dr=\nu.
+\]
+The globally optimal controlled-state law would be finite atomic, contrary
+to Theorem~\ref{thm:split}.  Its matched posterior decoder meets that
+theorem's growth hypothesis: for any finite-second-moment law \(\mu\), take
+\(R\) with \(q=\mu([-R,R])>0\), split the posterior integral at
+\(|u|=2(|y|+R)\), and compare both pieces with the denominator contribution
+from \([-R,R]\) to obtain
+\(|h_\mu(y)|\leq2(|y|+R)+\E_\mu|U|/q\).  Hence the inequality is strict.
+\end{proof}
+
+\section{Why a finite Gaussian-mixture dual cannot repair the mismatch}
+
+The same obstruction is visible directly in complementary slackness.  For
+a positive smooth density \(p\), define its canonical Schr\"odinger
+potential
+\[
+ q_p=-4\frac{(\sqrt p)''}{\sqrt p}
+     =-2(\log p)''-((\log p)')^2.
+\]
+The nonnegative-form constraint is
+\[
+ \int\{4|u'|^2-q u^2\}\,dy\geq0
+ \quad\text{for every }u\in H^1(\R).
+\]
+If this constraint is tight at \(u=\sqrt p>0\), form
+Cauchy--Schwarz and the distributional Euler equation force \(q=q_p\)
+almost everywhere.  Thus a matching ground-state dual has no freedom at
+complementary slackness.
+
+\begin{proposition}[finite-mixture tail obstruction]
+\label{prop:finite-dual}
+Let
+\(\nu=\sum_{i=1}^Nw_i\delta_{a_i}\), where
+\(a_1<\cdots<a_N\) and all \(w_i>0\), and put
+\(p_\nu=\varphi*\nu\).  Then
+\begin{align}
+ q_{p_\nu}(y)&=2-(y-a_N)^2+O(ye^{-d_+y}),&&y\to+\infty,\label{eq:qplus}\\
+ q_{p_\nu}(y)&=2-(y-a_1)^2+O(|y|e^{-d_-|y|}),&&y\to-\infty,\label{eq:qminus}
+\end{align}
+for some \(d_+,d_->0\).  Consequently, for the Gaussian-smoothed Bellman
+potential \(c_\nu=\varphi*q_{p_\nu}\),
+\[
+ \frac{c_\nu'(t)}t\longrightarrow-2
+ \quad\text{on both tails}.
+\]
+Moreover, no globally tight ground-state dual with
+\(q=q_{p_\nu}\) can certify the canonical optimum.
+\end{proposition}
+
+\begin{proof}
+On the positive tail, the component at \(a_N\) dominates every other
+component by an exponential factor.  Hence
+\[
+ (\log p_\nu)'(y)=-(y-a_N)+O(e^{-d_+y}),\qquad
+ (\log p_\nu)''(y)=-1+O(e^{-d_+y}),
+\]
+which gives \eqref{eq:qplus}; the negative-tail proof is identical.
+Gaussian convolution changes \(2-(y-a)^2\) into \(1-(t-a)^2\), and the
+exponential remainder and its derivative remain \(o(t)\), proving the
+displayed slope limit.
+
+For the final claim, suppose a globally tight candidate output density
+\(p\) used \(q=q_{p_\nu}\).  Complementary slackness makes both
+\(\sqrt p\) and \(\sqrt{p_\nu}\) positive normalized zero-energy ground
+states of the same one-dimensional Schr\"odinger form.  Ground-state
+simplicity (equivalently, constancy of their Wronskian followed by the
+\(L^2\) tail condition) makes them proportional.  Normalization gives
+\(p=p_\nu\).  Cancelling the nowhere-zero Gaussian factor in Fourier space
+then makes the candidate controlled-state law equal to the finite atomic law
+\(\nu\), contradicting Theorem~\ref{thm:split}.  Thus no finite-mixture
+ground-state potential can close complementary slackness.
+\end{proof}
+
+This explains why increasing a finite table can improve the upper bound but
+cannot produce exact equality at any finite stage.  Any exact nonlinear dual
+must escape the finite-Gaussian-mixture class; the propositions here do not
+classify the full tail complexity of such a dual.
+
+\section{The all-test certificate can be fixed and countable}
+
+Although a bare finite-dimensional tangent test space is incomplete unless
+paired with a uniform residual estimate, the uncountable quantifier in
+\eqref{eq:all-test} is not essential.
+
+\begin{theorem}[fixed countable exact certificate]
+\label{thm:countable}
+There exists a candidate-independent countable set
+\(\mathcal D\subset C_c^\infty(\R)\) such that every matched Bellman
+candidate satisfying the standard finite-energy and linear-score bounds is
+globally optimal if and only if
+\begin{equation}
+ \Gamma_T(f)\leq0\qquad\text{for every }f\in\mathcal D.
+ \label{eq:countable}
+\end{equation}
+The set may be chosen as the union, over integer compact intervals, of
+rational smooth approximants dense in the \(C^1\) norm.
+\end{theorem}
+
+\begin{proof}
+Choose countable sets \(\mathcal D_n\) dense in \(C_c^\infty((-n,n))\)
+under \(C^1\) approximation on \([-n,n]\), and put
+\(\mathcal D=\bigcup_n\mathcal D_n\).  Such sets can be constructed from
+rational polynomials multiplied by fixed rational bump functions.
+
+If \(f,g\) are supported in \([-n,n]\), convolution form gives
+\[
+ \cB_f(t)=\int\varphi(y-t)
+ [-2f'(y)-2\rho(y)f(y)-f(y)^2],dy,
+ \qquad \rho=(\log p)'.
+\]
+Since \(\rho\) is bounded on the compact interval,
+\begin{align*}
+ \sup_t|\cB_f(t)-\cB_g(t)|
+ &\leq2\|f'-g'\|_\infty
+ +2\|\rho\|_{L^\infty[-n,n]}\|f-g\|_\infty\\
+ &\quad +(\|f\|_\infty+\|g\|_\infty)\|f-g\|_\infty.
+\end{align*}
+Taking pointwise suprema in \(t\) and then expectation shows that
+\(\Gamma_T\) is continuous under this approximation.  Hence any strict
+violation by an arbitrary compactly supported smooth \(f\) is inherited by
+some member of \(\mathcal D\).  Equation \eqref{eq:all-test} completes the
+proof.
+\end{proof}
+
+Theorem~\ref{thm:countable} is an exact certification target, but it is not
+a finite collapse.  The Gaussian-channel tangent map has infinite rank
+(already all Hermite modes are nonzero at an affine law), so a fixed finite
+test space misses genuine Fisher directions unless it is accompanied by a
+uniform infinite-dimensional residual bound.  The next proposition makes
+this obstruction candidate-specific rather than affine-specific.
+
+\begin{proposition}[infinite tangent rank at every injective candidate]
+\label{prop:infinite-rank}
+Suppose \(T\) is injective almost everywhere and has a non-atomic
+controlled-state law.  For a bounded, compactly source-supported
+perturbation \(v\), let
+\[
+ \dot p_v=-\partial_y m_v,\qquad
+ m_v(y)=\E[v(X)\varphi(y-T(X))],\qquad
+ A_Tv=\partial_y(\dot p_v/p).
+\]
+Then the tangent-score map \(A_T\) is injective on this perturbation space,
+and hence has infinite rank.  For every fixed finite-dimensional test space
+\(F\subset L^2(p)\), there is a nonzero bounded, compactly
+source-supported perturbation with \(A_Tv\perp F\).  Thus the projection of
+the first-order output-score variation onto \(F\) vanishes while its full
+first-order variation does not.  This tangent statement alone does not rule
+out a finite certificate augmented by an independent uniform residual
+estimate.
+\end{proposition}
+
+\begin{proof}
+Writing \(U=T(X)\) and \(Z=Y-U\), direct differentiation gives
+\[
+ \frac{\dot p_v}{p}=\E[v(X)Z\mid Y],\qquad
+ A_Tv=\E[v(X)(1-Z^2)\mid Y]
+ +\E[v(X)Z\mid Y]\E[Z\mid Y].
+\]
+Conditional Jensen and the finite fourth Gaussian moment show that
+\(A_Tv\in L^2(p)\) for every bounded \(v\).
+If \(A_Tv=0\), then \(\dot p_v/p\) is constant.  Since
+\(\int\dot p_v=0\), that constant is zero.  Thus
+\(\partial_y m_v=0\); Gaussian decay gives \(m_v=0\).  Injectivity of
+Gaussian convolution implies that the signed pushforward measure
+\(T_\#(vP)\) is zero.  Almost-everywhere injectivity of \(T\) then gives
+\(v=0\).  The domain contains an infinite-dimensional space of bounded,
+compactly source-supported perturbations, proving infinite rank.  If
+\(\dim F=d\), choose \(d+1\) linearly independent perturbations in the
+domain and solve the \(d\) homogeneous equations obtained by projecting
+their images onto a basis of \(F\).  The resulting perturbation is nonzero,
+and injectivity of \(A_T\) makes its full tangent score nonzero.  This proves
+the final claim without invoking a second-order Fisher expansion.
+\end{proof}
+
+Together with
+Proposition~\ref{prop:finite-dual}, this identifies the missing certificate
+precisely at the level proved here: it must control all compact tests (or
+supply a uniform residual estimate) and use a ground state outside the
+finite-Gaussian-mixture class, or else prove an equivalent global
+branch-classification theorem.
+
+\section{Directed replay of the split-cell incumbent}
+
+The preceding 2,000-cell encoder table was interpreted as a genuine step
+policy with midpoint source boundaries.  In each original cell \(A_i\), it
+has controlled state \(t_i\).  We split \(A_i\) at its tabulated source
+abscissa into two subcells \(A_{i,s}\).  With
+\[
+ m_i=\E[X\mid A_i],\qquad m_{i,s}=\E[X\mid A_{i,s}],
+\]
+we use the explicit states
+\begin{equation}
+ t_{i,s}=t_i+\frac7{200}(m_{i,s}-m_i),
+ \label{eq:explicit-split}
+\end{equation}
+and retain the same piecewise-linear, constant-tail decoder.  This gives an
+explicit 4,000-cell feasible policy.  Gaussian masses and first and second
+truncated moments evaluate the first stage exactly; every decoder integral
+is a finite combination of Gaussian masses and truncated moments.
+
+At 192-bit Arb precision the directed replay returned
+\begin{align*}
+ \sum_{i,s}\Pr(A_{i,s})(m_{i,s}-m_i)^2
+ &\in[3.9107977986322258621073943258591904548135121359750\times10^{-5},\\[-2mm]
+ &\hspace{8mm}3.9107977986322258621073943258591904548135121359752\times10^{-5}],\\
+ J_1&\in[0.13470918513151543127663663566308422582351407155622368,\\
+ &\hspace{8mm}0.13470918513151543127663663566308422582351407155622370],\\
+ J_2&\in[0.032215192474248152608531835732735412403073000886120,\\
+ &\hspace{8mm}0.032215192474248152608531835732735412403073000886122],\\
+ J_{\rm split}&\in[0.166924377605763583885168471395819638226587072442344184222,\\
+ &\hspace{8mm}0.166924377605763583885168471395819638226587072442344785855].
+\end{align*}
+The old directed lower endpoint was
+\(0.1669244325790412088589108213\).  Thus even comparing the new upper
+endpoint to the old lower endpoint certifies a strict improvement greater
+than
+\[
+ 5.4973277624973742349\times10^{-8}.
+\]
+
+The replay command is
+\begin{verbatim}
+PYTHONPATH=external/python_deps python certify_ucp_split_descent.py \
+  reconstructed_artifacts/ucp_2000_u0.dat \
+  reconstructed_artifacts/ucp_2000_u1.dat \
+  --epsilon 7/200 --precision 192
+\end{verbatim}
+The SHA-256 manifests are
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+object & SHA-256\\
+\midrule
+split replay script &
+\texttt{bac8cd99684e2b75feced1705532ab279cc6204d71bca569d77c5bb08e19c60a}\\
+encoder table &
+\texttt{489a943b55ae6ea1fd2422b9a3d03992a104321e7d9574e7abdeb4c4abf235ba}\\
+decoder table &
+\texttt{a0ec9c181a4a4b6dd91ad4d8f7c90f6297ca266c4b1cb0beb23afe9aaa5bc4c1}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Exact translation centering}
+
+The split policy is not exactly translation-stationary.  Its within-cell
+perturbations in \eqref{eq:explicit-split} have conditional mean zero, so
+they leave the controlled-state mean equal to that of the original table.
+Let this mean be $m=\E T(X)$, and define
+\begin{equation}
+ T_c(x)=T(x)-m,
+ \qquad
+ h_c(y)=h(y+m)-m.
+ \label{eq:center-translation}
+\end{equation}
+Then, pathwise,
+\[
+ T_c(X)-h_c(T_c(X)+Z)=T(X)-h(T(X)+Z),
+\]
+so the second-stage cost is unchanged.  Since $\E X=0$,
+\[
+ \E(X-T_c(X))^2=\E(X-T(X))^2-m^2.
+\]
+Thus centering lowers the total cost by exactly $Km^2$.
+
+At 192-bit Arb precision the directed translation replay gives
+\begin{align*}
+ m&\in[2.436730163095912376287288208100948385806417867156
+       \times10^{-5}\ \mathord\pm8.75\times10^{-54}],\\
+ Km^2&\in[2.37506155509657269184707257769307125062213692854
+       \times10^{-11}\ \mathord\pm2.40\times10^{-59}].
+\end{align*}
+Subtracting the latter ball from the certified split-policy upper endpoint
+gives
+\[
+ J(T_c,h_c)
+ <0.1669243775820129683342027444773489124496563599362,
+\]
+and hence the simple rational-decimal certificate
+\begin{equation}
+ \boxed{J^*<0.166924377582014.}
+ \label{eq:centered-upper}
+\end{equation}
+The replay command is
+\begin{verbatim}
+PYTHONPATH=external/python_deps python \
+  output/certificates/certify_ucp_split_translation_descent.py \
+  reconstructed_artifacts/ucp_2000_u0.dat \
+  reconstructed_artifacts/ucp_2000_u1.dat \
+  certify_ucp_split_descent.py --precision 192
+\end{verbatim}
+The translation certificate has SHA-256
+\begin{center}
+\texttt{30d2e9bbee559a3fd5ad2c17bc27e8f025193830700be1230a1f6f593e9cb7f4}.
+\end{center}
+It hash-checks the frozen split replay and both tabulated policies before
+evaluating the mean.
+
+As an independently hostile-audited checkpoint, the refined level-128
+shifted-quantile piecewise exact-binary matching converse has been replayed
+with Arb arithmetic.  Its directed endpoint is
+\[
+ 0.10471187517059597989540485689457683044\ldots,
+\]
+which proves $J^*\ge1047/10000$.  The frozen script is
+\path{output/certificates/certify_m128_piecewise_exact_binary_matching_n256_refined_arb.py},
+with SHA-256
+\begin{center}\scriptsize
+\texttt{8461285e606e1a1f5179ffed430e9897dc39801197703e65812b722b78da64e5}.
+\end{center}
+
+The stronger ternary pair-half converse partitions every shifted
+$128$-point source into $42$ triples and two singleton reveal classes.  Its
+algebraic three-way MMSE minorant and directed two-spacing Arb cover give
+\[
+ 0.11253604459196011171902143237736140046\ldots>\frac9{80}.
+\]
+The frozen primary script is
+\path{output/certificates/certify_m128_ternary_pairhalf_arb.py},
+with SHA-256
+\begin{center}\scriptsize
+\texttt{0930ac5201effff5f5a0752cf656d4533677d2b0ef95f6642625aea5c254ec49}.
+\end{center}
+A separate implementation certifies $0.1102492317\ldots>0.11$ and provides
+an independent normalization, reflection, action-tail, and integration
+cross-check.
+
+Combining the centered feasible policy with the ternary converse gives the
+updated rigorous bracket
+\[
+ \boxed{\frac9{80}\leq J^*
+ <0.166924377582014.}
+\]
+The strict upper improvement is a certified advance, but the gap remains
+substantial.  Exact value and uniqueness still require the countable
+all-test certificate of Theorem~\ref{thm:countable}, an equivalent
+infinite-tail dual, or a complete global branch classification.
+
+\end{document}

@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\R}{\mathbb R}
+
+\title{A Certified Counterexample to a Fisher--Wasserstein\\
+Contraction Shortcut for Gaussian Channels}
+\author{Computer-assisted research note}
+\date{August 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A proposed acceleration for the four-point Witsenhausen converse used the
+inequality $I(\mu*\cN(0,1)\Vert\nu*\cN(0,1))\le W_2^2(\mu,\nu)$.  It is
+false, even for two nearby symmetric binary laws.  We give an explicit
+counterexample and a short 128-bit Arb certificate.  This invalidates the
+associated mismatched-risk lower bound; it does not affect the
+observation-adaptive matching genie, which uses only conditional variance.
+\end{abstract}
+
+\section{The false shortcut}
+
+For a prior $\rho$ and unit Gaussian channel, let $p_\rho$ be the output
+density and $h_\rho(y)=\mathbb E_\rho[X\mid X+Z=y]$.  The standard projection
+identity gives
+\begin{equation}
+ R_\mu(h_\nu)-\operatorname{mmse}(\mu)
+ =\int_\R\!\bigl(h_\mu(y)-h_\nu(y)\bigr)^2p_\mu(y)\,dy
+ =I(p_\mu\Vert p_\nu),
+ \label{eq:mismatch}
+\end{equation}
+where $I$ denotes relative Fisher information.  The attempted lower bound
+\[
+ \operatorname{mmse}(\mu)\stackrel{?}{\ge}
+ R_\mu(h_\nu)-W_2^2(\mu,\nu)
+\]
+would therefore require
+\begin{equation}
+ I(p_\mu\Vert p_\nu)\le W_2^2(\mu,\nu).
+ \label{eq:false}
+\end{equation}
+
+\section{Binary counterexample}
+
+Take the symmetric binary priors
+\[
+ \nu=\tfrac12(\delta_{-a}+\delta_a),\qquad
+ \mu=\tfrac12(\delta_{-b}+\delta_b),
+ \qquad
+ a=\frac{279}{200}=1.395,\qquad
+ b=\frac{5705}{4000}=1.42625.
+\]
+Their monotone, same-label optimal coupling gives
+\begin{equation}
+ W_2^2(\mu,\nu)=(b-a)^2=\left(\frac1{32}\right)^2
+ =\frac1{1024}=0.0009765625.
+ \label{eq:w2}
+\end{equation}
+
+The output density of the symmetric binary law with amplitude $c$ has score
+\[
+ \frac{d}{dy}\log p_c(y)=-y+c\tanh(cy).
+\]
+By conditioning on the positive input label and using symmetry,
+\begin{equation}
+ I(p_b\Vert p_a)=
+ \mathbb E_{Z\sim\cN(0,1)}
+ \left[b\tanh\bigl(b(b+Z)\bigr)
+       -a\tanh\bigl(a(b+Z)\bigr)\right]^2.
+ \label{eq:fisherintegral}
+\end{equation}
+
+\begin{theorem}[Certified failure of \eqref{eq:false}]
+For the preceding binary laws,
+\[
+ \boxed{I(p_b\Vert p_a)>0.00102782895091844
+ >0.0009765625=W_2^2(\mu,\nu).}
+\]
+In particular, \eqref{eq:false} and the resulting mismatched-risk lower
+bound are false.
+\end{theorem}
+
+\begin{proof}
+Partition $[-10,10]$ into 20,000 rational intervals.  On each interval,
+128-bit Arb arithmetic lower-bounds the Gaussian density and the square in
+\eqref{eq:fisherintegral}.  Sum the interval rectangles and drop the
+nonnegative tails.  The resulting outward-rounded lower ball is
+\[
+ [0.0010278289509184415480294200455102856548\;\pm\;4.18\times10^{-41}],
+\]
+whose lower endpoint exceeds the exact rational value $1/1024$.
+\end{proof}
+
+The replay script is
+\texttt{certify\_fisher\_w2\_counterexample\_arb.py}.  Its SHA-256 is
+\begin{center}
+\small\ttfamily
+a5fa22afbf30786005d4b3bb95f8acdc4e5875b4a46c8d0c840ad1c5eccb6e3f,
+\end{center}
+and its interval-cell digest is
+\begin{center}
+\small\ttfamily
+51be031406323baca524b604bf35354d2bb646c3d84657c55f5b4d5484212bbd.
+\end{center}
+
+\section{Consequence for the research stack}
+
+Any theorem or certificate that subtracts only $W_2^2(\mu,\nu)$ from the
+mismatched risk in \eqref{eq:mismatch} must be rejected unless it supplies
+additional hypotheses strong enough to repair the inequality.  No such
+hypotheses are present in the unrestricted four-point action boxes.
+
+This no-go result is narrowly scoped.  It does not challenge the exact
+finite-source hierarchy, exact binary-MMSE matching bounds, or the
+observation-adaptive matching inequality.  Those arguments do not invoke
+\eqref{eq:false}.
+
+\end{document}

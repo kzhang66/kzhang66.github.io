@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mmse}{\mathsf{mmse}}
+\newcommand{\dd}{\,\mathrm d}
+\renewcommand{\thesection}{\arabic{section}.}
+
+\title{An Integrated Four-Source Converse for the Canonical\\
+Witsenhausen Problem: \(J^*\ge 2749/80000\)}
+\author{Continuation memorandum}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the scalar Witsenhausen problem with \(K=k^2=1/25\) and
+\(X\sim N(0,25)\), we prove the rigorous directed lower bound
+\[
+ \boxed{J^*\ge \frac{2749}{80000}=0.0343625.}
+\]
+The argument first writes the Gaussian source as the exact barycenter of
+shifted four-point quantile laws.  For each component law, a universal
+pairwise Gaussian-overlap inequality gives a finite-dimensional lower
+objective.  An outward-rounded Arb computation proves seven different
+lower levels on seven source-shift intervals; integrating these levels,
+rather than taking their uniform minimum, yields the displayed result.
+Every proof box is exhausted, with no tolerance or unresolved leaf.  The
+result is a global lower bound for unrestricted measurable controllers;
+it does not identify the exact optimizer or solve the full canonical
+problem.
+\end{abstract}
+
+\section{Exact shifted-source converse}
+
+Let \(\Phi\) and \(\varphi\) be the standard Gaussian distribution and
+density.  For \(0<r<1\), put
+\begin{equation}
+ x_i(r)=5\Phi^{-1}\!\left(\frac{i+r}{4}\right),
+ \qquad i=0,1,2,3,
+ \label{eq:source-atoms}
+\end{equation}
+and \(P_{4,r}=\frac14\sum_{i=0}^3\delta_{x_i(r)}\).  For a source law
+\(P\), denote by \(V(P)\) the infimum of the Witsenhausen cost over all
+measurable controller pairs, and write \(V_4(r)=V(P_{4,r})\).
+The finite-action objective below is continuous in its action vector
+(including at coincident actions), so its infimum may be taken over a
+countable dense set of rational action vectors.  Consequently
+\(r\mapsto V_4(r)\) is Borel on \((0,1)\), and the integrals below are
+well defined.
+
+The map \(P\mapsto V(P)\) is concave: the cost of a fixed controller
+pair is linear in \(P\), and an infimum of linear maps is concave.  On
+the other hand, for every bounded continuous \(f\),
+\[
+ \int_0^1\frac14\sum_{i=0}^3 f(x_i(r))\dd r
+ =\int_0^1f(5\Phi^{-1}(s))\dd s.
+\]
+Thus the Gaussian is the exact barycenter of the laws \(P_{4,r}\), and
+concavity gives the following inequality.  Equivalently, for every fixed
+controller pair its Gaussian cost is the integral of its \(P_{4,r}\)
+costs, each of which is at least \(V_4(r)\); taking the policy infimum
+gives
+\begin{equation}
+ J^*=V(N(0,25))\ge \int_0^1V_4(r)\dd r.
+ \label{eq:barycentric-lower}
+\end{equation}
+There is no source-discretization error in \eqref{eq:barycentric-lower}.
+
+For a four-point source, sorting the first-controller actions cannot
+increase the quadratic transport cost and leaves their output law
+unchanged.  Hence, with \(u_0\le u_1\le u_2\le u_3\),
+\begin{equation}
+ V_4(r)=\inf_{u_0\le\cdots\le u_3}
+ \left\{
+  \frac K4\sum_{i=0}^3(x_i(r)-u_i)^2
+  +\mmse\!\left(\frac14\sum_{i=0}^3\delta_{u_i}\right)
+ \right\}.
+ \label{eq:V4}
+\end{equation}
+
+\section{Pairwise MMSE lower objective}
+
+Let \(U\) have atoms \(u_i\) with weights \(w_i\), let
+\(Z\sim N(0,1)\), and set \(p(y)=\sum_iw_i\varphi(y-u_i)\).  Expanding
+the conditional variance gives
+\begin{equation}
+ \mmse(U\mid U+Z)
+ =\frac12\sum_{i,j}w_iw_j(u_i-u_j)^2
+ \int_{\R}\frac{\varphi(y-u_i)\varphi(y-u_j)}{p(y)}\dd y.
+ \label{eq:pair-identity}
+\end{equation}
+Since \(p(y)\le\varphi(0)=(2\pi)^{-1/2}\),
+\begin{equation}
+ \mmse(U\mid U+Z)
+ \ge \frac1{\sqrt2}\sum_{i<j}w_iw_j
+ (u_j-u_i)^2e^{-(u_j-u_i)^2/4}.
+ \label{eq:pair-lower}
+\end{equation}
+Define
+\[
+ c=\frac1{16\sqrt2},\qquad h(d)=d^2e^{-d^2/4}.
+\]
+For a consecutive source-index set \(S\subseteq\{0,1,2,3\}\) of
+cardinality \(n\), discard all nonnegative terms not wholly supported on
+\(S\).  Write
+\[
+ \Delta_{ij}(r)=x_j(r)-x_i(r),\qquad
+ D_{ij}=u_j-u_i.
+\]
+Minimizing the common translation in the retained transport term and
+using
+\[
+ \min_a\sum_{i\in S}(e_i-a)^2
+ =\frac1n\sum_{\substack{i<j\\i,j\in S}}(e_j-e_i)^2
+\]
+gives the finite lower objective
+\begin{equation}
+ V_4(r)\ge B_S(r):=
+ \inf_{d_1,\ldots,d_{n-1}\ge0}
+ \sum_{\substack{i<j\\i,j\in S}}
+ \left\{
+  \frac{K}{4n}(\Delta_{ij}(r)-D_{ij})^2+c h(D_{ij})
+ \right\}.
+ \label{eq:finite-lower}
+\end{equation}
+Here \(d_k\) are consecutive action spacings and \(D_{ij}\) is the
+corresponding consecutive sum.  We use \(S=\{1,2,3\}\) on
+\([0,1/8]\), avoiding the source atom that diverges at \(r=0\), and
+\(S=\{0,1,2,3\}\) thereafter.
+Here \(r=0\) is only a closed-box bookkeeping endpoint for the three
+retained, finite atoms \(1,2,3\).  The four-point law \(P_{4,0}\) need
+not be defined there, and this single endpoint has zero integration
+measure.
+
+\section{Sharper outward-rounded box bounds}
+
+The finite proof uses exact rational boxes in \(r\) and the action
+spacings.  Two refinements materially reduce the certificate.
+
+\subsection{Exact monotonicity of source gaps}
+
+Let \(q_i(r)=\Phi^{-1}((i+r)/4)\).  Differentiation gives
+\[
+ \Delta_{ij}'(r)=\frac54
+ \left(\frac1{\varphi(q_j(r))}-\frac1{\varphi(q_i(r))}\right).
+\]
+Because \(q_i<q_j\), the sign on the right is the sign of
+\(q_i+q_j\), equivalently the sign of
+\begin{equation}
+ i+j+2r-4.
+ \label{eq:gap-sign}
+\end{equation}
+Consequently, on \(0\le r\le1/2\), the gaps \(01,02,03,12\) decrease
+and the gaps \(13,23\) increase, with possible stationarity only at an
+endpoint.  Every source-gap range over an \(r\)-box is therefore enclosed
+by evaluating the gap itself at the two endpoints.  This is much tighter
+than subtracting independent atom enclosures.
+
+\subsection{A transport-coupled tangent bound}
+
+The elementary derivatives
+\[
+ h'(d)=d\left(2-\frac{d^2}{2}\right)e^{-d^2/4},\qquad
+ h''(d)=\left(2-\frac52d^2+\frac14d^4\right)e^{-d^2/4}
+\]
+show that \(h\) is convex and decreasing for \(d\ge25/8\).  Indeed,
+\((25/8)^2>5+\sqrt{17}\), the larger root in \(d^2\) of the polynomial
+in \(h''\).  Let \(a=K/(4n)\), let \(m\ge25/8\), and put
+\(\lambda=c h'(m)<0\).  The
+tangent inequality gives, for an action gap \(D\ge25/8\),
+\[
+ a(\Delta-D)^2+c h(D)
+ \ge a(\Delta-D)^2+c h(m)+\lambda(D-m).
+\]
+If an outward-rounded source enclosure gives \(\Delta\le\overline\Delta\),
+we first apply the tangent inequality on the actual action box.  We may
+then lower-bound the minimum of its right-hand side by enlarging the
+source domain to \(( -\infty,\overline\Delta]\) and its algebraic action
+domain to \(\R\).  Direct minimization yields the certified box lower
+bound
+\begin{equation}
+ c h(m)+\lambda(\overline\Delta-m)-\frac{\lambda^2}{4a}.
+ \label{eq:tangent-coupled}
+\end{equation}
+Whenever the action-box lower endpoint is at least \(25/8\), the code
+takes the maximum of \eqref{eq:tangent-coupled} over the rational tangent
+bank
+\[
+ m\in\left\{\frac{25}{8},\frac{13}{4},\frac72,\frac{15}{4},
+ 4,\frac{17}{4},\ldots,8\right\}
+\]
+and the midpoint of the current action-gap box.  It also takes the
+maximum with the simpler separable box bound
+\begin{equation}
+ a\operatorname{dist}\bigl([D_-,D_+],[\Delta_-,\Delta_+]\bigr)^2
+ +c\min\{h(D_-),h(D_+)\}.
+ \label{eq:separable}
+\end{equation}
+Equation \eqref{eq:separable} is valid because \(h\) increases on
+\([0,2]\) and decreases on \([2,\infty)\), so its minimum on every
+nonnegative interval is at an endpoint.
+
+\subsection{Joint elimination of all action spacings}
+
+The decisive acceleration couples the tangents before eliminating the
+action variables.  Let \(d\in\R^{n-1}\) and \(\delta\in\R^{n-1}\) be
+the adjacent action and source gaps.  Let \(B\) have one row for every
+retained pair, with ones in the adjacent positions crossed by that pair.
+Then the vectors of all pair gaps are \(Bd\) and \(B\delta\).  Put
+\(M=B^{\mathsf T}B\), and denote the expression inside the infimum in
+\eqref{eq:finite-lower} by \(\mathcal B_S(r,d)\).  The two inverses used
+by the program are
+\[
+ M^{-1}=\frac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}
+ \quad(n=3),\qquad
+ M^{-1}=\begin{pmatrix}
+  1/2&-1/4&0\\[-1mm]
+  -1/4&1/2&-1/4\\[-1mm]
+  0&-1/4&1/2
+ \end{pmatrix}
+ \quad(n=4).
+\]
+
+Let \(\mathcal D\) be the current adjacent-spacing box and suppose every
+pair-gap range induced by \(\mathcal D\) has lower endpoint at least
+\(25/8\).  Choose any rational tangent point \(m_p\ge25/8\) for each pair \(p\),
+let \(\lambda_p=c h'(m_p)<0\), and define
+\[
+ \kappa=\sum_p c\{h(m_p)-h'(m_p)m_p\},
+ \qquad t=B^{\mathsf T}\lambda.
+\]
+Summing the tangent inequalities gives
+\[
+ \mathcal B_S(r,d)\ge
+ \kappa+a(\delta-d)^{\mathsf T}M(\delta-d)+t^{\mathsf T}d,
+ \qquad a=\frac{K}{4n}.
+\]
+Taking the infimum over \(d\in\mathcal D\) and then enlarging the
+algebraic minimization domain from \(\mathcal D\) to \(\R^{n-1}\) gives
+\begin{equation}
+ \inf_{d\in\mathcal D}\mathcal B_S(r,d)\ge
+ \kappa+t^{\mathsf T}\delta
+ -\frac1{4a}t^{\mathsf T}M^{-1}t.
+ \label{eq:joint-tangent}
+\end{equation}
+Every component of \(t\) is strictly negative because \(B\) is
+nonnegative and each adjacent gap belongs to at least one pair.  Hence
+the code lower-bounds \(t^{\mathsf T}\delta\) by inserting the outward
+upper enclosure of every adjacent source gap.  Executable sign assertions
+guard this substitution.
+
+For pruning only, the four-atom tangent points are obtained by summing
+adjacent entries of a piecewise-linear rational reference.  At
+\(r=1/8,3/16,\ldots,1/2\), its adjacent rows, multiplied by \(1024\),
+are
+\[
+\begin{pmatrix}
+5828&4232&4299\\
+5287&4187&4309\\
+4986&4143&4324\\
+4793&4109&4347\\
+4657&4085&4379\\
+4557&4071&4423\\
+4481&4066&4481
+\end{pmatrix}.
+\]
+These numbers are merely choices of valid tangents: their accuracy and
+their relationship to any numerical optimizer are irrelevant to the
+proof.  The reference tangent need not lie in the action box.  It only
+needs to lie in the convex ray \([25/8,\infty)\), which the program
+checks.  The final box bound is the maximum of the joint bound
+\eqref{eq:joint-tangent} and the sum of the valid pairwise bounds above.
+
+\section{Finite directed certificate}
+
+For a target \(\beta\), any box that could have
+\(B_S(r)<\beta\) lies in a compact spacing rectangle.  Indeed, the
+transport part in \eqref{eq:finite-lower} equals
+\[
+ \frac K4\sum_{i\in S}(e_i-\bar e)^2,
+ \qquad e_i=x_i-u_i.
+\]
+Thus each consecutive residual difference obeys
+\[
+ (e_{i+1}-e_i)^2
+ \le 2\sum_{j\in S}(e_j-\bar e)^2<\frac{8\beta}{K}.
+\]
+Combining this with the outward upper endpoint of the corresponding
+source-gap range gives the integer spacing bounds used by the code.
+
+Starting from each compact rectangle, a priority queue repeatedly
+evaluates both the sum of the pair bounds in
+\eqref{eq:tangent-coupled}--\eqref{eq:separable} and, when applicable,
+the joint box bound \eqref{eq:joint-tangent}, retaining their maximum.
+A box whose lower
+bound is at least its interval target is pruned.  Every other box is
+bisected in the coordinate having the largest relative width.  All
+transcendental evaluations use 128-bit Arb balls with outward rounding;
+all box endpoints and targets are exact rationals.  Floating-point
+midpoints order the queue but make no proof decision.
+
+The seven certified levels are shown in Table~\ref{tab:levels}.
+Reflection, \(x_i(1-r)=-x_{3-i}(r)\), supplies the other half of the
+source shift.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Piecewise levels in the integrated certificate.}
+\label{tab:levels}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+job & \(r\)-interval & \(S\) & certified level & splits & leaf hash\\
+\midrule
+0 & \([0,1/8]\) & 123 & \(0.0320\) & 89\,526 & \texttt{3b0cd78b\ldots}\\
+1 & \([1/8,3/16]\) & 0123 & \(0.0324\) & 1\,365 & \texttt{e475c90b\ldots}\\
+2 & \([3/16,1/4]\) & 0123 & \(0.0333\) & 1\,303 & \texttt{103cfb6a\ldots}\\
+3 & \([1/4,5/16]\) & 0123 & \(0.0346\) & 1\,751 & \texttt{75516ceb\ldots}\\
+4 & \([5/16,3/8]\) & 0123 & \(0.0359\) & 2\,313 & \texttt{73be3b7f\ldots}\\
+5 & \([3/8,7/16]\) & 0123 & \(0.0370\) & 3\,039 & \texttt{ae9cb4db\ldots}\\
+6 & \([7/16,1/2]\) & 0123 & \(0.0377\) & 3\,681 & \texttt{0eb1652e\ldots}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The certified consecutive-spacing upper bounds in job order were
+\[
+ (6,7),\ (9,6,7),\ (9,6,7),\ (8,6,7),\ (8,6,7),\ (8,6,7),\ (8,6,7).
+\]
+The replay's decimal midpoint displays for the corresponding strictly
+positive Arb compactness margins were
+\[
+ 0.0977291,\ 0.0364171,\ 0.1634045,\ 0.1389752,\
+ 0.1094698,\ 0.0824450,\ 0.0649923.
+\]
+
+\begin{theorem}[Integrated canonical lower bound]
+The unrestricted canonical Witsenhausen value satisfies
+\[
+ \boxed{J^*\ge\frac{2749}{80000}=0.0343625.}
+\]
+\end{theorem}
+\begin{proof}
+Equation \eqref{eq:finite-lower} and the exhaustive certificate give the
+seven levels in Table~\ref{tab:levels}.  Using reflection and integrating
+the step function gives, exactly,
+\begin{align*}
+ J^*
+ &\ge 2\int_0^{1/2}V_4(r)\dd r\\
+ &\ge 2\left[
+  \frac18\frac{32}{1000}
+  +\frac1{16}\left(
+   \frac{324+333+346+359+370+377}{10000}
+  \right)\right]\\
+ &=\frac{2749}{80000}.
+\end{align*}
+\end{proof}
+
+Combining this converse with the existing directed feasible controller
+gives the rigorous bracket
+\[
+ \frac{2749}{80000}\le J^*<
+ 0.166924432579041208858911185384224.
+\]
+The remaining interval is still large.  The result strengthens global
+exclusion but does not establish the exact value, optimizer, or
+uniqueness.
+
+For literature context, evaluating the finite-dimensional
+sphere-packing converse of Grover, Park, and Sahai
+\cite{GroverParkSahai2009} at the canonical scalar parameters gives
+a useful published benchmark.  More precisely, numerically evaluating
+their Theorem~3 lower-bound formula at
+\(m=1\), \(k=0.2\), and \(\sigma_0=5\) gives approximately
+\(0.0343110520844763\); this decimal is our evaluation of their formula,
+not a number printed in that paper.  The exact rational certificate above
+numerically exceeds this evaluation by approximately
+\[
+ 5.14479155237\times10^{-5}.
+\]
+This comparison concerns the two stated lower bounds; it is not a claim
+that the canonical problem has been solved.
+No stronger rigorous scalar canonical lower bound was located in a targeted
+primary-source search through 3 August 2026; this is not an exhaustive
+priority claim.
+
+\section{Replay manifest}
+
+The stable certificate is
+\begin{center}
+\path{output/certificates/certify_m4_integrated_pair_arb.py}.
+\end{center}
+Its SHA-256 is
+\begin{center}
+\ttfamily\small
+31f05d5890db1227ab47334c3a024b5a39627e0e3d06554cc0b1144edcb97fd3.
+\end{center}
+The complete leaf-cover hashes for jobs 0 through 6 are
+\begin{verbatim}
+job 0  3b0cd78ba1ff2c67f01accc2020bf919902b7f900f163b8843d78c1048f1dc46
+job 1  e475c90ba257b0364b40c42faba41054d5c862c0ac0588b4bad2ab916e3158f3
+job 2  103cfb6a20220c5406524f6e74d74959c974fa4dd84fd8fd7bc855b7667c9b78
+job 3  75516ceb906cd3a3e3b54aee2a05f9bde4f569568097d4b695edeabfde1abd1e
+job 4  73be3b7f0ecacf26cd652bb81b67bca4c7d1d4ea995074c681d6b319daca4da9
+job 5  ae9cb4db960abf348804d6b60bf7e37fefd654532c1714c4aa2af4178979bd04
+job 6  0eb1652e50b38b1fa3d6ad34950122d911728707dbfa39890ab3f51766159d05
+\end{verbatim}
+The split counts and hash prefixes also appear in
+Table~\ref{tab:levels}.  In job order, the corresponding pruned-leaf
+counts were
+\[
+ 89\,527,\ 1\,366,\ 1\,304,\ 1\,752,\ 2\,314,\ 3\,040,\ 3\,682.
+\]
+Every queue terminated empty.  From the workspace root, the command is
+\begin{verbatim}
+PYTHONPATH=external/python_deps \
+  python output/certificates/certify_m4_integrated_pair_arb.py
+\end{verbatim}
+using python-flint 0.9.0.  Successful termination exhausts all seven
+jobs and prints their exact-rational targets.  The program has no depth
+limit, numerical stopping tolerance, or fallback acceptance rule.
+
+\begin{thebibliography}{9}
+
+\bibitem{GroverParkSahai2009}
+P. Grover, S. Y. Park, and A. Sahai,
+\emph{Approximately optimal solutions to the finite-dimensional
+Witsenhausen counterexample},
+IEEE Trans. Autom. Control 58(9) (2013), 2189--2204.
+\href{https://arxiv.org/abs/1003.0514}{arXiv:1003.0514};
+\href{https://doi.org/10.1109/TAC.2013.2257595}
+{doi:10.1109/TAC.2013.2257595}.
+
+\end{thebibliography}
+
+\end{document}

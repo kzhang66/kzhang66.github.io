@@ -1,0 +1,587 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cO}{\mathcal O}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{The neutral tail-phase mode and the stable shape mode\\
+\large A rigorous obstruction to branch selection from the universal canonical Witsenhausen tail recurrence}
+\author{Project continuation note}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the canonical parameters $K=0.04$ and $\sigma=5$, the forced critical
+tail has limiting center ratio
+\[
+q_*=1.07729338968122\ldots.
+\]
+The ratio recurrence is contractive, but this does not mean that the full
+tail is contractive.  We diagonalize the tail dynamics.  In absolute center
+coordinates its two linear modes have multipliers
+\[
+q_*=1.07729338968122\ldots,
+\qquad
+\rho_*=0.31486925408513\ldots;
+\]
+after division by the geometric growth $q_*^n$, these become a neutral
+phase mode with multiplier $1$ and a stable shape mode with multiplier
+\[
+\alpha_*:=\rho_*/q_*=0.29227808979530\ldots.
+\]
+More strongly, the exact leading ratio recurrence possesses, for every
+fixed phase $\Lambda>0$, a one-parameter family of distinct exact center
+orbits with that same phase.  Their absolute separation is generically
+$\Theta(\rho_*^n)=\Theta(C_n^{-15.5214\ldots})$.  Thus even an exact value
+of the phase does not determine an orbit of the second-order tail
+subsystem.  We also prove robustness under the summable finite-scale
+corrections of size $\sqrt{\log C}/C$: for any closed local $C^1$ recurrence
+with the stated derivative bounds, phase level sets persist as stable
+curves, and the derivative transmitting an entry-scale perturbation to the
+phase tends to one.  Consequently no uniform strict contraction derived
+only from that local recurrence can hold in a topology that detects phase.
+This conditional statement is not asserted for the still-unconstructed
+full nonlocal posterior return operator.  The
+previously computed switch factor $0.271488449\ldots$ acts on a different,
+localized log-weight mode and does not by itself remove this neutral
+channel.
+
+This is a genuine reduction and a no-go theorem, not a proof of uniqueness
+of the unrestricted optimizer.  It shows that branch selection must contain
+a center-dependent matching equation transverse to the phase foliation (and
+must also eliminate the stable shape coordinate); universal remote-tail
+coercivity alone cannot perform that selection.
+\end{abstract}
+
+\section{Canonical tail map and constants}
+
+Write
+\[
+\eta=(1+K)^{-1/2}
+\]
+and, for successive center ratios $u=C_n/C_{n-1}$ and
+$v=C_{n-1}/C_{n-2}$, define
+\begin{equation}
+H(u,v)
+=(u-1)^2-
+\frac{(u+\eta)^2-(1+\eta/v)^2}
+{\sigma^2(1+\eta)^2}.
+\label{eq:H}
+\end{equation}
+The leading adjacent-center equation is $H(u,v)=0$.  In the relevant
+neighborhood, $H_u>0$, so it defines $u=F(v)$.  Its fixed point is the
+unique relevant $q_*>1$ satisfying
+\begin{equation}
+(q_*+\eta)^2(q_*+1)
+=\sigma^2q_*^2(1+\eta)^2(q_*-1).
+\label{eq:qstar}
+\end{equation}
+At the canonical parameters, the audited derivatives are
+\[
+H_u(q_*,q_*)=0.112618254346195\ldots,
+\qquad
+H_v(q_*,q_*)=-0.032915848256387\ldots.
+\]
+Therefore
+\begin{equation}
+\alpha_*:=F'(q_*)=-\frac{H_v}{H_u}
+=0.292278089795299\ldots,
+\qquad
+\rho_*:=q_*\alpha_*
+=0.314869254085130\ldots.
+\label{eq:constants}
+\end{equation}
+The distinction between $\alpha_*$ and $\rho_*$ matters.  The first is the
+ratio multiplier; the second is the multiplier of an additive center
+defect.
+
+The finite-scale tail theorem gives, in addition,
+\begin{equation}
+C_n=q_*C_{n-1}+s_*L_n+o(L_n),
+\qquad
+s_*=2.00350347797836\ldots,
+\label{eq:corrected}
+\end{equation}
+where $L_n^2=2\log C_n+\ell_*+o(1)$.  The correction in
+\eqref{eq:corrected} is important for the location of a particular orbit,
+but it is summable after division by $C_n$ and does not change the spectral
+split proved below.
+
+\section{Exact same-phase nonuniqueness in the leading subsystem}
+
+The earlier phase calculation showed that scalar asymptotic formulae admit
+arbitrary $\Lambda$.  The next theorem is stronger: the \emph{exact}
+leading recurrence, not merely a truncated asymptotic expansion, has
+distinct orbits with one and the same $\Lambda$.
+
+\begin{theorem}[Exact phase leaves a stable orbit parameter]
+\label{thm:exact-family}
+Let $F$ be $C^2$ on an interval $I$ containing $q=q_*$, with
+\[
+F(q)=q,
+\qquad
+0<F'(q)=\alpha<1,
+\]
+and shrink $I$ so that $F$ is strictly increasing and contractive there.
+For every $\Lambda>0$ and every $u_0$ in a sufficiently small neighborhood
+of $q$, there is an exact positive center orbit satisfying
+\begin{equation}
+u_{n+1}=F(u_n),
+\qquad
+C_{n+1}=u_{n+1}C_n,
+\qquad
+\lim_{n\to\infty}q^{-n}C_n=\Lambda.
+\label{eq:exact-orbit}
+\end{equation}
+Different choices of $u_0$ give different exact orbits.  If
+\[
+a(u_0):=\lim_{n\to\infty}\alpha^{-n}(u_n-q),
+\]
+then, with the index origin fixed,
+\begin{equation}
+C_n
+=\Lambda q^n
++\left[-\frac{\Lambda\alpha}{q(1-\alpha)}a(u_0)+o(1)\right]
+(q\alpha)^n.
+\label{eq:stable-asymptotic}
+\end{equation}
+In particular, for two generic choices $u_0\ne\widetilde u_0$ with the
+same $\Lambda$,
+\begin{equation}
+\widetilde C_n-C_n
+=\Theta(\rho^n),
+\qquad
+\rho=q\alpha.
+\label{eq:pair-separation}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Contractivity gives $u_n\to q$ and
+$\sum_n|u_n-q|<\infty$.  Hence the positive product
+\[
+P(u_0):=\prod_{j=1}^{\infty}\frac{u_j}{q}
+\]
+converges.  Choose
+\[
+C_0=\frac{\Lambda}{P(u_0)}.
+\]
+Then the recursively defined centers satisfy
+\[
+q^{-n}C_n
+=C_0\prod_{j=1}^n\frac{u_j}{q}
+\longrightarrow C_0P(u_0)=\Lambda.
+\]
+Strict monotonicity of $F$ shows that different $u_0$ produce different
+ratio orbits and therefore different center orbits.
+
+The standard one-dimensional linearization estimate for a $C^2$
+contraction gives
+\[
+u_n-q=a(u_0)\alpha^n+o(\alpha^n).
+\]
+This also follows directly by writing
+$(u_{n+1}-q)/(u_n-q)=\alpha+O(|u_n-q|)$ and taking the convergent product.
+Since the phase was fixed using the infinite product,
+\begin{align*}
+\log\frac{C_n}{\Lambda q^n}
+&=-\sum_{j=n+1}^{\infty}\log\frac{u_j}{q}\\
+&=-\frac{a(u_0)}q\sum_{j=n+1}^{\infty}\alpha^j
++o(\alpha^n)\\
+&=-\frac{a(u_0)\alpha^{n+1}}{q(1-\alpha)}
++o(\alpha^n).
+\end{align*}
+Exponentiation and $q^n\alpha^n=(q\alpha)^n$ yield
+\eqref{eq:stable-asymptotic}.  Subtracting two such formulae proves
+\eqref{eq:pair-separation}, unless their linearizing amplitudes happen to
+coincide; local injectivity of the linearizing coordinate excludes that for
+distinct sufficiently close initial values.
+\end{proof}
+
+For the canonical constants,
+\begin{equation}
+\rho_*^n
+=(\Lambda q_*^n)^{-p_*+o(1)},
+\qquad
+p_*=-\frac{\log\rho_*}{\log q_*}
+=15.5214270495\ldots.
+\label{eq:power}
+\end{equation}
+Thus the same-phase separation is extraordinarily small in physical tail
+coordinates, but is not zero.  Relative separation decays as
+$C_n^{-16.5214270495\ldots}$.
+
+At the geometric orbit the phase differential is explicit.  With
+$\Theta=\log\Lambda$ and the index convention of
+Theorem~\ref{thm:exact-family},
+\begin{equation}
+ d\Theta
+ =d\log C_0+
+ \frac{\alpha_*}{q_*(1-\alpha_*)}\,du_0,
+ \qquad
+ \frac{\alpha_*}{q_*(1-\alpha_*)}
+ =0.383353669105\ldots.
+\label{eq:phase-differential}
+\end{equation}
+Indeed, differentiate the convergent product defining $P$ and use
+$(F^j)'(q)=\alpha_*^j$.  Hence the same-phase stable tangent at the entry
+cut is
+\[
+d\log C_0=-0.383353669105\ldots\,du_0.
+\]
+This is an explicit tail Dirichlet-to-phase derivative: an entry-ratio
+change can be canceled by an entry-scale change without altering the phase.
+
+\begin{remark}[Why this is stronger than a flat-sequence counterexample]
+An arbitrary perturbation such as $e^{-n^2}$ can preserve every displayed
+algebraic expansion without satisfying the recurrence.  The family in
+Theorem~\ref{thm:exact-family} satisfies the exact leading recurrence at
+every index.  It is therefore an internal degree of freedom of the tail
+subsystem itself.
+\end{remark}
+
+\section{The two tail eigenmodes}
+
+There is a shorter linear explanation for the preceding theorem.  Linearize
+the homogeneous recurrence about $C_n=\Lambda q^n$.  If
+$\delta C_n=r^n$, then
+\[
+\delta u_n
+=\frac{\delta C_n-q\delta C_{n-1}}{C_{n-1}}.
+\]
+The linearized ratio equation is
+$\delta u_n=\alpha\delta u_{n-1}$.  It has two possibilities:
+
+\begin{enumerate}
+\item $r=q$, for which $\delta u_n=0$.  This changes only the overall
+scale $\Lambda$.
+\item $r=q\alpha=\rho$, which changes the ratios and is the stable shape
+mode.
+\end{enumerate}
+
+Hence the absolute-coordinate multipliers are
+\begin{equation}
+\boxed{q_*,\ \rho_*},
+\label{eq:absolute-modes}
+\end{equation}
+while the corresponding relative-coordinate multipliers are
+\begin{equation}
+\boxed{1,\ \alpha_*}.
+\label{eq:relative-modes}
+\end{equation}
+The first box is the correct spectrum for reconstructing physical center
+locations.  The second is the correct spectrum after renormalizing by the
+geometric tail scale.  Calling the full tail ``contractive'' because
+$\alpha_*<1$ omits the unit phase eigenvalue.
+
+\section{Robustness under finite-scale corrected recurrences}
+
+The exact leading map is scale invariant.  The $L_n$ term breaks exact
+scale invariance, but only by a summable amount.  The following standard
+stable-foliation statement records precisely what survives.  It is stated
+abstractly so that every hypothesis that still needs verification for a
+fully nonlocal Witsenhausen tail is visible.
+
+\begin{theorem}[Summable corrections preserve the neutral phase leaf]
+\label{thm:robust}
+Let $F$ be $C^2$ near $q>1$, with $F(q)=q$ and
+$0<\alpha=F'(q)<1$, and assume $q\alpha<1$.
+Consider the $C^1$ tail map
+\begin{equation}
+u_{n+1}=F(u_n)+E(C_n,u_n),
+\qquad
+C_{n+1}=C_nu_{n+1}.
+\label{eq:perturbed-map}
+\end{equation}
+Assume, on $C\ge C_0$ and $|u-q|\le\delta$,
+\begin{equation}
+|E|+|\partial_uE|+C|\partial_CE|
+\le M\frac{\sqrt{\log C}}{C}.
+\label{eq:summable-bound}
+\end{equation}
+For $C_0$ sufficiently large, all forward orbits in a smaller tail
+rectangle have a $C^1$ phase
+\begin{equation}
+\Lambda(C_0,u_0)=\lim_{n\to\infty}q^{-n}C_n\in(0,\infty).
+\label{eq:robust-phase}
+\end{equation}
+Moreover:
+\begin{enumerate}
+\item $\partial_{\log C_0}\log\Lambda=1+cO(\sqrt{\log C_0}/C_0)$.
+In particular the phase map is a submersion.
+\item The local connected component of every nearby phase level set is a
+one-dimensional $C^1$ stable curve.
+Two orbits on the same phase curve satisfy, for every fixed
+$\beta\in(\alpha,1/q)$,
+\begin{equation}
+|\Delta u_n|\le A\beta^n,
+\qquad
+|\Delta C_n|\le A(q\beta)^n.
+\label{eq:stable-bound}
+\end{equation}
+If the stable linearizing coefficient is nonzero, the differences are
+asymptotic to nonzero constants times $\alpha^n$ and $(q\alpha)^n$.
+\item The entry-scale-to-phase gain obeys
+\begin{equation}
+\frac{\partial\log\Lambda}{\partial\log C_0}
+\longrightarrow1
+\qquad(C_0\to\infty).
+\label{eq:unit-gain}
+\end{equation}
+Thus, in the compatibly normalized coordinates
+$x_0=\log C_0$ and $\Phi(x_0,u_0)=\log\Lambda$, the forward phase gain in
+the $x_0$ direction tends to one.  In those coordinates it cannot have a
+cutoff-independent contraction constant smaller than one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The ratio equation is a contraction with a forcing bounded by a summable
+sequence along every tail orbit, because $C_n\ge c q_-^n$ for some
+$q_->1$ and
+\[
+\sum_n\frac{\sqrt{\log C_n}}{C_n}<\infty.
+\]
+Consequently $u_n-q$ is summable and
+\[
+\log(q^{-n}C_n)
+=\log C_0+\sum_{j=1}^n\log(u_j/q)
+\]
+converges.  Differentiating the recursion is legitimate because the
+derivative series is dominated by the same summable majorant.  If only
+$\log C_0$ is varied, scale dependence enters the future ratio equations
+through $C\partial_CE$.  Summing its propagated effect gives
+\[
+\partial_{\log C_0}\log\Lambda
+=1+cO\!\left(
+\sum_{n\ge0}\frac{\sqrt{\log C_n}}{C_n}
+\right)
+=1+cO\!\left(\frac{\sqrt{\log C_0}}{C_0}\right),
+\]
+which proves the first and third claims.
+
+The implicit-function theorem now makes each nearby phase level a $C^1$
+curve.  For two points on one such curve, put
+$e_n=\Delta\log C_n$ and $v_n=\Delta u_n$.  Linearization gives
+\begin{align*}
+v_{n+1}
+&=(\alpha+o(1))v_n+b_ne_n,\\
+e_{n+1}
+&=e_n+q^{-1}v_{n+1}+o(|v_{n+1}|),
+\end{align*}
+where $\sum_n|b_n|<\infty$ and, in fact,
+$b_n=\cO(\sqrt{\log C_n}/C_n)$.  Equality of phase means
+$e_n\to0$, so the second equation can be written backward as a Volterra
+tail sum.  More explicitly, after increasing $N$ and shrinking the local
+phase component, one has
+\[
+ |v_{n+1}|\le(\alpha+\delta)|v_n|+|b_n||e_n|,
+ \qquad
+ |e_n|\le c\sum_{j>n}|v_j|.
+\]
+For $\beta\in(\alpha,1/q)$, set
+$M_N=\sup_{n\ge N}\beta^{-(n-N)}|v_n|$.  The second estimate gives
+\[
+ |e_n|\le \frac{c\beta}{1-\beta}M_N\beta^{n-N}.
+\]
+After substitution in the first estimate, the coefficient multiplying
+$M_N$ is at most
+\[
+ \frac{\alpha+\delta}{\beta}
+ +\frac{c\sup_{n\ge N}|b_n|}{1-\beta},
+\]
+which is strictly below one for $\delta$ small and $N$ large.  Retaining
+the finite entry term proves
+$|v_n|=\cO(\beta^n)$ and $|e_n|=\cO(\beta^n)$.
+Multiplication by $C_n=\Theta(q^n)$ proves
+\eqref{eq:stable-bound}.  Finally, the variational coefficient matrices are
+a summable perturbation of a matrix with eigenvalues $1$ and $\alpha$.
+The discrete Levinson product, equivalently the product argument in
+Theorem~\ref{thm:exact-family}, gives nonzero multiples of $\alpha^n$ and
+$(q\alpha)^n$ whenever the stable coefficient is nonzero.
+\end{proof}
+
+\begin{remark}[Match to the proved correction]
+Equation \eqref{eq:corrected} shows only that the on-orbit residual has the
+target normalized magnitude $o(\sqrt{\log C}/C)$.  It does not construct a
+function $E(C,u)$ or bound $C\partial_CE$ and $\partial_uE$.  Theorem
+\ref{thm:robust} therefore applies if a \emph{closed local} $C^1$ center
+recurrence with \eqref{eq:summable-bound} is separately established.  This
+is an additional, currently unproved hypothesis for the actual nonlocal
+Witsenhausen posterior; hidden branch switching or nonlocal forcing could
+destroy such $C^1$ closure.
+\end{remark}
+
+\section{Why the switch contraction does not select phase}
+
+The remote adjacent-boundary calculation gives the finite-amplitude
+log-weight response
+\[
+\log c_{\rm resp}
+=(\chi_*+o(1))\log c,
+\qquad
+\chi_*=0.271488449\ldots<1.
+\]
+This is a localized mass-transfer mode.  A coherent phase perturbation is
+different: at leading order it sends every $C_n$ and $A_n$ to a common
+multiple while leaving every adjacent ratio unchanged.  Thus it is the
+$r=q_*$ eigenvector in \eqref{eq:absolute-modes}, not the stable ratio or
+switch eigenvector.
+
+\begin{corollary}[Unit gain in the normalized phase coordinate]
+\label{cor:no-contraction}
+For a closed local map satisfying Theorem~\ref{thm:robust}, define its
+forward phase coordinate by
+\[
+\Phi_{C_0}(x,u)=\log\Lambda(e^x,u).
+\]
+With unit and identical normalization on the input coordinate $x$ and the
+output coordinate $\log\Lambda$,
+\[
+|\partial_x\Phi_{C_0}(\log C_0,u_0)|=1+o(1)
+\]
+as the inner cutoff $C_0$ tends to infinity.  Thus this normalized phase
+coordinate has no cutoff-independent contraction constant smaller than
+one.  Within this local class, neither $\alpha_*<1$ nor $\chi_*<1$ removes
+that coordinate.
+\end{corollary}
+
+\begin{proof}
+Vary the entry scale while holding the entry shape coordinate fixed and use
+Equation \eqref{eq:unit-gain}.
+\end{proof}
+
+This also explains why the local recurrence cannot supply a uniform inverse
+estimate for a tail-truncated implicit-function argument.  Backward
+reconstruction of a
+ratio perturbation amplifies it by
+\[
+\alpha_*^{-1}=3.4213991227\ldots
+\]
+per band; backward reconstruction of the additive stable shape mode
+amplifies it by
+\[
+\rho_*^{-1}=3.1759213929\ldots.
+\]
+The phase channel is neutral after renormalization rather than coercive.
+
+\section{Consequences for branch selection}
+
+The result separates three logically different tail data:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+mode & asymptotic multiplier & status \\
+\midrule
+phase / common scale & $1$ in relative coordinates & neutral \\
+ratio shape & $\alpha_*=0.292278\ldots$ & contractive \\
+localized log weight & $\chi_*=0.271488\ldots$ & contractive \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The project-level consequences are the following.
+
+\begin{enumerate}
+\item The phase $\Lambda$ is not merely absent from the leading ratio
+equation.  It is a genuine neutral eigen-coordinate of the tail dynamics.
+Remote iteration transmits entry scale to infinity with asymptotic gain one.
+
+\item Even prescribing $\Lambda$ does not determine the exact orbit of the
+second-order leading subsystem.  A stable shape coordinate remains, and
+its physical effect is of order $\rho_*^n=C_n^{-15.5214\ldots}$.
+
+\item Finite-scale $L_n$ corrections do not remove the phase leaf when they
+enter through a closed smooth local recurrence: their normalized size and
+derivatives are summable.  They deform the foliation but do not collapse it.
+
+\item Therefore a successful uniqueness proof cannot obtain branch
+selection from the proved universal local recurrence alone.  It must use a genuinely
+center-dependent nonlocal matching condition.  In functional terms, one
+must first project away the neutral phase direction and then show that the
+central return map kills the remaining stable coordinate and all
+beyond-local posterior forcing.  Tail coercivity in the ratio and switch
+blocks cannot substitute for this matching equation.
+
+\item Exact occupied-germ uniqueness remains compatible with all of the
+above.  The distinct same-phase recurrence orbits do not agree on an open
+occupied interval.  That theorem becomes decisive only after a center-tail
+matching argument selects one exact germ.
+\end{enumerate}
+
+\section{Rigor ledger}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}Y>{\raggedright\arraybackslash}p{0.18\textwidth}Y@{}}
+\toprule
+statement & status & reason \\
+\midrule
+Two linear tail multipliers $q_*$ and $\rho_*$ & proved & direct
+linearization of the audited implicit ratio equation \\
+Continuum of distinct exact leading-recurrence orbits at one $\Lambda$ &
+proved & convergent-product construction, Theorem~\ref{thm:exact-family}
+\\
+Stable separation $\Theta(\rho_*^n)$ & proved for the leading subsystem &
+$C^2$ contraction linearization \\
+Persistence under summable local $C^1$ corrections & proved abstractly &
+stable foliation and phase submersion, Theorem~\ref{thm:robust} \\
+Application to the full nonlocal Bellman/posterior operator & open & needs
+a differentiable closed tail response with controlled central forcing \\
+Uniqueness of phase or unrestricted optimizer & open & requires a signed
+center-return matching theorem or a global all-test certificate \\
+\bottomrule
+\end{tabularx}
+\normalsize
+\end{center}
+
+\section{The transverse matching problem}
+
+The sharp next target is no longer ``show that the universal local tail
+recurrence contracts.''  That statement is false on the phase channel.
+Whether a separately constructed full nonlocal posterior return map has an
+additional transverse mechanism remains open.  The correct target is to
+construct a center-to-tail matching functional
+\[
+\mathfrak M(\text{central occupied germ})
+=(\vartheta_+,\vartheta_-,\Theta_+,\Theta_-)
+\]
+and prove that the Bellman obstacle plus centering has a unique zero modulo
+reflection.  A weaker but still decisive result would be a signed monotonicity
+formula for one phase mismatch under a central deformation.  Without such a
+transverse equation, the remote tail supplies stability but not branch
+selection.
+
+A rigorous attack can now be organized into three sharply separated
+obligations.
+\begin{enumerate}
+\item \emph{Nonlocal tail response.}  Starting from an exact occupied entry
+germ, construct the full posterior tail as a Fr\'echet-differentiable map and
+prove weighted estimates for the central-to-tail forcing.  This is where the
+local hypothesis \eqref{eq:summable-bound} must either be derived or replaced
+by a genuinely nonlocal analogue.
+\item \emph{Transverse center equation.}  Project the response onto the
+neutral phase and stable shape coordinates.  Build a reflection-equivariant
+mismatch map and prove either a nonvanishing signed derivative or a global
+no-fold property.  Ratio contraction addresses neither requirement.
+\item \emph{Global selection.}  Once one exact positive or negative occupied
+germ is synchronized, invoke exact-germ continuation to identify the whole
+matched solution.  One must then verify the unrestricted all-test obstacle;
+person-by-person Bellman matching alone is insufficient.
+\end{enumerate}
+
+This spectral decomposition therefore narrows the missing mechanism to a
+transverse center calculation.  It also prevents future arguments from
+mistaking stability of the ratio or switch blocks for selection of the
+center-dependent phase.
+
+\end{document}

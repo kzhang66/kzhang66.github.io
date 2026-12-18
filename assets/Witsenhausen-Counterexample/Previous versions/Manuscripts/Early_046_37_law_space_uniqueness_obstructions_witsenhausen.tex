@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cF}{\mathcal F}
+
+\title{Law-space uniqueness for the canonical Witsenhausen problem:\
+exact curvature identities and rigorous obstructions}
+\author{Research continuation note}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the canonical scalar Witsenhausen parameters $K=k^2=0.04$ and
+$\sigma=5$, we study the reduced law functional
+\[
+ \cF(\mu)=K W_2^2(\gamma_5,\mu)+\mmse(U\mid U+Z).
+\]
+We first give its exact first and second variations along one-dimensional
+Wasserstein geodesics.  Under the stated finite-Hessian regularity, two
+global minimizers would have to obey an exact zero-average curvature
+budget and a double-well Green-kernel identity.
+
+We then prove two unconditional no-go theorems.  The functional is not
+displacement convex: an explicit family of centered three-atomic laws
+has strictly negative geodesic second variation.  The proof is analytic
+and reduces to a finite-difference lower bound for the Fisher
+information of a binary Gaussian mixture.  Independently, the odd
+midpoint between a centered monotone encoder and its reflection can
+have cost larger by more than $1/150$.  Thus neither Wasserstein
+convexity nor pointwise reflection averaging supplies a general
+uniqueness or symmetry proof.
+
+Finally, we derive the exact linear-mixture symmetrization gap and show
+algebraically that affine person-by-person fixed points are separated
+from the global problem.  There are at least three genuine affine
+best-response fixed points, yet every affine policy costs at least
+$24/25$, while an explicit nonaffine policy costs below $9/20$.  These
+results distinguish stationary multiplicity from global nonuniqueness.
+They do not prove that the unrestricted minimizer is unique or
+symmetric.
+\end{abstract}
+
+\section{Law reduction and elementary invariances}
+
+Let $X\sim\gamma_5=\cN(0,25)$ and $Z\sim\cN(0,1)$ be independent.  For
+a controlled-state law $\mu\in\mathcal P_2(\R)$, let $U\sim\mu$ and
+$p_\mu=\varphi*\mu$ be the density of $Y=U+Z$.  Brown's identity gives
+\begin{equation}
+ \cF(\mu)
+ =K W_2^2(\gamma_5,\mu)+1-\cI(p_\mu),
+ \qquad
+ \cI(p)=\int p\lvert(\log p)'\rvert^2.
+ \tag{1.1}
+\end{equation}
+In one dimension, if $T$ is the monotone transport from $\gamma_5$ to
+$\mu$, then
+\[
+ W_2^2(\gamma_5,\mu)=\E(X-T(X))^2.
+\]
+
+Translation leaves the MMSE term invariant.  Translating $T$ by $c$
+shows that every global law is centered.  Reflection
+\[
+ \mu^{\rm R}(A)=\mu(-A)
+\]
+also preserves $\cF$.  Consequently, an asymmetric global law would
+automatically produce a distinct reflected global law.  In particular,
+unrestricted uniqueness implies symmetry, but symmetry does not follow
+from invariance alone.
+
+\section{Exact displacement variations}
+
+Let $T_0,T_1$ be monotone transports, put
+\[
+ T_s=T_0+sV,\qquad V=T_1-T_0,qquad U_s=T_s(X),qquad Y_s=U_s+Z,
+\]
+and let $p_s$ be the density of $Y_s$.  This is the constant-speed
+one-dimensional Wasserstein geodesic between the endpoint laws.  Define
+\begin{equation}
+ a_s(y)=\E[V\mid Y_s=y],\qquad
+ b_s(y)=\E[V^2\mid Y_s=y],
+ \tag{2.1}
+\end{equation}
+and write
+\[
+ \rho_s=(\log p_s)',\qquad q_s=-2\rho_s'-\rho_s^2.
+\]
+
+\begin{theorem}[exact geodesic Hessian]
+For bounded transports, and by truncation for linearly growing
+transports for which the displayed terms are finite,
+\begin{align}
+ \dot p_s&=-\partial_y(p_sa_s),
+ &\ddot p_s&=\partial_{yy}(p_sb_s),
+ \tag{2.2}\\
+ \frac{d}{ds}\cI(p_s)
+ &=\E\bigl[Vq_s'(Y_s)\bigr],
+ \tag{2.3}\\
+ \frac{d^2}{ds^2}\cI(p_s)
+ &=2\int p_s\left|\partial_y(a_s'+\rho_sa_s)\right|^2dy
+   +\int p_sb_sq_s''\,dy.
+ \tag{2.4}
+\end{align}
+Consequently, with $d^2=\E V^2$,
+\begin{equation}
+ \boxed{
+ \frac{d^2}{ds^2}\cF(\mu_s)
+ =2Kd^2-\mathsf H_s(V),}
+ \tag{2.5}
+\end{equation}
+where
+\begin{equation}
+ \mathsf H_s(V)=
+ 2\int p_s\left|\partial_y(a_s'+\rho_sa_s)\right|^2dy
+ +\int p_sb_sq_s''\,dy.
+ \tag{2.6}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Differentiating $p_s(y)=\E\varphi(y-U_s)$ gives (2.2).  The first
+variation of Fisher information is
+\[
+ D\cI(p)[r]=\int q_pr,
+\]
+and integration by parts gives (2.3).  Its quadratic second variation is
+\[
+ D^2\cI(p)[r,r]=2\int p\left|\partial_y(r/p)\right|^2.
+\]
+Along the density path, an additional acceleration term
+$\int q_s\ddot p_s$ appears.  Since
+$\dot p_s/p_s=-(a_s'+\rho_sa_s)$, two integrations by parts give (2.4).
+Finally,
+$\frac{d^2}{ds^2}K\E(X-T_s)^2=2K\E V^2$.
+\end{proof}
+
+The first variation of $\cF$ is therefore
+\begin{equation}
+ \frac d{ds}\cF(\mu_s)
+ =\E\left[V\left\{2K(T_s-X)-q_s'(Y_s)\right\}\right].
+ \tag{2.7}
+\end{equation}
+At a global monotone representative, admissible two-sided variations
+recover the Bellman stationarity equation after conditioning on $X$.
+
+\begin{corollary}[the double-well budget for two global laws]
+Suppose $\mu_0,\mu_1$ are two global laws, $d>0$, and the finite-Hessian
+regularity in Theorem~2.1 holds along their interpolation.  Then
+\begin{align}
+ \mathsf H_0(V)&\le2Kd^2,&
+ \mathsf H_1(V)&\le2Kd^2,
+ \tag{2.8}\\
+ \int_0^1\mathsf H_s(V)\,ds&=2Kd^2.
+ \tag{2.9}
+\end{align}
+Moreover, if
+\[
+ G(s,r)=\min\{s,r\}\,[1-\max\{s,r\}],
+\]
+then
+\begin{equation}
+ \boxed{
+ \cF(\mu_s)-\cF^*
+ =\int_0^1G(s,r)\,[\mathsf H_r(V)-2Kd^2],dr.}
+ \tag{2.10}
+\end{equation}
+Thus a distinct pair requires nonnegative endpoint curvature, zero
+average curvature, and an interior negative-curvature region unless the
+entire geodesic consists of global laws.
+\end{corollary}
+
+\begin{proof}
+The monotone interpolation $T_s$ need not stay monotone after extending
+$s$ outside $[0,1]$.  Nevertheless, the algebraic extensions
+$T_0+tV$ and $T_1+tV$ are admissible unrestricted encoder policies for
+both signs of small $t$.  Their policy costs have a two-sided local
+minimum at the global endpoint.  On the inward side they agree exactly
+with the reduced law cost, because the interpolation is monotone.
+Consequently the inward first derivatives vanish and the inward second
+derivatives are nonnegative.  This proves
+$\cF'(0)=\cF'(1)=0$ and (2.8).  Integrating (2.5) proves (2.9), and the
+Dirichlet Green representation on $[0,1]$ gives (2.10).
+\end{proof}
+
+\section{Displacement convexity fails analytically}
+
+Let $B_a$ be uniform on $\{-a,a\}$ and let $I_b(a)$ be the Fisher
+information of $B_a+Z$.  Put
+\[
+ m(a)=\mmse(B_a\mid B_a+Z)=1-I_b(a).
+\]
+
+\begin{lemma}[a binary Fisher curvature exceeds the canonical modulus]
+There is $a_0\in(0,2)$ such that
+\begin{equation}
+ I_b''(a_0)>\frac18>2K=0.08.
+ \tag{3.1}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the binary channel,
+\[
+ m(a)=a^2\E\operatorname{sech}^2(a(a+Z)).
+\]
+At $a=1$, the inequality
+$\operatorname{sech}^2x\ge1-x^2$ on $|x|\le1$ gives
+\begin{equation}
+ \begin{aligned}
+ m(1)
+ &\ge\int_{-2}^0[-2z-z^2]\varphi(z)\,dz\\
+ &=2\varphi(0)-\frac12+\Phi(-2).
+ \end{aligned}
+ \tag{3.2}
+\end{equation}
+At $a=2$, the hard-decision decoder $2\operatorname{sgn}Y$ gives
+\begin{equation}
+ m(2)\le16\Phi(-2).
+ \tag{3.3}
+\end{equation}
+Since $I_b(0)=1$,
+\begin{align*}
+ I_b(0)-2I_b(1)+I_b(2)
+ &=2m(1)-m(2)\\
+ &>4\varphi(0)-1-14\Phi(-2)\\
+ &>\varphi(0)(4-7e^{-2})-1\\
+ &>3\varphi(0)-1>\frac18.
+\end{align*}
+Here we used Mills' bound
+$\Phi(-2)<\varphi(2)/2$, $e^2>7$, and
+$\varphi(0)>3/8$.  Finally,
+\[
+ I_b(0)-2I_b(1)+I_b(2)
+ =\int_0^1rI_b''(r)\,dr
+  +\int_1^2(2-r)I_b''(r)\,dr.
+\]
+The nonnegative kernel has integral one, proving (3.1).
+\end{proof}
+
+\begin{theorem}[failure of displacement convexity]
+For $K=0.04$ and $\sigma=5$, the functional $\cF$ is not displacement
+convex, even on centered three-atomic laws.
+\end{theorem}
+
+\begin{proof}
+Fix $0<\varepsilon<1/2$.  For $L>a$, define the centered law
+\begin{equation}
+ \mu_{a,L}=(1-\varepsilon)\delta_{-\varepsilon L}
+ +\frac\varepsilon2\delta_{(1-\varepsilon)L-a}
+ +\frac\varepsilon2\delta_{(1-\varepsilon)L+a}.
+ \tag{3.4}
+\end{equation}
+As $a$ varies in a compact subinterval of $(0,L)$, its quantile function
+is affine in $a$.  Hence this is a Wasserstein-geodesic coordinate and
+the squared speed is
+\[
+ \int|\partial_aQ_{a,L}|^2=\varepsilon.
+\]
+
+The dominant output cluster and the remote binary cluster are separated
+by distance $L$.  Write their subdensities as $f$ and $g_a$.  The exact
+binary-mixture Fisher identity is
+\begin{equation}
+ \cI(f)+\cI(g_a)-\cI(f+g_a)
+ =\int\frac{fg_a}{f+g_a}
+ \left|\frac{f'}f-\frac{g_a'}{g_a}\right|^2.
+ \tag{3.5}
+\end{equation}
+Here $\cI(f)=(1-\varepsilon)$ and
+$\cI(g_a)=\varepsilon I_b(a)$.  Moreover,
+$fg_a/(f+g_a)\le\sqrt{fg_a}/2$.  On compact $a$-intervals the score
+difference and its first two $a$-derivatives grow only polynomially,
+whereas every integral of a polynomial against $\sqrt{fg_a}$ is
+$O(e^{-cL^2})$.  Differentiating (3.5) under the integral therefore
+gives, uniformly on compact $a$-intervals,
+\begin{align}
+ \cI(p_{a,L})
+ &=(1-\varepsilon)+\varepsilon I_b(a)+o_L(1),
+ \notag\\
+ \frac{d^j}{da^j}\cI(p_{a,L})
+ &=\varepsilon\frac{d^j}{da^j}I_b(a)+o_L(1),
+ \qquad j=1,2.
+ \tag{3.6}
+\end{align}
+The errors are exponentially small because every cross-cluster term is
+a polynomial times overlapping unit Gaussians.
+
+Choose $a_0$ from Lemma 3.1.  For sufficiently large $L$, (3.1) and
+(3.6) give
+\[
+ \frac{d^2}{da^2}\cI(p_{a,L})\bigg|_{a=a_0}
+ >2K\varepsilon.
+\]
+The transport part has second derivative exactly $2K\varepsilon$.
+Therefore
+\[
+ \frac{d^2}{da^2}\cF(\mu_{a,L})\bigg|_{a=a_0}<0,
+\]
+which contradicts displacement convexity.
+\end{proof}
+
+\begin{remark}
+This theorem rules out a global strict/displacement-convexity proof.  It
+does not rule out a problem-specific convexity estimate on an as-yet
+unproved neighborhood containing every global minimizer.
+\end{remark}
+
+\section{The odd reflection midpoint can be strictly worse}
+
+Let $c=5\Phi^{-1}(1/3)$.  Divide the source line into the three sets
+\[
+ E_1=(-\infty,c],\qquad E_2=(c,-c],\qquad E_3=(-c,\infty),
+\]
+each of Gaussian probability $1/3$.  Define the monotone centered
+encoder
+\[
+ T=(-2,-2,4)\quad\text{on }(E_1,E_2,E_3).
+\]
+Its reflection $T^{\rm R}(x)=-T(-x)$ takes the values $(-4,2,2)$, and
+their displacement midpoint is the odd encoder
+\[
+ S=\frac12(T+T^{\rm R})=(-3,0,3).
+\]
+
+\begin{theorem}[rigorous failure of displacement symmetrization]
+At the canonical parameters,
+\begin{equation}
+ \boxed{\cF(S_\#\gamma_5)-\cF(T_\#\gamma_5)>\frac1{150}.}
+ \tag{4.1}
+\end{equation}
+Thus pointwise averaging with the reflection can strictly increase the
+exact team cost.
+\end{theorem}
+
+\begin{proof}
+Reflection preserves the first-stage cost, and polarization gives
+\[
+ \E(X-S)^2=\E(X-T)^2-\frac14\E(T-T^{\rm R})^2
+ =\E(X-T)^2-2.
+ \tag{4.2}
+\]
+
+The law of $T$ is $\frac23\delta_{-2}+\frac13\delta_4$.  The decoder
+which thresholds $Y$ at $1$ has squared error $36$ on an error event,
+so
+\begin{equation}
+ \mmse(T(X)\mid T(X)+Z)\le36\Phi(-3).
+ \tag{4.3}
+\end{equation}
+The law of $S$ is uniform on $\{-3,0,3\}$.  Write
+$f_i(y)=\frac13\varphi(y-u_i)$ and $p=\sum_i f_i$.  The posterior
+variance identity is
+\[
+ p(y)\operatorname{Var}(U\mid Y=y)
+ =\frac1{p(y)}\sum_{i<j}f_i(y)f_j(y)(u_i-u_j)^2.
+\]
+Since $p\le\varphi(0)$, retaining the two adjacent pairs and using
+\[
+ \int\varphi(y-u)\varphi(y-v)\,dy
+ =\frac1{2\sqrt\pi}e^{-(u-v)^2/4}
+\]
+gives
+\begin{equation}
+ \mmse(S(X)\mid S(X)+Z)\ge\sqrt2e^{-9/4}.
+ \tag{4.4}
+\end{equation}
+Combining (4.2)--(4.4) and $2K=2/25$ yields
+\begin{align*}
+ \cF(S_\#\gamma_5)-\cF(T_\#\gamma_5)
+ &\ge\sqrt2e^{-9/4}-36\Phi(-3)-\frac2{25}\\
+ &>\frac7{50}-\frac4{75}-\frac2{25}
+ =\frac1{150}.
+\end{align*}
+For the last strict inequality, use Mills' bound and the elementary
+rational estimates
+\[
+ \sqrt2>\frac75,\quad e^{9/4}<10,\quad
+ \varphi(0)<\frac25,\quad e^{9/2}>90.
+\]
+The exponential estimates follow directly from the Taylor series
+($e<11/4$ for the upper bound, and the degree-$14$ partial sum for the
+lower bound).
+\end{proof}
+
+\begin{remark}
+The encoder $T$ is not claimed to be globally optimal.  The theorem is
+a no-go result: there is no universal reflection-midpoint comparison
+capable of proving symmetry.  Any successful symmetry theorem must use
+additional structure specific to the global low-cost branch.
+\end{remark}
+
+\section{The exact linear-mixture symmetrization gap}
+
+For a centered law $\mu$, let
+\[
+ \bar\mu=\frac12(\mu+\mu^{\rm R}),\qquad
+ p^{\rm R}(y)=p(-y),\qquad \bar p=\frac12(p+p^{\rm R}).
+\]
+Convexity of $W_2^2(\gamma_5,\cdot)$ under linear mixing gives
+\[
+ \Delta_W:=W_2^2(\gamma_5,\mu)-W_2^2(\gamma_5,\bar\mu)\ge0.
+\]
+Put $s=p+p^{\rm R}$ and $\theta=p/s$.
+
+\begin{proposition}[exact symmetrization balance]
+One has
+\begin{equation}
+ \boxed{
+ \cF(\bar\mu)-\cF(\mu)
+ =-K\Delta_W
+ +\frac12\int s\frac{|\theta'|^2}{\theta(1-\theta)}.}
+ \tag{5.1}
+\end{equation}
+Consequently, an asymmetric global law must satisfy
+\begin{equation}
+ \int s\frac{|\theta'|^2}{\theta(1-\theta)}
+ \ge2K\Delta_W.
+ \tag{5.2}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The binary-label Fisher decomposition is
+\[
+ \cI(p)+\cI(p^{\rm R})
+ =\cI(s)+\int s\frac{|\theta'|^2}{\theta(1-\theta)}.
+\]
+Homogeneity gives $\cI(s)=2\cI(\bar p)$, while reflection gives
+$\cI(p)=\cI(p^{\rm R})$.  Hence
+\[
+ \cI(p)-\cI(\bar p)
+ =\frac12\int s\frac{|\theta'|^2}{\theta(1-\theta)}.
+\]
+Insert this in (1.1).  If $\mu$ is global, the left side of (5.1) is
+nonnegative, proving (5.2).
+\end{proof}
+
+Equation (5.1) is the exact remaining linear-symmetrization target.  A
+strict reverse inequality in (5.2) for every asymmetric global law
+would prove symmetry.  It is not a generic consequence of Gaussian
+total positivity or convexity; the output label-Fisher penalty and the
+input transport gain measure different geometries.
+
+\section{Person-by-person multiplicity is not global nonuniqueness}
+
+For an affine monotone policy $T(x)=ax$, $a\ge0$, the exact cost is
+\begin{equation}
+ \cF_{\rm aff}(a)
+ =(1-a)^2+\frac{25a^2}{1+25a^2}.
+ \tag{6.1}
+\end{equation}
+The useful factorization
+\begin{equation}
+ \boxed{
+ \cF_{\rm aff}(a)-\frac{24}{25}
+ =\frac{(25a^2-25a+1)^2}{25(1+25a^2)}\ge0}
+ \tag{6.2}
+\end{equation}
+shows that $24/25$ is the exact best affine value.
+
+It is important not to confuse stationarity of (6.1) within the affine
+family with person-by-person (PbP) stationarity.  Indeed,
+\begin{equation}
+ \cF_{\rm aff}'(a)=0
+ \quad\Longleftrightarrow\quad
+ (25a^2-25a+1)(1-a-25a^3)=0,
+ \tag{6.3}
+\end{equation}
+but this equation allows the encoder and decoder to vary together.
+
+For a genuine affine PbP fixed point, the MMSE decoder has gain
+\begin{equation}
+ b=\frac{25a^2}{1+25a^2},
+ \tag{6.4}
+\end{equation}
+whereas the encoder best response to a fixed decoder gain $b$ is
+\begin{equation}
+ a=\frac{K}{K+(1-b)^2}.
+ \tag{6.5}
+\end{equation}
+Eliminating $b$ with $K=1/25$ gives the exact quintic equation
+\begin{equation}
+ \begin{aligned}
+ P(a)&=a\{(1+25a^2)^2+25\}-(1+25a^2)^2\\
+ &=625a^5-625a^4+50a^3-50a^2+26a-1=0.
+ \end{aligned}
+ \tag{6.6}
+\end{equation}
+There are at least three distinct positive PbP fixed points.  This is
+certified without numerical root finding by the exact sign table
+\begin{equation}
+ \begin{array}{c|cc}
+ \text{interval}&P(\text{left endpoint})&P(\text{right endpoint})\\ \hline
+ (1/25,1/20)&-599/15625&909/5120\\
+ (3/10,31/100)&17/160&-3810149/16000000\\
+ (19/20,97/100)&-20529/5120&99350557/16000000
+ \end{array}
+ \tag{6.7}
+\end{equation}
+The intermediate value theorem supplies one fixed point in each of the
+three disjoint intervals determined by the paired columns.
+
+Nevertheless none of these affine fixed points is global.  Indeed, the
+explicit centered monotone policy $T_4(x)=4\operatorname{sgn}x$ obeys
+\begin{equation}
+ \begin{aligned}
+ \cF(T_4)
+ &\le \frac1{25}\left(41-40\sqrt{2/\pi}\right)+64\Phi(-4)\\
+ &<\frac{11}{25}+\frac1{100}<\frac9{20}<\frac{24}{25}.
+ \end{aligned}
+ \tag{6.8}
+\end{equation}
+Here the decoder $4\operatorname{sgn}Y$ gives the MMSE upper bound, and
+Mills' inequality gives $64\Phi(-4)<16\varphi(4)<1/100$.  The remaining
+rational comparison uses
+$\sqrt{2/\pi}>3/4$, which follows from
+$\pi<22/7<32/9$.  Therefore
+every affine PbP fixed point---including the three just certified---is
+strictly non-global.  Multiple stationary policies provide no evidence
+for multiple global minimizers.
+
+\clearpage
+\section{What remains open}
+
+The law-space uniqueness problem has not been solved.  The proved facts
+are now sharply separated:
+
+\begin{itemize}
+\item global displacement convexity, and hence strict displacement
+  convexity, is false;
+\item the natural odd displacement midpoint can be strictly worse;
+\item linear-mixture symmetrization is governed exactly by (5.1), whose
+  required sign is not known on the global branch;
+\item an asymmetric global minimizer, if one exists, necessarily comes
+  with a reflected partner;
+\item at least three genuine affine person-by-person fixed points exist,
+  and none of the affine fixed points can be globally minimizing.
+\end{itemize}
+
+Thus a proof of uniqueness must exploit a quantitative feature absent
+from arbitrary law-space paths---for example, a canonical Bellman
+comparison that controls the compact-center label-Fisher penalty, or a
+verified isolation inequality around the actual nonlinear branch.
+Conversely, a proof of nonuniqueness would require an asymmetric global
+law or two distinct symmetric global laws, not merely additional
+stationary points.  Neither has been constructed.
+
+\end{document}

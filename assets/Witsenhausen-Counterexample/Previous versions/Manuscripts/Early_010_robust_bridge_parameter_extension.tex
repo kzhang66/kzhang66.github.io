@@ -1,0 +1,146 @@
+\section{A robust parameter domain for midpoint exclusion}
+\label{sec:robust-bridge-domain}
+
+This section records a parameter-uniform form of the posterior-owner
+midpoint argument.  It is useful for two reasons.  First, it shows that the
+canonical contradiction is not a numerical coincidence.  Second, it
+isolates the only two scalar inequalities needed at the last step of the
+literal-gap proof.
+
+Let $K=k^2>0$ and let the source variance be $\sigma^2$.  Normalize a
+positive, output-critical, rate-minimal contact to have action $C=1$ and
+source coordinate $a$.  The universal linear envelope and the
+critical-superidentity estimate give
+\begin{equation}
+  \frac12\le a\le a_+(\sigma):=
+  \frac{2\sigma}{\sqrt{1+4\sigma^2}},
+  \qquad
+  1-a\ge v_\sigma:=1-a_+(\sigma)>0.
+  \label{eq:robust-a-window}
+\end{equation}
+Suppose that an active bridge contact occurs at $1-u$, where
+$0<u\le v_\sigma$.  The Bellman wedge and the covariance-owner inequality
+then produce a posterior error amplitude $q$ satisfying
+\begin{equation}
+  q_0(u):=\sqrt{Ku(2v_\sigma-u)}\le q\le 2Ka.
+  \label{eq:robust-q-window}
+\end{equation}
+The ordinary midpoint source slab implies the necessary inequality
+\begin{equation}
+  D_a(u,q):=
+  \frac{(a-q/(4K))^2-a^2}{2\sigma^2}
+  +\frac{(u+q)^2}{2}\ge0.
+  \label{eq:robust-D}
+\end{equation}
+
+\begin{theorem}[Open parameter domain for bridge exclusion]
+\label{thm:robust-bridge-domain}
+Assume the posterior-owner hypotheses used above: every hypothetical active
+bridge at normalized location \(1-u\), with \(0<u\le v_\sigma\), produces
+an amplitude \(q\) satisfying \eqref{eq:robust-q-window} and the midpoint
+necessary inequality \eqref{eq:robust-D}.  Assume in addition that
+\begin{align}
+  2v_\sigma+2K
+  &<\frac{\sqrt3}{2\sigma},
+  \label{eq:robust-cond-one}\\
+  v_\sigma\left[
+     \left(\frac12+\frac{1}{32K^2\sigma^2}\right)\sqrt K
+     +1+\frac{1}{2\sqrt K}
+  \right]
+  &<\frac{1}{8K\sigma^2}.
+  \label{eq:robust-cond-two}
+\end{align}
+Then no $(a,u,q)$ satisfying
+\eqref{eq:robust-a-window}--\eqref{eq:robust-q-window} can satisfy
+\eqref{eq:robust-D}.  Consequently, for every fixed
+\(\epsilon\in(0,v_\sigma)\), an effective output-critical superidentity
+contact \(C\) has no active contact in
+\([C(1-v_\sigma),C(1-\epsilon)]\) once \(C\) is sufficiently remote.
+Equivalently, any remaining active contacts immediately to its left are at
+distance \(o(C)\); the corrected anti-fragmentation lemma then yields a
+literal left range gap of fixed relative width.
+
+The inequalities are strict and hence define an open set in $(K,\sigma)$.
+They hold throughout the rectangle
+\begin{equation}
+   0.02\le K\le0.06,
+   \qquad 4\le\sigma\le6,
+   \label{eq:robust-rectangle}
+\end{equation}
+which contains the canonical point $(K,\sigma)=(0.04,5)$ in its interior.
+This rectangle certifies the final midpoint-exclusion step only; extending
+the entire tail-skeleton theorem to the rectangle would additionally
+require parameter-uniform versions of all upstream owner and splicing
+lemmas.
+\end{theorem}
+
+\begin{proof}
+Expanding \eqref{eq:robust-D} gives
+\begin{equation}
+ D_a(u,q)=c_2q^2+
+ \left(u-\frac{a}{4K\sigma^2}\right)q+\frac{u^2}{2},
+ \qquad
+ c_2:=\frac12+\frac{1}{32K^2\sigma^2}.
+ \label{eq:robust-D-expanded}
+\end{equation}
+This is strictly convex in $q$.  Its maximum over the compact interval in
+\eqref{eq:robust-q-window} is therefore attained at one of the two
+endpoints.
+
+At the upper endpoint,
+\begin{equation}
+ D_a(u,2Ka)
+ =\frac{(u+2Ka)^2}{2}-\frac{3a^2}{8\sigma^2}.
+ \label{eq:robust-upper-endpoint}
+\end{equation}
+Since $u/a\le 2v_\sigma$, condition
+\eqref{eq:robust-cond-one} makes the right-hand side strictly negative.
+
+At the lower endpoint, $q_0\le\sqrt K\,v_\sigma$ and
+\begin{equation}
+  \frac{u^2}{2q_0}
+  \le\frac{v_\sigma}{2\sqrt K}.
+  \label{eq:robust-u-over-q}
+\end{equation}
+Indeed, after putting $r=u/v_\sigma\in(0,1]$, the ratio of the two sides is
+$r^{3/2}/\sqrt{2-r}\le1$.  Dividing
+\eqref{eq:robust-D-expanded} by $q_0>0$, using $a\ge1/2$, and applying
+these two estimates yields
+\begin{equation}
+ \frac{D_a(u,q_0)}{q_0}
+ \le v_\sigma\left(c_2\sqrt K+1+
+              \frac{1}{2\sqrt K}\right)
+       -\frac{1}{8K\sigma^2}<0
+ \label{eq:robust-lower-endpoint}
+\end{equation}
+by \eqref{eq:robust-cond-two}.  Both endpoint values are negative, so
+convexity gives $D_a(u,q)<0$ throughout the admissible interval, contrary
+to \eqref{eq:robust-D}.
+
+For \eqref{eq:robust-rectangle}, elementary interval evaluation gives the
+uniform margins
+\begin{align*}
+ \sup\left(2v_\sigma+2K-\frac{\sqrt3}{2\sigma}\right)
+ &<-0.0174,\\
+ \sup\left\{
+ v_\sigma\left(c_2\sqrt K+1+\frac1{2\sqrt K}\right)
+ -\frac1{8K\sigma^2}\right\}
+ &<-0.0467,
+\end{align*}
+where the suprema range over the stated rectangle.  These bounds can also
+be checked by outward-rounded rational interval arithmetic after replacing
+the square roots by enclosing rational intervals.
+\end{proof}
+
+\begin{remark}
+At the canonical point, the two margins are substantially larger than
+needed.  Here $v_\sigma=1-10/\sqrt{101}$ and the lower-endpoint estimate
+reduces to
+\[
+  \frac{D_a(u,q_0)}{q_0}
+  \le 3.75625\,v_\sigma-\frac18
+  <-0.10635.
+\]
+Thus modest perturbations of the problem parameters cannot reopen the
+occupied-bridge branch.
+\end{remark}

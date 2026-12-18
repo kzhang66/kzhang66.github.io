@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mmse}{\mathsf{mmse}}
+\newcommand{\dd}{\,\mathrm d}
+\renewcommand{\thesection}{\arabic{section}.}
+
+\title{A Directed Four-Source Certificate for the Canonical\\
+Witsenhausen Problem: \(J^*\ge 0.032\)}
+\author{Continuation memorandum}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the scalar Witsenhausen problem with \(K=k^2=0.04\) and
+\(X\sim N(0,25)\), we prove the rigorous lower bound
+\[
+  \boxed{J^*\ge \frac4{125}=0.032.}
+\]
+The proof combines an exact shifted-quantile source decomposition, a
+universal pairwise Gaussian-overlap lower bound for MMSE, and a finite
+outward-rounded Arb certificate.  The computer-assisted part has only
+three or four variables per box, covers all ordered action vectors, and
+terminates with no unresolved tolerance leaves.  This note derives every
+coefficient and records the replay manifest.  It proves a new lower
+certificate only; it does not identify the exact optimizer or close the
+canonical problem.
+\end{abstract}
+
+\section{Shifted four-source reduction}
+
+Let \(\Phi\) and \(\varphi\) denote the standard Gaussian distribution
+and density.  For \(0<r<1\), define
+\begin{equation}
+ x_i(r)=5\Phi^{-1}\!\left(\frac{i+r}{4}\right),
+ \qquad i=0,1,2,3,
+ \label{eq:source-atoms}
+\end{equation}
+and let \(P_{4,r}=\frac14\sum_i\delta_{x_i(r)}\).  If \(V(P)\) is the
+globally optimized Witsenhausen value for source law \(P\), write
+\(V_4(r)=V(P_{4,r})\).  Sorting the four actions can only reduce the
+quadratic first-stage cost and does not change their output law.  Hence
+\begin{equation}
+ V_4(r)=\min_{u_0\le u_1\le u_2\le u_3}
+ \left\{
+   \frac{K}{4}\sum_{i=0}^3(x_i(r)-u_i)^2
+   +\mmse\!\left(\frac14\sum_{i=0}^3\delta_{u_i}\right)
+ \right\}.
+ \label{eq:V4}
+\end{equation}
+
+The Gaussian source is the exact barycenter of these shifted grids:
+for every bounded continuous \(f\),
+\[
+ \int_0^1\frac14\sum_{i=0}^3f(x_i(r))\dd r
+ =\int_0^1f(5\Phi^{-1}(s))\dd s.
+\]
+For a fixed policy pair, cost is linear in the source law.  Taking the
+infimum over policies therefore gives
+\begin{equation}
+  J^*=V(N(0,25))\ge\int_0^1 V_4(r)\dd r.
+ \label{eq:barycentric-lower}
+\end{equation}
+No discretization error is present in \eqref{eq:barycentric-lower}.
+
+\section{Universal pairwise MMSE lower bound}
+
+Let \(U\) have atoms \(u_i\) with weights \(w_i\), let \(Z\sim N(0,1)\),
+and put \(p(y)=\sum_iw_i\varphi(y-u_i)\).  Expanding the conditional
+variance gives the exact identity
+\begin{equation}
+ \mmse(U\mid U+Z)
+ =\frac12\sum_{i,j}w_iw_j(u_i-u_j)^2
+   \int_{\R}\frac{\varphi(y-u_i)\varphi(y-u_j)}{p(y)}\dd y.
+ \label{eq:pair-identity}
+\end{equation}
+Because \(p(y)\le\varphi(0)=(2\pi)^{-1/2}\) and
+\[
+ \int_{\R}\varphi(y-a)\varphi(y-b)\dd y
+ =\frac1{2\sqrt\pi}\exp\!\left(-\frac{(a-b)^2}{4}\right),
+\]
+equation \eqref{eq:pair-identity} implies
+\begin{equation}
+ \mmse(U\mid U+Z)
+ \ge \frac1{\sqrt2}\sum_{i<j}w_iw_j
+ (u_j-u_i)^2e^{-(u_j-u_i)^2/4}.
+ \label{eq:pair-lower-general}
+\end{equation}
+For the equal four-source weights, set
+\begin{equation}
+ c=\frac1{16\sqrt2},\qquad h(t)=t^2e^{-t^2/4}.
+ \label{eq:c-h}
+\end{equation}
+Then \eqref{eq:pair-lower-general} is
+\(\mmse\ge c\sum_{i<j}h(u_j-u_i)\).
+
+\section{A three- or four-action finite objective}
+
+Let \(S\) be a consecutive set of \(n\) source indices.  Dropping every
+nonnegative first-stage and pair term not wholly contained in \(S\) gives
+a lower bound on \eqref{eq:V4}.  For \(i<j\) in \(S\), write
+\[
+ \Delta_{ij}=x_j-x_i,\qquad D_{ij}=u_j-u_i.
+\]
+The common action translation can be minimized exactly.  The elementary
+identity
+\[
+ \min_{a\in\R}\sum_{i\in S}(e_i-a)^2
+ =\frac1n\sum_{\substack{i<j\\i,j\in S}}(e_j-e_i)^2
+\]
+therefore yields
+\begin{equation}
+ V_4(r)\ge B_S(r):=
+ \inf_{d_1,\ldots,d_{n-1}\ge0}
+ \sum_{\substack{i<j\\i,j\in S}}
+ \left\{
+  \frac{K}{4n}(\Delta_{ij}(r)-D_{ij})^2+c h(D_{ij})
+ \right\}.
+ \label{eq:finite-lower}
+\end{equation}
+Here the \(d_k\)'s are consecutive action spacings and each \(D_{ij}\)
+is the corresponding consecutive sum.  Thus the coefficient of every
+pairwise transport square is exactly \(K/(4n)\), while the overlap
+coefficient remains \(1/(16\sqrt2)\), even when one source atom is
+dropped.
+
+Reflection gives \(x_i(1-r)=-x_{3-i}(r)\), so it is enough to certify
+\(0\le r\le1/2\).  We use
+\begin{equation}
+ S=\{1,2,3\}\quad(0\le r\le1/8),
+ \qquad
+ S=\{0,1,2,3\}\quad(1/8\le r\le1/2).
+ \label{eq:subsets}
+\end{equation}
+The first choice removes the atom that diverges as \(r\downarrow0\).
+
+\section{Directed branch certificate}
+
+Set \(\beta=4/125\).  If the expression in \eqref{eq:finite-lower} were
+below \(\beta\), its retained first-stage term would be below \(\beta\).
+For each consecutive pair, with \(e_i=x_i-u_i\),
+\[
+ |D_{i,i+1}-\Delta_{i,i+1}|^2
+ =|e_{i+1}-e_i|^2
+ \le2\sum_{j\in S}e_j^2
+ <\frac{2\beta\,4}{K}=6.4.
+\]
+Consequently every relevant spacing lies in an explicit compact interval.
+Arb arithmetic verifies the integer bounds and strict exterior margins in
+Table~\ref{tab:replay}.  Any spacing outside its listed box already forces
+cost greater than \(\beta\).
+
+For a box \([r_-,r_+]\times\prod_k[d_k^-,d_k^+]\), monotonicity of every
+source atom gives the rigorous enclosure
+\begin{equation}
+ \Delta_{ij}(r)\in
+ [x_j(r_-)-x_i(r_+),\ x_j(r_+)-x_i(r_-)].
+ \label{eq:source-box}
+\end{equation}
+Let \([A_{ij},B_{ij}]\) be the interval obtained by summing the action
+spacing boxes.  The pair contribution in \eqref{eq:finite-lower} is
+bounded below by
+\begin{equation}
+ \frac{K}{4n}
+ \operatorname{dist}\!\left(
+ [A_{ij},B_{ij}],
+ [\Delta_{ij}^-,\Delta_{ij}^+]
+ \right)^2
+ +c\min\{h(A_{ij}),h(B_{ij})\}.
+ \label{eq:box-lower}
+\end{equation}
+The second term is valid because \(h\) increases on \([0,2]\) and
+decreases on \([2,\infty)\), so its minimum on any nonnegative interval
+is attained at an endpoint.
+
+All rational box endpoints are exact.  The evaluations
+\[
+ x_i(r)=5\sqrt2\,\operatorname{erf}^{-1}
+ \!\left(2\frac{i+r}{4}-1\right),
+ \quad e^x,\quad\sqrt{x}
+\]
+use 128-bit Arb balls with outward rounding.  A priority queue starts from
+the four rectangles in Table~\ref{tab:replay}.  A rectangle whose sum of
+\eqref{eq:box-lower} is at least \(\beta\) is discarded; every other
+rectangle is bisected in the coordinate with largest relative width.
+The queue terminates empty.  There is no depth limit, sampling rule,
+optimizer assumption, or unresolved numerical-tolerance leaf.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Clean directed replay with python-flint 0.9.0 at 128-bit Arb
+precision.  ``Margin'' is the smallest certified gap between an integer
+spacing bound and the compactness requirement.}
+\label{tab:replay}
+\begin{tabular}{@{}llllr@{\hspace{1em}}r@{\hspace{1em}}r@{}}
+\toprule
+\(r\)-interval & \(S\) & spacing bounds & margin & splits & leaves & seconds\\
+\midrule
+\([0,1/8]\) & 123  & \((7,7)\)    & 0.588069 & 411212 & 411213 & 39.11\\
+\([1/8,1/4]\) & 0123 & \((10,7,7)\) & 0.426507 & 692616 & 692617 & 108.67\\
+\([1/4,3/8]\) & 0123 & \((9,7,7)\)  & 0.206780 & 34762 & 34763 & 4.50\\
+\([3/8,1/2]\) & 0123 & \((8,7,8)\)  & 0.473320 & 15112 & 15113 & 1.86\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The wall-clock replay took 154.24 seconds on Python 3.12.13 under
+Linux x86-64.  The byte-identical script was then relocated to
+\path{output/certificates/certify_m4_pair_lower_arb.py}.  Its SHA-256 is
+\begin{center}
+\ttfamily\small
+fc5b28d443df3a30\allowbreak
+a473071621bab7eb\allowbreak
+5505dbc30d4ae0d8\allowbreak
+3ef4ce35f811dee2.
+\end{center}
+The four complete leaf-cover hashes, in table order, are
+\begin{align*}
+&\mathtt{eb9b32fceca56199\allowbreak d379600a35084bb0\allowbreak
+ d5d5725ad0eb5a2c\allowbreak 037747b5ed4425},\\
+&\mathtt{1969f74a5bf1bf13\allowbreak 1cdba77c5561e7c4\allowbreak
+ 554e7feebe555f98\allowbreak d76ef55b49bf927d},\\
+&\mathtt{3c046a28ab50005f\allowbreak 3374130b4e49f260\allowbreak
+ 81aefc46742bf2ea\allowbreak 60dc82b7b23c88ae},\\
+&\mathtt{b7446ef38acbab1b\allowbreak f7b3bd7cec3c73f5\allowbreak
+ 365f08b3090c5028\allowbreak 6127e79fd5de282b}.
+\end{align*}
+
+\begin{theorem}[Certified canonical lower bound]
+For every \(0<r<1\), \(V_4(r)\ge4/125\).  Therefore the canonical
+Witsenhausen value satisfies
+\[
+  \boxed{J^*\ge4/125=0.032.}
+\]
+\end{theorem}
+\begin{proof}
+The directed certificate proves \(B_S(r)\ge4/125\) on \([0,1/2]\),
+using the subsets in \eqref{eq:subsets}.  Equation \eqref{eq:finite-lower}
+then gives the same bound for \(V_4\).  Reflection covers \([1/2,1]\),
+and \eqref{eq:barycentric-lower} completes the proof.
+\end{proof}
+
+Combining this lower certificate with the existing directed feasible value
+gives the updated rigorous bracket
+\[
+  0.032\le J^*<
+  0.166924432579041208858911185384224.
+\]
+The gap remains large: this certificate materially advances global
+exclusion, but it is not an exact solution of the unrestricted problem.
+
+\section{Replay command}
+
+From the workspace root, with python-flint 0.9.0 installed at the recorded
+dependency path, run
+\begin{verbatim}
+PYTHONPATH=external/python_deps \
+  python output/certificates/certify_m4_pair_lower_arb.py
+\end{verbatim}
+Successful termination prints
+\begin{verbatim}
+CERTIFIED: shifted m=4 pair lower bound >= 4/125
+\end{verbatim}
+
+\end{document}

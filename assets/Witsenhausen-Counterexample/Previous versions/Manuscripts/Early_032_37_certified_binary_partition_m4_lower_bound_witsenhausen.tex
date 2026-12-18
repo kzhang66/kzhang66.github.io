@@ -1,0 +1,354 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\mmse}{\mathsf{mmse}}
+\newcommand{\Q}{\mathsf Q}
+
+\title{A Binary-Partition Four-Source Converse for the Canonical\\
+Witsenhausen Problem: \(J^*\ge 5079/80000\)}
+\author{Continuation memorandum}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the scalar Witsenhausen problem with \(K=k^2=1/25\) and
+\(X\sim N(0,25)\), we prove the unrestricted directed lower bound
+\[
+ \boxed{J^*\ge \frac{5079}{80000}=0.0634875.}
+\]
+The Gaussian source is first represented as the exact barycenter of shifted
+four-point quantile laws.  For each finite law we reveal only a binary-pair
+label to the decoder.  Conditional variance and a Gaussian overlap estimate
+then give the elementary separation penalty
+\(f(d)=d^2\Phi(-d/2)\).  Maximizing over the three perfect matchings retains
+the strongest pair partition.  A 128-bit outward-rounded Arb certificate
+couples affine minorants of these penalties to the complete quadratic
+transport form and exhausts seven source-shift regions.  There is no source
+discretization error, unresolved leaf, or numerical tolerance.  Combining
+the converse with an independently replayed feasible policy yields
+\[
+ 0.0634875\le J^*
+ <0.166924377605763583885168471395819639.
+\]
+This materially narrows the rigorous bracket but does not determine the
+exact optimizer, exact value, or uniqueness.
+\end{abstract}
+
+\section{Exact four-source reduction}
+
+Let \(\Phi\) and \(\varphi\) denote the standard Gaussian distribution and
+density.  For \(0<r<1\), set
+\begin{equation}
+ x_i(r)=5\Phi^{-1}\!\left(\frac{i+r}{4}\right),
+ \qquad i=0,1,2,3,
+ \label{eq:atoms}
+\end{equation}
+and \(P_{4,r}=\frac14\sum_{i=0}^3\delta_{x_i(r)}\).  If \(V(P)\) is
+the Witsenhausen value for source law \(P\), then source-law concavity and
+the shifted-quantile barycenter identity give
+\begin{equation}
+ J^*=V(N(0,25))\ge\int_0^1V(P_{4,r})\dd r.
+ \label{eq:barycenter}
+\end{equation}
+Indeed, the cost of every fixed controller pair is linear in the source
+law, and
+\[
+ \int_0^1\frac14\sum_{i=0}^3
+ g\!\left(5\Phi^{-1}\!\left(\frac{i+r}{4}\right)\right)\dd r
+ =\int_0^1g(5\Phi^{-1}(s))\dd s
+\]
+for every bounded continuous \(g\).  Thus \eqref{eq:barycenter} is an exact
+lower reduction, not a source quantization approximation.
+
+For fixed \(r\), sorting the four controlled states cannot increase the
+quadratic first-stage cost and does not change their equally weighted output
+law.  Hence we may write \(u_0\le u_1\le u_2\le u_3\).  Put
+\[
+ \Delta_{ij}(r)=x_j(r)-x_i(r),\qquad
+ D_{ij}=u_j-u_i.
+\]
+For a consecutive retained set \(S\) of size \(n\), discarding the other
+nonnegative first-stage terms and minimizing the common translation gives
+\begin{equation}
+ \frac K4\sum_{i\in S}(x_i-u_i)^2
+ \ge \frac{K}{4n}\sum_{\substack{i<j\\i,j\in S}}
+       (\Delta_{ij}-D_{ij})^2.
+ \label{eq:transport}
+\end{equation}
+This is the identity
+\(\min_c\sum_i(e_i-c)^2=n^{-1}\sum_{i<j}(e_i-e_j)^2\).
+
+\section{Binary side information}
+
+Write \(\Q(z)=\Phi(-z)\) and define
+\begin{equation}
+ f(d)=d^2\Q(d/2),\qquad d\ge0.
+ \label{eq:f}
+\end{equation}
+
+\begin{lemma}[equal-prior binary Gaussian MMSE]
+\label{lem:binary}
+If \(U\) is uniform on two points separated by \(d\) and
+\(Y=U+Z\), \(Z\sim N(0,1)\), then
+\begin{equation}
+ \mmse(U\mid Y)\ge\frac12 f(d).
+ \label{eq:binary}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+After translation take the two conditional output densities to be
+\(a(y)=\varphi(y-d/2)\) and \(b(y)=\varphi(y+d/2)\).  Directly expanding
+the posterior variance gives
+\[
+ \mmse(U\mid Y)=\frac{d^2}{2}
+ \int_\R\frac{a(y)b(y)}{a(y)+b(y)}\dd y.
+\]
+Since \(ab/(a+b)\ge\frac12\min\{a,b\}\) and
+\(\int\min\{a,b\}=2\Phi(-d/2)\), inequality \eqref{eq:binary} follows.
+\end{proof}
+
+\begin{proposition}[matching lower bound]
+\label{prop:matching}
+For four equiprobable controlled states and any perfect matching \(M\) of
+\(\{0,1,2,3\}\),
+\begin{equation}
+ \mmse(U\mid U+Z)\ge\frac14
+ \sum_{\{i,j\}\in M} f(D_{ij}).
+ \label{eq:matching}
+\end{equation}
+Consequently the right side may be maximized over the three perfect
+matchings.  More generally, if one chosen pair is assigned a common label
+and every other atom a singleton label, then
+\begin{equation}
+ \mmse(U\mid U+Z)\ge\frac14 f(D_{ij}).
+ \label{eq:onepair}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Reveal to the estimator the label of the pair containing \(U\).  Additional
+information can only decrease conditional variance.  Each pair label has
+probability \(1/2\), and conditioned on that label the two atoms have equal
+prior probability.  Lemma~\ref{lem:binary} proves \eqref{eq:matching}.
+The same construction with one pair and two singleton labels proves
+\eqref{eq:onepair}.
+\end{proof}
+
+For \(0\le r\le1/8\) retain \(S=\{1,2,3\}\), which avoids the atom
+diverging at the measure-zero bookkeeping endpoint \(r=0\), and combine
+\eqref{eq:transport} with the maximum of the three one-pair bounds.  For
+\(1/8\le r\le1/2\), retain all four atoms and combine it with the maximum
+of the three perfect-matching bounds.  This gives the finite lower programs
+\begin{align}
+ B_3(r)&=\inf_{d_1,d_2\ge0}
+ \left\{\frac{K}{12}\sum_{1\le i<j\le3}
+ (\Delta_{ij}-D_{ij})^2
+ +\frac14\max_{1\le i<j\le3}f(D_{ij})\right\},
+ \label{eq:B3}\\
+ B_4(r)&=\inf_{d_1,d_2,d_3\ge0}
+ \left\{\frac{K}{16}\sum_{0\le i<j\le3}
+ (\Delta_{ij}-D_{ij})^2
+ +\frac14\max_{M}\sum_{\{i,j\}\in M}f(D_{ij})\right\}.
+ \label{eq:B4}
+\end{align}
+In \eqref{eq:B3}--\eqref{eq:B4}, the optimized variables are the
+nonnegative adjacent action spacings, and every \(D_{ij}\) is the
+corresponding consecutive sum.  Proposition~\ref{prop:matching} and
+\eqref{eq:transport} imply
+\begin{equation}
+ V(P_{4,r})\ge B_3(r)\quad(0\le r\le1/8),
+ \qquad
+ V(P_{4,r})\ge B_4(r)\quad(1/8\le r\le1/2).
+ \label{eq:finite-lower}
+\end{equation}
+
+\section{Certified global minimization of the spacing programs}
+
+The branch-and-bound calculation uses exact rational boxes and 128-bit Arb
+balls.  Float midpoints order the priority queue only; no proof decision
+uses floating-point arithmetic.
+
+\subsection{Shape of the binary penalty}
+
+With \(z=d/2\), differentiation gives
+\begin{align}
+ f'(d)&=2d\Q(z)-\frac{d^2}{2}\varphi(z),\label{eq:fprime}\\
+ f''(d)&=2\Q(z)+(z^3-4z)\varphi(z).\label{eq:fsecond}
+\end{align}
+The function \(f\) has one interior maximum and therefore attains its
+minimum on every compact interval at an endpoint.  To see this, put
+\(G(z)=2\Q(z)-z\varphi(z)\).  Then
+\(G'(z)=(z^2-3)\varphi(z)\), \(G(0)>0\), and the Mills bound
+\(\Q(z)<\varphi(z)/z\) makes \(G(\sqrt3)<0\) and keeps \(G(z)<0\)
+thereafter.  Thus \eqref{eq:fprime} changes sign exactly once.
+
+The following rational curvature ranges are also rigorous:
+\begin{equation}
+ f''\ge0\text{ on }[0,3/4],\qquad
+ f''\le0\text{ on }[8/5,7/2],\qquad
+ f''\ge0\text{ on }[4,\infty).
+ \label{eq:curvature}
+\end{equation}
+For the first interval use
+\(\Q(z)\ge1/2-z\varphi(0)\), \(\varphi(0)<2/5\), and
+\((4z-z^3)\varphi(z)\le4z\varphi(0)\), obtaining
+\(f''\ge1-6z\varphi(0)\ge1/10\).  On the middle interval,
+\(z\in[4/5,7/4]\), Mills' bound yields
+\[
+ \frac{f''}{\varphi(z)}<\frac2z+z^3-4z\le0,
+\]
+because \(z^2\in[16/25,49/16]\subset[2-\sqrt2,2+\sqrt2]\).
+For \(z\ge2\), both terms in \eqref{eq:fsecond} are nonnegative.
+
+On each action-gap box the program therefore uses an affine minorant of
+\(c f\): a tangent at the rational midpoint when the box lies in one of the
+convex ranges, a secant on the concave range, and otherwise the constant
+endpoint minimum.  Here \(c=1/4\) for one matching and \(c=1/8\) when two
+valid matching bounds are averaged.
+
+\subsection{Coupling the affine bounds to transport}
+
+Let \(d\in\R^{n-1}\) and \(\delta\in\R^{n-1}\) be the adjacent action and
+source gaps.  Let \(B\) have one row for every retained pair, with ones in
+the adjacent positions traversed by that pair, and let
+\(M=B^{\mathsf T}B\).  The two exact inverses are
+\[
+ M^{-1}=\frac13\begin{pmatrix}2&-1\\-1&2\end{pmatrix}
+ \quad(n=3),\qquad
+ M^{-1}=\begin{pmatrix}
+ 1/2&-1/4&0\\[-1mm]
+ -1/4&1/2&-1/4\\[-1mm]
+ 0&-1/4&1/2
+ \end{pmatrix}
+ \quad(n=4).
+\]
+Suppose the chosen matching minorant is \(\kappa+\lambda^{\mathsf T}B_A d\),
+where \(B_A\) contains its active pair rows, and put
+\(t=B_A^{\mathsf T}\lambda\).  With \(a=K/(4n)\), enlarging the action
+domain to all of \(\R^{n-1}\) gives the closed lower bound
+\begin{equation}
+ \inf_d\{a(\delta-d)^{\mathsf T}M(\delta-d)
+       +\kappa+t^{\mathsf T}d\}
+ =\kappa+t^{\mathsf T}\delta
+       -\frac1{4a}t^{\mathsf T}M^{-1}t.
+ \label{eq:joint}
+\end{equation}
+Arb interval operations enclose every coefficient and the endpoint range of
+each source gap before evaluating \eqref{eq:joint}.  Besides each individual
+matching, the program uses the valid inequality
+\(\max\{A,B\}\ge(A+B)/2\) for the two numerically active matchings.  It
+also takes the maximum with a fully separable interval bound.
+
+For completeness, source-gap ranges require only endpoint quantiles.  If
+\(q_i=\Phi^{-1}((i+r)/4)\), then the sign of
+\[
+ \Delta_{ij}'(r)=\frac54
+ \left(\frac1{\varphi(q_j)}-\frac1{\varphi(q_i)}\right)
+\]
+is the sign of \(i+j+2r-4\).  None of the certificate's source boxes
+crosses an interior stationarity point.
+
+\subsection{Compactness and exhaustive boxes}
+
+The nonnegative spacing domain is reduced to a certified compact box using
+the original first-stage cost, before any translation relaxation.  If
+\(e_i=u_i-x_i\), then
+\[
+ (D_{ij}-\Delta_{ij})^2=(e_j-e_i)^2
+ \le2(e_i^2+e_j^2)\le2\sum_{\ell=0}^3e_\ell^2.
+\]
+Thus any full cost below a proposed target \(L\) satisfies
+\begin{equation}
+ |D_{ij}-\Delta_{ij}|<\sqrt{\frac{8L}{K}}
+ \label{eq:compact}
+\end{equation}
+for every retained adjacent pair.  The script chooses the first integer
+strictly beyond the outward upper source-gap enclosure plus the right side
+of \eqref{eq:compact}.  Outside that box the original transport cost alone
+is at least \(L\).  Inside, rational bisection continues until every leaf's
+outward lower endpoint is at least its target.  The initial spacing cover
+\([0,1]\cup[1,4]\cup[4,D_{\max}]\) is exact (overlap at endpoints is
+harmless) and aligns the boxes with \eqref{eq:curvature}.
+
+\section{Certificate and integrated bound}
+
+The seven certified targets are listed below.  Reflection gives
+\(V(P_{4,r})=V(P_{4,1-r})\), so only \([0,1/2]\) is computed.
+
+\begin{center}
+\small
+\begin{tabular}{@{}clclrr@{}}
+\toprule
+job & \(r\)-interval & retained atoms & target & splits & leaves\\
+\midrule
+0 & \([0,1/8]\) & \(1,2,3\) & \(0.0625\) & @@S0@@ & @@L0@@\\
+1 & \([1/8,3/16]\) & \(0,1,2,3\) & \(0.0630\) & @@S1@@ & @@L1@@\\
+2 & \([3/16,1/4]\) & \(0,1,2,3\) & \(0.0631\) & @@S2@@ & @@L2@@\\
+3 & \([1/4,5/16]\) & \(0,1,2,3\) & \(0.0634\) & @@S3@@ & @@L3@@\\
+4 & \([5/16,3/8]\) & \(0,1,2,3\) & \(0.0640\) & @@S4@@ & @@L4@@\\
+5 & \([3/8,7/16]\) & \(0,1,2,3\) & \(0.0645\) & @@S5@@ & @@L5@@\\
+6 & \([7/16,1/2]\) & \(0,1,2,3\) & \(0.0649\) & @@S6@@ & @@L6@@\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The frozen executable has SHA-256
+\begin{center}
+\texttt{12f12511bcb95321e57d0b768665a36ae249b97476b3f5f99a23c25cc98a4e3d}.
+\end{center}
+The replay environment is Python \(3.12.13\), python-flint \(0.9.0\), and
+Arb precision \(128\) bits.  Each job is independently replayable as
+\begin{verbatim}
+PYTHONPATH=external/python_deps python \
+  output/certificates/certify_m4_binary_partition_arb.py --job N
+\end{verbatim}
+The script prints its own hash, rational target, spacing bounds, strict
+compactness margin, numbers of split boxes and pruned leaves, and a digest
+of the complete terminal cover.
+
+Integrating the piecewise levels and reflecting gives
+\begin{align*}
+ J^*&\ge2\left\{\frac18\frac{625}{10000}
+ +\frac1{16}\frac{630+631+634+640+645+649}{10000}\right\}\\
+ &=\boxed{\frac{5079}{80000}=0.0634875}.
+\end{align*}
+Together with the independently replayed 4,000-cell feasible policy,
+\[
+ \boxed{\frac{5079}{80000}\le J^*
+ <0.166924377605763583885168471395819639.}
+\]
+
+The converse applies to all measurable controller pairs.  Its substantive
+advance is the binary side-information matching bound coupled globally to
+transport; it does not turn the finite lower hierarchy into an exact finite
+solution.  In fact, the independent plateau-splitting theorem shows that no
+finite atomic controlled-state law can be globally optimal and that every
+finite shifted-source hierarchy stage is strictly below \(J^*\).
+
+\begin{thebibliography}{9}
+\bibitem{Witsenhausen1968}
+H.~S. Witsenhausen,
+``A counterexample in stochastic optimum control,''
+\emph{SIAM Journal on Control}, vol.~6, no.~1, pp.~131--147, 1968.
+\href{https://doi.org/10.1137/0306011}{doi:10.1137/0306011}.
+
+\bibitem{WuVerdu2011}
+Y.~Wu and S.~Verd\'u,
+``Witsenhausen's counterexample: A view from optimal transport theory,''
+in \emph{Proc. 50th IEEE CDC-ECC}, pp.~5732--5737, 2011.
+\href{https://doi.org/10.1109/CDC.2011.6160829}{doi:10.1109/CDC.2011.6160829}.
+\end{thebibliography}
+
+\end{document}

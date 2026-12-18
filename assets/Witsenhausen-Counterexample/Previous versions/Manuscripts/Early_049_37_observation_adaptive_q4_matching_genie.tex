@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{booktabs}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Boxx}{\mathcal B}
+
+\title{An Observation-Adaptive Four-Point Matching Genie\\
+for the Canonical Witsenhausen Counterexample}
+\author{Computer-assisted research note}
+\date{August 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a four-atom conditional source, we introduce a decoder genie whose
+perfect matching may depend measurably on the noisy observation.  The
+resulting conditional-variance expression is a rigorous lower bound on the
+four-point Gaussian-channel MMSE and can be strictly stronger than choosing
+one fixed matching after integration.  A 128-bit Arb branch certificate proves
+one complete local group inequality, including every source, action, and
+observation box.  This note deliberately makes no completed global-value
+claim: the full phase integral and all four groups have not yet been
+certified.
+\end{abstract}
+
+\section{Four-point conditional program}
+
+We use the canonical parameters
+\[
+  K=k^2=\frac1{25},\qquad X_0\sim\cN(0,25),\qquad Z\sim\cN(0,1).
+\]
+Fix a shifted $m=16$ Gaussian-quantile source and reveal a four-element
+group to both decision makers.  Conditional on that group, write its sorted
+source atoms as $x_0<\cdots<x_3$ and its sorted action atoms as
+$u_0\le\cdots\le u_3$.  Translation is eliminated by matching their means.
+The conditional program is
+\begin{equation}
+ V(x)=\inf_{u_0\le\cdots\le u_3}
+ \left\{\frac K4\sum_{i=0}^3(x_i-u_i)^2
+       +\operatorname{mmse}(U\mid U+Z)\right\},
+ \label{eq:program}
+\end{equation}
+where $U$ is uniform on the four action atoms.  Restriction to sorted actions
+is lossless: the channel MMSE depends only on the action multiset, while the
+rearrangement inequality minimizes the transport term by sorting.
+
+\section{The observation-adaptive matching lemma}
+
+Let $\varphi_i(y)=\varphi(y-u_i)$ and
+$p_i(y)=\varphi_i(y)/\sum_k\varphi_k(y)$.  Denote the three perfect matchings
+of $\{0,1,2,3\}$ by $\mathfrak M$.
+
+\begin{lemma}[Adaptive matching genie]
+For every four-point law,
+\begin{equation}
+ \operatorname{mmse}(U\mid U+Z)\ge A(u):=
+ \frac14\int_{\R}\max_{M\in\mathfrak M}
+ \sum_{(i,j)\in M}
+ (u_j-u_i)^2\frac{\varphi_i(y)\varphi_j(y)}
+ {\varphi_i(y)+\varphi_j(y)}\,dy.
+ \label{eq:adaptive}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For fixed $y$ and matching $M$, reveal which pair of $M$ contains $U$.
+The remaining posterior variance is
+\[
+ \sum_{(i,j)\in M}
+ \frac{p_i(y)p_j(y)}{p_i(y)+p_j(y)}(u_j-u_i)^2.
+\]
+Revealing information cannot increase conditional variance.  The matching
+may be chosen as a measurable function of $y$, so maximize pointwise.  On
+multiplying by the output density
+$\frac14\sum_k\varphi_k(y)$, the common denominator cancels and gives
+\eqref{eq:adaptive}.
+\end{proof}
+
+For pair center $m=(u_i+u_j)/2$ and gap $d=u_j-u_i$, its unnormalized overlap
+kernel has the stable form
+\begin{equation}
+ d^2\frac{\varphi_i(y)\varphi_j(y)}{\varphi_i(y)+\varphi_j(y)}
+ =\frac{d^2}{2}\,\varphi(y-m)e^{-d^2/8}
+   \operatorname{sech}\!\left(\frac{d(y-m)}2\right).
+ \label{eq:kernel}
+\end{equation}
+This identity is the only observation-space formula used by the Arb proof.
+
+\section{Rigorous box lower bound}
+
+Let $D_{ij}$ enclose the action gap $u_j-u_i$ and let
+$\Delta^x_{ij}$ enclose $x_j-x_i$ on a source-phase interval.  For centered
+residuals $e_i=x_i-u_i$,
+\begin{equation}
+ \frac K4\sum_i e_i^2
+ =\frac K{16}\sum_{i<j}(e_j-e_i)^2.
+ \label{eq:transportidentity}
+\end{equation}
+Consequently the certified transport minorant is
+\begin{equation}
+ T_{\Boxx}=\frac K{16}\sum_{i<j}
+ \operatorname{dist}(\Delta^x_{ij},D_{ij})^2.
+ \label{eq:transportbox}
+\end{equation}
+
+Partition $[-20,20]$ into rational intervals $I_\ell$.  Natural 128-bit Arb
+evaluation of \eqref{eq:kernel} gives an enclosure
+$\underline\kappa_{ij}(\Boxx,I_\ell)$.  Since all omitted tails are
+nonnegative,
+\begin{equation}
+ A(u)\ge A_{\Boxx}:=\frac14\sum_\ell |I_\ell|
+ \max_{M\in\mathfrak M}\sum_{(i,j)\in M}
+ \underline\kappa_{ij}(\Boxx,I_\ell).
+ \label{eq:adaptivebox}
+\end{equation}
+A coarse fixed-matching lower, based on the even alternating series for the
+exact binary MMSE and the certified bound $|B'|\le7/5$, is retained in
+parallel.  Every action box is therefore bounded below by transport plus the
+larger of the fixed and adaptive matching bounds.
+
+For compactness, suppose a conditional cost is below $t$.  If an adjacent
+residual gap has magnitude $q$, then
+$q^2\le2\sum_i e_i^2$; hence its transport cost is at least $Kq^2/8$.
+Thus all sublevel action gaps lie below the corresponding source gap plus
+$\sqrt{8t/K}$.  This proves the finite action cover used by the program.
+
+\section{Replayed local certificate}
+
+\begin{theorem}[Certified local group inequality]
+For every shifted-source phase $r\in[49/100,1/2]$ and group
+\[
+ G=(6,10,12,14),
+\]
+the conditional program \eqref{eq:program} satisfies
+\[
+ \boxed{V_G(r)\ge \frac{14}{125}=0.112.}
+\]
+\end{theorem}
+
+The theorem was replayed with 128-bit Arb arithmetic using 100 rational
+observation cells, 6,799 action-box splits, and 6,826 pruned leaves.  There
+were 11,194 adaptive-kernel calls.  The final leaf digest is
+\begin{center}
+\small\ttfamily
+6a9d718bba3100a61b22b96258cf9a63442838fde8c50dedde4711ab6c6f129d.
+\end{center}
+The production certificate is
+\texttt{certify\_m16\_q4\_adaptive\_matching\_arb.py}, with SHA-256
+\begin{center}
+\small\ttfamily
+16923d48092074175a03283c1a7f237d8400e6f2510f15523684fd79cc40920a.
+\end{center}
+The replay command is
+\begin{center}
+\small\ttfamily
+PYTHONPATH=external/python\_deps python -u\\
+output/certificates/certify\_m16\_q4\_adaptive\_matching\_arb.py\\
+--rlo 49/100 --rhi 1/2 --group 3 --target 14/125 --max-splits 15000.
+\end{center}
+
+\section{Scope}
+
+This is a complete proof of one local conditional inequality, not of a new
+global lower bound for Witsenhausen's problem.  A global theorem would need
+a phase cover, a four-group partition on every phase cell, successful replay
+of every job, and exact weighted aggregation.  Those jobs are not claimed
+here.  The unrestricted optimizer, exact value, and uniqueness therefore
+remain open.
+
+\end{document}

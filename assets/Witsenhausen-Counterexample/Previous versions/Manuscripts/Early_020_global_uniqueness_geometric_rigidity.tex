@@ -1,0 +1,995 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\cR}{\mathscr R}
+\newcommand{\cB}{\mathscr B}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cN}{\mathcal N}
+
+\title{Geometric-score rigidity and an exact uniqueness certificate\\
+for the canonical Witsenhausen problem}
+\author{Research continuation note}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We continue the unrestricted global-selection attack for the canonical
+scalar Witsenhausen problem, $K=k^2=0.04$ and $\sigma=5$.  First, we derive
+the exact second variation of output Fisher information along a
+common-source displacement chord.  It turns the missing MMSE
+semiconvexity estimate into one explicit posterior-moment inequality and
+shows precisely why endpoint cost bounds alone cannot prove it.
+
+Conditional on the separately stated literal-tail-gap Hypothesis~\textup{(TG)}, the main
+new result is an equality-rigidity theorem for geometric score
+interpolation.  Let $p_1,p_2$ be two global output densities and let
+$r_t\propto p_1^{1-t}p_2^t$.  If $r_t$ is itself the output of a unit
+Gaussian channel for infinitely many $t\in(0,1)$, then $p_1=p_2$.  More
+sharply, for a hypothetical distinct pair there is an integer $N\ge1$
+such that Gaussian-output closure can occur only at the finite set
+$\{1/N,\ldots,(N-1)/N\}$.  The proof combines an entire-function
+zero-multiplicity argument with the literal-gap tail input; the
+conditional posterior-atomization lemma gives an alternative final
+step.  At every other parameter, backward heat
+deconvolution fails a finite Bochner positive-definiteness test.  As a
+consequence, between two hypothetical distinct global solutions the
+fixed-decoder value along the geometric-score path is \emph{strictly}
+above the optimum except possibly at finitely many arithmetic parameters.
+
+The conditional provenance matters: the uploaded 2 August handoff does
+not contain an independently replayable proof of the literal-tail-gap
+chain.  We therefore isolate that dependency rather than promote it to a
+preserved theorem.  In contrast, the Fisher identities and the explicit
+heat-cone and double-well counterexamples in this note are unconditional.
+
+Finally, we give an exact one-dimensional pointwise certificate which
+would contradict that strict barrier.  Unlike the unrestricted all-test
+criterion, it uses only the two endpoint Bellman landscapes and their
+cross-score energy.  The remaining obstruction is therefore a concrete
+sign inequality in the finite center, not an unidentified functional
+analytic gap.  We do not claim that this final sign has been proved, and
+therefore do not claim uniqueness or a complete solution.
+\end{abstract}
+
+\section{Canonical reduced problem}
+
+Let $X\sim\cN(0,\sigma^2)$, $Z\sim\cN(0,1)$ independently, and let
+$U=T(X)$.  If $p_T$ is the density of $Y=U+Z$, Brown's identity and
+one-dimensional monotone transport give
+\[
+ J(T)=K\E(X-T(X))^2+1-\cI(p_T),
+ \qquad
+ \cI(p)=\int p\lvert(\log p)'\rvert^2.
+\]
+Equivalently, one maximizes
+\[
+ \cR(T)=\cI(p_T)-K\E(X-T(X))^2,
+ \qquad \cR^*=1-J^*.
+\]
+For a positive smooth density $p$, write
+\[
+ \rho_p=(\log p)',\qquad h_p(y)=y+\rho_p(y),\qquad
+ q_p=-2\rho_p'-\rho_p^2=-4\frac{(\sqrt p)''}{\sqrt p}.
+\]
+The ground-state transform gives
+\begin{equation}
+ \cI(r)-\int rq_p=\FI(r\Vert p).
+ \tag{1.1}
+\end{equation}
+The canonical dual envelope is
+\[
+ \cB(q)=\sup_\nu\left\{\int p_\nu q
+       -K W_2^2(\gamma_\sigma,\nu)\right\}.
+\]
+If $q$ has nonnegative Schr\"odinger form
+$4\int|v'|^2-\int qv^2\ge0$, then $\cB(q)\le\cR^*$.
+
+Throughout, $T_1,T_2$ denote monotone representatives of two hypothetical
+global optimizers, $U_i=T_i(X)$, $p_i=p_{T_i}$, $\rho_i=\rho_{p_i}$,
+$h_i=h_{p_i}$, and
+\[
+ D=U_2-U_1,\qquad d^2=\E D^2.
+\]
+Global translation stationarity gives $\E U_1=\E U_2=0$.
+The exact affine-phase criterion places $(K,\sigma)=(0.04,5)$ strictly
+in the nonlinear phase, so neither global optimizer is affine.
+
+\section{Exact Fisher Hessian along the common-source chord}
+
+Put $U_s=U_1+sD$, $Y_s=U_s+Z$, and let $p_s$ be the density of $Y_s$.
+Define the posterior velocity moments
+\begin{equation}
+ a_s(y)=\E[D\mid Y_s=y],\qquad
+ b_s(y)=\E[D^2\mid Y_s=y].
+ \tag{2.1}
+\end{equation}
+All differentiations below are justified first for bounded encoders and
+then by truncation.  The established linear growth of global encoders,
+followed by Gaussian smoothing, supplies the required domination.
+
+\begin{theorem}[exact posterior Fisher Hessian]
+Let $\rho_s=(\log p_s)'$ and $q_s=-2\rho_s'-\rho_s^2$.  Then
+\begin{align}
+ \dot p_s&=-\partial_y(p_sa_s),
+ &\ddot p_s&=\partial_{yy}(p_sb_s),
+ \tag{2.2}\\
+ \boxed{
+ \frac{d^2}{ds^2}\cI(p_s)
+ =2\int p_s\left|\partial_y(a_s'+\rho_sa_s)\right|^2dy
+  +\int p_sb_s q_s''\,dy.}
+ \tag{2.3}
+\end{align}
+Consequently, if
+\[
+ F(s)=\cI(p_s)-K\E(X-U_s)^2,
+\]
+then
+\begin{equation}
+ \boxed{
+ F''(s)=\mathsf H_s(D)-2Kd^2,\qquad
+ \mathsf H_s(D):=
+ 2\E\left|\partial_y(a_s'+\rho_sa_s)(Y_s)\right|^2
+ +\E[b_s(Y_s)q_s''(Y_s)].}
+ \tag{2.4}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Differentiating $p_s(y)=\E\varphi(y-U_s)$ gives (2.2).  The first
+variation of Fisher information is
+\[
+ D\cI(p)[r]=\int q_p r.
+\]
+Its quadratic second variation is
+\[
+ D^2\cI(p)[r,r]=2\int p\left|\partial_y(r/p)\right|^2.
+\]
+Along a nonlinear density path this yields
+\[
+ \frac{d^2}{ds^2}\cI(p_s)
+ =2\int p_s\left|\partial_y(\dot p_s/p_s)\right|^2
+   +\int q_s\ddot p_s.
+\]
+Now $\dot p_s/p_s=-(a_s'+\rho_sa_s)$, and two integrations by parts in
+the last term give $\int p_sb_sq_s''$.  Finally,
+$\frac{d^2}{ds^2}\E(X-U_s)^2=2d^2$.
+\end{proof}
+
+At two global endpoints, two-sided stationarity along the same path gives
+$F'(0)=F'(1)=0$.  Therefore (2.4) recovers the exact curvature budget
+\begin{equation}
+ \boxed{\int_0^1\mathsf H_s(D)\,ds=2Kd^2.}
+ \tag{2.5}
+\end{equation}
+There is also a pointwise-in-$s$ equivalent form.  Let
+\[
+ G(s,r)=\min\{s,r\}\,[1-\max\{s,r\}]
+\]
+be the Dirichlet Green kernel on $[0,1]$.  Since $F(0)=F(1)=\cR^*$,
+\begin{equation}
+ \boxed{
+ \cR^*-F(s)=
+ \int_0^1G(s,r)\,[\mathsf H_r(D)-2Kd^2],dr.}
+ \tag{2.6}
+\end{equation}
+Thus coexistence requires the right side to be nonnegative for every
+$s$.  In particular, the posterior inequality
+\begin{equation}
+ \mathsf H_s(D)\le2Kd^2\quad(0<s<1),
+ \tag{2.7}
+\end{equation}
+with strict inequality on a set of positive measure, excludes the pair.
+This is the exact semiconvexity target; every sign and the constant $2K$
+are fixed by (2.3), rather than guessed from an MMSE analogy.
+
+\subsection{Why a low endpoint cost does not prove (2.7)}
+
+The obstruction in (2.3) is not controlled by the scalar quantity
+$\mmse(U\mid U+Z)=1-\cI(p)$.  A transparent separated-cluster example
+shows this.  Consider an input law consisting of a dominant point mass
+and, with probability $\varepsilon$, a remote Gaussian cluster
+$L+aG$, where $G\sim\cN(0,1)$.  Translate the whole law to have mean
+zero; Fisher information and MMSE are translation invariant.  Perturb
+only the internal scale $a$ of the rare cluster, so $D=G$ on that
+cluster and $D=0$ otherwise.  As $L\to\infty$, Gaussian overlap between
+the two output clusters vanishes, and differentiation under the integral
+gives
+\begin{align}
+ \cI(p_a)&=(1-\varepsilon)+\frac{\varepsilon}{1+a^2}+o_L(1),
+ \tag{2.8}\\
+ \mmse(U_a\mid U_a+Z)&=
+ \varepsilon\frac{a^2}{1+a^2}+o_L(1),
+ \tag{2.9}\\
+ \frac{d^2}{da^2}\cI(p_a)\bigg|_{a=1}
+ &=\frac{\varepsilon}{2}+o_L(1),
+ \qquad \E D^2=\varepsilon.
+ \tag{2.10}
+\end{align}
+Taking first $L\to\infty$ and then $\varepsilon\downarrow0$ makes the
+MMSE arbitrarily small while the positive Fisher curvature per unit
+$\E D^2$ tends to $1/2$, well above the canonical $2K=0.08$.  Remote
+clusters can be placed at correspondingly remote Gaussian-source
+quantiles with vanishing $L^2$ transport mass.  Hence neither a small
+MMSE nor an endpoint sublevel bound supplies (2.7); Bellman/tail
+structure must enter the estimate.
+
+\section{The canonical geometric-score lift}
+
+Let
+\[
+ d_\rho=\rho_2-\rho_1=h_2-h_1,
+ \qquad
+ r_t=\frac{p_1^{1-t}p_2^t}{\int p_1^{1-t}p_2^t},
+ \qquad 0<t<1.
+\]
+Its score is $\rho_{r_t}=(1-t)\rho_1+t\rho_2$.  Direct expansion gives
+the exact lift
+\begin{equation}
+ \boxed{
+ q_{r_t}=(1-t)q_1+tq_2+t(1-t)d_\rho^2.}
+ \tag{3.1}
+\end{equation}
+The extra term is not an ad hoc perturbation: (3.1) is the unique
+canonical boundary lift associated with the geometric mean density.
+
+\begin{proposition}[Fisher Pythagoras and the two dual paths]
+For every positive smooth density $r$,
+\begin{equation}
+ \boxed{
+ (1-t)\FI(r\Vert p_1)+t\FI(r\Vert p_2)
+ =\FI(r\Vert r_t)+t(1-t)\int r d_\rho^2.}
+ \tag{3.2}
+\end{equation}
+Consequently,
+\begin{align}
+ \cB((1-t)q_1+tq_2)
+ &=\sup_\nu\{\cR(\nu)-\FI(p_\nu\Vert r_t)
+              -t(1-t)\E_{p_\nu}d_\rho^2\},
+ \tag{3.3}\\
+ \boxed{
+ \cB(q_{r_t})
+ =\sup_\nu\{\cR(\nu)-\FI(p_\nu\Vert r_t)\}
+ \le\cR^*.}
+ \tag{3.4}
+\end{align}
+If $h_t=(1-t)h_1+th_2$, then
+\begin{equation}
+ \boxed{\cV(h_t)=1-\cB(q_{r_t}),}
+ \tag{3.5}
+\end{equation}
+where
+\[
+ \cV(g)=\E_X\inf_u\{K(X-u)^2+\E_Z[u-g(u+Z)]^2\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Equation (3.2) is the scalar weighted-variance identity applied to the
+three scores.  Equations (3.3)--(3.4) follow from (1.1).  Finally,
+Gaussian integration by parts gives
+\[
+ R_{h_t}(u):=\E[u-h_t(u+Z)]^2=1-(\varphi*q_{r_t})(u).
+\]
+Taking the pointwise encoder infimum and comparing with the definition
+of $\cB$ proves (3.5).
+\end{proof}
+
+The endpoint tests in (3.4) reproduce the sharp corridor
+\begin{equation}
+ J^*\le\cV(h_t)\le J^*+\min\{t^2\FI(p_1\Vert p_2),
+ (1-t)^2\FI(p_2\Vert p_1)\}.
+ \tag{3.6}
+\end{equation}
+The next sections identify both the limitation and the conditional
+rigidity of this construction.
+
+\subsection{The heat cone is not geometrically convex}
+
+No positivity, log-concavity, or monotonicity principle can by itself
+place $r_t$ back in the unit-Gaussian heat cone.
+
+\begin{proposition}[strongly log-concave heat-cone counterexample]
+Let $\varphi$ be the standard Gaussian density and, for $0<a<1$, set
+\[
+ p_0=\varphi,\qquad
+ p_a=\tfrac12\varphi(\,cdot-a)+\tfrac12\varphi(\,\cdot+a).
+\]
+Both are centered unit-Gaussian outputs.  For every $0<t<1$, the
+normalized density $r_t\propto p_0^{1-t}p_a^t$ is not a unit-Gaussian
+output, although $p_0,p_a,r_t$ are strongly log-concave and
+\[
+ h_t(y)=y+(\log r_t)'(y)=ta\tanh(ay),
+ \qquad 0\le h_t'(y)<1.
+\]
+\end{proposition}
+
+\begin{proof}
+The elementary identity
+\[
+ p_a(y)=\varphi(y)e^{-a^2/2}\cosh(ay)
+\]
+gives $r_t(y)=C\varphi(y)\cosh(ay)^t$.  If
+$r_t=\varphi*\mu$, the function
+\[
+ M(z)=\int e^{zu-u^2/2}\,d\mu(u)
+\]
+would agree on the real axis with $C\cosh(az)^t$.  Its derivatives at
+zero are the moments of the positive measure
+$d\eta(u)=e^{-u^2/2}d\mu(u)$:
+\[
+ m_0=C,\qquad m_2=Cta^2,\qquad
+ m_4=Ct(3t-2)a^4.
+\]
+Moment positivity requires $m_0m_4-m_2^2\ge0$, but here
+\begin{equation}
+ m_0m_4-m_2^2=2C^2a^4t(t-1)<0.
+ \tag{3.7}
+\end{equation}
+Thus no such $\mu$ exists.  Finally,
+\[
+ (\log p_a)''=-1+a^2\operatorname{sech}^2(ay)<0,
+ \qquad
+ (\log r_t)''=-1+ta^2\operatorname{sech}^2(ay)<0,
+\]
+and the decoder assertions follow by differentiation.
+\end{proof}
+
+\begin{remark}[the failure is not an atomic-boundary effect]
+Fix $s>0$, put $v=1+s^2$, and replace the two input laws by
+$\cN(0,s^2)$ and
+$\frac12\cN(-a,s^2)+\frac12\cN(a,s^2)$.  Their outputs are
+\[
+ p_0=\varphi_v,\qquad
+ p_a=\varphi_v e^{-a^2/(2v)}\cosh(ay/v).
+\]
+For $a^2\le v$ they are log-concave, the input laws have strictly
+positive analytic densities, and
+\[
+ h_t(y)=\frac{s^2}{v}y+t\frac av\tanh(ay/v),
+ \qquad 0<h_t'(y)\le1.
+\]
+Nevertheless no geometric interior is a unit-Gaussian output.  Indeed
+$r_t/\varphi$ would have logarithmic derivative
+\[
+ \frac{s^2}{v}z+t\frac av\tanh(az/v),
+\]
+whose meromorphic continuation has residue $t\notin\mathbb Z$ at every
+simple zero of $\cosh(az/v)$.  A logarithmic derivative of an entire
+function can have only integer zero multiplicities as residues.
+\end{remark}
+
+\begin{proposition}[equal canonical reward still does not give closure]
+For $K=0.04$ and $\sigma=5$, there is $a_*\in(0.1,0.4)$ such that the
+centered monotone policies
+\[
+ T_0(x)=0,\qquad T_{a_*}(x)=a_*\operatorname{sgn}x
+\]
+have the same exact reduced reward, namely zero, while every geometric
+interior of their output densities lies outside the unit heat cone.
+These policies are feasible equal-value tests, not global optimizers.
+\end{proposition}
+
+\begin{proof}
+One has $\cR(T_0)=1-K\sigma^2=0$.  For $U=a\operatorname{sgn}X$,
+\[
+ \mmse_a=a^2\E\operatorname{sech}^2(a(a+Z))
+\]
+and
+\[
+ \cR(T_a)=-f(a),\qquad
+ f(a)=\mmse_a+0.04a^2-0.4\sqrt{2/\pi}\,a.
+\]
+Since $\mmse_a\le a^2$, $f(0.1)<0$.  Since
+$\operatorname{sech}^2x\ge1-x^2$,
+\[
+ \mmse_{0.4}\ge0.16[1-0.16(1.16)]=0.130304,
+\]
+and therefore $f(0.4)>0.009$.  Continuity gives a positive root
+$a_*\in(0.1,0.4)$.  The preceding proposition excludes every geometric
+interior.
+\end{proof}
+
+\section{The isolated tail dependency}
+
+The preserved 2 August handoff labels the finite-scale posterior and
+literalization chain as requiring reconstruction.  We therefore state
+the precise tail input used below as a hypothesis.
+
+\begin{hypothesis}[literal-tail gap]
+\label{hyp:tail-gap}
+Every nonlinear global controlled-state law $\mu$ has a nonempty open
+interval $I\subset\R$ such that
+\[
+ \mu(I)=0. \tag{TG}
+\]
+\end{hypothesis}
+
+The newer far-tail manuscript asserts the much stronger conclusion of
+cofinally many literal critical gaps.  Hypothesis~\textup{(TG)} is the
+only part of that conclusion needed for the arithmetic rigidity theorem.
+It is not re-proved from the preserved handoff in this note.
+
+For comparison, the stronger complete-posterior bootstrap would also
+give the following useful rigidity input.  We record its short final
+step, but label its dependency explicitly.
+
+We isolate the consequence of the complete-posterior bootstrap asserted
+in the newer manuscript which is needed for equality rigidity.  Let $C_n$ be the upper
+endpoint of a positive critical gap, let $C_{n-1}$ be its adjacent lower
+center, and put $\Delta_n=C_n-C_{n-1}$.  The tail theorem gives
+$\Delta_n\asymp C_n$ and an adjacent switching depth
+$L_n\sim\sqrt{2\log C_n}$.
+
+\begin{lemma}[posterior atomization at critical centers, conditional]
+Assume the derivative-level complete-posterior bootstrap of the newer
+far-tail manuscript.  Then, for every global output $p$ and its critical
+centers $C_n$,
+\begin{equation}
+ \boxed{
+ V_p(C_n):=\operatorname{Var}(U\mid U+Z=C_n)\longrightarrow0.}
+ \tag{4.1}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The derivative-level two-center expansion from the complete-posterior
+bootstrap controls $p,p',p''$ at $y=C_n$.  If $\varepsilon_n$ denotes
+the lower adjacent posterior odds there, equality at the switching point
+$C_n-L_n$ gives
+\[
+ \varepsilon_n
+ =\exp\{-\Delta_nL_n+o(\Delta_nL_n)\}.
+\]
+The variance of the ideal two-atom posterior is therefore
+\[
+ \frac{\Delta_n^2\varepsilon_n}{(1+\varepsilon_n)^2}=o(1).
+\]
+It remains to audit the component errors.  The inverse-steepness bound
+together with the Gaussian Mills overshoot gives
+\[
+ \E[(U-C_n)^2\mid\text{new band},Y=C_n]
+ =O(C_n^{-4}L_n^{-2}).
+\]
+The old adjacent component contributes
+$O(C_n^2e^{-\Delta_nL_n+o(\Delta_nL_n)})$, and the far-half,
+nonadjacent, and reflected components contribute
+$O(C_n^2e^{-\kappa C_n^2})$.  These are precisely the
+second-derivative-level error estimates in the completed bootstrap.
+Thus
+\[
+ V_p(C_n)
+ =\frac{\Delta_n^2\varepsilon_n}{(1+\varepsilon_n)^2}+o(1)=o(1).
+\]
+\end{proof}
+
+\section{Arithmetic geometric-closure rigidity}
+
+For a controlled-state law $\mu$, define the entire function
+\begin{equation}
+ M_\mu(z)=\int_\R e^{zu-u^2/2}\,d\mu(u),
+ \qquad p_\mu(y)=\varphi(y)M_\mu(y).
+ \tag{5.1}
+\end{equation}
+Completing the square gives
+\begin{equation}
+ |M_\mu(z)|\le e^{(\operatorname{Re}z)^2/2}\le e^{|z|^2/2},
+ \tag{5.2}
+\end{equation}
+so $M_\mu$ is entire of order at most two, without any extra moment
+assumption.
+
+\begin{lemma}[unconditional Gaussian-factor dichotomy]
+\label{lem:gaussian-factor}
+Suppose the entire transforms $M_1,M_2$ of two centered finite-second-
+moment unit-Gaussian outputs have the same zeros with the same
+multiplicities.  Then either
+$p_1=p_2$, or one of the weighted input measures
+\[
+ d\lambda_i(u)=e^{-u^2/2}\,d\mu_i(u)
+\]
+is, up to a positive constant, the convolution of the other with a
+nondegenerate Gaussian.  In the latter case one of $\mu_1,\mu_2$ has a
+strictly positive smooth density on all of $\R$.
+\end{lemma}
+
+\begin{proof}
+Hadamard factorization for entire functions of order at most two gives
+\begin{equation}
+ \frac{M_2(z)}{M_1(z)}=e^{P(z)},
+ \qquad P(z)=az^2+bz+c.
+ \tag{5.3}
+\end{equation}
+Because the ratio is positive on the real axis, $a,b,c$ may be taken
+real.  Introduce the finite positive measures
+\[
+ d\lambda_i(u)=e^{-u^2/2}\,d\mu_i(u),
+\]
+whose bilateral Laplace transforms are $M_i$.  If $a>0$, then
+$e^{az^2+bz}$ is the Laplace transform of $\cN(b,2a)$, and uniqueness of
+bilateral Laplace transforms in (5.3) gives
+\begin{equation}
+ \lambda_2=e^c\bigl(\lambda_1*\cN(b,2a)\bigr).
+ \tag{5.4}
+\end{equation}
+The right side has a strictly positive smooth density on all of $\R$.
+Multiplication by $e^{u^2/2}$ shows that $\mu_2$ has a strictly positive
+smooth density.  If $a<0$, solve (5.3) for $M_1/M_2$ and obtain the
+analogous conclusion for $\mu_1$.  These are the nondegenerate
+Gaussian-factor alternatives.
+
+It remains to treat $a=0$.  Then
+$p_2(y)=e^{by+c}p_1(y)$.  Normalization makes this an
+ordinary exponential tilt.  Both outputs are centered.  If
+$L(\theta)=\log\int e^{\theta y}p_1(y)dy$, H\"older's inequality makes
+$L$ finite on the segment joining $0$ and $b$.  It is strictly convex
+there because a unit-Gaussian output is nondegenerate, while its finite
+endpoint one-sided derivatives are
+\[
+ L'(0)=\E_{p_1}Y=0,\qquad L'(b)=\E_{p_2}Y=0.
+\]
+This is impossible unless $b=0$.  Normalization then gives $c=0$, so
+$p_1=p_2$.
+\end{proof}
+
+\begin{corollary}[common-zero-divisor rigidity under the tail gap]
+\label{cor:common-zero}
+Assume Hypothesis~\textup{(TG)}.  If the entire transforms of two global
+canonical outputs have the same zero divisor, then $p_1=p_2$ and
+$T_1=T_2$ almost everywhere.
+\end{corollary}
+
+\begin{proof}
+The canonical affine-phase theorem excludes affine global outputs, so
+Hypothesis~\textup{(TG)} applies to both controlled-state laws.  The
+full-support Gaussian-factor alternative in
+Lemma~\ref{lem:gaussian-factor} is impossible.  The equality alternative
+therefore holds.
+\end{proof}
+
+\begin{remark}[alternative stronger tail input]
+The conditional posterior atomization lemma gives another elimination
+of $a$.  Indeed (5.3) and Tweedie's identity imply
+$V_2(y)-V_1(y)=2a$.  Taking critical centers first for $p_1$ and then
+for $p_2$ forces respectively $a\ge0$ and $a\le0$.  Thus the arithmetic
+theorem can be based either on Hypothesis~\textup{(TG)} or on the
+conditional derivative-level posterior bootstrap; both remain tail
+dependencies.
+\end{remark}
+
+\begin{theorem}[finite arithmetic closure]
+\label{thm:finite-arithmetic}
+Assume Hypothesis~\textup{(TG)}.
+Let $p_1,p_2$ be output densities of two global canonical Witsenhausen
+optimizers.  If $p_1\ne p_2$, there is an integer $N\ge1$ such that
+\begin{equation}
+ \boxed{
+ r_t\text{ is a unit-Gaussian output}
+ \quad\Longrightarrow\quad
+ t\in\left\{\frac1N,\frac2N,\ldots,\frac{N-1}{N}\right\}.}
+ \tag{5.5}
+\end{equation}
+In particular, closure at one irrational parameter, or at infinitely
+many interior parameters, forces $p_1=p_2$ and $T_1=T_2$ almost
+everywhere.
+\end{theorem}
+
+\begin{proof}
+Write $M_i=M_{\mu_i}$.  If $p_1\ne p_2$, Corollary~\ref{cor:common-zero}
+implies that their
+zero divisors differ.  Choose a complex zero $z_0$ at which the
+multiplicities $m_1,m_2$ differ, and put $N=|m_2-m_1|\ge1$.
+
+Suppose $r_t=\varphi*\mu_t$ for a probability law $\mu_t$, with entire
+transform $M_t=M_{\mu_t}$.  On the real axis,
+\begin{equation}
+ M_t(y)=c_tM_1(y)^{1-t}M_2(y)^t,\qquad c_t>0.
+ \tag{5.6}
+\end{equation}
+Taking logarithmic derivatives and analytically continuing gives the
+meromorphic identity
+\begin{equation}
+ \frac{M_t'}{M_t}=(1-t)\frac{M_1'}{M_1}
+                  +t\frac{M_2'}{M_2}.
+ \tag{5.7}
+\end{equation}
+The residue at $z_0$ is a nonnegative integer $m_t$ and satisfies
+\[
+ m_t=(1-t)m_1+tm_2.
+\]
+Since $0<t<1$, this integer lies strictly between $m_1$ and $m_2$.
+Consequently $t=j/N$ for some $j\in\{1,\ldots,N-1\}$.  If $N=1$ the
+displayed set is empty.  This proves (5.5) and both consequences.
+\end{proof}
+
+\begin{corollary}[cofinite geometric-score barrier]
+\label{cor:strict-barrier}
+Assume Hypothesis~\textup{(TG)}.  If $p_1\ne p_2$, choose $N$ as in
+Theorem~\ref{thm:finite-arithmetic}.  For every
+\[
+ t\in(0,1)\setminus\{1/N,\ldots,(N-1)/N\},
+\]
+in particular for every irrational $t$, one has
+\begin{equation}
+ \boxed{
+ \cB(q_{r_t})<\cR^*,
+ \qquad
+ \cV((1-t)h_1+th_2)>J^*.}
+ \tag{5.8}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+If equality held in the first relation, choose a maximizing sequence in
+(3.4).  Since $\cR(\nu)\le\cR^*$ and relative Fisher information is
+nonnegative, the sequence has
+$\cR(\nu_n)\to\cR^*$ and
+$\FI(p_{\nu_n}\Vert r_t)\to0$.  The unit-Gaussian Fisher bound
+$\cI(p_\nu)\le1$ gives
+\[
+ K W_2^2(\gamma_\sigma,\nu_n)
+ =\cI(p_{\nu_n})-\cR(\nu_n)\le1-\cR(\nu_n),
+\]
+so $(\nu_n)$ has a weakly convergent subsequence, say to $\nu$.
+Gaussian convolution preserves this weak convergence.  Moreover,
+relative Fisher information has the variational representation
+\begin{equation}
+ \FI(P\Vert r_t)=\sup_{g\in C_c^\infty(\R)}
+ \left\{-2\int(g'+g\rho_{r_t})\,dP-\int g^2\,dP\right\}.
+ \tag{5.9}
+\end{equation}
+Every expression inside the supremum is weakly continuous, hence (5.9)
+is weakly lower semicontinuous.  It follows that
+$\FI(p_\nu\Vert r_t)=0$, so $p_\nu=r_t$.  This contradicts
+Theorem~\ref{thm:finite-arithmetic}.  Globality of the limit is not
+needed.  Equation (3.5) gives the second strict inequality.
+\end{proof}
+
+This is an equality-rigidity mechanism absent from the linear-potential
+double-valley theorem: a distinct pair can saturate the geometrically
+lifted chord at no more than finitely many interior points.
+
+\begin{corollary}[finite backward-heat witness]
+\label{cor:bochner-witness}
+Under the assumptions of Corollary~\ref{cor:strict-barrier}, fix a
+nonexceptional $t$ and define
+\[
+ \chi_t(\xi)=e^{\xi^2/2}\widehat r_t(\xi).
+\]
+Then there are finitely many frequencies $\xi_1,\ldots,\xi_m$ and
+coefficients $c_1,\ldots,c_m\in\mathbb C$ such that
+\begin{equation}
+ \boxed{
+ \sum_{j,k=1}^m\overline c_jc_k
+ \chi_t(\xi_j-\xi_k)<0.}
+ \tag{5.10}
+\end{equation}
+Thus the failure of backward heat positivity always has a finite
+Bochner-matrix certificate.
+\end{corollary}
+
+\begin{proof}
+The function $\chi_t$ is continuous and $\chi_t(0)=1$.  If it were
+positive definite, Bochner's theorem would give a probability law
+$\mu_t$ with characteristic function $\chi_t$.  Fourier uniqueness
+would then give $r_t=\varphi*\mu_t$, contrary to
+Theorem~\ref{thm:finite-arithmetic}.  Failure of positive definiteness is
+exactly the existence of a finite negative quadratic form (5.10).
+\end{proof}
+
+\section{A pointwise Bellman inequality which would prove uniqueness}
+
+The strict barrier can be attacked without another unrestricted
+all-test supremum.  Define the endpoint Bellman landscapes
+\[
+ F_i(x,u)=K(x-u)^2+R_i(u),
+ \qquad
+ R_i(u)=\E[u-h_i(u+Z)]^2,
+\]
+and their attained values
+\[
+ A_i(x)=F_i(x,T_i(x)).
+\]
+Put
+\begin{align}
+ \alpha(x)&=F_2(x,T_1(x))-A_2(x)
+           =\delta_x^{,2}(T_1(x)),
+ \tag{6.1}\\
+ \beta(x)&=F_1(x,T_2(x))-A_1(x)
+           =\delta_x^{,1}(T_2(x)),
+ \tag{6.2}\\
+ G(u)&=\E_Z[d_\rho(u+Z)^2],
+ \qquad G_i(x)=G(T_i(x)).
+ \tag{6.3}
+\end{align}
+All four quantities are nonnegative, and cross-globality gives
+\begin{equation}
+ \E\alpha=\E G_1=\FI(p_1\Vert p_2),
+ \qquad
+ \E\beta=\E G_2=\FI(p_2\Vert p_1).
+ \tag{6.4}
+\end{equation}
+
+The elementary square identity for $h_t=(1-t)h_1+th_2$ is
+\begin{equation}
+ R_{h_t}(u)=(1-t)R_1(u)+tR_2(u)-t(1-t)G(u).
+ \tag{6.5}
+\end{equation}
+It leads to the following exact reduction.
+
+\begin{theorem}[one-dimensional geometric barrier certificate]
+For $0<t<1$, define
+\begin{equation}
+ \Delta_t(x)=\inf_{u\in\R}
+ \left\{
+ (1-t)[F_1(x,u)-A_1(x)]
+ +t[F_2(x,u)-A_2(x)]
+ -t(1-t)G(u)
+ \right\}.
+ \tag{6.6}
+\end{equation}
+Then
+\begin{equation}
+ \boxed{\cV(h_t)-J^*=\E\Delta_t(X).}
+ \tag{6.7}
+\end{equation}
+Moreover, restricting the infimum to the two endpoint actions gives the
+fully explicit upper bound
+\begin{equation}
+ \boxed{
+ \E\Delta_t(X)\le\Xi_t:=\E\min\left\{
+ t[\alpha-(1-t)G_1],
+ (1-t)[\beta-tG_2]
+ \right\}.}
+ \tag{6.8}
+\end{equation}
+Consequently, for any irrational $t\in(0,1)$,
+\begin{equation}
+ \boxed{\Xi_t\le0\quad\Longrightarrow\quad T_1=T_2.}
+ \tag{6.9}
+\end{equation}
+Equivalently, two distinct global optimizers would have to satisfy the
+strict, directly checkable family of inequalities
+\begin{equation}
+ \boxed{\Xi_t>0\qquad\hbox{for every irrational }t\in(0,1).}
+ \tag{6.10}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Insert (6.5) in the definition of $\cV(h_t)$ and subtract
+$(1-t)A_1(x)+tA_2(x)$.  Integration of the latter equals $J^*$, proving
+(6.7).  At $u=T_1(x)$, the expression in braces in (6.6) is
+$t[\alpha-(1-t)G_1]$; at $u=T_2(x)$ it is
+$(1-t)[\beta-tG_2]$.  This proves (6.8).  Globality always gives
+$\cV(h_t)\ge J^*$, hence $\E\Delta_t\ge0$.  If $\Xi_t\le0$, (6.7)--(6.8)
+force equality.  Corollary~\ref{cor:strict-barrier} then rules out a distinct pair at
+irrational $t$.
+\end{proof}
+
+The certificate is genuinely smaller than the original all-test
+condition: for a proposed pair it requires one scalar Gaussian
+convolution $G$, two already available cross Bellman slacks, and a
+pointwise minimum.  It does not quantify over arbitrary decoder tests or
+arbitrary competing policies.
+
+The sign in (6.9) is not a formal consequence of the square identity,
+endpoint minimization, and the cross-expectation equalities.
+
+\begin{proposition}[the endpoint-slack algebra has no automatic sign]
+Let $\lambda>0$, $W(u)=\lambda u^2(1-u)^2$, and consider the smooth
+coercive scalar landscapes
+\[
+ F_1(u)=W(u)+u^2,\qquad
+ F_2(u)=W(u)+(u-1)^2,
+\]
+with endpoint actions $T_1=0,T_2=1$, attained values $A_1=A_2=0$, and
+$G\equiv1$.  Then
+\[
+ \alpha=\beta=G_1=G_2=1,
+\]
+so all scalar identities used in (6.4)--(6.8) hold.  Nevertheless, for
+every $0<t<1$,
+\begin{equation}
+ \inf_u\{(1-t)F_1(u)+tF_2(u)-t(1-t)G(u)\}
+ =\inf_u\{W(u)+(u-t)^2\}>0,
+ \tag{6.11}
+\end{equation}
+and
+\begin{equation}
+ \Xi_t=\min\{t^2,(1-t)^2\}>0.
+ \tag{6.12}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The equality in (6.11) is completion of the square.  Its right side
+could vanish only if $u=t$ and $u\in\{0,1\}$ simultaneously, which is
+impossible in the open interval.  Evaluating the two endpoint branches
+gives (6.12).
+\end{proof}
+
+This countermodel is not asserted to arise from Gaussian-channel
+Bellman landscapes.  Its role is exact and limited: any proof of the
+missing sign must use additional Witsenhausen-specific structure capable
+of excluding a genuine compact double well.
+
+\section{A centered switching certificate}
+
+There is a second exact pair test which does not interpolate decoders.
+For a measurable source set $E$, switch the two endpoint actions on $E$:
+\[
+ S_1=T_1+\bm 1_E(T_2-T_1),\qquad
+ S_2=T_2-\bm 1_E(T_2-T_1).
+\]
+Pointwise, the unordered pair $\{S_1(x),S_2(x)\}$ equals
+$\{T_1(x),T_2(x)\}$.  Put
+\[
+ m_E=\E[\bm 1_E(T_2-T_1)].
+\]
+Since the endpoint means vanish, $\E S_1=m_E$ and $\E S_2=-m_E$.
+Center the switched encoders by
+\[
+ \widetilde S_1=S_1-m_E,\qquad
+ \widetilde S_2=S_2+m_E.
+\]
+
+\begin{theorem}[all-source-set switching inequality]
+If $T_1,T_2$ are both global, then every measurable $E$ satisfies
+\begin{equation}
+ \boxed{
+ \cI(p_{S_1})+\cI(p_{S_2})-\cI(p_1)-\cI(p_2)
+ \le-2K m_E^2.}
+ \tag{7.1}
+\end{equation}
+In particular, taking $E=\{T_2>T_1\}$ gives
+\begin{equation}
+ \boxed{
+ \cI(p_{T_1\vee T_2})+\cI(p_{T_1\wedge T_2})
+ -\cI(p_1)-\cI(p_2)
+ \le-\frac K2\bigl(\E|T_2-T_1|\bigr)^2.}
+ \tag{7.2}
+\end{equation}
+Any one source set violating (7.1) proves uniqueness of the proposed
+global branch against its competitor.
+\end{theorem}
+
+\begin{proof}
+The pointwise unordered-pair identity gives
+\[
+ \E[(X-S_1)^2+(X-S_2)^2]
+ =\E[(X-T_1)^2+(X-T_2)^2].
+\]
+Translation leaves the MMSE, hence output Fisher information, unchanged.
+Centering $S_1,S_2$ lowers the sum of first-stage distortions by exactly
+$2m_E^2$.  Therefore
+\begin{align*}
+ J(\widetilde S_1)+J(\widetilde S_2)-2J^*
+ ={}&-2Km_E^2\\
+ &-\{\cI(p_{S_1})+\cI(p_{S_2})-\cI(p_1)-\cI(p_2)\}.
+\end{align*}
+Each centered switched encoder has cost at least $J^*$, proving (7.1).
+For $E=\{T_2>T_1\}$, the switched pair is the pointwise maximum/minimum,
+and $m_E=\E(T_2-T_1)_+=\frac12\E|T_2-T_1|$ because $\E(T_2-T_1)=0$.
+\end{proof}
+
+\begin{corollary}[reflection specialization]
+Let $T$ be global and set $T^{\rm R}(x)=-T(-x)$.  Put
+\[
+ M=T\vee T^{\rm R},\qquad
+ m=\E M=\frac12\E|T-T^{\rm R}|.
+\]
+Then
+\begin{equation}
+ \boxed{\cI(p_M)-\cI(p_T)\le-Km^2.}
+ \tag{7.3}
+\end{equation}
+Consequently, any asymmetric global optimizer must satisfy a strict
+Fisher loss under the centered maximum rearrangement.
+\end{corollary}
+
+\begin{proof}
+Reflection preserves globality.  Since
+$T\wedge T^{\rm R}=-M(-\,\cdot)$, the maximum and minimum output laws are
+reflections and have equal Fisher information.  Apply (7.2) to the pair
+$(T,T^{\rm R})$ and divide by two.
+\end{proof}
+
+The required sign is automatic near the zero policy, but in the
+\emph{opposite} direction; this gives a local exclusion of asymmetry.
+Let $Q$ be a bounded centered monotone function, let
+$Q^{\rm R}(x)=-Q(-x)$, and suppose
+$\Pr[Q(X)\ne Q^{\rm R}(X)]>0$.  For
+$T_\varepsilon=\varepsilon Q$ and
+$M_\varepsilon=T_\varepsilon\vee T_\varepsilon^{\rm R}$, put
+$m_Q=\frac12\E|Q-Q^{\rm R}|>0$.  The standard small-signal expansion
+\[
+ \cI(p_{\varepsilon V})
+ =1-\varepsilon^2\operatorname{Var}(V)+O(\varepsilon^4)
+\]
+and the reflection identities
+\[
+ \E(Q\vee Q^{\rm R})^2=\E Q^2,
+ \qquad \E(Q\vee Q^{\rm R})=m_Q
+\]
+give
+\begin{equation}
+ \cI(p_{M_\varepsilon})-\cI(p_{T_\varepsilon})
+ =\varepsilon^2m_Q^2+O(\varepsilon^4)>0
+ \tag{7.4}
+\end{equation}
+for all sufficiently small $\varepsilon>0$.  Hence no sufficiently
+small asymmetric perturbation of the zero encoder can be global.  This
+does not settle the finite-amplitude canonical branch: Fisher
+information has no universal lattice sign of the strength (7.3).
+
+The four output densities in (7.1) obey
+$p_{S_1}+p_{S_2}=p_1+p_2$.  If $s=p_1+p_2$ and $p_1=s\theta$,
+$p_2=s(1-\theta)$, the exact binary-label decomposition
+\begin{equation}
+ \cI(p_1)+\cI(p_2)
+ =\int s\lvert(\log s)'\rvert^2
+ +\int s\frac{|\theta'|^2}{\theta(1-\theta)}
+ \tag{7.5}
+\end{equation}
+shows that (7.1) compares only the Fisher energy of two labelings of one
+fixed total output density.  This may be useful for a rearrangement
+attack, but no general rearrangement sign of the strength (7.1) is known;
+indeed Fisher information alone has no universal lattice sign.
+
+\section{Exact status of the global-selection attack}
+
+The results above settle several route questions, but not the canonical
+open problem.
+
+First, the common-source MMSE route now has the exact Hessian (2.3), its
+constant and sign audited, and the Green-kernel criterion (2.6).  A
+proof of (2.7), strict somewhere, would prove pair exclusion.  The
+separated-cluster calculation shows why the known scalar cost bound
+cannot supply that estimate; one must exploit the canonical Bellman
+geometry, especially in the compact center.
+
+Second, Proposition 3.2 gives a decisive no-go theorem for automatic
+geometric closure: across the base, smoothed, and tuned variants, the
+heat cone fails geometric convexity even with centered strongly
+log-concave outputs, monotone one-Lipschitz posterior means, full-support
+analytic priors, or equal value of the exact canonical objective.  Thus Pr\'ekopa, Tweedie variance
+positivity, or equal endpoint reward cannot force $r_t$ to be feasible.
+
+Third, conditional on the unreconstructed literal-tail-gap chain,
+Theorem~\ref{thm:finite-arithmetic} says that a distinct global pair can
+have geometric Gaussian closure, or saturation of the lifted dual path,
+at only finitely many arithmetic parameters.
+Corollary~\ref{cor:bochner-witness} turns every other failure into a finite
+positive-definiteness witness.  This is stronger than irrational
+rigidity, but its tail dependency prevents it from being advertised as
+an unconditional theorem of the preserved project.
+
+Finally, (6.9) and (7.1) are exact uniqueness targets.  Proposition 6.2
+shows that the sign of $\Xi_t$ is not forced by the endpoint-slack
+algebra: a genuine compact double well can keep it positive.  The
+reflection specialization (7.3) similarly needs a finite-amplitude
+Fisher rearrangement estimate not supplied by total positivity alone.
+What remains unproved is precisely a Witsenhausen-specific inequality
+excluding those compact-center double wells for an arbitrary
+hypothetical pair.
+
+Accordingly, this note contains unconditional route obstructions and a
+conditional arithmetic rigidity theorem, but it does not identify the
+unrestricted optimizer, its exact value, or prove uniqueness.  Claiming
+a complete solution at this stage would exceed the proved mathematics.
+
+\end{document}

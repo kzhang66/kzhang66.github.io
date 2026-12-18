@@ -1,0 +1,574 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cR}{\mathscr R}
+\newcommand{\cB}{\mathscr B}
+\newcommand{\cQ}{\mathfrak Q_G}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+
+\title{The Fisher--Bellman Double-Valley Theorem\\
+and a Sharp Globality/Uniqueness No-Go Result}
+\author{Continuation memorandum for the canonical scalar Witsenhausen problem}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note gives a new unconditional pairwise theorem for unrestricted global
+optimizers of the scalar Gaussian Witsenhausen problem.  If two distinct
+global output laws existed, then their canonical Schr\"odinger potentials
+would be equal-height maximizers of the exact dual functional, but every
+strict convex combination of those potentials would have strictly smaller
+dual value.  The two inward endpoint slopes are exactly the two directed
+relative Fisher informations, and the total distributional curvature of the
+dual chord is exactly their sum.  By the cross-decoder identity, the same
+number is the sum of the two cross Bellman slacks.  Thus the canonical dual
+has an exact, quantitatively calibrated double valley between any two
+hypothetical global solutions.
+
+On the primal side, the common-source chord between two global encoders must
+display the opposite phenomenon: its MMSE must rise above the endpoint chord
+by at least
+\(K s(1-s)\lVert T_2-T_1\rVert_{L^2(\gamma_\sigma)}^2\).
+The endpoint MMSE derivatives and their integrated curvature are determined
+exactly.  These statements give a practical pairwise falsification test and
+identify the precise inequality which would prove uniqueness.  They also
+show that convexity in canonical potential variables, potential averaging,
+cross-score saturation, and transport interpolation cannot by themselves
+settle uniqueness: a strict endpoint-chord valley is fully compatible with
+maximizing a convex envelope.
+
+The theorem is a genuine closure of the proposed score/potential
+interpolation route, but it does not prove that two global optimizers exist
+or that the optimizer is unique.  Exact global selection still requires an
+additional inequality excluding the MMSE bulge (or an equivalent exact
+tail-germ synchronization theorem).
+\end{abstract}
+
+\section{Setup and verdict}
+
+Let
+\[
+ X\sim\cN(0,\sigma^2),\qquad Z\sim\cN(0,1),\qquad X\perp Z,
+\]
+and let \(K>0\) denote the first-stage coefficient.  The canonical instance
+has
+\[
+ (K,\sigma)=(0.04,5).
+\]
+For a controlled-state law \(\mu\in\cP_2(\R)\), write
+\[
+ p_\mu=\varphi*\mu,
+ \qquad
+ \cI(p)=\int_\R p(y)\lvert(\log p)'(y)\rvert^2\,dy,
+\]
+where \(\varphi\) is the standard normal density.  Brown's identity and
+one-dimensional monotone transport reduce the team objective to
+\begin{equation}
+ \mathcal J(\mu)
+ =K W_2^2(\gamma_\sigma,\mu)+1-\cI(p_\mu).
+ \tag{1.1}
+\end{equation}
+It is convenient to maximize the reward
+\begin{equation}
+ \cR(\mu):=\cI(p_\mu)-K W_2^2(\gamma_\sigma,\mu),
+ \qquad
+ \cR^*=1-J^*.
+ \tag{1.2}
+\end{equation}
+
+The main conclusion of this memo is not a uniqueness proof.  It is a sharp
+no-go theorem: if two global optimizers coexist, both the exact primal and
+the exact dual automatically acquire a double-well/double-valley geometry
+which is perfectly consistent with every cross-Fisher equality presently
+available.  Consequently, proving convexity in the canonical potential is
+not merely insufficient; the relevant dual chord already has a strict
+endpoint-chord valley, with its total curvature calibrated by relative
+Fisher information.
+
+\section{Canonical Schr\"odinger duality}
+
+For a positive smooth probability density \(p\), put
+\begin{equation}
+ u_p=\sqrt p,
+ \qquad
+ q_p=-4\frac{u_p''}{u_p}.
+ \tag{2.1}
+\end{equation}
+Let \(\cQ\) be the convex cone of potentials for which
+\begin{equation}
+ \mathfrak a_q[v]
+ :=4\int_\R |v'|^2-\int_\R qv^2\ge0
+ \quad\text{for all }v\in C_c^\infty(\R).
+ \tag{2.2}
+\end{equation}
+Every \(q_p\) belongs to \(\cQ\), and \(u_p\) is its positive zero mode.
+The ground-state transform gives the exact identity
+\begin{equation}
+ \boxed{
+ \cI(r)-\int_\R r q_p
+ =\FI(r\Vert p)
+ :=\int_\R r\left|\partial_y\log\frac r p\right|^2dy.}
+ \tag{2.3}
+\end{equation}
+
+Define the convex dual envelope
+\begin{equation}
+ \cB(q)
+ :=\sup_{\nu\in\cP_2(\R)}
+ \left\{\int_\R p_\nu q
+ -K W_2^2(\gamma_\sigma,\nu)\right\}.
+ \tag{2.4}
+\end{equation}
+It is convex because it is a supremum of affine functions of \(q\).  For
+\(q\in\cQ\), (2.2) gives \(\int p_\nu q\le\cI(p_\nu)\), hence
+\begin{equation}
+ \cB(q)\le\cR^*.
+ \tag{2.5}
+\end{equation}
+
+If \(\mu_i\) is globally optimal, with output density \(p_i\) and canonical
+potential \(q_i=q_{p_i}\), then (2.3) yields, for every \(\nu\),
+\begin{equation}
+ \int p_\nu q_i-KW_2^2(\gamma_\sigma,\nu)
+ =\cR(\nu)-\FI(p_\nu\Vert p_i)
+ \le\cR^*.
+ \tag{2.6}
+\end{equation}
+Equality holds at \(\nu=\mu_i\).  Therefore
+\begin{equation}
+ \boxed{\cB(q_i)=\cR^*.}
+ \tag{2.7}
+\end{equation}
+Moreover, the response law at \(q_i\) is unique.  Indeed, equality in
+(2.6) forces both \(\cR(\nu)=\cR^*\) and
+\(\FI(p_\nu\Vert p_i)=0\); hence \(p_\nu=p_i\), and injectivity of Gaussian
+convolution gives \(\nu=\mu_i\).
+
+\section{The dual Fisher valley}
+
+Let \(\mu_1,\mu_2\) be two unrestricted global controlled-state laws, and
+put
+\[
+ p_i=\varphi*\mu_i,
+ \qquad q_i=q_{p_i},
+ \qquad q_t=(1-t)q_1+tq_2,\qquad 0\le t\le1.
+\]
+The convexity of \(\cQ\) makes every \(q_t\) feasible.
+
+\begin{theorem}[two-centre Fisher-proximal formula]
+For every \(0\le t\le1\),
+\begin{equation}
+ \boxed{
+ \cB(q_t)
+ =\sup_{\nu\in\cP_2(\R)}
+ \left\{
+ \cR(\nu)
+ -(1-t)\FI(p_\nu\Vert p_1)
+ -t\FI(p_\nu\Vert p_2)
+ \right\}.}
+ \tag{3.1}
+\end{equation}
+If \(p_1\ne p_2\), then
+\begin{equation}
+ \boxed{\cB(q_t)<\cR^*\qquad(0<t<1).}
+ \tag{3.2}
+\end{equation}
+Thus two distinct global canonical potentials are separated by a strict
+dual valley.
+\end{theorem}
+
+\begin{proof}
+Apply (2.3) twice:
+\[
+ \int p_\nu q_t-KW_2^2
+ =\cR(\nu)
+ -(1-t)\FI(p_\nu\Vert p_1)
+ -t\FI(p_\nu\Vert p_2).
+\]
+Taking the supremum proves (3.1).
+
+For strictness, suppose equality with \(\cR^*\) held at an interior
+\(t\), and choose a maximizing sequence \(\nu_n\) in (3.1).  Since every
+subtracted term is nonnegative and \(\cR(\nu_n)\le\cR^*\), necessarily
+\[
+ \cR(\nu_n)\longrightarrow\cR^*,\qquad
+ \FI(p_{\nu_n}\Vert p_i)\longrightarrow0\quad(i=1,2).
+\]
+The Fisher information of a unit-Gaussian convolution is at most one.
+Consequently
+\[
+ K W_2^2(\gamma_\sigma,\nu_n)
+ =\cI(p_{\nu_n})-\cR(\nu_n)\le 1-\cR(\nu_n),
+\]
+so the sequence is bounded in \(W_2\).  After passage to a subsequence,
+\(\nu_n\Rightarrow\nu\), and therefore \(p_{\nu_n}\Rightarrow p_\nu\).
+For each fixed positive smooth reference \(p_i\), relative Fisher
+information is weakly lower semicontinuous.  One convenient proof uses its
+variational representation
+\[
+ \FI(r\Vert p_i)
+ =\sup_{h\in C_c^1(\R)}
+ \left\{
+  -2\int \bigl(h'+h(\log p_i)'\bigr)r-\int h^2r
+ \right\};
+\]
+every expression inside the supremum is continuous under weak convergence.
+Hence \(\FI(p_\nu\Vert p_i)=0\) for \(i=1,2\), which gives
+\(p_1=p_\nu=p_2\), a contradiction.
+\end{proof}
+
+The theorem proves a strict endpoint-chord inequality all along the
+particular chord joining two distinct global canonical potentials:
+\[
+ \cB(q_t)<(1-t)\cB(q_1)+t\cB(q_2).
+\]
+This strict valley does not prove uniqueness because the dual problem
+\emph{maximizes} the convex functional \(\cB\) over the convex set \(\cQ\).
+The elementary model is \(t\mapsto(t-1/2)^2\) on \([0,1]\): both endpoints
+maximize it and their average lies in a strict valley.
+
+The established linear-growth bound for every global encoder makes each
+\(U_i=T_i(X)\) sub-Gaussian.  Indeed, writing
+\[
+ p_i(y)=\varphi(y)\exp f_i(y),\qquad
+ f_i(y)=\log\E\exp\{yU_i-U_i^2/2\},
+\]
+the quadratic growth bound on the convex function \(f_i\) implies
+\(\lvert f_i'(y)\rvert\le C_i(1+\lvert y\rvert)\).  Hence each output score
+\((\log p_i)'=f_i'-y\) has at most linear growth.  Since the other output
+law is also sub-Gaussian, both directed cross-Fisher informations below are
+finite.
+
+\begin{theorem}[exact Fisher endpoint slopes]
+Let
+\(b(t)=\cB(q_t)\).  If \(p_1\ne p_2\), then
+\begin{align}
+ \boxed{b'_+(0)=-\FI(p_1\Vert p_2)<0,}
+ \tag{3.3}\\
+ \boxed{b'_-(1)=\phantom{-}\FI(p_2\Vert p_1)>0.}
+ \tag{3.4}
+\end{align}
+If \(\kappa_b=b''\) denotes the distributional second derivative of the
+convex function \(b\), then
+\begin{equation}
+ \boxed{
+ \kappa_b([0,1])
+ =\FI(p_1\Vert p_2)+\FI(p_2\Vert p_1).}
+ \tag{3.5}
+\end{equation}
+If \(b'\) is absolutely continuous (in particular, if \(b\in C^2\)),
+(3.5) reads
+\[
+ \int_0^1 b''(t)\,dt
+ =\FI(p_1\Vert p_2)+\FI(p_2\Vert p_1).
+\]
+\end{theorem}
+
+\begin{proof}
+Put \(A=\FI(p_1\Vert p_2)\).  Evaluating (3.1) at \(\mu_1\) gives
+\[
+ b(t)\ge \cR^*-tA.
+\]
+For \(t\downarrow0\), choose \(\nu_t\) whose value in (3.1) is at least
+\(b(t)-\epsilon_t\), where \(\epsilon_t=o(t)\).  The nonnegative-deficit
+decomposition then yields
+\[
+ \cR^*-\cR(\nu_t)
+ +(1-t)\FI(p_{\nu_t}\Vert p_1)
+ +t\FI(p_{\nu_t}\Vert p_2)
+ \le tA+\epsilon_t.
+\]
+In particular, \(\cR(\nu_t)\to\cR^*\),
+\(\FI(p_{\nu_t}\Vert p_1)=O(t)\), and \(\nu_t\) is bounded in \(W_2\).
+Every weakly convergent subsequence therefore has, by the lower
+semicontinuity argument used above, a limit \(\nu\) satisfying
+\(p_\nu=p_1\); Gaussian injectivity gives \(\nu=\mu_1\).  Lower
+semicontinuity with the second reference, together with the deficit bound,
+now gives
+\[
+ \FI(p_{\nu_t}\Vert p_2)\longrightarrow A.
+\]
+Writing \(\delta_t=\cR^*-b(t)\), the first bound and the defining
+\(o(t)\)-maximality imply
+\[
+ \FI(p_{\nu_t}\Vert p_2)-\frac{\epsilon_t}{t}
+ \le \frac{\delta_t}{t}\le A.
+\]
+Hence \(\delta_t/t\to A\), which is (3.3).  Reversing the indices and
+letting \(t\uparrow1\) proves (3.4).  The derivative of a convex function
+is monotone, and the total mass of its distributional second derivative is
+the difference of its endpoint one-sided derivatives.  This proves (3.5).
+\end{proof}
+
+There is an exact Bellman interpretation.  Let \(T_i\) be the monotone
+global encoders and let \(\delta_x^{,i}(t)\) be the Bellman slack computed
+with the decoder matched to \(T_i\).  Cross-globality gives
+\begin{equation}
+ \FI(p_2\Vert p_1)=\E\delta_X^{,1}(T_2(X)),
+ \qquad
+ \FI(p_1\Vert p_2)=\E\delta_X^{,2}(T_1(X)).
+ \tag{3.6}
+\end{equation}
+Consequently (3.3)--(3.5) become
+\begin{align}
+ b'_+(0)&=-\E\delta_X^{,2}(T_1(X)),
+ \tag{3.7}\\
+ b'_-(1)&=\E\delta_X^{,1}(T_2(X)),
+ \tag{3.8}\\
+ \kappa_b([0,1])
+ &=\E\delta_X^{,1}(T_2(X))
+  +\E\delta_X^{,2}(T_1(X)).
+ \tag{3.9}
+\end{align}
+Thus the dual curvature budget is exactly the total cross Bellman slack.
+Cross-score saturation is not a hidden equality case: it supplies the two
+strict inward slopes of the valley whenever the output laws differ.
+
+\section{The primal MMSE bulge}
+
+The same hypothetical pair has the opposite geometry on the most natural
+primal chord.  Couple the two monotone encoders through the same source and
+write
+\[
+ U_i=T_i(X),\qquad D=U_2-U_1,\qquad
+ U_s=(1-s)U_1+sU_2,\qquad Y_s=U_s+Z.
+\]
+Set
+\[
+ m_s=\mmse(U_s\mid Y_s),\qquad
+ d^2=\E D^2.
+\]
+The interpolated map \(T_s=(1-s)T_1+sT_2\) is an admissible encoder.  In
+fact it remains monotone for \(0\le s\le1\), although monotonicity is not
+needed for the comparison.
+
+\begin{theorem}[global pairwise MMSE bulge]
+If \(T_1,T_2\) are global optimizers, then for every \(0\le s\le1\),
+\begin{equation}
+ \boxed{
+ m_s\ge(1-s)m_1+sm_2+K s(1-s)d^2.}
+ \tag{4.1}
+\end{equation}
+In particular,
+\begin{equation}
+ \boxed{
+ m_{1/2}-\frac{m_1+m_2}{2}
+ \ge\frac K4\lVert T_2-T_1\rVert_{L^2(\gamma_\sigma)}^2.}
+ \tag{4.2}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first-stage term has the exact polarization
+\begin{align*}
+ \E(X-U_s)^2
+ &=(1-s)\E(X-U_1)^2+s\E(X-U_2)^2
+   -s(1-s)\E(U_2-U_1)^2.
+\end{align*}
+Both endpoints have value \(J^*\), while globality gives
+\(K\E(X-U_s)^2+m_s\ge J^*\).  Substitution and cancellation of the
+endpoint costs prove (4.1).
+\end{proof}
+
+This theorem is stronger than merely saying that the reduced law functional
+is nonconvex.  It says that any distinct global pair forces a quantitatively
+specified strong-concavity defect in MMSE along its common-source
+Wasserstein chord.  Hence a direct and falsifiable uniqueness target is:
+
+\begin{corollary}[exact pair-exclusion criterion]
+Two candidate global encoders \(T_1,T_2\) cannot both be global if there is
+one \(s\in(0,1)\) for which
+\begin{equation}
+ m_s<(1-s)m_1+sm_2+Ks(1-s)\E(T_2-T_1)^2.
+ \tag{4.3}
+\end{equation}
+In particular, a certified midpoint MMSE evaluation can exclude the
+coexistence of two complete branches without evaluating the all-test
+functional for either branch.
+\end{corollary}
+
+The required inequality has the opposite orientation from ordinary
+concavity of MMSE under arithmetic mixing of input laws.  Here the input
+random variables themselves are interpolated under their common monotone
+source coupling.
+
+\section{Endpoint derivatives and the primal curvature budget}
+
+Global optimizers have linear growth, so \(U_s\) and \(D\) are sub-Gaussian
+on compact \(s\)-intervals.  Gaussian smoothing permits differentiation of
+\(m_s\).  Let
+\begin{equation}
+ h_s(y)=\E[U_s\mid Y_s=y],\qquad
+ V_s(y)=\operatorname{Var}(U_s\mid Y_s=y),
+ \tag{5.1}
+\end{equation}
+and
+\begin{equation}
+ C_s(y)=\operatorname{Cov}(U_s,D\mid Y_s=y).
+ \tag{5.2}
+\end{equation}
+The standard Gaussian posterior derivative identity gives \(h_s'=V_s\).
+The envelope theorem for the optimal decoder gives
+\begin{equation}
+ \boxed{
+ m_s'=2\E\big[(1-V_s(Y_s))C_s(Y_s)\big].}
+ \tag{5.3}
+\end{equation}
+Indeed, holding the optimal decoder fixed while differentiating
+\(\E[U_s-h_s(U_s+Z)]^2\) produces
+\[
+ 2\E[(U_s-h_s(Y_s))D(1-h_s'(Y_s))],
+\]
+and conditioning on \(Y_s\) turns the residual--\(D\) product into
+\(C_s(Y_s)\).
+
+The path \(T_s=T_1+s(T_2-T_1)\) is an admissible measurable encoder for
+every real \(s\), not only for \(0\le s\le1\).  Thus \(s=0\) and \(s=1\)
+are two-sided minima of its team cost.  Differentiating there and using the
+equality of endpoint costs gives the following exact identities.
+
+\begin{theorem}[MMSE endpoint slopes and curvature]
+For a pair of global optimizers,
+\begin{align}
+ \boxed{m'_0=m_2-m_1+Kd^2,}
+ \tag{5.4}\\
+ \boxed{m'_1=m_2-m_1-Kd^2.}
+ \tag{5.5}
+\end{align}
+Consequently,
+\begin{equation}
+ \boxed{m'_0-m'_1=2Kd^2.}
+ \tag{5.6}
+\end{equation}
+Equivalently, in posterior covariance variables,
+\begin{equation}
+ \boxed{
+ \E[(1-V_0)C_0]-\E[(1-V_1)C_1]=Kd^2,}
+ \tag{5.7}
+\end{equation}
+where the arguments \(Y_i\) are implicit.  Whenever \(m'\) is absolutely
+continuous on \([0,1]\) (in particular, if \(m\in C^2\)),
+\begin{equation}
+ \boxed{\int_0^1 -m_s''\,ds=2Kd^2.}
+ \tag{5.8}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put \(A_i=\E(X-U_i)^2\).  Exact polarization gives
+\[
+ A_s=(1-s)A_1+sA_2-s(1-s)d^2,
+\]
+so \(A'_0=A_2-A_1-d^2\) and
+\(A'_1=A_2-A_1+d^2\).  Since
+\(KA_i+m_i=J^*\),
+\[
+ K(A_2-A_1)=-(m_2-m_1).
+\]
+The two-sided stationarity equations
+\(KA'_0+m'_0=KA'_1+m'_1=0\) now give (5.4)--(5.6).
+Equation (5.7) follows from (5.3), and (5.8) follows by integration.
+\end{proof}
+
+The curvature identity is an integrated necessity, not a pointwise
+concavity theorem.  It implies that a distinct global pair must create
+negative MMSE curvature somewhere along the chord, precisely enough in
+total to cancel the positive quadratic curvature of the first-stage term.
+
+\section{Quantitative canonical consequences}
+
+The certified explicit policy bound in the companion computation is
+\[
+ J^*<U:=0.166924432579041208858911185384224.
+\]
+Every global encoder therefore satisfies
+\[
+ \E(X-T_i(X))^2\le U/K.
+\]
+The triangle inequality gives a rigorous diameter bound for the entire
+global optimizer set:
+\begin{equation}
+ \boxed{
+ \lVert T_2-T_1\rVert_2
+ \le2\sqrt{U/K}
+ <4.085638659733.}
+ \tag{6.1}
+\end{equation}
+Equivalently,
+\begin{equation}
+ \E(T_2-T_1)^2<16.692443257905.
+ \tag{6.2}
+\end{equation}
+Translation comparison also gives \(\E T_i(X)=0\), so every admissible
+cross difference has zero mean.
+
+These bounds do not prove uniqueness.  They do, however, make (4.3) a
+compact, quantitative branch-comparison problem.  Given two rigorously
+enclosed matched branches, one midpoint MMSE upper bound below the right
+side of (4.2) eliminates the possibility that both are global.
+
+\section{What has and has not been closed}
+
+Theorems 3.1--5.1 close several proposed shortcuts.
+
+\begin{enumerate}
+\item \textbf{Convexity in canonical potentials.}
+It cannot prove uniqueness.  Between two hypothetical global potentials the
+dual functional lies strictly below its endpoint chord at every interior
+point, while the dual problem is a maximization.  This strict valley is not
+a contradiction and does not assert strict convexity between arbitrary
+interior points.
+
+\item \textbf{Potential averaging or symmetrization.}
+The average of two distinct global canonical potentials has strictly smaller
+dual value.  In particular, if an asymmetric optimizer and its reflection
+coexisted, their even potential average would lie strictly below both
+endpoints.
+
+\item \textbf{Cross-Fisher equality cases.}
+The directed Fisher informations need not vanish.  They are exactly the two
+inward endpoint slopes of the dual valley and, by (3.6), exactly the cross
+Bellman slacks.  Mutual saturation is therefore the natural geometry of a
+double optimum, not an equality-rigidity mechanism.
+
+\item \textbf{Transport interpolation.}
+The common-source chord gives a useful test, but global coexistence forces
+MMSE to pay for the exact transport saving through (4.1).  A uniqueness
+proof needs an independent upper bound contradicting that bulge for every
+distinct pair in the forced-tail class.
+\end{enumerate}
+
+The weakest decisive additions are now particularly explicit:
+
+\begin{enumerate}
+\item prove that every distinct pair of complete forced-tail matched branches
+violates (4.1) at at least one \(s\); or
+\item prove exact synchronization of one occupied action germ, which the
+existing analytic continuation theorem upgrades to equality of the two
+policies; or
+\item construct a global all-test certificate for one branch, whose strict
+pairwise version excludes every other branch.
+\end{enumerate}
+
+The present theorem is unconditional and exact, but it is a structural
+breakthrough/no-go result rather than a solution of the unrestricted
+optimizer-selection problem.  Any claim of a fully solved canonical
+Witsenhausen optimizer still requires one of the three additional steps
+above.
+
+\end{document}

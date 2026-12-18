@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+
+\title{A Tail Skeleton Does Not Determine an Exact Posterior Germ\\
+\large A Gaussian-flat nonidentification theorem for the canonical Witsenhausen program}
+\author{Hostile continuation audit}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The proposed far-tail program for the canonical scalar Witsenhausen problem
+produces a universal geometric gap skeleton and then appeals to a separate
+analytic-continuation theorem: two matched policies which have the same
+\emph{exact occupied germ} must coincide.  The missing implication is from
+the asymptotic skeleton to that exact germ.  We prove that this implication
+does not follow from Gaussian analyticity, even if one knows the complete
+remote monotone map rather than merely its asymptotic expansion.
+
+We construct a continuum of centered nonatomic controlled-state laws whose
+monotone transports are exactly identical outside a compact source interval.
+Consequently they have exactly the same positive and negative gap endpoints,
+source thresholds, geometric phase, and every prescribed algebraic correction
+to that skeleton.  Nevertheless their unit-Gaussian output densities and
+posterior means are distinct on every open tail interval.  The differences of
+the posterior means, frozen-decoder risks, and Bellman inverse fields are
+Gaussian-flat: they are smaller than every algebraic order at both tails.
+Thus the identity theorem cannot be invoked at infinity; the missing datum is
+a beyond-all-orders, center-dependent Stokes channel.
+
+The family is deliberately not claimed to consist of matched Bellman fixed
+points or global optimizers.  It is a countertheorem to a data implication,
+not a counterexample to uniqueness.  A uniqueness proof must still show that
+the matched Bellman/global equations kill this Gaussian-flat channel.  The
+current asymptotic tail formulas alone do not do so.
+\end{abstract}
+
+\section{Question and exact logical threshold}
+
+Let $X\sim\cN(0,\sigma^2)$, $Z\sim\cN(0,1)$, and let $T$ be a monotone
+controlled-state map.  Write
+\[
+ \mu=T_\#\gamma_\sigma,\qquad
+ p=\varphi*\mu,\qquad
+ \rho=(\log p)',\qquad h(y)=y+\rho(y),
+\]
+and
+\[
+ R_p(t)=\E_Z[t-h(t+Z)]^2,\qquad
+ H_p(t)=t+\frac{R_p'(t)}{2K}.
+\]
+The output $p$ is strictly positive and real analytic, and so are $h$ and
+$R_p$.
+
+The exact continuation result used in the tail program has the following
+correct logical form.  If two \emph{matched} monotone Bellman policies have
+$H_1=H_2$ on one open occupied action interval, analyticity gives
+$R_1-R_2={\rm constant}$ globally; Gaussian injectivity and ground-state
+simplicity then give $p_1=p_2$ and equality of the two monotone transports.
+This requires equality on a genuine open interval.  Agreement of all
+asymptotic coefficients at infinity is not such an equality set.
+
+The theorem below shows that the distinction is realized inside the class of
+unit-Gaussian outputs of centered monotone encoders, while preserving the
+entire remote encoder exactly.
+
+\section{A concrete canonical geometric skeleton}
+
+For reference, put
+\[
+ K=\frac1{25},\qquad \sigma=5,\qquad
+ \eta=\frac5{\sqrt{26}},
+\]
+and let $q=q_*=1.07729338968122\ldots$ be the root above one of
+\[
+ (q+\eta)^2(q+1)=25(1+\eta)^2q^2(q-1).
+\]
+Set
+\[
+ h_*=\frac{q+\eta}{q(1+\eta)}=0.9644778575\ldots .
+\]
+For $n\ge0$ define
+\[
+ A_n=h_*q^n,\qquad C_n=q^n,
+ \qquad B_{n+1}=C_n+(1-\eta)(C_{n+1}-C_n).
+\]
+Define an odd strictly increasing map $T_0$ by
+\[
+ T_0(x)=\frac{x}{h_*}\quad(0\le x\le h_*),
+\]
+and, on every positive source band $[A_n,A_{n+1})$, by
+\begin{equation}
+ T_0(x)=C_n+\frac{1-\eta}{h_*}(x-A_n).
+ \label{eq:T0}
+\end{equation}
+At $A_{n+1}$ the map jumps from $B_{n+1}$ to $C_{n+1}$.
+Thus its positive controlled-state support has the literal gaps
+\[
+ (B_n,C_n),\qquad n\ge1,
+\]
+and the exact leading relations
+\[
+ \frac{C_n}{C_{n-1}}=q_*,\qquad
+ \frac{A_n}{C_n}=h_*,\qquad
+ B_n=C_{n-1}+(1-\eta)(C_n-C_{n-1}).
+\]
+The negative skeleton is its reflection.  This map is not asserted to be a
+Witsenhausen fixed point; it is an admissible monotone encoder carrying the
+claimed leading tail geometry.
+
+The construction is not tied to exact geometric centers.  Given any
+increasing sequences $A_n,C_n,B_{n+1}$ with
+\[
+ A_n<A_{n+1},\qquad C_n<B_{n+1}<C_{n+1},
+\]
+one may map $[A_n,A_{n+1})$ affinely onto $[C_n,B_{n+1})$.
+Consequently the same construction can carry the corrected recurrence
+\[
+ C_n=q_*C_{n-1}+2.003503478\sqrt{2\log C_n}+o(\sqrt{\log C_n})
+\]
+or any finite or infinite list of prescribed asymptotic corrections.  The
+compact perturbation below leaves those chosen sequences \emph{exactly}
+unchanged.
+
+\section{Exact tail preservation with a nontrivial central perturbation}
+
+Let $\mu_0=(T_0)_\#\gamma_\sigma$.  On $(-1,1)$ it has density
+\[
+ w_0(u)=h_*\gamma_\sigma(h_*u)>0.
+\]
+Choose $0<a<1$ and a nonzero even function
+$v\in C_c^\infty((-a,a))$ satisfying
+\[
+ \int_\R v(u)\,du=0.
+ \label{eq:vzero}
+\]
+For example, one may take the difference of two symmetric pairs of
+translated smooth bumps with the same mass.  For all sufficiently small
+real $\eps$, the measure
+\begin{equation}
+ d\mu_\eps=d\mu_0+\eps v(u)\,du
+ \label{eq:mueps}
+\end{equation}
+is a centered nonatomic probability law.  Let $T_\eps$ be the monotone
+transport from $\gamma_\sigma$ to $\mu_\eps$.
+
+\begin{theorem}[Exact-tail, Gaussian-flat nonidentification]
+\label{thm:main}
+There is $\eps_0>0$ such that for $0<|\eps|<\eps_0$ the following hold.
+\begin{enumerate}
+ \item The monotone maps $T_\eps$ and $T_0$ agree outside a compact source
+ interval.  In particular, their two remote range-gap skeletons, all gap
+ endpoints and source thresholds, and every tail phase or correction encoded
+ in those sequences are exactly identical.
+ \item The output densities $p_\eps=\varphi*\mu_\eps$ and $p_0$ are distinct,
+ strictly positive, and real analytic.  Their posterior means
+ $h_\eps=y+(\log p_\eps)'$ and $h_0$ do not agree identically on any nonempty
+ open interval.
+ \item There are constants $c,C>0$ such that
+ \begin{equation}
+  |h_\eps(y)-h_0(y)|\le Ce^{-cy^2}
+  \qquad(|y|\text{ sufficiently large}).
+  \label{eq:hflat}
+ \end{equation}
+ Hence, for every $N\ge0$,
+ \[
+  |y|^N\{h_\eps(y)-h_0(y)\}\longrightarrow0
+  \quad(y\to\pm\infty).
+ \]
+ All algebraic tail expansions of the two posterior means are identical.
+ \item The frozen-decoder risks and inverse fields satisfy, for every
+ $j,N\ge0$,
+ \begin{equation}
+ |t|^N\partial_t^j\{R_{p_\eps}(t)-R_{p_0}(t)\}\longrightarrow0,
+ \qquad t\to\pm\infty,
+ \label{eq:Rflat}
+ \end{equation}
+ and the same statement holds for $H_{p_\eps}-H_{p_0}$.  Nevertheless
+ $H_{p_\eps}$ and $H_{p_0}$ do not agree identically on any open interval.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $w_0$ has a positive minimum on $[-a,a]$, sufficiently small
+$|\eps|$ makes \eqref{eq:mueps} nonnegative.  Evenness preserves centering,
+and \eqref{eq:vzero} preserves total mass.  Moreover
+\[
+ F_{\mu_\eps}(u)=F_{\mu_0}(u)\qquad(|u|\ge a).
+\]
+The one-dimensional quantile formula for monotone transport therefore gives
+$T_\eps=T_0$ outside the compact source quantile interval corresponding to
+$[-a,a]$.  This proves the exact-tail assertion.
+
+Put $g=\varphi*v$.  Then
+\begin{equation}
+ p_\eps=p_0+\eps g,
+ \label{eq:peps}
+\end{equation}
+and for every $j\ge0$,
+\begin{equation}
+ |g^{(j)}(y)|\le C_j(1+|y|)^j
+ \exp\left\{-\frac{(|y|-a)^2}{2}\right\}.
+ \label{eq:gflat}
+\end{equation}
+Gaussian convolution is injective, so $g\not\equiv0$.  Positivity and real
+analyticity of the outputs are standard consequences of Gaussian smoothing.
+
+We next compare \eqref{eq:gflat} with a lower bound on $p_0$.  For a large
+$y>0$, select the nearest occupied action point in
+$[C_n,B_{n+1}]\cup\{C_{n+1}\}$ when $C_n\le y<C_{n+1}$.  It is within
+\[
+ \frac{\eta(C_{n+1}-C_n)}2+O(1)
+ \le \frac{\eta(q-1)}2y+O(1)
+\]
+of $y$ and is produced by a source interval of fixed positive width lying
+below $A_{n+1}+O(1)\le h_*qy+O(1)$.  Integrating only over that source
+interval gives
+\begin{equation}
+ p_0(y)\ge c_0\exp\left\{
+ -\frac{(h_*qy+O(1))^2}{2\sigma^2}
+ -\frac{(\eta(q-1)y/2+O(1))^2}{2}
+ \right\}.
+ \label{eq:p0lower}
+\end{equation}
+The same bound holds at the negative tail by symmetry.  Its quadratic
+exponent is
+\[
+ \beta_0=\frac{(h_*q)^2}{50}
+ +\frac12\left(\frac{\eta(q-1)}2\right)^2
+ =0.0223095459\ldots<\frac12.
+\]
+It follows from \eqref{eq:gflat}--\eqref{eq:p0lower} that, for some
+$c_1>0$,
+\begin{equation}
+ \left|\frac{g(y)}{p_0(y)}\right|
+ +\left|\frac{g'(y)}{p_0(y)}\right|
+ \le C_1e^{-c_1y^2}.
+ \label{eq:ratioflat}
+\end{equation}
+After decreasing $\eps_0$, $p_\eps/p_0$ stays between $1/2$ and $3/2$.
+
+Every controlled law in this family has a uniformly bounded second moment.
+The elementary posterior half-mass estimate then gives
+\[
+ |h_\eps(y)|+|h_0(y)|\le C(1+|y|),
+ \qquad |\rho_0(y)|\le C(1+|y|).
+\]
+Writing $r=\eps g/p_0$, we have
+\begin{equation}
+ h_\eps-h_0=(\log(1+r))'
+ =\frac{r'}{1+r},\qquad
+ r'=\eps\frac{g'}{p_0}-r\rho_0.
+ \label{eq:scorechange}
+\end{equation}
+Equations \eqref{eq:ratioflat}--\eqref{eq:scorechange} prove
+\eqref{eq:hflat}.  If $h_\eps=h_0$ on an open interval, real analyticity
+makes $p_\eps/p_0$ constant globally; normalization then gives
+$p_\eps=p_0$, contradicting $g\ne0$.  This proves the second and third
+claims.
+
+Let $d=h_\eps-h_0$.  Changing variables from $Z$ to $y=t+Z$ gives
+\begin{align}
+ R_{p_\eps}(t)-R_{p_0}(t)
+ ={}&-2t\,\varphi*d(t)
+ +\varphi*\{d(h_\eps+h_0)\}(t).
+ \label{eq:riskdifference}
+\end{align}
+By \eqref{eq:hflat} and the linear posterior bound, both functions being
+convolved on the right have Gaussian decay.  A Gaussian convolution of a
+Gaussian-decaying function, together with all of its derivatives, again has
+Gaussian decay.  This proves \eqref{eq:Rflat} and the corresponding claim for
+$H$.
+
+It remains to prove that the inverse fields are genuinely different.  If
+$H_{p_\eps}=H_{p_0}$ on an open interval, analyticity implies that
+$R_{p_\eps}-R_{p_0}$ is constant globally.  By \eqref{eq:Rflat}, the
+constant is zero.  For a positive output density $p$, put
+\[
+ q_p=-2(\log p)''-\{(\log p)'\}^2
+ =-4\frac{(\sqrt p)''}{\sqrt p}.
+\]
+Gaussian integration by parts gives the exact identity
+\[
+ R_p=1-\varphi*q_p.
+\]
+Gaussian injectivity would therefore give $q_{p_\eps}=q_{p_0}$.  The two
+positive $L^2$ functions $\sqrt{p_\eps}$ and $\sqrt{p_0}$ would solve the
+same one-dimensional Schr\"odinger equation.  Ground-state simplicity (or
+the constant-Wronskian argument) makes them proportional; normalization
+makes them equal.  This again contradicts $g\ne0$.  Hence the two inverse
+fields cannot agree on any open interval.
+\end{proof}
+
+\begin{corollary}[No analytic tail-to-germ selection from the skeleton]
+\label{cor:noselection}
+There is no valid implication of the form
+\[
+ \begin{gathered}
+ \text{unit-Gaussian output and analytic posterior,}\\
+ \text{exact remote map, gap skeleton, and algebraic tail data}
+ \end{gathered}
+ \quad\not\Longrightarrow\quad
+ \begin{gathered}
+ \text{a unique exact occupied}\\[-2pt]
+ \text{posterior/Bellman germ}.
+ \end{gathered}
+\]
+This remains false when the prescribed skeleton is chosen to have the
+canonical constants $q_*,h_*,\eta$ and any desired list of subleading
+corrections.
+\end{corollary}
+
+\begin{proof}
+The family in Theorem~\ref{thm:main} has identical data on the left side
+and distinct germs on the right.  Replacing the geometric sequences in
+Section 2 by any prescribed corrected sequences does not affect the compact
+perturbation or its proof.
+\end{proof}
+
+\section{What remains possible: matching may select the flat channel}
+
+Theorem~\ref{thm:main} does \emph{not} construct two matched Bellman
+solutions.  For $\eps\ne0$, the posterior generated by $\mu_\eps$ need not
+make $T_\eps$ a best response, and no member of the family is claimed to be
+globally optimal.  Thus the theorem does not refute uniqueness of the
+canonical optimizer.
+
+It does identify the exact missing theorem.  Suppose two hypothetical
+global branches have the same formal tail skeleton.  To invoke the existing
+continuation theorem, one must prove that their center-generated
+Gaussian-flat response vanishes, so that their $H$ fields agree on one
+occupied interval.  Any one of the following would suffice:
+\begin{enumerate}
+ \item a relative weighted Fisher--Bellman coercivity estimate controlling
+ the beyond-all-orders tail response by its score energy;
+ \item an exact center-to-tail return map with a strict contraction in the
+ Gaussian-flat mode;
+ \item a global branch classification which fixes the corresponding Stokes
+ parameter; or
+ \item an independently certified exact occupied germ.
+\end{enumerate}
+The universal algebraic recurrence and analyticity by themselves supply
+none of these.
+
+\section{Hostile audit of the current tail manuscript}
+
+The targeted conclusion above is independent of whether the proposed
+universal tail theorem is ultimately correct.  For this audit, that theorem
+must still be treated as a hypothesis rather than as a completed proof.  In
+the current manuscript, several load-bearing transitions are stated only as
+summaries: the pinning competitor is asserted to imply the negative-error
+bounds (8.3) and (9.1); ``Hermite localization'' is asserted to give the
+uniform derivative estimates (9.2)--(9.4); covariance-owner extraction is
+compressed into the passage from (12.5) to (12.7); and the arbitrary-scale
+diagonal and bounded-depth splice in (13.20)--(13.23) are not accompanied by
+the uniform error lemmas needed to exchange subsequences and exact gaps.
+Those may be repairable arguments, but the displayed manuscript is not a
+self-contained verification of them.
+
+Even granting every one of those tail claims, Theorem~\ref{thm:main} proves
+that the remaining uniqueness step does not close.  The exact continuation
+theorem in the manuscript is sound only after an exact occupied germ is
+given.  Its own observation that the phase and center-dependent continuation
+remain unselected is therefore essential, not merely cautious wording.
+
+\section{Conclusion}
+
+The strongest rigorous conclusion of this audit is negative but precise.
+The universal skeleton, including exact remote gap locations and all
+algebraic posterior corrections, does not select an exact tail germ through
+analyticity.  Compact central information reaches every remote occupied
+interval through a nonzero Gaussian-flat channel.  The channel is invisible
+to all power and logarithmic tail expansions but is visible to exact
+continuation.  Closing uniqueness therefore requires a new matched
+Bellman/global estimate that annihilates this channel.  No exact optimizer,
+value, or uniqueness claim follows without that additional result.
+
+\end{document}

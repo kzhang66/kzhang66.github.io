@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\mmse}{\mathsf{mmse}}
+\title{A Certified Eight-Piece Exact-Binary Matching Converse:\\
+$J^*\ge 1047/10000$ for the Canonical Witsenhausen Problem}
+\author{Proof memorandum}
+\date{3 August 2026}
+\begin{document}
+\maketitle
+
+We consider the canonical scalar Witsenhausen instance
+$K=k^2=1/25$, $X\sim N(0,25)$, and observation noise $Z\sim N(0,1)$.
+The following strengthens the overlap-based binary converse without making
+any assumption on the measurable controllers.
+
+\begin{theorem}
+For the unrestricted Witsenhausen value,
+\[
+ \boxed{J^*\ge \frac{1047}{10000}=0.1047.}
+\]
+\end{theorem}
+
+\section*{1. Exact equiprobable binary penalty}
+
+Let $B(d)$ be the MMSE when the input is equiprobable on
+$\{-d/2,d/2\}$ and the observation is corrupted by unit Gaussian noise.
+If
+\[
+ a(y)=\varphi(y-d/2),\qquad b(y)=\varphi(y+d/2),
+\]
+then direct posterior-variance integration gives
+\begin{align}
+ B(d)
+ &=\frac{d^2}{2}\int_{\mathbb R}\frac{a(y)b(y)}{a(y)+b(y)}\,dy \notag\\
+ &=d^2\int_0^\infty
+       \frac{\varphi(y+d/2)}{1+e^{-dy}}\,dy.
+\end{align}
+For $d>0$, expand $(1+e^{-dy})^{-1}$ on $y>0$.  The terms
+\[
+ A_n(d):=\int_0^\infty\varphi(y+d/2)e^{-ndy}\,dy
+ =e^{n(n+1)d^2/2}\Q((2n+1)d/2)
+\]
+decrease in $n$.  Hence the alternating-series test yields, for every
+integer $N\ge1$,
+\begin{equation}
+ B(d)\ge B_N(d):=d^2\sum_{n=0}^{2N-1}(-1)^n
+ e^{n(n+1)d^2/2}\Q((2n+1)d/2).
+\end{equation}
+The assertion extends to $d=0$ by continuity.  In the revealed-pair
+bound it is convenient to set
+\[
+ g(d)=2B(d),\qquad h_N(d)=2B_N(d).
+\]
+The executable proof uses $N=256$.  Formula (2) is evaluated pointwise as
+\begin{equation}
+ h_{256}(d)=d^2\sum_{n=0}^{511}(-1)^n
+ e^{n(n+1)d^2/2}
+ \operatorname{erfc}\!\left(\frac{(2n+1)d}{2\sqrt2}\right).
+\end{equation}
+which is exactly the same expression and is stable at rational point
+arguments in Arb.
+
+\section*{2. A certified Lipschitz bridge}
+
+Put
+\[
+ I(d)=2\int_0^\infty\varphi(y+d/2)
+       (1+e^{-dy})^{-1}\,dy,
+ \qquad g(d)=d^2I(d).
+\]
+Writing $s=d/2$, differentiation under the integral and
+$0\le L(1-L)\le1/4$ for $L=(1+e^{-dy})^{-1}$ give
+\[
+ I(d)\le2\Q(s),\qquad
+ |I'(d)|\le \varphi(s)+\frac12\{\varphi(s)-s\Q(s)\}
+ \le\frac32\varphi(s).
+\]
+Consequently
+\begin{equation}
+ |g'(d)|\le 4d\Q(d/2)+\frac32d^2\varphi(d/2)\le\frac{14}{5}
+ \qquad(d\ge0).
+\end{equation}
+The last scalar inequality is certified by outward-rounded interval
+evaluation on 16,000 rational cells covering $[0,16]$.  For $d\ge16$,
+Mills' inequality bounds its left side by
+$(8+3d^2/2)\varphi(d/2)$; this function is decreasing there, and its value
+at 16 is checked by Arb.  Thus, on every rational action box
+$D=[d_-,d_+]$ with midpoint $c$,
+\begin{equation}
+ \inf_{d\in D}g(d)\ge
+ \max\left\{0,h_{256}(c)-\frac{14}{5}\frac{d_+-d_-}{2}\right\}.
+\end{equation}
+This device is important: the finite alternating series is needed only at
+rational points, so no dependency loss occurs from interval-evaluating the
+large exponential and small Gaussian-tail factors on a common wide box.
+
+For a rational action interval $D$, natural Arb interval evaluation of the
+right side of (4) gives an upper endpoint $\overline R_D$.  Both
+$\overline R_D$ and $14/5$ are upper bounds for $|g'|$ throughout $D$;
+hence so is
+\[
+ \Lambda_D:=\min\{\overline R_D,14/5\}.
+\]
+Replacing $14/5$ in (5) by $\Lambda_D$ is therefore rigorous.  This local
+choice is substantially sharper around the two action wells and is the only
+change from the level-64 scalar certificate.
+
+The code also retains the independent overlap minorant
+
+\[
+ f(d):=d^2\Q(d/2)\le g(d).
+\]
+
+Indeed, with the two conditional output densities $a,b$ used above,
+$ab/(a+b)\ge \tfrac12\min\{a,b\}$ and
+$\int\min\{a,b\}=2\Q(d/2)$; hence $B(d)\ge f(d)/2$.
+For completeness, the exact shape facts used by the affine-minorant code are
+
+\[
+ f'(d)=2d\Q(d/2)-\frac{d^2}{2}\varphi(d/2),\qquad
+ f''(d)=2\Q(d/2)+\bigl((d/2)^3-4(d/2)\bigr)\varphi(d/2).
+\]
+
+The function $f$ has one interior maximum, so its minimum on a compact
+interval is attained at an endpoint.  To see this, set
+$G(z)=2\Q(z)-z\varphi(z)$; then
+$G'(z)=(z^2-3)\varphi(z)$, while Mills' inequality gives
+$G(\sqrt3)<0$ and $G(z)<0$ thereafter.  The same derivative formula,
+elementary Gaussian-tail bounds, and Mills' inequality give the certified
+curvature ranges
+
+\[
+ f''\ge0\text{ on }[0,3/4],\qquad
+ f''\le0\text{ on }[8/5,7/2],\qquad
+ f''\ge0\text{ on }[4,\infty).
+\]
+
+Thus midpoint tangents on either convex range, secants on the concave range,
+and the constant endpoint minimum elsewhere are genuine affine minorants of
+$f$, and therefore of $g$.  These are precisely the auxiliary
+minorants invoked in the replay below.
+
+\section*{3. Piecewise matching on the exact 128-source barycenter}
+
+For $0<r<1$, let
+\[
+ x_i(r)=5\Phi^{-1}\!\left(\frac{i+r}{128}\right),
+ \qquad i=0,\ldots,127.
+\]
+The Gaussian law is the exact barycenter of these equiprobable laws, hence
+\begin{equation}
+ J^*\ge\int_0^1V(P_{128,r})\,dr.
+\end{equation}
+Divide $[0,1/2]$ into the 192 exact source cells
+$I_c=[c/384,(c+1)/384]$ and let $\rho_c=(2c+1)/768$.  Eight explicit
+perfect matchings $\mathcal M_0,\ldots,\mathcal M_7$ are frozen in the
+certificate.  The matching on $I_c$ is selected by the unique schedule bin
+containing $\rho_c$, whose rational cuts are
+\[
+ 0,\ \frac3{20},\ \frac{23}{100},\ \frac14,\ \frac3{10},\
+ \frac{19}{50},\ \frac{43}{100},\ \frac{47}{100},\ \frac12.
+\]
+The executable assertions verify that every $\mathcal M_s$ contains 64
+disjoint pairs and covers $\{0,\ldots,127\}$ exactly once.  The full pair
+literals are part of the hashed source; for quick identification their
+SHA-256 prefixes are
+\begin{center}\small
+\begin{tabular}{@{}ccl@{}}
+\toprule
+$s$ & design point & matching digest prefix\\
+\midrule
+0 & $0.080$ & \texttt{0b883cd0eafee9d0}\\
+1 & $0.190$ & \texttt{481724426a33bb43}\\
+2 & $0.240$ & \texttt{d25b4114b3a5a4a5}\\
+3 & $0.275$ & \texttt{f841a4594e92501e}\\
+4 & $0.340$ & \texttt{72bfe1271f2449ed}\\
+5 & $0.405$ & \texttt{9d21cd686537f74e}\\
+6 & $0.450$ & \texttt{bfbc235369e5c5be}\\
+7 & $0.485$ & \texttt{680fa5f42d3029df}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The reflected schedule is used on the other half.  Sorting the controlled states
+does not change their equally weighted output law and can only reduce the
+first-stage quadratic cost.  Revealing the pair label to the decoder and
+minimizing each pair's common translation therefore proves
+\begin{equation}
+ V(P_{128,r})\ge \frac1{128}\sum_{\{i,j\}\in\mathcal M_{s(c)}}
+ \inf_{d\ge0}\left\{\frac K2(\Delta_{ij}(r)-d)^2+g(d)\right\},
+ \quad r\in I_c,\quad \Delta_{ij}=x_j-x_i.
+\end{equation}
+Indeed, a pair has probability $2/128$ and contributes
+$(2/128)B(d)=g(d)/128$ to the revealed-label MMSE, while its two first-stage
+errors contribute at least $K(\Delta-d)^2/(2\cdot128)$.
+
+\section*{4. Directed replay}
+
+The frozen certificate is
+\begin{center}\scriptsize
+\texttt{output/certificates/}\\
+\texttt{certify\_m128\_piecewise\_exact\_binary\_matching\_n256\_refined\_arb.py}.
+\end{center}
+Its frozen SHA-256 is
+\begin{center}
+\texttt{8461285e606e1a1f5179ffed430e9897dc39801197703e65812b722b78da64e5}.
+\end{center}
+The directed replay command is
+\begin{verbatim}
+cd output/certificates
+PYTHONPATH=../../external/python_deps python -u \
+  certify_m128_piecewise_exact_binary_matching_n256_refined_arb.py
+\end{verbatim}
+It uses 128-bit Arb, 192 equal rational source cells on $[0,1/2]$, and 400
+exact rational action refinements for every retained pair program.  The
+initial action cover is $[0,1]\cup[1,4]\cup[4,32]$; the omitted tail uses
+$g\ge0$ and the quadratic transport term.  On the first source cell the
+single divergent $(0,1)$ source-gap term is dropped.  Gaussian-quantile
+gap monotonicity encloses every other source gap by its endpoint values.
+For each action box the code uses the local refinement of (5) above and
+takes its maximum with the older
+$d^2\Q(d/2)$ overlap minorants, and combines this with the exact distance
+of the source-gap ball from the action box.  Float midpoints only order a
+fixed-count priority queue; the final minimum is over all surviving Arb
+boxes.
+
+The replay produces
+\[
+ 2\int_0^{1/2}L_{128}(r)\,dr
+ \ge 0.10471187517059597989540485689457683044\ldots>0.1047.
+\]
+There are 12,287 retained pair programs and 24,702 quantile evaluations.
+The cell--pair digest is
+\begin{center}\scriptsize
+\texttt{3ff6fe02c425ae1accd61a18652d130b4908ecbc858ccc9f6e5937d4246ba267}.
+\end{center}
+The independent Lipschitz-cover digest is
+\begin{center}\scriptsize
+\texttt{debebdb71df233dcd1691772c4140dc70c9017819869135220c6602daf345725}.
+\end{center}
+The proof uses no discretization error or tolerance: (6) is an exact
+barycentric inequality, all source/action domains are covered, and every
+reported comparison is directed.
+
+\end{document}

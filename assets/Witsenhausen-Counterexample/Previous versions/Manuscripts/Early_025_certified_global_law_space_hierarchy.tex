@@ -1,0 +1,1496 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\FI}{\mathsf{FI}}
+\newcommand{\mmse}{\mathsf{mmse}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\dd}{\,\mathrm d}
+
+\title{An Exact Monotone Finite-Source Hierarchy for the\\
+Canonical Witsenhausen Problem}
+\author{Continuation memorandum}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The scalar Witsenhausen problem admits the exact law-space formulation
+\[
+  J^*=\inf_{\mu\in\cP_2(\R)}
+  \{K W_2^2(\gamma_\sigma,\mu)+1-\cI(\varphi*\mu)\}.
+\]
+The main result is a monotone lower hierarchy with no action-mass simplex.
+The team value is concave as a function of the source law.  A Gaussian law
+is the exact barycenter of its shifted equal-weight \(m\)-point quantile
+grids, so averaging the globally optimized \(m\)-atom source problems gives
+a rigorous lower bound.  These bounds increase whenever \(m\) is multiplied
+by an integer and converge to the unrestricted Gaussian value with an
+explicit Wasserstein error.  Thus the canonical value is exactly the
+supremum of a dyadic sequence of one-dimensional integrals of finite global
+programs.  An incumbent-conditioned graph restriction preserves validity,
+monotonicity, and convergence.
+
+As a complementary route, on a truncated source and bounded action range,
+an exact Fisher tangent identity and Gaussian relative-Fisher contraction
+produce finite cellwise and joint-mixture lower functionals.  They retain
+posterior overlap, admit arbitrary cross-cell copulas, and are globally
+interval-certifiable.  These constructions are genuine lower certificates,
+not evaluations of a locally discretized controller.
+
+The construction does not by itself prove uniqueness or identify the exact
+infinite tail phase.  We state precisely what additional finite exclusion
+and local isolation certificates would be needed for a complete canonical
+solution.  No such certificates are asserted here.
+\end{abstract}
+
+\section{Law-space problem}
+
+Let \(X\sim\cN(0,\sigma^2)\), \(Z\sim\cN(0,1)\), independently, and put
+\(K=k^2\).  If \(U=T(X)\), then monotone rearrangement gives
+\begin{equation}
+ J^*=\inf_{\mu\in\cP_2(\R)}
+ \left\{K W_2^2(\gamma_\sigma,\mu)+\mmse(U\mid U+Z)\right\}.
+ \label{eq:lawspace}
+\end{equation}
+For \(p_\mu=\varphi*\mu\), Brown's identity reads
+\begin{equation}
+ \mmse(U\mid U+Z)=1-\cI(p_\mu),
+ \qquad
+ \cI(p)=\int_\R \frac{p'(y)^2}{p(y)}\dd y.
+ \label{eq:brown}
+\end{equation}
+The canonical parameters are \(K=0.04\) and \(\sigma=5\).
+
+\section{A monotone stratified hierarchy with no mass simplex}
+
+The finite certificate can be made substantially smaller by discretizing the
+\emph{source} in a way whose barycenter is exactly the original source law.
+For a source law \(P\), let
+\[
+ V(P)=\inf_{T,h}\E_P\{K(X-T(X))^2+(T(X)-h(T(X)+Z))^2\}.
+\]
+For every fixed Borel policy pair \((T,h)\), the expression being minimized
+is linear in \(P\).  Therefore \(V\), as an infimum of linear functionals, is
+concave on source laws.
+
+Let \(P\in\cP_2(\R)\) be atomless, with quantile \(Q\).  For \(m\ge1\),
+\(0<r<1\), and \(\ell=0,\ldots,m-1\), put
+\begin{equation}
+ x_{\ell}^{m,r}=Q\!\left(\frac{\ell+r}{m}\right),
+ \qquad
+ P_{m,r}=\frac1m\sum_{\ell=0}^{m-1}\delta_{x_{\ell}^{m,r}}.
+ \label{eq:stratified-source}
+\end{equation}
+The value for this discrete source is the finite global program
+\begin{equation}
+ V_m(r)=V(P_{m,r})
+ =\min_{u_0\le\cdots\le u_{m-1}}
+ \left\{
+ \frac K m\sum_{\ell=0}^{m-1}(x_{\ell}^{m,r}-u_\ell)^2
+ +\mmse\!\left(\frac1m\sum_{\ell=0}^{m-1}\delta_{u_\ell}\right)
+ \right\}.
+ \label{eq:finite-source-program}
+\end{equation}
+Only the values of the first controller on the source atoms matter.  For a
+fixed multiset of actions, sorting them reduces the quadratic transport cost
+and leaves the second-stage MMSE unchanged.  Define
+\begin{equation}
+ \underline J_m(P)=\int_0^1 V_m(r)\dd r.
+ \label{eq:stratified-lower}
+\end{equation}
+
+\begin{theorem}[Monotone stratified finite-source hierarchy]
+\label{thm:stratified-hierarchy}
+For every atomless \(P\in\cP_2(\R)\),
+\begin{align}
+ \underline J_m(P)&\le V(P),                                      \label{eq:stratified-valid}\\
+ \underline J_{qm}(P)&\ge \underline J_m(P)
+ \qquad(q,m\in\mathbb N).                                        \label{eq:stratified-monotone}
+\end{align}
+Moreover, if
+\begin{equation}
+ D_m(P)=\int_0^1W_2^2(P,P_{m,r})\dd r,
+ \label{eq:Dm-def}
+\end{equation}
+then \(D_m(P)\to0\) and
+\begin{equation}
+0\le V(P)-\underline J_m(P)
+ \le 2\sqrt{K\underline J_m(P)D_m(P)}+K D_m(P).
+ \label{eq:stratified-gap}
+\end{equation}
+Consequently
+\begin{equation}
+ \boxed{\quad V(P)=\sup_{n\ge0}\underline J_{2^n}(P).\quad}
+ \label{eq:dyadic-exact}
+\end{equation}
+Each lower endpoint requires only a one-dimensional integral of globally
+finite \(m\)-action programs; it has no outer probability simplex.
+\end{theorem}
+
+This result differs in direction from established finite-model approximation
+theorems for decentralized control, which construct quantized policies whose
+costs converge from the achievable/upper side~\cite{SaldiYukselLinder2017}.
+Here source-law concavity makes the finite optimized values themselves
+directed \emph{lower} endpoints, with monotonicity and a two-sided error
+enclosure.
+
+The law-space optimal-transport formulation is closely related to
+Wu and Verd\'u~\cite{WuVerdu2011}, while McEneaney and
+Han~\cite{McEneaneyHan2015} use a quantile formulation to construct a
+monotonically decreasing numerical method.  In a targeted primary-source
+search through 3 August 2026, we did not locate a prior statement combining
+the shifted-quantile source barycenter, divisibility monotonicity, explicit
+two-sided Wasserstein gap, and dyadic supremum recovery in
+Theorem~\ref{thm:stratified-hierarchy}.  This is a narrow novelty statement
+about the combined directed hierarchy, not about its classical individual
+ingredients.
+
+\begin{proof}
+For every bounded continuous test function \(f\), a change of variables on
+each quantile stratum gives
+\[
+ \int_0^1\int f\dd P_{m,r}\dd r
+ =\frac1m\sum_{\ell=0}^{m-1}\int_0^1
+ f\!\left(Q\!\left(\frac{\ell+r}{m}\right)\right)\dd r
+ =\int f\dd P.
+\]
+Thus \(P=\int_0^1P_{m,r}\dd r\) as a barycenter of laws.  More directly,
+for every fixed \((T,h)\), its cost under \(P\) is the integral of its costs
+under \(P_{m,r}\), and each latter cost is at least \(V(P_{m,r})\).
+Taking the infimum over \((T,h)\) proves \eqref{eq:stratified-valid} without
+any measurable-selection assumption.
+
+If \(n=qm\), grouping the fine grid gives
+\begin{equation}
+ P_{qm,r}=\frac1q\sum_{a=0}^{q-1}P_{m,(a+r)/q}.
+ \label{eq:grid-grouping}
+\end{equation}
+Concavity, followed by integration in \(r\), yields
+\[
+ \underline J_{qm}(P)
+ \ge\frac1q\sum_{a=0}^{q-1}\int_0^1
+ V_m\!\left(\frac{a+r}{q}\right)\dd r
+ =\underline J_m(P),
+\]
+which proves \eqref{eq:stratified-monotone}.
+
+To prove convergence without bounded support, couple \(P\) monotonically to
+\(P_{m,r}\) by sending the \(\ell\)-th source quantile interval to
+\(x_\ell^{m,r}\), and write \(d_m(r)=W_2(P,P_{m,r})\).  Extend an optimizer
+of \eqref{eq:finite-source-program} to the whole \(\ell\)-th quantile
+interval by the constant action \(u_\ell\).  Minkowski's inequality for the
+first-stage displacement and nonnegativity of MMSE give
+\[
+ V(P)\le V_m(r)+2\sqrt{K V_m(r)}\,d_m(r)+K d_m(r)^2.
+\]
+Integrating and applying Cauchy--Schwarz gives directly
+\[
+ V(P)\le\underline J_m(P)
+ +2\sqrt{K\underline J_m(P)D_m(P)}+KD_m(P),
+\]
+which proves \eqref{eq:stratified-gap}.
+
+Finally, for \(I_{m,\ell}=[\ell/m,(\ell+1)/m]\),
+\begin{align}
+ D_m(P)
+ &=\sum_{\ell=0}^{m-1}m\int_{I_{m,\ell}}\int_{I_{m,\ell}}
+ |Q(s)-Q(t)|^2\dd s\dd t\nonumber\\
+ &=2\left\|Q-\E(Q\mid\sigma\{I_{m,\ell}\})\right\|_{L^2(0,1)}^2
+ \longrightarrow0.
+ \label{eq:Dm-projection}
+\end{align}
+The last convergence is the density of step functions in \(L^2(0,1)\).
+Together with dyadic monotonicity, it proves \eqref{eq:dyadic-exact}.
+\end{proof}
+
+For the Gaussian source \(P=\gamma_\sigma\), let
+\(z_\ell=\Phi^{-1}(\ell/m)\), with
+\(\phi(z_0)=\phi(z_m)=0\).  Formula \eqref{eq:Dm-projection} becomes
+\begin{equation}
+ D_m(\gamma_\sigma)
+ =2\sigma^2-2m\sigma^2\sum_{\ell=0}^{m-1}
+ \{\phi(z_\ell)-\phi(z_{\ell+1})\}^2.
+ \label{eq:Dm-gaussian}
+\end{equation}
+Thus a certified evaluation of \(\underline J_m\) gives the fully computable
+gap bound
+\[
+ V(\gamma_\sigma)-\underline J_m
+ \le2\sqrt{K\underline J_m D_m}+KD_m.
+\]
+The bound is topology-free and conservative; the finite programs converge
+much faster in the numerical diagnostics reported below.
+
+\subsection{Arbitrary source cells and a faster Gaussian rate}
+
+The equal-probability shifted grid is not essential.  Let
+\(\mathcal A=(A_1,\ldots,A_N)\) be an ordered interval partition of the
+source line, put \(w_j=P(A_j)>0\), and let \(P_j=P(\,cdot\mid A_j)\).
+Choose a random vector \(\boldsymbol R=(R_1,\ldots,R_N)\) with arbitrary
+copula and marginals \(R_j\sim P_j\), and define
+\[
+ P_{\boldsymbol R}=\sum_{j=1}^Nw_j\delta_{R_j},
+ \qquad
+ \underline J_{\mathcal A,C}=\E_C V(P_{\boldsymbol R}),
+ \qquad
+ A_{\mathcal A}=2\sum_{j=1}^Nw_j\operatorname{Var}(P_j).
+\]
+Here \(V(P_{\boldsymbol R})\) is again an ordered \(N\)-action finite global
+program, now with the fixed weights \(w_j\).
+
+\begin{theorem}[Conditional-representative hierarchy]
+\label{thm:conditional-representatives}
+For every source law \(P\in\cP_2(\R)\), every ordered interval partition,
+and every copula \(C\),
+\begin{equation}
+ 0\le V(P)-\underline J_{\mathcal A,C}
+ \le2\sqrt{K\underline J_{\mathcal A,C}A_{\mathcal A}}
+      +KA_{\mathcal A}.
+ \label{eq:conditional-gap}
+\end{equation}
+If representatives in distinct cells are independent, the lower endpoint is
+monotone under arbitrary interval refinement:
+\begin{equation}
+ \mathcal B\text{ refines }\mathcal A
+ \quad\Longrightarrow\quad
+ \underline J_{\mathcal B,\mathrm{ind}}
+ \ge\underline J_{\mathcal A,\mathrm{ind}}.
+ \label{eq:arbitrary-refinement}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The barycenter identity \(\E_C P_{\boldsymbol R}=P\) and the same fixed-policy
+argument as in Theorem~\ref{thm:stratified-hierarchy} prove the lower bound.
+For a realization \(\boldsymbol r\), extend an optimizer of the discrete
+program by using its \(j\)-th action throughout \(A_j\), and put
+\[
+ e(\boldsymbol r)^2
+ =\sum_jw_j\E_{X\sim P_j}|X-r_j|^2.
+\]
+Minkowski gives the pointwise extension bound
+\[
+ V(P)\le V(P_{\boldsymbol r})
+ +2\sqrt{K V(P_{\boldsymbol r})}\,e(\boldsymbol r)
+ +Ke(\boldsymbol r)^2.
+\]
+Since each marginal \(r_j\) is an independent copy of the dummy
+\(X\sim P_j\), regardless of the cross-cell copula,
+\(\E_Ce^2=A_{\mathcal A}\).  Integration and Cauchy--Schwarz prove
+\eqref{eq:conditional-gap}.
+
+Now let \(\mathcal B\) refine \(\mathcal A\).  Conditional on all independent
+fine-cell representatives, select in each coarse cell one fine
+representative with probability equal to its relative fine-cell mass.
+The conditional barycenter of the resulting coarse representative law is
+the fine representative law.  Concavity of \(V\), followed by averaging the
+selections and representatives, proves \eqref{eq:arbitrary-refinement}.
+\end{proof}
+
+A one-dimensional valid choice is the common conditional rank
+\(R_j=Q_{P_j}(R)\) with one \(R\sim\operatorname{Unif}(0,1)\).  It preserves
+\eqref{eq:conditional-gap}, but it does not automatically preserve
+monotonicity under an arbitrary refinement.  Independence gives the latter
+property at the price of an \(N\)-dimensional expectation.  The shifted
+equal-probability construction in Theorem~\ref{thm:stratified-hierarchy} is a
+special one-dimensional copula whose divisibility monotonicity follows from
+the exact grouping identity \eqref{eq:grid-grouping}.
+
+For a faster explicit Gaussian construction, partition
+\([-\sigma a,\sigma a]\) into \(N-2\) equal-width cells and use the two tails
+as the remaining cells.  Popoviciu's variance bound in the central cells and
+the exact Gaussian tail second moment give
+\begin{equation}
+ \sum_jw_j\operatorname{Var}(P_j)
+ \le\sigma^2\left\{
+ \frac{a^2}{(N-2)^2}+2[a\phi(a)+\overline\Phi(a)]\right\}.
+ \label{eq:gaussian-cell-variance}
+\end{equation}
+Taking \(a=2\sqrt{\log N}\) makes
+\(A_{\mathcal A}=O(\log N/N^2)\), so the certified value gap in
+\eqref{eq:conditional-gap} is \(O(\sqrt{\log N}/N)\).  This is substantially
+faster than the topology-free equal-probability quantization modulus.
+
+The logarithm can be removed by the Gaussian high-rate compander.  For
+\(m\) cells, take the nested boundaries
+\begin{equation}
+ b_j^{(m)}=\sigma\sqrt3\,\Phi^{-1}(j/m),
+ \qquad j=0,\ldots,m.
+ \label{eq:compander-boundaries}
+\end{equation}
+They are the quantiles of the point density proportional to
+\(f_{\gamma_\sigma}^{1/3}\), and
+\(b_{2j}^{(2m)}=b_j^{(m)}\).  Put
+\(a_j=b_j^{(m)}/\sigma\), with
+\(\phi(a_0)=\phi(a_m)=a_0\phi(a_0)=a_m\phi(a_m)=0\), and define the exact
+cell moments
+\begin{align}
+ p_j&=\Phi(a_{j+1})-\Phi(a_j),\nonumber\\
+ d_j&=\sigma\{\phi(a_j)-\phi(a_{j+1})\},\nonumber\\
+ c_j&=\sigma^2\{p_j+a_j\phi(a_j)-a_{j+1}\phi(a_{j+1})\}.
+ \label{eq:compander-moments}
+\end{align}
+Then the variance quantity in Theorem~\ref{thm:conditional-representatives}
+is available without quadrature:
+\begin{equation}
+ D_m^{\rm cmp}:=\sum_jp_j\operatorname{Var}(P_j)
+ =\sum_j\left(c_j-\frac{d_j^2}{p_j}\right),
+ \qquad A_m^{\rm cmp}=2D_m^{\rm cmp}.
+ \label{eq:compander-D}
+\end{equation}
+The two unbounded tail cells are included in these formulas.  Standard
+high-rate expansion, with their exact Gaussian moments controlling the
+tails, gives
+\begin{equation}
+D_m^{\rm cmp}
+=\frac1{12m^2}\left(\int_\R f_{\gamma_\sigma}^{1/3}\right)^3(1+o(1))
+=\frac{\sqrt3\pi}{2}\frac{\sigma^2}{m^2}(1+o(1)).
+\label{eq:compander-rate}
+\end{equation}
+For completeness, put
+\(\lambda=f_{\gamma_\sigma}^{1/3}/Z\),
+\(Z=\int f_{\gamma_\sigma}^{1/3}\), and use the compander coordinate
+\(t=\int_{-\infty}^x\lambda\).  On a compact subinterval of \((0,1)\),
+Taylor expansion of the exact centroid distortion on each interval of length
+\(1/m\) gives
+\(m^{-2}\int f/\lambda^2\,/12+o(m^{-2})\).  Truncate first in \(t\), sum
+the uniform remainder, and then remove the truncation.  The integrable
+majorant is \(f/\lambda^2=Z^2f^{1/3}\); the two endpoint cells are controlled
+directly by \eqref{eq:compander-moments}.  Hence the limit is
+\(Z^3/12\).  Direct Gaussian integration gives
+\(Z^3=6\sqrt3\pi\sigma^2\), proving \eqref{eq:compander-rate} including the
+tails.
+Thus the independent-representative hierarchy is monotone on dyadic
+refinements and has a certified \(O(1/m)\) value gap.  At the canonical
+parameters, the Arb-certified step-policy replay described in
+Section~\ref{sec:unrestricted-return} gives
+\(\overline J=0.166924432579041208858911185384224\), and hence the rigorous
+leading upper coefficient
+\[
+ 2\sqrt{K\overline J\,\sqrt3\pi\sigma^2}\,/m
+ =1.906098\ldots/m.
+\]
+This is an asymptotic audit of the explicit finite formula
+\eqref{eq:compander-D}, not a substitute for directed global solution of the
+finite action programs.
+
+These are value-recovery theorems.  Extending exact or certified-near-optimal
+finite policies cellwise produces minimizing sequences with the stated cost
+control.  Convergence of the policies themselves, or identification of a
+unique infinite-dimensional optimizer, additionally requires tightness and
+stability/uniqueness; it is not implied by value convergence alone.
+
+The difficulty in turning an atomic approximation into a global result is
+the direction of the Fisher term: an atomic competitor gives an upper bound
+on \eqref{eq:lawspace}, but a pointwise approximation estimate alone does
+not certify that no unresolved law between grid points is better.  The next
+section gives an exact lower certificate for those unresolved laws.
+
+\section{Three exact identities}
+
+For strictly positive smooth densities \(p,r\), define the relative Fisher
+divergence
+\[
+ \FI(p\Vert r)=\int p\left((\log p)'-(\log r)'\right)^2.
+\]
+For \(s_r=(\log r)'\), set
+\[
+ q_r=-2s_r'-s_r^2.
+\]
+
+\begin{lemma}[Exact Fisher tangent identity]
+For every pair of unit-Gaussian convolutions \(p,r\),
+\begin{equation}
+ \cI(p)=\int p q_r+\FI(p\Vert r).
+ \label{eq:tangent}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding the square in \(\FI\) and integrating
+\(\int p's_r=-\int p s_r'\) gives
+\[
+ \FI(p\Vert r)=\cI(p)+\int p(s_r^2+2s_r')
+ =\cI(p)-\int p q_r.
+\]
+Gaussian smoothing justifies the integration by parts; it can alternatively
+be obtained first under compact truncation and then by passage to the limit.
+\end{proof}
+
+\begin{lemma}[Gaussian coupling contraction]
+\label{lem:fi-contraction}
+Let \((U,V)\) be any coupling of laws \(\mu,\nu\), and let
+\(p_\mu=\varphi*\mu\), \(p_\nu=\varphi*\nu\).  Then
+\begin{equation}
+ \FI(p_\mu\Vert p_\nu)\le \E (U-V)^2.
+ \label{eq:fi-contraction}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Relative Fisher divergence is jointly convex.  Apply this fact to the
+mixture, indexed by the coupling, of the Gaussian pairs
+\((\varphi(\cdot-U),\varphi(\cdot-V))\).  For equal-variance unit Gaussians,
+\[
+ \FI\!\left(\cN(u,1)\Vert\cN(v,1)\right)=(u-v)^2.
+\]
+Integration with respect to the coupling proves \eqref{eq:fi-contraction}.
+For completeness, joint convexity follows directly by applying
+Cauchy--Schwarz to the perspective representation
+\(\FI(p\Vert r)=\int r|\partial(p/r)|^2/(p/r)\).
+\end{proof}
+
+For a reference law \(\nu\), let
+\[
+ h_\nu(y)=\E[V\mid V+Z=y]
+ =\frac{\int v\varphi(y-v)\nu(\dd v)}{p_\nu(y)}
+\]
+and define its fixed-decoder risk at action \(u\) by
+\[
+ R_\nu(u)=\E\bigl(u-h_\nu(u+Z)\bigr)^2.
+\]
+
+\begin{lemma}[Canonical convolution identity]
+For every \(u\in\R\),
+\begin{equation}
+ (\varphi*q_{p_\nu})(u)=1-R_\nu(u).
+ \label{eq:response}
+\end{equation}
+Consequently, for every coupling \((U,V)\) of \(\mu,\nu\),
+\begin{equation}
+ \boxed{\quad
+ \mmse(\mu)\ge \E R_\nu(U)-\E(U-V)^2.
+ \quad}
+ \label{eq:mmse-lower}
+\end{equation}
+Equality holds in \eqref{eq:mmse-lower} when \(U=V\).
+\end{lemma}
+
+\begin{proof}
+Write \(s=(\log p_\nu)'=h_\nu-y\).  The Gaussian posterior identity gives
+\(h_\nu'(y)=\operatorname{Var}(V\mid V+Z=y)\), hence
+\(s'=h_\nu'-1\).  Stein's identity yields
+\[
+ R_\nu(u)
+ =\E\{Z+s(u+Z)\}^2
+ =2\E h_\nu'(u+Z)+\E s(u+Z)^2-1.
+\]
+This is exactly \eqref{eq:response}, because
+\(q_{p_\nu}=2-2h_\nu'-s^2\).
+
+Now apply \eqref{eq:tangent}, \eqref{eq:fi-contraction}, and
+\eqref{eq:response}:
+\[
+ 1-\cI(p_\mu)
+ \ge 1-\int p_\mu q_{p_\nu}-\E(U-V)^2
+ =\E R_\nu(U)-\E(U-V)^2.
+\]
+\end{proof}
+
+Inequality \eqref{eq:mmse-lower} is the key point.  It retains the complete
+fixed-decoder risk inside each action cell and pays only the squared
+cellwise displacement.  It is therefore a lower certificate rather than an
+evaluation of a discretized controller.
+
+\section{A finite lower and upper pair on a compact problem}
+
+Fix \(L,M>0\), let \(\rho_L\) be the law of \(X\) conditioned on
+\(|X|\le L\), and define
+\begin{equation}
+ F_{L,M}^*=\inf_{\mu\in\cP([-M,M])}
+ \{K W_2^2(\rho_L,\mu)+\mmse(\mu)\}.
+ \label{eq:compact}
+\end{equation}
+
+Choose an ordered partition
+\[
+ -M=a_0<a_1<\cdots<a_N=M,
+ \qquad I_j=[a_{j-1},a_j]
+\]
+with a fixed half-open convention at common endpoints, and anchors
+\(\tau_j\in I_j\) satisfying \(\tau_1<\cdots<\tau_N\).  Put
+\(\delta=\max_j\sup_{u\in I_j}|u-\tau_j|\).
+For \(w\) in the simplex \(\Delta_N\), set
+\[
+ c_j=\sum_{i\le j}w_i,
+ \qquad
+ \nu_w=\sum_{j=1}^Nw_j\delta_{\tau_j}.
+\]
+Let \(Q_L\) denote the quantile function of \(\rho_L\), and write
+\(R_w=R_{\nu_w}\).  Define
+\begin{align}
+ H_j(x;w)
+ &=\min_{u\in I_j}
+ \left\{K(x-u)^2+R_w(u)-(u-\tau_j)^2\right\},
+ \label{eq:H}\\
+ \mathcal L_{L,M,\mathcal P}(w)
+ &=\sum_{j=1}^N\int_{c_{j-1}}^{c_j}
+ H_j(Q_L(s);w)\dd s,
+ \label{eq:L}\\
+ \mathcal U_{L,M,\mathcal P}(w)
+ &=\sum_{j=1}^N\int_{c_{j-1}}^{c_j}
+ \left\{K(Q_L(s)-\tau_j)^2+R_w(\tau_j)\right\}\dd s.
+ \label{eq:U}
+\end{align}
+The notation \(\mathcal P\) records the partition and its anchors.
+
+\begin{theorem}[Exact finite global bracket]
+\label{thm:finite-bracket}
+For every finite anchored partition,
+\begin{equation}
+ \boxed{
+ \min_{w\in\Delta_N}\mathcal L_{L,M,\mathcal P}(w)
+ \ \le\ F_{L,M}^*\ \le
+ \min_{w\in\Delta_N}\mathcal U_{L,M,\mathcal P}(w).}
+ \label{eq:finite-bracket}
+\end{equation}
+Both extrema are compact finite-dimensional global optimization problems.
+No regularity, atomization, or branch-shape assumption is imposed on the
+law being bounded from below.
+\end{theorem}
+
+\begin{proof}
+The upper bound follows by restricting \eqref{eq:compact} to the atomic
+laws \(\nu_w\).  Indeed, \eqref{eq:U} is exactly
+\(K W_2^2(\rho_L,\nu_w)+\mmse(\nu_w)\).
+
+For the lower bound, take an arbitrary \(\mu\in\cP([-M,M])\).  Couple
+\(X=Q_L(S)\) and \(U=Q_\mu(S)\) monotonically, with \(S\) uniform on
+\((0,1)\).  Let \(V=\tau_j\) whenever \(U\in I_j\), and put
+\(w_j=\Pr(U\in I_j)\).  Then \(V\sim\nu_w\); moreover the ordered-cell
+construction means that \(U\in I_j\) on the quantile interval
+\([c_{j-1},c_j]\).  Inequality \eqref{eq:mmse-lower} gives
+\[
+ \begin{split}
+ K W_2^2(\rho_L,\mu)+\mmse(\mu)
+ &\ge \E\{K(X-U)^2+R_w(U)-(U-V)^2\}\\
+ &\ge \mathcal L_{L,M,\mathcal P}(w).
+ \end{split}
+\]
+Taking the infimum first over \(\mu\) and then over \(w\) proves the lower
+bound.  Continuity of Gaussian mixtures and compactness of the simplex give
+attainment of both finite extrema.
+\end{proof}
+
+\begin{remark}
+The lower functional is not the atomic objective minus a generic mesh
+penalty.  It minimizes the exact nonlinear risk \(R_w(u)\) throughout each
+cell and subtracts the precise Gaussian relative-Fisher coupling payment
+\((u-\tau_j)^2\).  This makes adaptive branch-and-bound much sharper than a
+single worst-case Lipschitz constant.
+\end{remark}
+
+\subsection{A posterior-conditioned joint-cell certificate}
+
+The scalar payment \((u-\tau_j)^2\) in \eqref{eq:H} is exact for a pair of
+isolated Gaussian components, but it discards contraction created by all
+other mixture components.  The following alternative retains that posterior
+overlap and can make a small number of macro-cells useful.
+
+For \(w_j>0\), let \(\boldsymbol R=(R_1,\ldots,R_N)\) have any copula
+whose one-dimensional marginals are uniform on \((0,1)\), set
+\(S_j=c_{j-1}+w_jR_j\), and put \(X_j=Q_L(S_j)\).  For an action vector
+\(\boldsymbol u=(u_1,\ldots,u_N)\in\prod_j I_j\), define
+\[
+ p_{\boldsymbol u,w}(y)=\sum_{j=1}^Nw_j\varphi(y-u_j)
+\]
+and
+\begin{align}
+ \mathcal G_w(\boldsymbol x,\boldsymbol u)
+ &=
+ \sum_{j=1}^Nw_j\{K(x_j-u_j)^2+R_w(u_j)\}\nonumber\\
+ &\hspace{1cm}
+ -\FI(p_{\boldsymbol u,w}\Vert p_{\nu_w}).
+ \label{eq:joint-cell-integrand}
+\end{align}
+Set
+\begin{equation}
+ \mathcal L^{\rm joint,C}_{L,M,\mathcal P}(w)
+ =
+ \E_{\boldsymbol S}
+ \min_{\boldsymbol u\in\prod_jI_j}
+ \mathcal G_w(\boldsymbol X,\boldsymbol u).
+ \label{eq:joint-cell}
+\end{equation}
+Zero-weight cells are omitted.  This is the continuous face value: as
+\(w_j\downarrow0\), its ordinary term vanishes, its Gaussian-mixture
+component vanishes in both densities, and its source interval collapses.
+
+\begin{theorem}[Joint-mixture macrocell lower certificate]
+For every copula assignment \(w\mapsto C_w\), the compact unrestricted
+value satisfies
+\begin{equation}
+ F_{L,M}^*
+ \ge
+ \min_{w\in\Delta_N}
+ \mathcal L^{\rm joint,C_w}_{L,M,\mathcal P}(w).
+ \label{eq:joint-cell-bound}
+\end{equation}
+In particular, the right side can be strengthened to
+\(\min_w\sup_C\mathcal L^{\rm joint,C}_{L,M,\mathcal P}(w)\).
+Consequently the maximum of the lower endpoints in
+\eqref{eq:finite-bracket} and \eqref{eq:joint-cell-bound} is also valid.
+\end{theorem}
+
+\begin{proof}
+For an arbitrary law \(\mu\), let \(w_j=\mu(I_j)\) and let \(\alpha_j\) be
+its conditional law in cell \(j\).  Under the monotone source--action
+coupling, set
+\[
+ (X_j,U_j)=\bigl(Q_L(S_j),Q_\mu(S_j)\bigr).
+\]
+The pairs may have any cross-cell copula; each \(U_j\) still has marginal
+law \(\alpha_j\).  Hence
+\[
+ \E_{\boldsymbol U}p_{\boldsymbol U,w}=p_\mu.
+\]
+Convexity of relative Fisher divergence in its first density gives
+\begin{equation}
+ \FI(p_\mu\Vert p_{\nu_w})
+ \le
+ \E_{\boldsymbol U}
+ \FI(p_{\boldsymbol U,w}\Vert p_{\nu_w}).
+ \label{eq:fi-product-convexity}
+\end{equation}
+Marginal uniformity in each cell gives
+\[
+ \E\sum_jw_j\{K(X_j-U_j)^2+R_w(U_j)\}
+ =
+ K W_2^2(\rho_L,\mu)+\E R_w(U).
+\]
+The exact tangent identity and \eqref{eq:response} give, before applying any
+contraction,
+\[
+ \mmse(\mu)=\E R_w(U)-\FI(p_\mu\Vert p_{\nu_w}).
+\]
+Use this equality and then \eqref{eq:fi-product-convexity}.  The resulting
+lower bound is the expectation of
+\(\mathcal G_w(\boldsymbol X,\boldsymbol U)\).  For every fixed source
+vector it is at least the minimum over
+\(\boldsymbol u\in\prod_jI_j\), proving the theorem.
+\end{proof}
+
+This certificate has \(N-1\) mass variables, \(N\) source-quadrature
+variables, and \(N\) action-minimization variables.  For seven macro-basins
+the structured finite problem therefore has 20 scalar variables, rather
+than hundreds of thousands of simplex weights.  The relative-Fisher
+integral in \eqref{eq:joint-cell-integrand} is an explicit ratio of finite
+Gaussian mixtures.  Compact-window intervals plus Gaussian tail bounds make
+\eqref{eq:joint-cell} globally certifiable.  The theorem does not guarantee
+that seven cells already give a sufficiently high lower bound; it gives the
+directed finite calculation that decides the question.
+
+\section{An explicit vanishing gap}
+
+We record a support-independent derivative moment bound that gives a useful
+uniform convergence proof.  If \(p=\varphi*\nu\), put
+\(r_m=p^{(m)}/p\).  Conditional Gaussian identities give
+\[
+ q_p'=-2r_3+4r_1r_2-2r_1^3.
+\]
+Conditional Jensen and Gaussian Hermite moments therefore imply
+\begin{equation}
+ \|q_p'\|_{L^4(p)}\le A_4,
+ \label{eq:A4}
+\end{equation}
+where the completely explicit universal constant
+\begin{equation}
+ A_4=
+ 2(3348)^{1/4}
+ +4(105\cdot1190672)^{1/8}
+ +2(10395)^{1/4}
+ <76.541.
+ \label{eq:A4value}
+\end{equation}
+Here
+\(3348=\E(Z^3-3Z)^4\),
+\(1190672=\E(Z^2-1)^8\),
+\(105=\E Z^8\), and \(10395=\E Z^{12}\).
+
+\begin{lemma}[Integrated response modulus]
+\label{lem:response-modulus}
+Suppose \((U,V)\) is a coupling, \(V\sim\nu\), and
+\(|U-V|\le\delta\) almost surely.  Then
+\begin{equation}
+ \left|\E R_\nu(U)-\E R_\nu(V)\right|
+ \le A_4 e^{\delta^2/4}\,\|U-V\|_2.
+ \label{eq:risk-modulus}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \(R_\nu=1-\varphi*q_{p_\nu}\),
+\[
+ |R_\nu'(u)|^2\le\int q_{p_\nu}'(y)^2\varphi(y-u)\dd y.
+\]
+Let \(U_t=V+t(U-V)\) and let \(p_t\) be the density of \(U_t+Z\).
+The chi-square divergence is jointly convex, and
+\[
+ \int\frac{\varphi(y-u)^2}{\varphi(y-v)}\dd y=e^{(u-v)^2}.
+\]
+Consequently
+\[
+ \int\frac{p_t^2}{p_\nu}\le e^{\delta^2}.
+\]
+Cauchy--Schwarz and \eqref{eq:A4} give
+\[
+ \int q_{p_\nu}'{}^2p_t
+ \le \left(\int q_{p_\nu}'{}^4p_\nu\right)^{1/2}
+      \left(\int\frac{p_t^2}{p_\nu}\right)^{1/2}
+ \le A_4^2e^{\delta^2/2}.
+\]
+Integrating \(R_\nu'(U_t)(U-V)\) in \(t\), followed by
+Cauchy--Schwarz, proves \eqref{eq:risk-modulus}.
+\end{proof}
+
+\begin{theorem}[Explicit mesh gap]
+Let
+\[
+ \underline F_{\mathcal P}=\min_w\mathcal L_{L,M,\mathcal P}(w),
+ \qquad
+ \overline F_{\mathcal P}=\min_w\mathcal U_{L,M,\mathcal P}(w).
+\]
+Then
+\begin{equation}
+ 0\le\overline F_{\mathcal P}-\underline F_{\mathcal P}
+ \le
+ \left\{2K(L+M)+A_4e^{\delta^2/4}\right\}\delta+\delta^2.
+ \label{eq:gap}
+\end{equation}
+In particular, the finite global bracket converges uniformly to
+\(F_{L,M}^*\) as the anchored mesh tends to zero.
+\end{theorem}
+
+\begin{proof}
+Fix \(w\).  Select measurable minimizers in \eqref{eq:H} and denote them
+by \(U(S)\), while \(V(S)=\tau_j\) on
+\([c_{j-1},c_j]\).  Then \(|U-V|\le\delta\).  The transport difference is
+bounded below by
+\[
+ K\E\{(X-U)^2-(X-V)^2\}
+ \ge-2K\|X-V\|_2\|U-V\|_2
+ \ge-2K(L+M)\delta.
+\]
+The response difference is bounded by Lemma~\ref{lem:response-modulus}, and
+\(-\E(U-V)^2\ge-\delta^2\).  Hence
+\(\mathcal L(w)\ge\mathcal U(w)-\varepsilon_\delta\), with
+\(\varepsilon_\delta\) equal to the right-hand side of \eqref{eq:gap}.
+Also \(\mathcal L(w)\le\mathcal U(w)\), by choosing \(u=\tau_j\) in
+\eqref{eq:H}.  If \(w_L\) minimizes \(\mathcal L\), then
+\[
+ \min_w\mathcal U(w)
+ \le\mathcal U(w_L)
+ \le\mathcal L(w_L)+\varepsilon_\delta,
+\]
+which proves the result.
+\end{proof}
+
+For comparison, the same Hermite argument with second moments gives the
+global smoothing estimate
+\begin{equation}
+ |\cI(\varphi*\mu)-\cI(\varphi*\nu)|
+ \le A_2 W_2(\mu,\nu),
+ \qquad
+ A_2=2\sqrt6+4(180)^{1/4}+2\sqrt{15}<27.297.
+ \label{eq:fisher-lipschitz}
+\end{equation}
+Indeed, along a displacement interpolation the output density satisfies a
+continuity equation with velocity \(v\),
+\(\frac{d}{dt}\cI(p_t)=\int q_{p_t}'v p_t\), and
+\(\|v\|_{L^2(p_t)}\le W_2(\mu,\nu)\).  Formula
+\eqref{eq:fisher-lipschitz} supplies a substantially smaller support-free
+upper-approximation modulus; the cell functional \eqref{eq:L} remains the
+actual directed lower certificate.
+
+\section{Returning to the unrestricted Gaussian source}
+\label{sec:unrestricted-return}
+
+Let \(\overline J\) be any certified feasible value and define
+\begin{equation}
+ B=\sigma+\sqrt{\overline J/K},
+ \qquad
+ C=\sqrt2B+\sqrt{2\overline J/K}.
+ \label{eq:envelopeconstants}
+\end{equation}
+The Bellman comparison envelope for every global monotone representative is
+\begin{equation}
+ |T^*(x)|\le2|x|+C.
+ \label{eq:envelope}
+\end{equation}
+
+There is also a useful cost-conditioned pointwise graph tube.  Put
+\(D=\overline J/K\).  For \(x,t\in\R\), define
+\[
+ G_x(t)=
+ \begin{cases}
+  \displaystyle\int_x^t(t-z)^2\gamma_\sigma(\dd z),&t>x,\\[4pt]
+  0,&t=x,\\[4pt]
+  \displaystyle\int_t^x(z-t)^2\gamma_\sigma(\dd z),&t<x.
+ \end{cases}
+\]
+
+\begin{proposition}[Explicit compact graph envelope]
+Every globally optimal monotone representative satisfies
+\begin{equation}
+ G_x(T^*(x))\le D,
+ \qquad
+ |T^*(x)|\le2|x|+C.
+ \label{eq:graph-tube}
+\end{equation}
+The endpoints of this tube are computable using only Gaussian masses and
+first two truncated moments.
+\end{proposition}
+
+\begin{proof}
+If \(t=T^*(x)>x\), monotonicity gives \(T^*(z)\ge t\) for \(z\in[x,t]\).
+Thus
+\[
+ \E(X-T^*(X))^2\ge\int_x^t(t-z)^2\gamma_\sigma(\dd z).
+\]
+If \(t<x\), use \(T^*(z)\le t\) for \(z\in[t,x]\).  The first-stage cost is
+at most \(\overline J\), proving the first inequality; the second is
+\eqref{eq:envelope}.
+\end{proof}
+
+Let \(\Gamma_{\overline J}(x)\) denote the closed action interval cut out by
+\eqref{eq:graph-tube}.  For the Gaussian stratified source
+\eqref{eq:stratified-source}, define the restricted finite program
+\begin{equation}
+ V_m^\Gamma(r)=
+ \min_{\substack{u_0\le\cdots\le u_{m-1}\\
+                  u_\ell\in\Gamma_{\overline J}(x_\ell^{m,r})}}
+ \left\{\frac K m\sum_\ell(x_\ell^{m,r}-u_\ell)^2
+ +\mmse\!\left(\frac1m\sum_\ell\delta_{u_\ell}\right)\right\},
+ \qquad
+ \underline J_m^\Gamma=\int_0^1V_m^\Gamma(r)\dd r.
+ \label{eq:graph-stratified}
+\end{equation}
+
+\begin{corollary}[Incumbent-conditioned graph hierarchy]
+If \(\overline J\) is a certified feasible Gaussian value, then
+\begin{equation}
+ \underline J_m\le\underline J_m^\Gamma\le J^*,
+ \qquad
+ \underline J_{qm}^\Gamma\ge\underline J_m^\Gamma,
+ \qquad
+ \sup_{n\ge0}\underline J_{2^n}^\Gamma=J^*.
+ \label{eq:graph-hierarchy}
+\end{equation}
+Thus the incumbent tube can be imposed directly in the finite-source
+hierarchy.  It must not be imposed on the unrelated unrestricted compact
+surrogate \(F_{L,M}^*\).
+\end{corollary}
+
+\begin{proof}
+Apply the shifted-grid construction to a globally optimal monotone
+representative \(T^*\).  Its sampled actions
+\(u_\ell=T^*(x_\ell^{m,r})\) are ordered and satisfy
+\(u_\ell\in\Gamma_{\overline J}(x_\ell^{m,r})\).  Averaging the first-stage
+cost is exact, and concavity of MMSE under mixture of the sampled action
+laws gives \(J^*\ge\underline J_m^\Gamma\).  The grouping identity
+\eqref{eq:grid-grouping}, with the same pointwise restrictions retained in
+each group, proves divisibility monotonicity exactly as before.  Finally,
+\(\underline J_m^\Gamma\ge\underline J_m\), so
+Theorem~\ref{thm:stratified-hierarchy} and squeezing prove convergence.
+\end{proof}
+
+For macrocell calculations, the same incumbent gives inexpensive exact
+constraints on the outer weights of the full Gaussian action law.  Write
+\(Q=Q_{\gamma_\sigma}\),
+\(\Gamma_{\overline J}(x)=[\ell_\Gamma(x),u_\Gamma(x)]\) and let
+\(c_j=\sum_{i\le j}w_i\).  Every incumbent-beating monotone controller must
+satisfy
+\begin{align}
+ \sum_j\int_{c_{j-1}}^{c_j}
+   \operatorname{dist}(Q(s),I_j)^2\dd s
+ &\le \overline J/K,                                      \label{eq:cell-transport-budget}\\
+ \Pr\{u_\Gamma(X)\le a_j\}
+ \le c_j&\le
+ \Pr\{\ell_\Gamma(X)\le a_j\}.                           \label{eq:cell-cdf-budget}
+\end{align}
+The first inequality projects each owned source-quantile segment to its
+action cell.  For the second, use
+\(\ell_\Gamma(X)\le T(X)\le u_\Gamma(X)\) and take distribution functions.
+Both sides reduce to Gaussian CDFs and truncated moments once the tube
+endpoints have been enclosed.  They are rigorous simplex pruning
+constraints, not sampled penalties.
+
+At the certified incumbent
+\(\overline J=0.166924432579041208858911185384224\), evaluations of
+\eqref{eq:graph-tube} give
+\[
+\begin{array}{c|rrrr}
+x&0&5&10&25\\ \hline
+\text{lower action endpoint}&-5.498&-0.892&1.924&3.092\\
+\text{upper action endpoint}& 5.498&12.268&25.304&62.850.
+\end{array}
+\]
+The displayed endpoints are rounded for orientation; interval pruning uses
+outward-rounded endpoints of the same directed tube.  It permits
+source--action boxes to be discarded before any posterior calculation.
+
+Set \(M_L=2L+C\), \(w_L=\Pr(|X|\le L)\), and let \(F_L^*\) denote
+\eqref{eq:compact} with \(M=M_L\).  The exact source-tail sandwich is
+\begin{equation}
+ w_LF_L^*\le J^*\le w_LF_L^*+\Delta_L,
+ \label{eq:tail-sandwich}
+\end{equation}
+where, for \(q_L=L/\sigma\),
+\begin{equation}
+ \Delta_L=
+ 2K\sigma^2\{q_L\varphi(q_L)+\overline\Phi(q_L)\}
+ +2M_L^2\overline\Phi(q_L).
+ \label{eq:tail-error}
+\end{equation}
+The lower inequality follows by revealing the central-event indicator to
+the decoder and discarding tail cost.  For the upper inequality, use a
+central optimizer on the central event, map the tail to zero, and retain the
+central posterior decoder; its values lie in \([-M_L,M_L]\).
+
+Combining Theorem~\ref{thm:finite-bracket} with
+\eqref{eq:tail-sandwich} gives the fully explicit
+unrestricted certificate
+\begin{equation}
+ \boxed{
+ w_L\underline F_{\mathcal P}
+ \le J^*\le
+ w_L\overline F_{\mathcal P}+\Delta_L.}
+ \label{eq:global-certificate}
+\end{equation}
+All errors in \eqref{eq:global-certificate} are directed.  First increase
+\(L\), then refine the action partition and the finite solver tolerance.
+Equations \eqref{eq:gap} and \eqref{eq:tail-error} prove convergence to the
+unrestricted global value.
+
+At the canonical parameters there is a replayable certified incumbent.  Its
+2,000-row encoder table contains pairs \((x_i,u_i)\): the midpoint source
+cell around \(x_i\) is mapped to the constant controlled state
+\(t_i=x_i+u_i\), with the two exterior cells extended to infinity.  Its
+2,000-knot decoder table is interpolated linearly and continued constantly
+outside the tabulated observation range.  Thus this is a completely explicit
+Borel policy on the full Gaussian source and noise spaces.  Exact Gaussian
+masses and first and second truncated moments reduce its cost to a finite
+expression.  A 128-bit Arb replay encloses it by
+\begin{equation}
+\begin{split}
+J_{\rm step+PL}\in[&0.16692443257904120885891118538422360613,\\
+                   &0.16692443257904120885891118538422376701].
+\end{split}
+\label{eq:arb-incumbent}
+\end{equation}
+Consequently the directed decimal
+\begin{equation}
+ \boxed{\ \overline J
+ =0.166924432579041208858911185384224\ }
+ \label{eq:certified-incumbent}
+\end{equation}
+is a rigorous feasible upper bound.  The exact artifact SHA-256 identities
+are
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\texttt{ucp\_2000\_u0.dat}&\texttt{489a943b55ae6ea1fd2422b9a3d03992a104321e7d9574e7abdeb4c4abf235ba}\\
+\texttt{ucp\_2000\_u1.dat}&\texttt{a0ec9c181a4a4b6dd91ad4d8f7c90f6297ca266c4b1cb0beb23afe9aaa5bc4c1}.
+\end{tabular}
+\end{center}
+The replay program is \texttt{certify\_ucp\_step\_policy.py}; an independent
+192-bit rerun narrows the same cost around
+\(0.16692443257904120885891118538422368701061974592434147\).
+
+Using \eqref{eq:certified-incumbent} gives
+\(B=7.04281933\ldots\) and \(C=12.84903342\ldots\).  For orientation,
+\(L=30\) gives \(M_L=72.84903342\ldots\) and the directed Arb evaluation of
+\eqref{eq:tail-error} is centered at
+\(1.0546488864747484\times10^{-5}\).  Final pruning endpoints are, as usual,
+rounded outward.
+
+\section{How every finite quantity is certified}
+
+For fixed \(w\),
+\[
+ p_w(y)=\sum_jw_j\varphi(y-\tau_j),
+ \qquad
+ h_w(y)=\frac{\sum_jw_j\tau_j\varphi(y-\tau_j)}{p_w(y)}.
+\]
+On a compact \(y\)-window, uniformly over the entire simplex,
+\[
+ p_w(y)\ge\min_j\varphi(y-\tau_j)>0.
+\]
+Thus interval arithmetic encloses \(h_w\), \(R_w\), their derivatives,
+the cell minima in \eqref{eq:H}, and both quantile integrals.  The omitted
+noise tail in \(R_w(u)\) is bounded by
+\begin{equation}
+ \int_{|z|>Y}(u-h_w(u+z))^2\varphi(z)\dd z
+ \le8M^2\overline\Phi(Y).
+ \label{eq:noise-tail}
+\end{equation}
+The transport integrals for the atomic upper functional reduce to exact
+truncated-Gaussian moments.  Simplex boxes, action cells, source-quantile
+intervals, and noise windows can therefore be subdivided with outward
+rounding.  Compactness and the explicit tails imply that interval
+branch-and-bound terminates at every prescribed positive tolerance.
+
+This procedure certifies a global lower bound on all laws in every action
+cell, including continuous laws and laws with more atoms than the grid.  It
+is not a local search and it does not assume the numerical incumbent's
+branch pattern.
+
+\section{A curvature reduction around a branch candidate}
+
+The global cell hierarchy is topology-free but its worst-case uniform mesh
+is large.  A much sharper, exact reduction is available after a coarse
+certificate has confined all near-minimizers to the branch tubes of one
+candidate.  We state it here because it isolates the precise finite
+certificates still needed in the canonical computation.
+
+Let \(T_0\) be a monotone reference encoder, \(\mu_0=(T_0)_\#\gamma_\sigma\),
+\(p_0=\varphi*\mu_0\), and \(R_0=R_{\mu_0}\).  For a competitor \(S\), put
+\[
+ \delta_x^0(t)=
+ K\{(x-t)^2-(x-T_0(x))^2\}+R_0(t)-R_0(T_0(x)).
+\]
+
+\begin{proposition}[Exact all-test decomposition]
+For every square-integrable competitor \(S\),
+\begin{equation}
+ \mathcal J(S)-\mathcal J(T_0)
+ =\E\delta_X^0(S(X))-\FI(p_S\Vert p_0).
+ \label{eq:all-test-exact}
+\end{equation}
+In particular, if \(T_0\) is a Bellman fixed point and a class of
+competitors satisfies
+\begin{equation}
+ \delta_x^0(S(x))\ge(1+\kappa)|S(x)-T_0(x)|^2
+ \quad\text{a.e.}
+ \label{eq:same-basin-margin}
+\end{equation}
+for some \(\kappa\ge0\), then every member of that class has
+\(\mathcal J(S)\ge\mathcal J(T_0)\).  If \(\kappa>0\), equality forces
+\(S=T_0\) almost everywhere.
+\end{proposition}
+
+\begin{proof}
+Apply the Fisher tangent identity with reference \(p_0\), use
+\((\varphi*q_{p_0})(t)=1-R_0(t)\), and subtract the reference objective.
+This gives \eqref{eq:all-test-exact}.  Under the coupling
+\((S(X),T_0(X))\), Lemma~\ref{lem:fi-contraction} gives
+\[
+ \FI(p_S\Vert p_0)\le\E|S(X)-T_0(X)|^2.
+\]
+Equation \eqref{eq:same-basin-margin} proves the conclusion.
+\end{proof}
+
+If \(T_0(x)\) is a stationary minimum of
+\(t\mapsto K(x-t)^2+R_0(t)\), the same-basin margin follows on any certified
+tube on which
+\begin{equation}
+ K+\frac12R_0''(t)\ge1+\kappa.
+ \label{eq:curvature-one}
+\end{equation}
+Thus one interval inequality eliminates every infinite-dimensional
+within-band shape perturbation.  Fine law-space meshing is then needed only
+to establish the initial coarse confinement, not inside the branch tube.
+
+The remaining local modes move Maxwell boundaries.  Suppose two adjacent
+stationary branches meet at source point \(x_j\), with actions
+\(a_j<b_j\), jump \(J_j=b_j-a_j\), and source density \(f_j\).
+Moving that boundary by \(\epsilon_j\) has the Bellman expansion
+\begin{equation}
+ KJ_jf_j\,\epsilon_j^2+o(\epsilon_j^2).
+ \label{eq:switch-bellman}
+\end{equation}
+The first-order output-density change is
+\[
+ \dot p_j=f_j\epsilon_j\{\varphi(\cdot-b_j)-\varphi(\cdot-a_j)\}.
+\]
+Put
+\[
+ \psi_j=\dot p_j'-s_0\dot p_j,\qquad s_0=(\log p_0)'.
+\]
+The relative-Fisher expansion is
+\begin{equation}
+ \FI(p_\epsilon\Vert p_0)
+ =\sum_{i,j}\epsilon_i\epsilon_j
+   \int_\R\frac{\psi_i(y)\psi_j(y)}{p_0(y)}\dd y
+  +o(|\epsilon|^2).
+ \label{eq:switch-fisher}
+\end{equation}
+Consequently local boundary stability is the positive-definiteness of one
+finite matrix: the diagonal matrix with entries \(KJ_jf_j\), minus the Gram
+matrix in \eqref{eq:switch-fisher}.  Gaussian tails and a positive compact
+lower bound for \(p_0\) make every entry interval-certifiable.  Bounds on
+third derivatives and on \(p_\epsilon/p_0\) turn the quadratic test into a
+finite-radius theorem.
+
+For completeness, the entire infinitesimal displacement operator has an
+equally explicit form.  If
+\(Q_\epsilon(s)=Q_0(s)+\epsilon d(s)\), define
+\begin{align*}
+ (\mathcal A d)(y)
+ =\int_0^1 d(s)\bigl[
+ 1-(y-Q_0(s))^2-s_0(y)(y-Q_0(s))
+ \bigr]\varphi(y-Q_0(s))\dd s.
+\end{align*}
+At a stationary reference, the coefficient of \(\epsilon^2\) in the
+objective difference is
+\begin{equation}
+ \int_0^1\left\{K+\frac12R_0''(Q_0(s))\right\}d(s)^2\dd s
+ -\int_\R\frac{(\mathcal A d)(y)^2}{p_0(y)}\dd y.
+ \label{eq:local-operator}
+\end{equation}
+This is the requested posterior/transport curvature, rather than a universal
+mesh constant.
+
+\subsection*{A quantitative nonlinear tubular theorem}
+
+The following statement makes the finite-radius requirement precise.  It is
+a certificate theorem: its hypotheses are directed inequalities to be
+verified by interval arithmetic, not claims about the canonical candidate.
+
+Let a tubular coordinate \(v=(z,e)\) consist of \(m\) ordered Maxwell
+threshold displacements \(z\in\R^m\) and an infinite-dimensional
+within-branch shape \(e\) in a Hilbert space \(\mathsf E\).  Let
+\(\mathcal J(z,e)\) denote the exact Witsenhausen functional in these
+coordinates.  Source and action tails are included in the norm through
+fixed positive weights.
+
+\begin{theorem}[Validated tubular isolation and finite reduction]
+Suppose a reference \((0,0)\) is stationary and the following bounds hold on
+\(\|z\|\le r_z,\ \|e\|_{\mathsf E}\le r_e\).
+\begin{enumerate}
+ \item The reference shape Hessian \(A=D_e\nabla_e\mathcal J(0,0)\) has a
+ validated inverse, and
+ \[
+  \sup_{z,e}\|I-A^{-1}D_e\nabla_e\mathcal J(z,e)\|
+  \le\kappa_N<1.
+ \]
+ \item The interval Newton residual obeys
+ \[
+  \sup_{\|z\|\le r_z}\|A^{-1}\nabla_e\mathcal J(z,0)\|
+  \le(1-\kappa_N)r_e.
+ \]
+ \item At the reference, the reduced Hessian has interval lower eigenvalue
+ \(\lambda>0\), and throughout the graph tube the third derivative of the
+ reduced objective has operator norm at most \(M_3\).
+ \item \(r_z<\lambda/M_3\).
+\end{enumerate}
+Then there is a unique shape \(e=e(z)\) in the tube for every threshold
+vector \(z\).  Every stationary encoder in the tube lies on this graph.
+Moreover
+\begin{equation}
+ \widehat{\mathcal J}(z):=\mathcal J(z,e(z))
+ \ge\widehat{\mathcal J}(0)+
+ \left(\frac{\lambda}{2}-\frac{M_3r_z}{6}\right)\|z\|^2,
+ \label{eq:tubular-isolation}
+\end{equation}
+so the reference is the unique stationary point and unique minimizer in the
+tube.
+\end{theorem}
+
+\begin{proof}
+For fixed \(z\), the Newton map
+\[
+ e\longmapsto e-A^{-1}\nabla_e\mathcal J(z,e)
+\]
+maps the radius-\(r_e\) ball into itself and has Lipschitz constant at most
+\(\kappa_N<1\).  The contraction theorem gives a unique zero of the shape
+gradient.  Any stationary point in the tube lies on that graph.
+Differentiating the shape equation
+gives the exact reduced Hessian as the Schur complement
+\[
+ H_{zz}-H_{ze}H_{ee}^{-1}H_{ez}.
+\]
+Taylor's theorem and the directed third-derivative bound give
+\[
+ \widehat{\mathcal J}(z)-\widehat{\mathcal J}(0)
+ \ge\frac{\lambda}{2}\|z\|^2-\frac{M_3}{6}\|z\|^3,
+\]
+which proves \eqref{eq:tubular-isolation}.
+The same bound gives
+\(D^2\widehat{\mathcal J}(z)\succeq(\lambda-M_3r_z)I\succ0\)
+throughout the threshold ball, so no second stationary point is possible.
+\end{proof}
+
+There is no need to estimate the Fisher remainder by a formal series.  If
+\(\Delta p=p_S-p_0\), then the exact identity
+\begin{equation}
+ \FI(p_S\Vert p_0)
+ =\int_\R
+ \frac{\{\Delta p'(y)-s_0(y)\Delta p(y)\}^2}{p_S(y)}\dd y
+ \label{eq:exact-fi-remainder}
+\end{equation}
+can be evaluated on a compact output window by intervals, with Gaussian
+component bounds on the complement.  The Bellman part is likewise
+interval-minimized directly, or its cubic remainder is bounded by
+\(\sup|R_0'''|\,|t-T_0(x)|^3/6\).  Thus every constant in the preceding theorem is
+finite and directed once an exact reference enclosure and branch tube are
+available.
+
+After coarse confinement to ordered disjoint branch tubes, monotonicity
+makes branch selection an ordered list of thresholds.  The preceding theorem
+eliminates all functional shape variables and leaves a finite threshold
+program.  Seven central bands give six threshold variables; the tail
+supplies an additional phase coordinate until an effective tail boundary
+condition is imposed.  Freezing the reference branch shapes away from
+\(z=0\) would not be rigorous, because changing thresholds changes the
+posterior decoder.  The interval-Newton shape graph repairs that problem.
+
+\subsection*{Seven-band diagnostic, not a certificate}
+
+The recovered 2,000-node controller has six visible jumps on
+\([-25,25]\), hence seven numerical bands.  A double-precision prototype
+using its matched posterior reports the following:
+\begin{itemize}
+ \item the minimum sampled value of \(K+R_0''/2\) in each band is
+ \[
+ (1.1584,\ 1.1321,\ 1.09225,\ 1.10357,\
+   1.09525,\ 1.13303,\ 1.14917);
+ \]
+ \item the seven-by-seven matrix \eqref{eq:local-operator} restricted to
+ constant displacement on each band has eigenvalues
+ \[
+ (6.50,7.25)\,10^{-5},\quad
+ 0.00444,\ 0.00473,\ 0.01263,\ 0.02546,\ 0.04417;
+ \]
+ \item the six-by-six Maxwell-boundary matrix has eigenvalues
+ \[
+ (6.67,7.37)\,10^{-5},\quad
+ 0.00265,\ 0.00281,\ 0.01544,\ 0.01570.
+ \]
+\end{itemize}
+All are positive, and the same-basin curvature exceeds the decisive value
+one by about \(0.09\) at the sampled points.  These computations are
+promising evidence that a tractable local interval certificate exists.
+They are not outward-rounded, the tabulated controller is not the exact
+stationary solution, and the calculation does not cover the remote
+infinitely many tail bands.  The reproducible diagnostic code is
+\texttt{prototype\_seven\_band\_curvature.py}.
+
+A separate non-directed experiment evaluated the exact macrocell lower
+functional from Theorem~\ref{thm:finite-bracket}.  Seven full Voronoi basins
+were too coarse.
+Adding six gap anchors gave a candidate-weight lower value about \(0.1359\)
+against an atomic value about \(0.1715\); using 97 inter-well anchors raised
+the candidate-weight lower value to about \(0.1521\).  However, unconstrained
+minimization of the 13-weight lower functional found much smaller values by
+placing mass on gap anchors.  Therefore these numbers do not provide coarse
+global exclusion.  They show that adaptive refinement must target
+noncandidate weight boxes, while the curvature theorem handles the candidate
+tube.  The diagnostic code is
+\texttt{prototype\_macrocell\_lower\_bound.py}.
+
+\subsection*{Finite-source hierarchy diagnostic and adversarial audit}
+
+A Gauss--Hermite/multistart prototype for the graph-restricted finite-source
+program \eqref{eq:graph-stratified} initially produced the increasing values
+\[
+\begin{array}{c|rrrrrr}
+m&2&4&8&16&32&64\\ \hline
+\text{local diagnostic}
+&0.00379&0.08286&0.14117&0.16073&0.16373&0.16643.
+\end{array}
+\]
+These are not certified lower bounds: a local minimizer of an inner program
+is an \emph{upper} estimate of its global minimum.  An adversarial sweep over
+all 3,003 ordered seven-basin allocations at \(m=8\) lowered the six-node
+quadrature diagnostic from \(0.14117\) to \(0.13838\).  At \(m=16,r=0.25\),
+a partial topology sweep lowered the apparent value from \(0.16171\) to
+\(0.151565\), with basin counts
+\((0,1,5,7,3,0,0)\).  The numerical Hessian at that new stationary point was
+positive, with smallest eigenvalue about \(0.0050\), so the obstruction is
+global topology competition rather than an obvious local saddle.
+
+With seven ordered basins, the number of weak compositions of \(m\) atoms is
+\[
+ \binom{m+6}{6}=3{,}003, 74{,}613, 2{,}760{,}681,
+ 131{,}115{,}985
+\]
+for \(m=8,16,32,64\), before subdivision in the continuous shift \(r\).
+This is the present concrete certification bottleneck.  A directed solver
+must combine topology branch-and-bound with interval Fisher/Hessian
+certificates inside each surviving allocation; multistart optimization does
+not suffice.  This growth is consistent with the known NP-completeness of
+the general discrete Witsenhausen problem~\cite{PapadimitriouTsitsiklis1986};
+that complexity result does not, by itself, prove hardness of this special
+Gaussian quantile-grid family.  The reproducible diagnostic code is
+\texttt{prototype\_stratified\_source\_hierarchy.py}.
+
+\section{Worst-case certificate size}
+
+The preceding curvature reduction is essential because the topology-free
+uniform hierarchy is far too large.  Here is an explicit audit.  Allocate
+one third of a target width \(\epsilon\) to the source tail, one third to
+action quantization, and one third to the finite solver.  Choose the least
+\(L_\epsilon\) satisfying \(\Delta_{L_\epsilon}\le\epsilon/3\), put
+\(M_\epsilon=2L_\epsilon+C\), and let
+\[
+ A_2=2\sqrt6+4(180)^{1/4}+2\sqrt{15}<27.297.
+\]
+Projecting a compact optimizer to a midpoint grid at \(W_2\)-distance
+\(\delta\) and using \eqref{eq:fisher-lipschitz} gives the directed error
+\begin{equation}
+ \{2\sqrt{K/w_L}+A_2\}\delta+K\delta^2.
+ \label{eq:practical-mesh}
+\end{equation}
+Here the zero-action law gives the compact sublevel bound
+\(F_L^*\le1/w_L\).  A uniform midpoint grid requires
+\(N=\lceil M_\epsilon/\delta\rceil\) atoms.  For a plainly outward-safe
+display, replace \(A_2\) by \(27.297\), use the common lower bound
+\(w_L>0.99\), and round both \(L_\epsilon\) and \(M_\epsilon\) upward to
+three decimals.  Arb evaluation of \eqref{eq:tail-error} verifies the tail
+allocation in every row.  The resulting worst-case sizes are
+\[
+\begin{array}{c|r|r|r}
+\epsilon&L_\epsilon&M_\epsilon&N\\ \hline
+10^{-1}&22.065&56.980&47{,}349\\
+10^{-2}&24.607&62.064&515{,}734\\
+10^{-3}&26.900&66.650&5{,}538{,}419\\
+10^{-4}&29.006&70.862&58{,}884{,}229\\
+10^{-6}&32.801&78.452&6{,}519{,}129{,}405.
+\end{array}
+\]
+The finite simplex has dimension \(N-1\).  These numbers prove logical
+computability but rule out a naive uniform branch-and-bound run.
+
+The tail skeleton does not presently improve this finite audit: its
+asymptotic remainder and onset index are not explicit.  If an effective
+onset radius \(R_0\) were certified, the distinguished positive critical
+skeleton between \(R_0\) and \(R\) would have leading count
+\[
+ \frac{\log(R/R_0)}{\log q_*}
+ =13.4315\ldots\,\log(R/R_0).
+\]
+Without such an onset and remainder this formula cannot be used to enumerate
+finite central topologies.  Monotonicity alone bounds the number of jumps of
+size at least \(\eta\) by \(2M/\eta\), but permits arbitrarily many
+microgaps.
+
+There is nevertheless a sharp qualitative tail-isolation indication.  In
+the formal self-generated \(q_*\) tail, the same-basin curvature tends to
+\(1+K=1.04\).  The saved two-owner calculation for an adjacent finite
+boundary-amplitude factor \(c>0\) gives
+\[
+ \frac{\FI}{\text{Bellman slack}}
+ \longrightarrow
+ \chi_*=0.27148844928\ldots,
+ \qquad
+ \text{slack}\ \propto\
+ \Psi(c)=1-c+c\log c.
+\]
+Thus the limiting adjacent-switch margin is
+\(1-\chi_*=0.72851155072\ldots\).  Nonadjacent Fisher blocks are formally
+exponentially small, so a weighted diagonal-dominance argument would make
+all sufficiently remote shape and switch modes coercive.  This does not
+produce a numerical onset: the presently proved tail statements contain
+unquantified \(o(1)\) remainders, and the two-owner derivative closure needed
+by the finite-amplitude calculation has not been made into an inductively
+propagated interval cone.  An effective tail certificate must validate one
+finite tail state and prove that a remainder cone maps strictly into itself
+forever.
+
+\section{What is still required for exact branch identification}
+
+The hierarchy above computes the value to arbitrary certified precision.
+It can also localize all minimizers: retain precisely those weight boxes and
+within-cell action sets whose lower bounds do not exceed the best certified
+upper bound.  Refining \(L\), the partition, and those boxes gives an outer
+approximation to the complete global optimizer set.
+
+A complete proof of the canonical optimizer and its uniqueness would require
+the following additional certificates.
+\begin{enumerate}
+ \item A coarse run of \eqref{eq:global-certificate} excluding every law
+ outside a specified neighborhood of one candidate central connector.
+ \item A validated infinite-dimensional Newton or contraction argument in a
+ weighted analytic space, proving that the Bellman--posterior equations have
+ exactly one solution in that neighborhood.  The cofinal tail-gap theorem
+ and its stable/neutral tail modes must be included in the boundary
+ conditions; a finite-step or eventually affine ansatz is inadmissible.
+ \item A local all-test inequality, including Maxwell branch-switch
+ directions at every range gap, proving that the isolated stationary
+ solution is the unique minimizer rather than merely a person-by-person
+ fixed point.
+ \item A directed tail-phase closure connecting the finite central
+ validation to all remote critical gaps.
+\end{enumerate}
+
+No calculation currently contained in this note supplies items 1--4 for the
+canonical instance.  In particular, a finite UCP or slopey-quantizer table
+cannot be declared exact: the proven optimizer has non-settling structure
+at arbitrarily remote tail scales.  The sharp remaining gap is therefore no
+longer the absence of a rigorous global finite lower bound---that is supplied
+by \eqref{eq:global-certificate}.  It is the execution of the global
+exclusion plus the local infinite-tail isolation certificate.
+
+\section{Conclusion}
+
+The concavity/barycenter theorem gives the cleanest exact value hierarchy:
+\(J^*=\sup_n\underline J_{2^n}\), with finite ordered action programs and a
+one-dimensional shift integral.  Conditional representatives extend it to
+arbitrary source partitions, and the nested Gaussian compander gives an
+explicit \(O(1/m)\) certified value-gap modulus.  The graph-restricted and
+Fisher joint-cell hierarchies provide complementary pruning and local
+certification mechanisms.  Together these results close the logical gap
+between evaluating an atomic controller and bounding the unrestricted
+Gaussian value.
+
+They do not yet identify or prove uniqueness of the exact canonical
+optimizer.  The adversarial finite-source experiments show why: even small
+ordered atomic programs contain competing branch allocations that local
+optimization misses.  Executing a directed topology/global-shape
+branch-and-bound, followed by the infinite-tail isolation certificates
+listed above, remains necessary before the canonical open problem can be
+claimed solved in the optimizer-identification sense.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Witsenhausen1968}
+H.~S. Witsenhausen,
+``A counterexample in stochastic optimum control,''
+\emph{SIAM Journal on Control}, vol.~6, no.~1, pp.~131--147, 1968.
+
+\bibitem{PapadimitriouTsitsiklis1986}
+C.~H. Papadimitriou and J.~N. Tsitsiklis,
+``Intractable problems in control theory,''
+\emph{SIAM Journal on Control and Optimization}, vol.~24, no.~4,
+pp.~639--654, 1986.
+
+\bibitem{SaldiYukselLinder2017}
+N.~Saldi, S.~Y\"uksel, and T.~Linder,
+``Finite model approximations and asymptotic optimality of quantized policies
+in decentralized stochastic control,''
+\emph{IEEE Transactions on Automatic Control}, vol.~62, no.~5,
+pp.~2360--2373, 2017.
+\href{https://doi.org/10.1109/TAC.2016.2613902}
+{doi:10.1109/TAC.2016.2613902}.
+
+\bibitem{WuVerdu2011}
+Y.~Wu and S.~Verd\'u,
+``Witsenhausen's counterexample: A view from optimal transport theory,''
+in \emph{Proceedings of the 50th IEEE Conference on Decision and Control},
+pp.~5732--5737, 2011.
+\href{https://doi.org/10.1109/CDC.2011.6160829}
+{doi:10.1109/CDC.2011.6160829}.
+
+\bibitem{McEneaneyHan2015}
+W.~M. McEneaney and S.~H. Han,
+``Optimization formulation and monotonic solution method for the
+Witsenhausen problem,''
+\emph{Automatica}, vol.~55, pp.~55--65, 2015.
+\href{https://doi.org/10.1016/j.automatica.2015.02.026}
+{doi:10.1016/j.automatica.2015.02.026}.
+\end{thebibliography}
+
+\end{document}

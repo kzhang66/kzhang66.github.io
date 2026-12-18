@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\mmse}{\mathsf{mmse}}
+\newcommand{\Q}{\mathsf Q}
+
+\title{A Certified Binary-Matching Converse for the Canonical\\
+Witsenhausen Problem: \(J^*\ge 817/10000\)}
+\author{Continuation memorandum}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the scalar Witsenhausen problem with \(K=k^2=1/25\) and
+\(X\sim N(0,25)\), we prove the unrestricted directed lower bound
+\[
+ \boxed{J^*\ge \frac{817}{10000}=0.0817.}
+\]
+The Gaussian source is represented as the exact barycenter of shifted
+16-point quantile laws.  On each finite law we reveal to the decoder only
+the label of a fixed perfect matching.  Each conditional two-point channel
+gives an elementary Gaussian-overlap penalty, and the paired first-stage
+cost can be minimized in its common translation.  This reduces the complete
+converse to eight independent one-dimensional spacing programs.  A 128-bit
+outward-rounded Arb calculation covers 512 source-shift cells and every
+nonnegative spacing, proving an integrated lower endpoint strictly above
+\(0.0817432186143254\).  There is no source-discretization error, unresolved
+leaf, or numerical tolerance.  Together with an independently replayed
+feasible policy, the current rigorous bracket becomes
+\[
+0.0817\le J^*
+ <0.166924377582014.
+\]
+The new lower endpoint is more than \(2.37\) times the preceding certified
+endpoint.  It remains a strict converse rather than an identification of the
+exact optimizer, exact value, or uniqueness.
+\end{abstract}
+
+\section{Exact shifted-source reduction}
+
+Let \(\Phi\) and \(\varphi\) denote the standard Gaussian distribution and
+density.  For \(0<r<1\), define
+\begin{equation}
+ x_i(r)=5\Phi^{-1}\!\left(\frac{i+r}{16}\right),
+ \qquad i=0,\ldots,15,
+ \label{eq:atoms}
+\end{equation}
+and
+\(P_{16,r}=16^{-1}\sum_{i=0}^{15}\delta_{x_i(r)}\).  If \(V(P)\)
+is the Witsenhausen value for source law \(P\), then
+\begin{equation}
+ J^*=V(N(0,25))\ge\int_0^1V(P_{16,r})\dd r.
+ \label{eq:barycenter}
+\end{equation}
+Indeed, the cost of every fixed controller pair is linear in the source law,
+and a change of variables on the 16 quantile strata gives
+\[
+ \int_0^1\frac1{16}\sum_{i=0}^{15}
+ g\!\left(5\Phi^{-1}\!\left(\frac{i+r}{16}\right)\right)\dd r
+ =\int_0^1g(5\Phi^{-1}(s))\dd s.
+\]
+Taking the controller infimum proves \eqref{eq:barycenter}.  Thus the finite
+sources form an exact barycentric converse; they are not an approximate
+quantization of the Gaussian source.
+
+For a fixed \(r\), sorting the 16 controlled states cannot increase the
+quadratic first-stage cost and leaves their equally weighted output law
+unchanged.  We may therefore take \(u_0\le\cdots\le u_{15}\).  Put
+\[
+ \Delta_{ij}(r)=x_j(r)-x_i(r),\qquad D_{ij}=u_j-u_i\ge0.
+\]
+
+\section{A perfect-matching lower bound}
+
+Write \(\Q(z)=\Phi(-z)\), and put
+\begin{equation}
+ f(d)=d^2\Q(d/2),\qquad d\ge0.
+ \label{eq:f}
+\end{equation}
+
+\begin{lemma}[binary Gaussian overlap]
+\label{lem:binary}
+Let \(U\) be uniform on two points separated by \(d\), and let
+\(Y=U+Z\) with \(Z\sim N(0,1)\).  Then
+\begin{equation}
+ \mmse(U\mid Y)\ge\frac12f(d).
+ \label{eq:binary}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+After translation, the two conditional output densities are
+\(a(y)=\varphi(y-d/2)\) and \(b(y)=\varphi(y+d/2)\).  Directly expanding
+the posterior variance gives
+\[
+ \mmse(U\mid Y)=\frac{d^2}{2}
+ \int_\R\frac{a(y)b(y)}{a(y)+b(y)}\dd y.
+\]
+Since \(ab/(a+b)\ge\frac12\min\{a,b\}\) and
+\(\int\min\{a,b\}=2\Phi(-d/2)\), the result follows.
+\end{proof}
+
+For \(0<r\le1/2\), fix the perfect matching
+\begin{equation}
+ \mathcal M=\{(0,1),(2,5),(3,7),(4,8),(6,10),(9,12),
+ (11,14),(13,15)\}.
+ \label{eq:matching}
+\end{equation}
+Define the scalar pair program
+\begin{equation}
+ \psi(\Delta)=\inf_{d\ge0}
+ \left\{\frac K2(\Delta-d)^2+f(d)\right\}.
+ \label{eq:psi}
+\end{equation}
+
+\begin{proposition}[fixed-matching finite-source converse]
+\label{prop:matching}
+For every \(0<r\le1/2\),
+\begin{equation}
+ V(P_{16,r})\ge L(r):=\frac1{16}
+ \sum_{\{i,j\}\in\mathcal M}\psi(\Delta_{ij}(r)).
+ \label{eq:Lr}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Reveal to the second controller the label of the pair in \(\mathcal M\)
+containing the controlled state.  Additional information can only decrease
+conditional variance.  Every label has probability \(2/16\), and within a
+label the two points have equal prior probabilities.  Lemma~\ref{lem:binary}
+therefore gives the second-stage contribution
+\[
+ \mmse(U\mid U+Z)\ge\frac1{16}
+ \sum_{\{i,j\}\in\mathcal M}f(D_{ij}).
+\]
+For the same pair, writing \(e_\ell=x_\ell-u_\ell\) gives
+\[
+ \frac K{16}(e_i^2+e_j^2)
+ \ge\frac K{32}(e_j-e_i)^2
+ =\frac1{16}\frac K2(\Delta_{ij}-D_{ij})^2.
+\]
+Summing over the disjoint pairs and then relaxing the global ordering and
+cross-pair consistency constraints makes the infimum only smaller.  The
+eight scalar infima are precisely \eqref{eq:psi}.
+\end{proof}
+
+The reflected source satisfies
+\(x_i(1-r)=-x_{15-i}(r)\), so
+\(V(P_{16,1-r})=V(P_{16,r})\).  Reflecting \(\mathcal M\) supplies the
+corresponding lower bound on \([1/2,1]\).  Consequently
+\begin{equation}
+ J^*\ge 2\int_0^{1/2}L(r)\dd r.
+ \label{eq:integrated}
+\end{equation}
+
+\section{Outward-rounded scalar certificate}
+
+The remaining optimization is one-dimensional for each matched pair.  This
+section records every analytic inequality used by the executable proof.
+
+\subsection{Shape and affine minorants of the binary penalty}
+
+With \(z=d/2\),
+\begin{align}
+ f'(d)&=2d\Q(z)-\frac{d^2}{2}\varphi(z),\label{eq:fprime}\\
+ f''(d)&=2\Q(z)+(z^3-4z)\varphi(z).\label{eq:fsecond}
+\end{align}
+The function \(f\) has exactly one interior maximum and hence attains its
+minimum on every compact interval at an endpoint.  To verify this, set
+\(G(z)=2\Q(z)-z\varphi(z)\).  Then
+\(G'(z)=(z^2-3)\varphi(z)\), while the Mills inequality
+\(\Q(z)<\varphi(z)/z\) shows \(G(\sqrt3)<0\) and \(G(z)<0\) thereafter.
+
+We also use the rigorous curvature ranges
+\begin{equation}
+ f''\ge0\text{ on }[0,3/4],\qquad
+ f''\le0\text{ on }[8/5,7/2],\qquad
+ f''\ge0\text{ on }[4,\infty).
+ \label{eq:curvature}
+\end{equation}
+For \(z\le3/8\), the estimates
+\(\Q(z)\ge1/2-z\varphi(0)\) and \(\varphi(0)<2/5\) give
+\(f''\ge1-6z\varphi(0)\ge1/10\).  For
+\(z\in[4/5,7/4]\), Mills' inequality gives
+\[
+ \frac{f''}{\varphi(z)}<\frac2z+z^3-4z\le0,
+\]
+because \(z^2\in[16/25,49/16]\subset[2-\sqrt2,2+\sqrt2]\).
+For \(z\ge2\), both terms in \eqref{eq:fsecond} are nonnegative.
+
+On an action interval \(I=[d_-,d_+]\), the code constructs an affine
+minorant \(f(d)\ge\alpha+\lambda d\): a midpoint tangent if \(I\) lies
+in a convex range, a secant if it lies in the concave range, and otherwise
+the constant \(\min\{f(d_-),f(d_+)\}\).  If an outward source-gap enclosure
+is \([\Delta_-,\Delta_+]\), then enlarging the algebraic action domain from
+\(I\) to \(\R\) gives
+\begin{equation}
+ \inf_{\substack{d\in I\\\Delta\in[\Delta_-,\Delta_+]}}
+ \left\{\frac K2(\Delta-d)^2+f(d)\right\}
+ \ge \alpha+\min\{\lambda\Delta_-,\lambda\Delta_+\}
+       -\frac{\lambda^2}{2K}.
+ \label{eq:affine}
+\end{equation}
+The program takes the maximum of \eqref{eq:affine} and the independent
+interval bound
+\begin{equation}
+ \frac K2\operatorname{dist}
+ \bigl(I,[\Delta_-,\Delta_+]\bigr)^2
+ +\min\{f(d_-),f(d_+)\}.
+ \label{eq:separable}
+\end{equation}
+
+\subsection{Source and action covers}
+
+For \(q_i(r)=\Phi^{-1}((i+r)/16)\), differentiation shows that the sign of
+\[
+ \Delta_{ij}'(r)=\frac5{16}
+ \left\{\frac1{\varphi(q_j(r))}-\frac1{\varphi(q_i(r))}\right\}
+\]
+is the sign of \(i+j+2r-16\).  None of the source cells used below crosses
+an interior stationary point, so every source-gap range is enclosed by its
+two endpoint evaluations.
+
+The half interval \([0,1/2]\) is divided into 512 equal rational cells.  On
+the first cell only the nonnegative \(01\) pair term is discarded, avoiding
+the divergent bookkeeping quantile at \(r=0\); every other pair and every
+later cell is retained.  Each scalar action domain is initially covered by
+\[
+ [0,1]\cup[1,4]\cup[4,32].
+\]
+The code performs 240 exact rational bisections per retained pair program.
+Float midpoints select which box to refine, but the final lower endpoint is
+the exact minimum over \emph{all} surviving Arb boxes.  Thus queue order has
+no logical role.  The omitted tail is covered by \(f\ge0\) and
+\begin{equation}
+ \inf_{d\ge32,\,\Delta\le\Delta_+}
+ \frac K2(\Delta-d)^2
+ =\frac K2(32-\Delta_+)^2;
+ \label{eq:tail}
+\end{equation}
+an executable assertion verifies \(32>\Delta_+\) in every finite source
+box.
+
+All transcendental evaluations, comparisons, affine coefficients, quadratic
+eliminations, source integration, and the final target comparison use
+128-bit Arb balls.  IEEE floating point is used only to order a fixed number
+of refinements.
+
+\section{Replay and final bracket}
+
+The frozen script is
+\texttt{output/certificates/certify\_m16\_fixed\_matching\_arb.py}, with
+SHA-256
+\begin{center}
+\texttt{2b70ccb84ec5aca7fb09ae228ee89cd1542af539a81c04405717e5b55dd099a8}.
+\end{center}
+The replay command is
+\begin{verbatim}
+PYTHONPATH=external/python_deps python \
+  output/certificates/certify_m16_fixed_matching_arb.py \
+  --r-cells 512 --refinements 240 --target 817/10000
+\end{verbatim}
+under Python \(3.12.13\), python-flint \(0.9.0\), and 128-bit Arb.  The
+directed replay reports
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}lr@{}}
+\toprule
+quantity & certified output\\
+\midrule
+retained pair programs & 4095\\
+quantile evaluations & 8206\\
+integrated lower ball &
+\(0.081743218614325410986713829156408849883\pm5.88\times10^{-41}\)\\
+cell--pair result digest &
+\texttt{e63a5ccabc3fa8bb4c89c93e032e4f8ef8099c41db653f2e5a1e30b0476bcaa4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, the lower endpoint is strictly above \(817/10000\), and
+\eqref{eq:integrated} proves
+\begin{equation}
+ \boxed{J^*\ge\frac{817}{10000}=0.0817.}
+ \label{eq:main}
+\end{equation}
+The preceding certified lower endpoint was
+\(2749/80000=0.0343625\).  Equation~\eqref{eq:main} increases it by
+\(3787/80000=0.0473375\), approximately \(137.76\%\).
+
+An independent 192-bit replay of an explicit 4,000-cell feasible encoder,
+followed by its exact translation-centering descent, gives
+\[
+ J^*<0.166924377582014.
+\]
+Therefore the current certified bracket is
+\begin{equation}
+ \boxed{0.0817\le J^*
+ <0.166924377582014.}
+ \label{eq:bracket}
+\end{equation}
+
+The binary-matching construction is a global converse for unrestricted
+measurable controller pairs.  It does not imply finite attainment.  In fact,
+the independent plateau-splitting theorem shows that every finite atomic
+controlled-state law is strictly improvable, and the exact shifted-source
+lower hierarchy is strict at every finite stage.  Closing
+\eqref{eq:bracket} still requires an infinite non-atomic optimizer and a
+matching all-competitor certificate.
+
+\begin{thebibliography}{9}
+\bibitem{Witsenhausen1968}
+H.~S. Witsenhausen,
+``A counterexample in stochastic optimum control,''
+\emph{SIAM Journal on Control}, vol.~6, no.~1, pp.~131--147, 1968.
+\href{https://doi.org/10.1137/0306011}{doi:10.1137/0306011}.
+
+\bibitem{WuVerdu2011}
+Y.~Wu and S.~Verd\'u,
+``Witsenhausen's counterexample: A view from optimal transport theory,''
+in \emph{Proc. 50th IEEE CDC-ECC}, pp.~5732--5737, 2011.
+\href{https://doi.org/10.1109/CDC.2011.6160829}{doi:10.1109/CDC.2011.6160829}.
+\end{thebibliography}
+
+\end{document}

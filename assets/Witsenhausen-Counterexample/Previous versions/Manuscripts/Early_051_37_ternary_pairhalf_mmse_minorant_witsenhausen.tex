@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mmse}{\operatorname{mmse}}
+\title{A Three-Way Gaussian-MMSE Minorant for\\Finite-Source Converses to Witsenhausen's Counterexample}
+\author{Computer-assisted research note}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove an algebraic pointwise lower bound for the exact equal-prior
+ternary Gaussian MMSE.  With the normalization used by finite-source
+Witsenhausen converses, the ternary risk dominates one half of the sum of
+all three normalized binary risks.  The proof is independent of Gaussian
+special functions after the three likelihood values have been introduced:
+the difference is a positive-definite quadratic form whose determinant has
+a closed positive factorization.  We also derive the resulting two-spacing
+triple program and freeze a pilot $m=128$ triple schedule.  Numerical values
+reported for that schedule are explicitly exploratory; a separate interval
+certificate is required before they become a theorem about the unrestricted
+Witsenhausen optimum.
+\end{abstract}
+
+\section{Exact normalizations}
+Let $\phi(t)=(2\pi)^{-1/2}e^{-t^2/2}$.  For two equiprobable input atoms
+at distance $d\geq0$, let
+\begin{equation}
+ B(d)=\mmse\{0,d\mid Z+N\},\qquad N\sim N(0,1),
+ \qquad g(d):=2B(d).
+\end{equation}
+Writing $a(y)=\phi(y)$ and $b(y)=\phi(y-d)$ gives the exact overlap formula
+\begin{equation}\label{eq:binary}
+ g(d)=d^2\int_{\R}\frac{a(y)b(y)}{a(y)+b(y)}\,dy.
+\end{equation}
+
+For three equiprobable ordered atoms
+\[
+ z_1=0,\qquad z_2=d_1,\qquad z_3=d_1+d_2,
+ \qquad d_1,d_2\geq0,
+\]
+write $\phi_i(y)=\phi(y-z_i)$ and $S(y)=\phi_1(y)+\phi_2(y)+\phi_3(y)$.
+Define the normalized ternary risk
+\begin{equation}
+ T(d_1,d_2)=\mmse\{z_1,z_2,z_3\mid Z+N\},
+ \qquad G_3(d_1,d_2):=3T(d_1,d_2).
+\end{equation}
+The posterior-variance identity
+$\operatorname{Var}(Z\mid y)=\sum_{i<j}\pi_i(y)\pi_j(y)(z_i-z_j)^2$
+and the output density $S/3$ imply
+\begin{equation}\label{eq:ternary}
+G_3(d_1,d_2)=\int_{\R}
+ \frac{d_1^2\phi_1\phi_2+d_2^2\phi_2\phi_3
+ +(d_1+d_2)^2\phi_1\phi_3}{S}\,dy.
+\end{equation}
+
+\section{The pair-half theorem}
+\begin{theorem}[Ternary pair-half minorant]\label{thm:pairhalf}
+For all $d_1,d_2\geq0$,
+\begin{equation}\label{eq:pairhalf}
+ \boxed{\quad
+ G_3(d_1,d_2)\ \geq\ \frac12\bigl(
+ g(d_1)+g(d_2)+g(d_1+d_2)\bigr).
+ \quad}
+\end{equation}
+The inequality holds pointwise before integration in
+\eqref{eq:ternary} and \eqref{eq:binary}.
+\end{theorem}
+
+\begin{proof}
+Fix $y$ and abbreviate
+\[
+ a=\phi_1(y),\qquad b=\phi_2(y),\qquad c=\phi_3(y),
+ \qquad p=d_1,\quad q=d_2.
+\]
+All three likelihoods are strictly positive.  Twice the ternary integrand
+minus the sum of the three binary integrands, after multiplication by
+$S=a+b+c$, is
+\begin{align}
+ D(p,q)
+ &=p^2\frac{ab(a+b-c)}{a+b}
+   +q^2\frac{bc(b+c-a)}{b+c}
+   +(p+q)^2\frac{ac(a+c-b)}{a+c}\\
+ &=A p^2+2C pq+Bq^2,
+\end{align}
+where
+\begin{equation}
+\begin{aligned}
+ A&=\frac{a^2(ab+ac+b^2+c^2)}{(a+b)(a+c)}>0,\\
+ B&=\frac{c^2(a^2+ac+b^2+bc)}{(a+c)(b+c)}>0,\\
+ C&=\frac{ac(a+c-b)}{a+c}.
+\end{aligned}
+\end{equation}
+A direct cancellation gives the determinant factorization
+\begin{equation}\label{eq:det}
+ AB-C^2
+ =\frac{2a^2b^2c^2(a+b+c)}{(a+b)(a+c)(b+c)}>0.
+\end{equation}
+Thus the symmetric matrix $\bigl(\begin{smallmatrix}A&C\\C&B\end{smallmatrix}\bigr)$
+is positive definite, so $D(p,q)\geq0$.  Division by $S$ proves the
+pointwise inequality.  Integrating and using \eqref{eq:binary}--\eqref{eq:ternary}
+proves \eqref{eq:pairhalf}.
+\end{proof}
+
+\paragraph{Why this is genuinely three-way.}
+Revealing enough side information to leave only any one pair gives merely
+$G_3\geq\max\{g(d_1),g(d_2),g(d_1+d_2)\}$.  Theorem~\ref{thm:pairhalf}
+retains, simultaneously, one half of all three pair overlaps.
+
+\section{Triple program in the shifted finite-source converse}
+Let an equiprobable source triple have ordered points $x_1<x_2<x_3$ and
+source gaps
+\[
+ \Delta_1=x_2-x_1,\qquad \Delta_2=x_3-x_2.
+\]
+After revealing only the triple label, sort the three controlled states and
+write their gaps as $d_1,d_2\geq0$.  Rearrangement minimizes the quadratic
+control cost for the order-preserving assignment.  Optimizing the common
+translation, and putting $e_i=\Delta_i-d_i$, yields
+\begin{equation}\label{eq:control}
+ \frac K3\min_t\sum_{i=1}^3(z_i+t-x_i)^2
+ =\frac{2K}{9}(e_1^2+e_1e_2+e_2^2).
+\end{equation}
+The triple has source probability $3/m$.  Therefore its contribution to the
+unconditional cost is at least
+\begin{equation}\label{eq:triple-program}
+ \frac1m\inf_{d_1,d_2\geq0}
+ \left\{
+ \frac{2K}{3}(e_1^2+e_1e_2+e_2^2)
+ +\frac12\bigl[g(d_1)+g(d_2)+g(d_1+d_2)\bigr]
+ \right\}.
+\end{equation}
+For the canonical instance, $K=1/25$.  Equation~\eqref{eq:triple-program}
+is a two-dimensional finite program involving only the same exact binary
+overlap $g$ already used in binary matching certificates.
+
+\section{Frozen pilot schedule and status}
+The exploratory file
+\begin{center}
+\texttt{output/certificates/explore\_m128\_ternary\_multiway\_pairhalf.py}
+\end{center}
+contains the full literal list of $42$ disjoint triples and the two singleton
+atoms $63,85$.  Its executable assertions verify that these $42\cdot3+2=128$
+atoms cover $\{0,\ldots,127\}$ exactly.  The canonical Python representation
+of the pair (triple tuple, singleton tuple) has SHA-256 digest
+\begin{center}
+\small\texttt{84a840382206771d647b84c7328b939e6ba1e21d06c9049518c720c70b371bf3}.
+\end{center}
+The reflected schedule is used on the second half of the source shift.
+Singleton reveal classes contribute exactly zero and require no approximation.
+
+On a globally covered spacing grid with local refinement, this pilot schedule
+has exploratory integrated value approximately $0.10924$ under the
+pair-half minorant, and approximately $0.123$ when the exact ternary integral
+is retained.  These figures motivate an interval certificate, but are not
+asserted as rigorous bounds here.  Theorem~\ref{thm:pairhalf}, the exact
+normalizations, the triple reduction, and the schedule combinatorics are the
+proved and frozen content of this note.
+
+\end{document}

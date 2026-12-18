@@ -1,0 +1,476 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\W}{\mathsf W}
+
+\title{The Exact Law Functional for Witsenhausen's Problem:\\
+Unbounded Negative Curvature and a Fixed-Point Barrier}
+\author{Exact-law fixed-point attack note}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the canonical scalar parameters $K=1/25$ and $X\sim\cN(0,25)$,
+the team problem reduces to
+\[
+ \cF(\mu)=K\W_2^2(\cN(0,25),\mu)
+       +\mmse(U\mid U+Z),\qquad U\sim\mu,\quad Z\sim\cN(0,1).
+\]
+We derive the exact first and second displacement variations.  We then
+prove a stronger obstruction than failure of displacement convexity:
+$\cF$ has no finite global semiconvexity modulus, even on centered
+two-point laws.  In fact, the normalized midpoint curvature tends to
+$-\infty$.  A grafting argument localizes the obstruction: in every
+$\W_2$ neighborhood of every centered compactly supported law, including
+any centered finite certified low-cost policy, there are centered geodesic triples
+with arbitrarily negative normalized curvature and with costs converging
+to that of the original law.
+
+Finally, we restrict the matched-decoder Bellman update to Gaussian
+affine laws.  The correct update is
+\[
+ A(a)=\frac{(1+25a^2)^2}{(1+25a^2)^2+25}.
+\]
+It has at least three positive fixed points, is locally expansive, and
+has a nonmonotone residual.  Hence neither a global contraction theorem
+nor a monotone-operator uniqueness theorem can hold for the natural
+Bellman map.  These are rigorous no-go results; they do not determine the
+exact unrestricted optimizer, value, or uniqueness.
+\end{abstract}
+
+\section{Law reduction and exact displacement variations}
+
+Let $\gamma=\cN(0,25)$ and let $\varphi$ denote the standard Gaussian
+density.  For $\mu\in\mathcal P_2(\R)$ put $p_\mu=\varphi*\mu$.  Brown's
+identity gives
+\begin{equation}
+ \cF(\mu)=K\W_2^2(\gamma,\mu)+1-\cI(p_\mu),
+ \qquad
+ \cI(p)=\int_{\R}\frac{(p')^2}{p}.
+ \tag{1.1}
+\end{equation}
+
+Let $T_0,T_1$ be the monotone transports from $\gamma$ to two laws,
+let $V=T_1-T_0$, and set
+\[
+ T_s=T_0+sV,\quad U_s=T_s(X),\quad Y_s=U_s+Z.
+\]
+For $0\le s\le1$, this is the one-dimensional constant-speed
+Wasserstein geodesic.  Write
+\begin{equation}
+ a_s(y)=\E(V\mid Y_s=y),\qquad
+ b_s(y)=\E(V^2\mid Y_s=y),\qquad
+ \rho_s=(\log p_s)',\qquad
+ q_s=-2\rho_s'-\rho_s^2.
+ \tag{1.2}
+\end{equation}
+
+\begin{proposition}[exact first and second variations]
+For bounded transports, and by truncation whenever the displayed terms
+are finite,
+\begin{align}
+ \dot p_s&=-\partial_y(p_sa_s),
+ &\ddot p_s&=\partial_{yy}(p_sb_s),                                      \tag{1.3}\\
+ \frac d{ds}\cI(p_s)&=\E\{Vq_s'(Y_s)\},                                \tag{1.4}\\
+ \frac {d^2}{ds^2}\cI(p_s)
+ &=2\int p_s\left|\partial_y(a_s'+\rho_sa_s)\right|^2dy
+   +\int p_sb_sq_s''\,dy.                                                \tag{1.5}
+\end{align}
+Consequently,
+\begin{align}
+ \frac d{ds}\cF(\mu_s)
+ &=\E\!\left[V\{2K(T_s-X)-q_s'(Y_s)\}\right],                          \tag{1.6}\\
+ \frac {d^2}{ds^2}\cF(\mu_s)
+ &=2K\E V^2
+   -2\int p_s\left|\partial_y(a_s'+\rho_sa_s)\right|^2dy
+   -\int p_sb_sq_s''\,dy.                                                \tag{1.7}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Differentiate $p_s(y)=\E\varphi(y-U_s)$ to obtain (1.3).  The first
+and second Frechet variations of Fisher information are
+\[
+ D\cI(p)[r]=\int(-2\rho'-\rho^2)r,
+ \qquad
+ D^2\cI(p)[r,r]=2\int p\left|\partial_y(r/p)\right|^2.
+\]
+Substituting $r=\dot p_s$, adding the acceleration term
+$D\cI(p_s)[\ddot p_s]$, and integrating by parts proves
+(1.4)--(1.5).  The transport term is
+$K\E(X-T_s)^2$, whose first two derivatives are
+$2K\E((T_s-X)V)$ and $2K\E V^2$.
+\end{proof}
+
+Formula (1.7) is exact, but neither of its two Fisher terms has the sign
+or a finite relative bound needed for global semiconvexity.  The next
+sections show that this is not merely a weakness of the formula.
+
+\section{A rare-prior binary transition}
+
+Let $B\sim\operatorname{Bernoulli}(\delta)$, $0<\delta<1/2$, and define
+\[
+ M_\delta(d)=\mmse(dB\mid dB+Z),\qquad
+ L_\delta=\log\frac{1-\delta}{\delta},\qquad
+ D_\delta=\sqrt{2L_\delta}.
+\]
+
+\begin{lemma}[sharp transition limit]
+For each fixed $s\in\R$,
+\begin{equation}
+ \frac{M_\delta(D_\delta+s)}{\delta D_\delta^2}
+ \longrightarrow \Phi(-s)
+ \qquad(\delta\downarrow0).                                             \tag{2.1}
+\end{equation}
+In particular, with
+\begin{equation}
+ c_0=2\Phi(1)-\Phi(2)-\frac12
+ =\int_0^1\varphi(z)\,dz-\int_1^2\varphi(z)\,dz>0,                     \tag{2.2}
+\end{equation}
+one has
+\begin{equation}
+ \frac{M_\delta(D_\delta-2)-2M_\delta(D_\delta-1)
+       +M_\delta(D_\delta)}{\delta D_\delta^2}
+ \longrightarrow-c_0.                                                   \tag{2.3}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\pi(y)=\Pr(B=1\mid dB+Z=y)$.  The posterior-variance identity and
+Bayes' rule give
+\begin{align*}
+ \frac{M_\delta(d)}{d^2}
+ &=\E\{\pi(Y)(1-\pi(Y))\}
+ =\delta\E\{1-\pi(d+Z)\mid B=1\},\\
+ \log\frac{\pi(d+Z)}{1-\pi(d+Z)}
+ &=dZ+\frac{d^2}{2}-L_\delta.
+\end{align*}
+Thus, with $r_\delta(d)=d/2-L_\delta/d$,
+\begin{equation}
+ \frac{M_\delta(d)}{\delta d^2}
+ =\E\frac1{1+\exp\{d(Z+r_\delta(d))\}}.                                \tag{2.4}
+\end{equation}
+For $d=D_\delta+s$,
+\[
+ r_\delta(d)=\frac{d^2-D_\delta^2}{2d}\longrightarrow s.
+\]
+The integrand in (2.4) is bounded by one and converges almost surely to
+$\mathbf1_{\{Z<-s\}}$.  Dominated convergence, together with
+$(D_\delta+s)^2/D_\delta^2\to1$, proves (2.1).  Taking
+$s=-2,-1,0$ proves (2.3).  Positivity in (2.2) follows because
+$\varphi$ is strictly decreasing on $(0,\infty)$.
+\end{proof}
+
+The scale $D_\delta\simeq\sqrt{2\log(1/\delta)}$ is the point at which
+the rare symbol becomes statistically visible.  Across a unit change
+in separation, its MMSE bends downward by order
+$\delta\log(1/\delta)$, although the squared Wasserstein speed is only
+of order $\delta$.
+
+\section{No finite displacement-semiconvexity modulus}
+
+For $d>0$, introduce the centered two-point law
+\begin{equation}
+ \beta_{\delta,d}
+ =(1-\delta)\delta_{-\delta d}
+  +\delta\delta_{(1-\delta)d}.                                         \tag{3.1}
+\end{equation}
+Changing $d$ linearly gives a Wasserstein geodesic and
+\begin{equation}
+ \W_2^2(\beta_{\delta,d},\beta_{\delta,e})
+ =\delta(1-\delta)(d-e)^2.                                              \tag{3.2}
+\end{equation}
+
+\begin{theorem}[unbounded negative normalized curvature]
+For the canonical functional $\cF$, define
+\[
+ d_-=D_\delta-2,\qquad d_0=D_\delta-1,\qquad d_+=D_\delta.
+\]
+Then
+\begin{equation}
+ \frac{\cF(\beta_{\delta,d_-})
+       -2\cF(\beta_{\delta,d_0})
+       +\cF(\beta_{\delta,d_+})}
+      {\delta(1-\delta)}
+ \longrightarrow-\infty.                                               \tag{3.3}
+\end{equation}
+Consequently $\cF$ is not $\lambda$-displacement convex for any finite
+$\lambda\in\R$, even when restricted to centered two-point laws.
+Moreover all three laws converge in $\W_2$ to $\delta_0$.
+\end{theorem}
+
+\begin{proof}
+Translation invariance of MMSE gives
+\[
+ \mmse(\beta_{\delta,d})=M_\delta(d).
+\]
+The quantile of $\beta_{\delta,d}$ is linear in $d$.  Hence
+$\W_2^2(\gamma,\beta_{\delta,d})$ is a quadratic polynomial in $d$
+whose leading coefficient is $\delta(1-\delta)$.  Its second unit
+difference is exactly $2\delta(1-\delta)$.  Lemma~2.1 therefore yields
+\begin{align*}
+ &\frac{\cF(\beta_{\delta,d_-})
+       -2\cF(\beta_{\delta,d_0})
+       +\cF(\beta_{\delta,d_+})}
+      {\delta(1-\delta)}\\
+ &\qquad=2K-\frac{c_0D_\delta^2}{1-\delta}+o(D_\delta^2)
+ \longrightarrow-\infty.
+\end{align*}
+If $\cF$ were $\lambda$-displacement convex, its midpoint inequality
+on the geodesic from $d_-$ to $d_+$ would force the left side of (3.3)
+to be at least $\lambda$.  This is impossible.  Finally,
+\[
+ \W_2^2(\beta_{\delta,d_j},\delta_0)
+ =\delta(1-\delta)d_j^2
+ =O\!\left(\delta\log(1/\delta)\right)\longrightarrow0.
+\]
+\end{proof}
+
+\begin{corollary}[the atomic restriction is inessential]
+The conclusion of Theorem~3.1 remains true on centered laws having
+compactly supported $C^\infty$ densities.
+\end{corollary}
+
+\begin{proof}
+Fix a centered $C^\infty$ probability density $r_\tau$ supported in
+$[-\tau,\tau]$.  Replace each atom in (3.1) by the corresponding
+translate of $r_\tau$:
+\[
+ \beta^{\tau}_{\delta,d}
+ =(1-\delta)r_\tau(\,\cdot+\delta d)
+  +\delta r_\tau(\,\cdot-(1-\delta)d).
+\]
+For $d>2\tau$ the two supports are ordered and disjoint.  Therefore the
+quantile is affine in $d$, with the same squared speed
+$\delta(1-\delta)$ as in (3.2).  For each fixed $\delta$ and each of the
+three relevant values of $d$, Gaussian-convolution dominated convergence
+gives
+\[
+ \mmse(\beta^{\tau}_{\delta,d})\longrightarrow M_\delta(d)
+ \qquad(\tau\downarrow0).
+\]
+After choosing $\delta_n\downarrow0$, choose $\tau_n$ so small that the
+sum of the three approximation errors is
+$o(\delta_nD_{\delta_n}^2)$.  The proof of (3.3) then applies verbatim.
+\end{proof}
+
+\section{Localization near every centered compactly supported policy}
+
+The preceding laws lie near $\delta_0$, which is not a low-cost
+Witsenhausen law.  The obstruction can be grafted onto any centered compact law
+without changing its limiting cost.
+
+\begin{theorem}[local grafting theorem]
+Let $\nu$ be any centered, compactly supported law.  There are centered
+laws $\mu_{n,-},\mu_{n,0},\mu_{n,+}$ such that:
+\begin{enumerate}
+\item the three laws are consecutive equally spaced points of one
+  Wasserstein geodesic;
+\item $\mu_{n,j}\to\nu$ in $\W_2$ and
+  $\cF(\mu_{n,j})\to\cF(\nu)$ for $j\in\{-,0,+\}$;
+\item if $\ell_n^2=\W_2^2(\mu_{n,-},\mu_{n,0})$, then
+\begin{equation}
+ \frac{\cF(\mu_{n,-})-2\cF(\mu_{n,0})+\cF(\mu_{n,+})}
+      {\ell_n^2}\longrightarrow-\infty.                                \tag{4.1}
+\end{equation}
+\end{enumerate}
+Thus no $\W_2$ neighborhood of a centered compactly supported law admits any
+finite displacement-semiconvexity modulus for $\cF$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\operatorname{supp}\nu\subset[-A,A]$.  Let
+\[
+ \delta_n=e^{-n^2},\qquad
+ D_n=\sqrt{2\log\frac{1-\delta_n}{\delta_n}},\qquad
+ R_n=n^3,\qquad
+ \eta_n=e^{-n^4}.
+\]
+For $d\in[D_n-2,D_n]$, let
+\begin{align}
+ \widetilde\mu_{n,d}
+  &=(1-\eta_n)\nu+\eta_n\kappa_{n,d},                                   \tag{4.2}\\
+ \kappa_{n,d}
+  &=(1-\delta_n)\delta_{R_n-\delta_nd}
+    +\delta_n\delta_{R_n+(1-\delta_n)d}.                                \tag{4.3}
+\end{align}
+The cluster $\kappa_{n,d}$ has mean $R_n$ independent of $d$.  Set
+$\mu_{n,d}$ equal to the translate of $\widetilde\mu_{n,d}$ by
+$-\eta_nR_n$.  It is centered.  For large $n$ the remote cluster lies
+strictly to the right of $\operatorname{supp}\nu$, so $d\mapsto
+\mu_{n,d}$ is a Wasserstein geodesic coordinate, with
+\begin{equation}
+ \W_2^2(\mu_{n,d},\mu_{n,e})
+ =\eta_n\delta_n(1-\delta_n)(d-e)^2.                                    \tag{4.4}
+\end{equation}
+
+We record the standard separated-mixture estimate needed below.  If
+$p_\nu=\varphi*\nu$ and $p_{n,d}=\varphi*\kappa_{n,d}$, the exact Fisher
+mixture identity gives
+\begin{align}
+ &\cI((1-\eta_n)p_\nu)+\cI(\eta_np_{n,d})
+   -\cI((1-\eta_n)p_\nu+\eta_np_{n,d})                                  \notag\\
+ &\quad=\int\frac{(1-\eta_n)\eta_np_\nu p_{n,d}}
+ {(1-\eta_n)p_\nu+\eta_np_{n,d}}
+ \left|(\log p_\nu)'-(\log p_{n,d})'\right|^2dy
+ =:E_{n,d}\ge0.                                                         \tag{4.5}
+\end{align}
+We give the overlap estimate explicitly.  If $I=[-A,A]$ and
+$J_n=[R_n-D_n,R_n+D_n]$, then
+\[
+ p_\nu(y)\le\varphi(0)e^{-\operatorname{dist}(y,I)^2/2},\qquad
+ p_{n,d}(y)\le\varphi(0)e^{-\operatorname{dist}(y,J_n)^2/2}.
+\]
+Moreover the Gaussian-mixture score identity
+$(\log(\varphi*\alpha))'(y)=\E(U-y\mid U+Z=y)$ shows that the squared
+score difference is bounded by
+$C_A(1+R_n+D_n+|y|)^2$.  Put $G_n=R_n-D_n-A$.  On the convex hull of
+$I\cup J_n$, the sum of the squared distances to $I$ and $J_n$ is at
+least $G_n^2/2$; outside that hull it is at least $G_n^2/2$ plus the
+squared distance to the hull.  Combining these bounds with
+$uv/(u+v)\le\sqrt{uv}/2$ and integrating the remaining Gaussian tail
+gives, uniformly for $d\in[D_n-2,D_n]$,
+\begin{equation}
+ E_{n,d}
+ \le C_A(1+R_n+D_n)^4\sqrt{\eta_n}
+       e^{-(R_n-A-D_n)^2/8}
+ =o(\eta_n\delta_nD_n^2).                                               \tag{4.6}
+\end{equation}
+Here the last equality follows directly from the chosen powers of $n$.
+
+By Brown's identity and translation invariance,
+\begin{equation}
+ \mmse(\mu_{n,d})
+ =(1-\eta_n)\mmse(\nu)+\eta_nM_{\delta_n}(d)+E_{n,d}.                  \tag{4.7}
+\end{equation}
+Take $d_-=D_n-2$, $d_0=D_n-1$, and $d_+=D_n$.  The transport part has
+second unit difference exactly
+$2K\eta_n\delta_n(1-\delta_n)$.  Equations (2.3), (4.6), and (4.7)
+give (4.1), with
+$\ell_n^2=\eta_n\delta_n(1-\delta_n)$.
+
+Finally, coupling the added cluster to an independent $\nu$ variable
+shows, uniformly over the three values of $d$,
+\[
+ \W_2^2(\mu_{n,d},\nu)
+ \le C_A\eta_n(1+R_n^2+D_n^2)+(\eta_nR_n)^2\longrightarrow0.
+\]
+The transport term is continuous in $\W_2$, and (4.6)--(4.7) show
+convergence of the MMSE term.  This proves all assertions.
+\end{proof}
+
+\begin{corollary}[the obstruction reaches certified low-cost laws]
+If $\nu$ is the centered controlled-state law of any finite-level certified
+policy, the triples in Theorem~4.1 lie in arbitrarily small $\W_2$ and
+cost neighborhoods of $\nu$.  Hence a uniqueness proof cannot obtain a
+local convexity basin merely from a strict numerical upper bound and
+compactness of the approximating policy.
+\end{corollary}
+
+\section{The matched Bellman map on affine Gaussian laws}
+
+Let $T_a(x)=ax$, $a>0$.  Then $U=aX\sim\cN(0,25a^2)$ and its matched
+posterior mean is
+\begin{equation}
+ h_a(y)=c_a y,\qquad c_a=\frac{25a^2}{1+25a^2}.                         \tag{5.1}
+\end{equation}
+Against this frozen decoder, the pointwise expected loss at source $x$
+and action $t$ is
+\[
+ K(x-t)^2+(1-c_a)^2t^2+c_a^2.
+\]
+Its unique minimizer is $t=A(a)x$, where, at $K=1/25$,
+\begin{equation}
+ \boxed{
+ A(a)=\frac{K}{K+(1-c_a)^2}
+     =\frac{(1+25a^2)^2}{(1+25a^2)^2+25}.}                              \tag{5.2}
+\end{equation}
+
+\begin{theorem}[three fixed points and no contraction]
+The exact affine restriction of the matched Bellman map has at least
+three positive fixed points.  More precisely, $A(a)=a$ is equivalent to
+\begin{equation}
+ P(a)=625a^5-625a^4+50a^3-50a^2+26a-1=0,                               \tag{5.3}
+\end{equation}
+and $P$ has a zero in each of
+\[
+ (1/25,1/20),\qquad(3/10,31/100),\qquad(19/20,97/100).
+\]
+The map is locally expansive since
+\begin{equation}
+ A'(a)=\frac{2500a(1+25a^2)}{((1+25a^2)^2+25)^2},
+ \qquad
+ A'(3/10)=\frac{624000}{323761}>1.                                     \tag{5.4}
+\end{equation}
+Consequently:
+\begin{enumerate}
+\item no global contraction theorem, in any metric, can hold on a
+  domain containing all matched affine laws;
+\item the residual $a-A(a)$ is not monotone, and therefore the natural
+  Bellman residual is not a monotone operator even on the affine ray;
+\item the update is nevertheless order-preserving on this ray because
+  $A'(a)>0$, showing that order preservation alone cannot select a
+  unique fixed point.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $a((1+25a^2)^2+25)=(1+25a^2)^2$ gives (5.3).  Exact
+substitution yields
+\[
+\begin{array}{c|cc}
+I&P(\text{left})&P(\text{right})\\ \hline
+(1/25,1/20)&-599/15625&909/5120\\
+(3/10,31/100)&17/160&-3810149/16000000\\
+(19/20,97/100)&-20529/5120&99350557/16000000.
+\end{array}
+\]
+The intermediate value theorem gives the three roots.  Differentiating
+(5.2) proves (5.4).  Multiple fixed points rule out a strict contraction
+in any metric, while $(a-A(a))'|_{a=3/10}<0$ rules out monotonicity of
+the scalar residual.  Positivity of (5.4) for $a>0$ proves the final
+claim.
+\end{proof}
+
+These affine fixed points do not solve the global team problem.  Indeed,
+the exact affine cost is
+\[
+ \cF_{\rm aff}(a)=(1-a)^2+\frac{25a^2}{1+25a^2},
+ \qquad
+ \cF_{\rm aff}(a)-\frac{24}{25}
+ =\frac{(25a^2-25a+1)^2}{25(1+25a^2)}\ge0.
+\]
+Their role here is structural: they rigorously exclude global
+fixed-point mechanisms that would imply uniqueness before using the
+special low-cost geometry of the nonlinear branch.
+
+\section{Conclusion}
+
+The law formulation provides exact derivatives and a closed Bellman
+fixed-point equation, but its ambient geometry is substantially worse
+than ordinary nonconvexity.  Negative curvature has no finite lower
+bound relative to Wasserstein speed, persists arbitrarily close to
+centered compact low-cost policies, and coexists with multiple exact matched
+Bellman fixed points.  Therefore a successful proof of the canonical
+optimizer, exact value, and uniqueness must use a global-selection
+certificate tailored to the low-cost nonlinear branch; global semiconvexity,
+semiconvexity on any full $\W_2$ neighborhood of a centered numerical finite
+policy, Banach contraction, and monotone-residual arguments are all
+unavailable.  This does not exclude convexity on a specially structured
+subclass or basin.
+
+\end{document}

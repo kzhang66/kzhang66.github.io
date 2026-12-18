@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\mmse}{\mathsf{mmse}}
+
+\title{Optimizer Recovery from the Monotone Finite-Source Hierarchy}
+\author{Compactness and continuity audit for the scalar Witsenhausen problem}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The directed finite-source hierarchy determines more than the unrestricted
+value.  By selecting one exactly optimized shifted finite-source problem at
+each dyadic resolution, extending its ordered action vector to the original
+source quantile cells, and passing to a subsequence, one obtains an
+unrestricted globally optimal Witsenhausen policy.  The missing compactness
+step is supplied here.  A central input is the known weak continuity of
+Gaussian-channel MMSE, here reproved in the precise form needed: continuity
+holds at every input law with finite second moment even when second moments
+of the approximating laws are not assumed to converge.  This continuity,
+transport coercivity, and a one-dimensional
+quantile argument yield Wasserstein convergence of the selected action laws,
+strong $L^2$ convergence of the first controllers, and strong $L^2$
+convergence of their posterior-mean second controllers under a natural
+coupling.  The result proves existence and subsequential recovery of a
+global optimizer; it does not identify that optimizer or prove uniqueness.
+\end{abstract}
+
+\section{Setup}
+
+Let $P\in\cP_2(\R)$ be atomless with continuous quantile $Q$, let
+$K>0$, and let $Z\sim\mathcal N(0,1)$.  For an action law
+$\mu\in\cP_2(\R)$ define
+\begin{equation}
+ \mathcal F_P(\mu)
+ =K W_2^2(P,\mu)+\mmse(\mu),
+ \qquad
+ \mmse(\mu)=\inf_g\E\{U-g(U+Z)\}^2,
+ \label{eq:F}
+\end{equation}
+where $U\sim\mu$ is independent of $Z$.  Monotone rearrangement gives the
+scalar Witsenhausen value
+\begin{equation}
+ V(P)=\inf_{\mu\in\cP_2(\R)}\mathcal F_P(\mu).
+ \label{eq:value}
+\end{equation}
+This action-law optimal-transport formulation follows the viewpoint of
+Wu and Verd\'u~\cite{WuVerdu2011}.
+
+For $m\geq1$ and $r\in(0,1)$ put
+\begin{equation}
+ x_\ell^{m,r}=Q\!\left(\frac{\ell+r}{m}\right),
+ \qquad
+ P_{m,r}=\frac1m\sum_{\ell=0}^{m-1}\delta_{x_\ell^{m,r}},
+ \label{eq:grid}
+\end{equation}
+and let
+\begin{equation}
+ V_m(r)=
+ \min_{u_0\leq\cdots\leq u_{m-1}}
+ \left\{
+ \frac K m\sum_{\ell=0}^{m-1}(x_\ell^{m,r}-u_\ell)^2
+ +\mmse\!\left(\frac1m\sum_{\ell=0}^{m-1}\delta_{u_\ell}\right)
+ \right\}.
+ \label{eq:finite}
+\end{equation}
+The minimum is attained: its first term is coercive, while MMSE is
+nonnegative and continuous in the finite action vector.  Set
+\begin{equation}
+ L_m=\int_0^1V_m(r)\,dr,
+ \qquad
+ D_m=\int_0^1W_2^2(P,P_{m,r})\,dr.
+ \label{eq:LD}
+\end{equation}
+For fixed \(m\), the maps \(r\mapsto V_m(r)\) and
+\(r\mapsto W_2(P,P_{m,r})\) are continuous on \((0,1)\): the source vector
+is continuous there, and the finite objective is continuous with locally
+uniformly coercive quadratic term.  In particular, all shift averages and
+the shift selection below are measurable; no measurable selection of the
+minimizing action vector is needed.
+The finite-source hierarchy proves
+\begin{equation}
+ L_m\leq V(P),\qquad L_{2m}\geq L_m,qquad D_m\longrightarrow0,
+ \label{eq:hierarchy}
+\end{equation}
+and
+\begin{equation}
+ 0\leq V(P)-L_m
+ \leq2\sqrt{K L_mD_m}+KD_m.
+ \label{eq:value-gap}
+\end{equation}
+The issue addressed below is whether optimizers of the finite problems can
+also recover an optimizer of \eqref{eq:value}.
+
+\section{Weak continuity of Gaussian-channel MMSE}
+
+Weak continuity of Gaussian-channel MMSE is due to Wu and Verd\'u
+\cite{WuVerdu2012}.  We include a self-contained proof because the absence
+of any moment-convergence assumption on the approximating laws is essential
+for the optimizer-recovery argument below.
+
+\begin{lemma}[Weak continuity]
+\label{lem:mmse-continuity}
+Suppose $\mu_n\Rightarrow\mu$ weakly and $\mu\in\cP_2(\R)$.  If every
+$\mu_n$ has a finite second moment, then
+\begin{equation}
+ \mmse(\mu_n)\longrightarrow\mmse(\mu).
+ \label{eq:mmse-cont}
+\end{equation}
+No convergence, or even uniform integrability, of the second moments of
+$\mu_n$ is required.
+\end{lemma}
+
+\begin{proof}
+Write $Y=U+Z$.  We first prove upper semicontinuity.  Let
+$h(y)=\E(U\mid Y=y)$ under $\mu$.  Gaussian convolution makes $h$ smooth
+and locally bounded.  Choose a continuous cutoff $\chi_R$ which equals one
+on $[-R,R]$ and zero outside $[-R-1,R+1]$, and set
+\[
+ g_R(y)=\chi_R(y)h(y)+(1-\chi_R(y))y=y+b_R(y).
+\]
+Here $b_R$ is bounded, continuous, and compactly supported.  Hence
+\[
+ \rho_R(u):=\E\{u-g_R(u+Z)\}^2
+            =\E\{Z+b_R(u+Z)\}^2
+\]
+is bounded and continuous in $u$.  Weak convergence therefore gives
+$\int\rho_R\,d\mu_n\to\int\rho_R\,d\mu$.  Moreover
+$g_R(Y)\to h(Y)$, and
+\[
+ |U-g_R(Y)|^2
+ \leq2|U-h(Y)|^2+2|U-Y|^2,
+\]
+so dominated convergence yields
+$\int\rho_R\,d\mu\to\mmse(\mu)$.  Since $\mmse(\mu_n)$ is no larger
+than the risk of $g_R$,
+\[
+ \limsup_n\mmse(\mu_n)\leq\mmse(\mu).
+ \tag{2.2}
+\]
+
+For the reverse inequality, let
+$c_R(u)=\max(-R,\min(R,u))$ and define
+\[
+ G_R(\nu)=\E_\nu\operatorname{Var}\{c_R(U)\mid U+Z\}.
+\]
+For conditionally independent copies $U,U'$ given $Y$,
+\[
+ \operatorname{Var}\{c_R(U)\mid Y\}
+ =\frac12\E\{|c_R(U)-c_R(U')|^2\mid Y\}
+ \leq\operatorname{Var}(U\mid Y),
+\]
+and therefore $G_R(\nu)\leq\mmse(\nu)$.
+
+It remains to note that $G_R$ is weakly continuous.  With
+\[
+ p_\nu(y)=\int\varphi(y-u)\,\nu(du),
+ \qquad
+ a_\nu(y)=\int c_R(u)\varphi(y-u)\,\nu(du),
+\]
+one has
+\begin{equation}
+ G_R(\nu)=\int c_R^2\,d\nu-
+          \int_\R\frac{a_\nu(y)^2}{p_\nu(y)}\,dy.
+ \label{eq:GR}
+\end{equation}
+If $\nu_n\Rightarrow\nu$, then $p_{\nu_n}\to p_\nu$ in $L^1$ by
+pointwise convergence and Scheffe's lemma.  Applying the same argument to
+the positive and negative finite measures $c_R^+\nu_n$ and $c_R^-\nu_n$
+gives $a_{\nu_n}\to a_\nu$ in $L^1$.  Finally $|a_\nu|\leq Rp_\nu$ and
+the pointwise quadratic variational identity gives
+\begin{equation}
+ \int\frac{a_\nu^2}{p_\nu}
+ =\sup_{|g|\leq R}\int(2a_\nu g-p_\nu g^2).
+ \label{eq:variational}
+\end{equation}
+Consequently
+\[
+ \left|\int\frac{a_{\nu_n}^2}{p_{\nu_n}}
+       -\int\frac{a_\nu^2}{p_\nu}\right|
+ \leq2R\|a_{\nu_n}-a_\nu\|_1
+       +R^2\|p_{\nu_n}-p_\nu\|_1,
+\]
+which proves the asserted continuity of $G_R$.
+
+Thus
+\[
+ \liminf_n\mmse(\mu_n)\geq G_R(\mu)
+ \qquad\text{for every }R.
+\]
+Because $c_R(U)\to U$ in $L^2(\mu)$ and conditional expectation is an
+orthogonal projection in $L^2$, $G_R(\mu)\to\mmse(\mu)$.  This proves
+lower semicontinuity and completes the proof.
+\end{proof}
+
+Existence of an unrestricted optimal policy is classical and goes back to
+Witsenhausen~\cite{Witsenhausen1968}.  The next corollary is included to
+isolate the short action-law compactness argument used in the recovery
+theorem; it is not presented as a new existence result.
+
+\begin{corollary}[Existence of an unrestricted optimizer]
+\label{cor:existence}
+For every $P\in\cP_2(\R)$ and $K>0$, the infimum in
+\eqref{eq:value} is attained.
+\end{corollary}
+
+\begin{proof}
+On a sublevel set of $\mathcal F_P$, nonnegativity of MMSE bounds
+$W_2(P,\mu)$ and hence the second moment of $\mu$.  A minimizing sequence
+therefore has a weakly convergent subsequence.  The squared transport cost
+is weakly lower semicontinuous, the limit has finite second moment, and
+Lemma~\ref{lem:mmse-continuity} makes the MMSE term continuous at the
+limit.  Thus $\mathcal F_P$ is lower semicontinuous along the subsequence
+and its limit is a minimizer.
+\end{proof}
+
+\section{Recovery from selected finite-source optimizers}
+
+For a minimizer $\boldsymbol u^{m,r}$ of \eqref{eq:finite}, let
+\[
+ \mu_{m,r}=\frac1m\sum_{\ell=0}^{m-1}\delta_{u_\ell^{m,r}},
+ \qquad
+ d_m(r)=W_2(P,P_{m,r}).
+\]
+The ordered step control sends the $\ell$-th source quantile cell to
+$u_\ell^{m,r}$ and is precisely the monotone transport from $P$ to
+$\mu_{m,r}$.  Minkowski's inequality gives
+\begin{equation}
+ \mathcal F_P(\mu_{m,r})
+ \leq B_m(r):=V_m(r)+2\sqrt{K V_m(r)}\,d_m(r)+Kd_m(r)^2.
+ \label{eq:extension}
+\end{equation}
+Indeed, replacing the finite source atoms by their full quantile cells
+changes only the first-stage displacement; the action law, and hence the
+second-stage MMSE, stays exactly the same.
+
+\begin{theorem}[Global optimizer recovery]
+\label{thm:recovery}
+Let $m_n=2^n$.  There exist shifts $r_n\in(0,1)$ and exact global
+minimizers $\boldsymbol u^{m_n,r_n}$ of the corresponding finite-source
+programs such that, for $\mu_n=\mu_{m_n,r_n}$,
+\begin{equation}
+ \mathcal F_P(\mu_n)\longrightarrow V(P).
+ \label{eq:min-seq}
+\end{equation}
+Along every weakly convergent subsequence of $\{\mu_n\}$, writing its weak
+limit as $\mu^*$ and suppressing the subsequence relabeling, the following
+properties hold:
+\begin{enumerate}
+ \item its limit $\mu^*$ is a global minimizer of \eqref{eq:value};
+ \item $\mu_n\to\mu^*$ in $W_2$;
+ \item under the common quantile coupling
+ \[
+   U_n=Q_{\mu_n}(S),\qquad U^*=Q_{\mu^*}(S),
+   \qquad S\sim\operatorname{Unif}(0,1),
+ \]
+ the first controllers satisfy $U_n\to U^*$ in $L^2$;
+ \item if $Y_n=U_n+Z$, $Y^*=U^*+Z$, and
+ $h_n(y)=\E(U_n\mid Y_n=y)$, $h^*(y)=\E(U^*\mid Y^*=y)$, then
+ \begin{equation}
+   h_n(Y_n)\longrightarrow h^*(Y^*)\quad\text{in }L^2.
+   \label{eq:decoder-conv}
+ \end{equation}
+\end{enumerate}
+Consequently the limiting pair consisting of the monotone transport from
+$P$ to $\mu^*$ and the posterior-mean decoder for $\mu^*$ is an
+unrestricted globally optimal Witsenhausen policy.
+\end{theorem}
+
+\begin{proof}
+Cauchy--Schwarz and \eqref{eq:LD} give
+\begin{equation}
+ \int_0^1B_m(r)\,dr
+ \leq L_m+2\sqrt{K L_mD_m}+KD_m
+ \longrightarrow V(P).
+ \label{eq:average-B}
+\end{equation}
+Select $r_n$ with $B_{m_n}(r_n)$ no larger than the right-hand side of
+\eqref{eq:average-B} plus $1/n$, and select any exact global minimizer of
+\eqref{eq:finite} at that shift.  Equations \eqref{eq:extension} and
+$\mathcal F_P\geq V(P)$ prove \eqref{eq:min-seq}.
+
+The transport term in the bounded sequence \eqref{eq:min-seq} gives a
+uniform second-moment bound, hence tightness.  Let
+$\mu_n\Rightarrow\mu^*$ along a subsequence.  Weak lower semicontinuity of
+transport and Lemma~\ref{lem:mmse-continuity} imply
+\[
+ \mathcal F_P(\mu^*)\leq\liminf_n\mathcal F_P(\mu_n)=V(P).
+\]
+Thus equality holds and $\mu^*$ is globally optimal.  The same lemma now
+gives $\mmse(\mu_n)\to\mmse(\mu^*)$, so \eqref{eq:min-seq} implies
+\begin{equation}
+ W_2^2(P,\mu_n)\longrightarrow W_2^2(P,\mu^*).
+ \label{eq:fixed-distance}
+\end{equation}
+
+We next justify that \eqref{eq:fixed-distance} really yields $W_2$
+convergence, rather than merely convergence of the distance to a fixed
+law.  Put $x=Q_P$, $q_n=Q_{\mu_n}$, and $q=Q_{\mu^*}$.  Weak convergence
+implies $q_n\to q$ almost everywhere, while the transport sublevel gives
+boundedness in $L^2(0,1)$.  Hence $q_n\rightharpoonup q$ weakly in $L^2$.
+Expanding \eqref{eq:fixed-distance},
+\[
+ \|x-q_n\|_2^2\to\|x-q\|_2^2,
+\]
+and using $\langle x,q_n\rangle\to\langle x,q\rangle$ shows
+$\|q_n\|_2\to\|q\|_2$.  Weak convergence plus convergence of norms gives
+$q_n\to q$ in $L^2$.  This is precisely $W_2(\mu_n,\mu^*)\to0$ and proves
+the first-controller assertion.
+
+It remains to audit the second controllers.  For every fixed $y$,
+\begin{equation}
+ h_n(y)=
+ \frac{\int u\varphi(y-u)\,\mu_n(du)}
+      {\int   \varphi(y-u)\,\mu_n(du)}
+ \longrightarrow h^*(y),
+ \label{eq:posterior-pointwise}
+\end{equation}
+because both integrands are bounded and continuous in $u$, and the
+denominator is positive.  Every $h_n$ is nondecreasing in $y$ since
+$h_n'(y)=\operatorname{Var}(U_n\mid Y_n=y)\geq0$.  As $h^*$ is continuous,
+pointwise convergence of these monotone functions is uniform on compact
+intervals.  Since $Y_n\to Y^*$ in $L^2$, it follows that
+$h_n(Y_n)\to h^*(Y^*)$ in probability.  Finally, orthogonal projection
+gives
+\[
+ \E h_n(Y_n)^2=\E U_n^2-\mmse(\mu_n)
+ \longrightarrow
+ \E (U^*)^2-\mmse(\mu^*)=\E h^*(Y^*)^2.
+\]
+The displayed norm identity gives boundedness in \(L^2\).  Boundedness in
+\(L^2\), together with convergence in probability, implies weak \(L^2\)
+convergence to \(h^*(Y^*)\): every weakly convergent subsubsequence has the
+same limit in probability.  The convergence of the \(L^2\) norms and the
+Radon--Riesz property of \(L^2\) therefore yield
+\eqref{eq:decoder-conv}.
+\end{proof}
+
+\begin{corollary}[Effect of uniqueness]
+If the global minimizing action law is unique, then the entire selected
+sequence $\mu_n$ converges to it in $W_2$, and both controller convergence
+statements hold without passing to a subsequence.
+\end{corollary}
+
+\begin{remark}[What the theorem does and does not solve]
+The theorem closes the compactness, MMSE-continuity, and tail-escape gaps in
+passing from directed finite-source values to an unrestricted optimizer.
+It is an exact existence and recovery theorem.  It does not provide a
+closed form for $\mu^*$, certify a particular infinite branch pattern, or
+prove uniqueness.  Those are separate optimizer-identification questions.
+Finite-model policies were already known to approach the optimal cost from
+the achievable side~\cite{SaldiYukselLinder2017}.  In a targeted
+primary-source search through 3 August 2026, we did not locate the specific
+recovery package proved here for selected exact shifted-source minimizers:
+subsequential $W_2$ convergence of action laws together with strong $L^2$
+convergence of both monotone first controllers and posterior-mean decoders.
+This is a stability result for the directed hierarchy, not an identification
+of the limiting optimizer.
+\end{remark}
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Witsenhausen1968}
+H.~S. Witsenhausen,
+\emph{A counterexample in stochastic optimum control},
+SIAM Journal on Control 6(1) (1968), 131--147.
+\href{https://doi.org/10.1137/0306011}
+{doi:10.1137/0306011}.
+
+\bibitem{WuVerdu2011}
+Y.~Wu and S.~Verd\'u,
+\emph{Witsenhausen's counterexample: A view from optimal transport theory},
+Proceedings of the 50th IEEE Conference on Decision and Control (2011),
+5732--5737.
+\href{https://doi.org/10.1109/CDC.2011.6160829}
+{doi:10.1109/CDC.2011.6160829}.
+
+\bibitem{WuVerdu2012}
+Y.~Wu and S.~Verd\'u,
+\emph{Functional properties of minimum mean-square error and mutual
+information},
+IEEE Transactions on Information Theory 58(3) (2012), 1289--1301.
+\href{https://doi.org/10.1109/TIT.2011.2174959}
+{doi:10.1109/TIT.2011.2174959}.
+
+\bibitem{SaldiYukselLinder2017}
+N.~Saldi, S.~Y\"uksel, and T.~Linder,
+\emph{Finite model approximations and asymptotic optimality of quantized
+policies in decentralized stochastic control},
+IEEE Transactions on Automatic Control 62(5) (2017), 2360--2373.
+\href{https://doi.org/10.1109/TAC.2016.2613902}
+{doi:10.1109/TAC.2016.2613902}.
+
+\end{thebibliography}
+
+\end{document}

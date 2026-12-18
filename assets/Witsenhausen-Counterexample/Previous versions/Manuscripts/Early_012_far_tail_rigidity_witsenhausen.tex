@@ -1,0 +1,2590 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Far-tail rigidity of optimal policies in Witsenhausen's counterexample},
+  pdfauthor={Research preprint},
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdfcreator={LaTeX via pandoc}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{maintheorem}{Main theorem}
+\newtheorem*{maincorollary}{Headline corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\mmse}{\operatorname{mmse}}
+
+\title{Far-tail rigidity of optimal policies in Witsenhausen's
+counterexample}
+\author{Research preprint}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the canonical scalar Witsenhausen problem, $k=0.2$ and $\sigma=5$,
+we prove a universal structural theorem for the actual unrestricted global
+optimizers.  Every monotone optimal controlled-state map has cofinal
+positive and negative sequences of literal range gaps.  The corresponding
+controller jumps are macroscopic, and their upper endpoints are
+asymptotically geometric with a universal ratio
+\[
+ q_*=1.07729338968122\ldots .
+\]
+The constant is the unique root above one of an explicit algebraic
+equation.  The full Gaussian posterior selects the first finite-scale
+correction
+\[
+ C_n=q_*C_{n-1}+2.003503478\,L_n+o(L_n),
+ \qquad L_n^2=2\log C_n-0.6496161542\ldots+o(1).
+\]
+Thus the numerically observed slopey-quantizer geometry is not merely a
+local or restricted-policy phenomenon: an infinite geometric jump skeleton
+is forced in the tails of every global optimum.  The proof combines an
+exact Fisher-versus-Bellman comparison, large-deviation ownership,
+posterior midpoint exclusion of occupied bridges, uniform annular gap
+density, a no-reset splice, and a complete two-center posterior bootstrap.
+We also prove that midpoint exclusion persists on an open parameter domain
+containing the canonical point.  These results are a structural partial
+solution; they do not identify the finite central connector, the exact
+optimal value, or uniqueness of the unrestricted optimizer.
+\end{abstract}
+
+\begin{maintheorem}[Universal geometric jump skeleton]
+Let $T$ be the monotone representative of any globally optimal first
+controller for $(k,\sigma)=(0.2,5)$, and put $K=k^2=0.04$ and
+$\eta=(1+K)^{-1/2}=5/\sqrt{26}$.  On each tail there is a cofinal sequence
+of source thresholds $A_n$ and literal range gaps $(B_n,C_n)$ such that,
+on the positive tail,
+\[
+ 0<C_n\uparrow\infty,
+ \qquad T(\R)\cap(B_n,C_n)=\varnothing,
+ \qquad T(A_n-) = B_n,\quad T(A_n+)=C_n,
+\]
+up to the immaterial value assigned at the single point $A_n$.  Consecutive
+critical gaps satisfy
+\begin{align*}
+ A_n&=\frac{C_n+\eta C_{n-1}}{1+\eta}+o(C_n),\\
+ B_n&=C_{n-1}+(1-\eta)(C_n-C_{n-1})+o(C_n),\\
+ C_n-B_n&=\eta(C_n-C_{n-1})+o(C_n),
+\end{align*}
+and
+\[
+ \frac{C_n}{C_{n-1}}\longrightarrow q_*.
+\]
+Here $q_*>1$ is the unique solution of
+\[
+ (q+\eta)^2(q+1)
+ =25(1+\eta)^2q^2(q-1),
+\]
+and $1.0772933896812<q_*<1.0772933896813$.  With $L_n$ the adjacent
+posterior switching depth,
+\[
+ L_n^2=2\log C_n-0.649616154233665+o(1),
+ \qquad
+ C_n=q_*C_{n-1}+2.003503478\,L_n+o(L_n).
+\]
+The negative-tail statement follows by reflection.
+\end{maintheorem}
+
+\begin{maincorollary}[Macroscopic jumps and logarithmic density]
+Along the skeleton of the main theorem,
+\[
+ \frac{C_n-B_n}{C_n}
+ \longrightarrow
+ \eta\left(1-\frac1{q_*}\right)
+ =0.0703544688995\ldots .
+\]
+If $N_+(R)=\#\{n:C_n\le R\}$, then
+\[
+ \frac{N_+(R)}{\log R}\longrightarrow\frac1{\log q_*}
+ =13.4315132369\ldots .
+\]
+Equivalently, the canonical critical-jump skeleton has logarithmic density
+$\log(10)/\log(q_*)=30.9272021558\ldots$ per action decade.  This is a
+density statement; the integer count in one particular decade can retain
+the log-periodic phase.
+\end{maincorollary}
+
+\paragraph{Relation to prior work.}
+Wu and Verd\'u proved strict increase and a real-analytic left inverse for
+optimal policies~\cite{WuVerdu2011}; strict increase does not exclude jump
+discontinuities, and a jump is exactly a gap in the map's range.  Ajorlou
+and Jadbabaie proved local optimality of slopey quantizers in an asymptotic
+parameter regime~\cite{AjorlouJadbabaie2021}.  McEneaney and Han derived
+quantile-space necessary conditions and a monotone numerical method
+~\cite{McEneaneyHan2015}, while Tseng and Tang obtained high-quality local
+numerical policies~\cite{TsengTang2017}.  None of these works proves
+infinitely many literal gaps in every canonical global optimizer, an
+asymptotic spacing law, or the constant $q_*$.  The closest prior results
+are therefore regularity, local-optimality, and numerical results rather
+than the far-tail rigidity theorem proved here.
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\begin{center}
+\small
+\textbf{Canonical normalization:}
+\(k=0.2\), \(K=k^2=0.04\), source standard deviation \(\sigma=5\),
+and observation-noise variance \(1\).
+\end{center}
+
+\paragraph{Scope.}
+The central theorem concerns every unrestricted global optimizer, not a
+finite quantizer class or a numerically stationary policy.  The finite
+center, exact value, and uniqueness remain open.  Section~1 gives a precise
+result ledger; Sections~8--13 contain the far-tail closure; Sections~14--15
+explain why that closure does not by itself solve central branch selection.
+
+\hypertarget{honest-status}{%
+\section{1. Honest status}\label{honest-status}}
+
+This continuation still does \textbf{not} identify the exact
+unrestricted canonical optimizer. Claiming otherwise would be false. It
+does, however, close substantially more of the tail proof than the
+original checkpoint:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Global upper-tail pinning plus the support-gap posterior inequality
+  prove the sharp endpoint scale and risk without assuming a logistic
+  posterior: \(L_n^2=2\log C_n+O(1)\) and
+  \(R(C_n)=2K(C_n-A_n)L_n^{-1}(1+o(1))\).
+\item
+  The resulting inverse steepness atomizes the adjacent band even
+  through hidden microgaps. Under a complete consecutive
+  \(q_*\)-critical skeleton, the \emph{full} Gaussian posterior then
+  regenerates the two-center layer, excludes all nonadjacent bands, and
+  proves the leading corrected recurrence. The former
+  logistic/atomization circularity is gone.
+\item
+  A localized exact-Fisher dual test proves that a full-output
+  rate-critical active contact with a left-minimal source is finitely
+  owned, without a pre-existing range gap: \(R(C_n)=o(C_n^2)\). No
+  pinning sign or component-count assumption is needed. At a separated
+  superidentity contact the Bellman support line automatically supplies
+  a quadratic-risk cliff. A hostile audit shows that the cliff alone is
+  compatible with an occupied active bridge. The repaired proof uses the
+  covariance owner to expose an ordinary midpoint source slab; at the
+  canonical constants that slab beats the critical endpoint exponent and
+  excludes every such macroscopic bridge. Literal macroscopic Maxwell
+  gaps therefore do follow, but from posterior/global information, not
+  from Bellman geometry alone.
+\item
+  Exposed strict-old posterior-owner chains obey the period-free
+  inequality \(c-b\le2K(a-x)\). Telescoping excludes an all-strict-old
+  exposed orbit reaching the origin and forces a positive rate-critical
+  accumulation.
+\item
+  The exposure qualifier can now be removed. Pinning, stationarity, and
+  monotonicity force every quadratic-risk bounded-noise error profile to
+  be constant. Conditional-variance extraction then produces an actual
+  lower source/action slice, including arbitrarily thin preimages, and
+  the exact centered obstacle proves the same sharp edge. Iteration
+  yields positive separated-superidentity contacts with
+  \(R(C_n)=o(C_n^2)\), and the midpoint bridge theorem upgrades them to
+  literal critically owned gaps.
+\item
+  The local leading-adjacency mechanism is closed. A monotone
+  source-interval comparison makes every lower rate predecessor critical
+  without any inverse-thickness assumption. Pinning, stationarity,
+  criticality, and Bellman comparison then give the new uniform theorem
+  \[
+  \frac{C-A}{A}\ge\frac{\sqrt{101}}{10}-1-o(1)
+  \] at every positive critical center. The midpoint bridge theorem then
+  literalizes every predecessor. Ordered equal-curvature rate cells
+  force adjacency at every fixed backward depth, and a noncircular
+  two-stage lower-endpoint bootstrap gives the local Maxwell geometry
+  and approximate \(q\)-recurrence. On any exact cofinal critical chain
+  it forces \(C_i/C_{i-1}\to q_*=1.07729338968122\ldots\).
+\item
+  The arbitrary-scale quantifier in covariance-owner descent yields a
+  real strengthening. A new risk-to-rate lemma shows that every
+  effective subquadratic-risk contact is fully output-critical, so every
+  prescribed remote scale has a critical contact germ in one uniform
+  multiplicative window. The new posterior-owner midpoint inequality
+  makes those annular contacts literal gaps of one uniform relative
+  width. Bounded-ratio annular anchors then reduce every putative reset
+  to one fixed predecessor depth; ordered adjacency splices the finite
+  blocks into one exact cofinal skeleton.
+\item
+  The all-test obstacle admits an exact gap formula: \[
+  \sup_f\Gamma_T(f)=\overline J(T)-J^*.
+  \] This proves that a generic local/Hessian or finite-test closure
+  cannot certify the completed branch; the unresolved supremum is
+  literally its unrestricted suboptimality gap. For two global
+  optimizers the cross score merely saturates this obstacle; it does not
+  force their relative Fisher information to vanish.
+\item
+  The central problem now has three exact structural theorems: every
+  compact action core has finitely many free-boundary gaps; a frozen
+  exterior has a central minimizer with the exact restricted Fisher
+  certificate; and a prescribed exact occupied tail germ has at most one
+  self-consistent continuation. Asymptotic \(q_*\) data are not an exact
+  germ and do not select that continuation. The corrected recurrence
+  does define an index-free phase \(\vartheta=\log_{q_*}\Lambda\pmod1\),
+  but the universal asymptotic tail equations do not select
+  \(\vartheta\); only the complete center-plus-tail branch determines
+  it.
+\item
+  The cumulative-budget route to no-reset cannot work: each signed
+  Maxwell area is exactly zero, unused-gap obstacle area carries no
+  controlled mass, and Gaussian-weighted reset costs are summable. No
+  budget is needed now: the midpoint theorem supplies uniform literal
+  annular gaps, and the bounded-depth splice closes no-reset directly.
+\item
+  A missing-artifact numerical claim from the prior transcript is not
+  treated as certified. A fresh replay instead gives the rigorous Arb
+  bracket \[
+  0.02760480<J^*<0.166924432579041208858911185384224,
+  \] using an explicit 2,000-cell encoder and piecewise-linear decoder.
+\end{enumerate}
+
+The exact unrestricted problem therefore remains open at two linked
+global obligations: select the center-dependent continuation of the
+now-forced exact cofinal tail skeletons, and certify a completed branch
+by the exact all-test Fisher-versus-slack obstacle (or an equivalent
+global classification/lower bound). Until those are proved, no explicit
+exact optimizer, value, or uniqueness claim is valid.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{model-and-notation}{%
+\section{2. Model and notation}\label{model-and-notation}}
+
+Let
+
+\[
+X\sim N(0,\sigma^2),\qquad Z\sim N(0,1),\qquad X\perp Z,
+\]
+
+and let \(T(X)\) be the controlled state. For a controlled-state map
+\(S\), write
+
+\[
+p_S=\varphi*(S_\#\gamma_\sigma),\qquad
+h_{p_S}(y)=y+(\log p_S)'(y).
+\]
+
+After optimizing the second controller,
+
+\[
+\overline J(S)
+=K\mathbb E(X-S(X))^2+\operatorname{mmse}(S(X)\mid S(X)+Z).
+\]
+
+For a matched candidate \(T\), put \(p=p_T\), \(h_p(y)=y+\rho(y)\),
+\(\rho=(\log p)'\), and
+
+\[
+R_p(t)=\mathbb E_Z\,[t-h_p(t+Z)]^2.
+\]
+
+If \(T\) is a fixed-\(h_p\) Bellman minimizer, its pointwise slack is
+
+\[
+\delta_x(t)=K(x-t)^2+R_p(t)
+-\{K(x-T(x))^2+R_p(T(x))\}\ge0.
+\]
+
+The exact comparison identity from the preceding work is
+
+\[
+\boxed{
+\overline J(S)-\overline J(T)
+=\mathbb E\delta_X(S(X))-\operatorname{FI}(p_S\Vert p).}
+\tag{2.1}
+\]
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{finite-scale-tail-theorem-in-modular-form}{%
+\section{3. Finite-scale tail theorem in modular
+form}\label{finite-scale-tail-theorem-in-modular-form}}
+
+\hypertarget{closure-assumptions}{%
+\subsection{3.1 Closure assumptions}\label{closure-assumptions}}
+
+Let \(C_n>C_{n-1}>0\) be adjacent positive decoding-well centers,
+\(\Delta_n=C_n-C_{n-1}\), and let \(A_n\) be the source point at which
+the Bellman selector changes from the branch owned by \(C_{n-1}\) to the
+endpoint \(C_n\). Source band \(n\) is \([A_n,A_{n+1})\), with mass
+
+\[
+M_n=\Pr\{A_n\le X<A_{n+1}\}.
+\]
+
+The theorem in this section assumes:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(C_n/C_{n-1}\to q_*>1\) and \(A_n/C_n\to h_*\).
+\item
+  In the adjacent posterior switching layer, band \(j\) contributes
+  \(M_j\varphi(y-C_j)(1+o(1))\), with the corresponding derivative
+  control.
+\item
+  Nonadjacent and reflected bands are exponentially smaller than bands
+  \(n-1,n\) in that layer.
+\item
+  On the microscopic adjacent switching layer, the within-band
+  likelihoods and their first derivatives obey the two-center
+  approximation at rates strong enough to make the endpoint-risk and
+  Maxwell errors \(o(C_n/L_n)\), and the leading center-recurrence error
+  \(o(C_{n-1}L_n)\). This derivative-level rate is substantially
+  stronger than a qualitative \(o(1)\) likelihood approximation.
+\item
+  Maxwell contact holds at every \((A_n,C_n)\), together with the
+  unused-gap Bellman obstacle.
+\end{enumerate}
+
+At the first-pass stage these were closure assumptions: exponential
+suppression alone did not supply the derivative-level error in item 4.
+In the completed argument, Sections 8--10 derive items 2--4 from a
+complete critical skeleton, and Sections 11--13 exclude occupied
+macroscopic bridges and produce that literal cofinal skeleton. The
+modular calculation below is retained because it isolates which
+finite-scale inputs produce each correction.
+
+Define \(L_n>0\) by equality of the adjacent band contributions at
+
+\[
+y_n=C_n-L_n.
+\]
+
+\hypertarget{exact-adjacent-weight-defect}{%
+\subsection{3.2 Exact adjacent-weight
+defect}\label{exact-adjacent-weight-defect}}
+
+Because \(A_{n+1}/A_n\to q_*>1\), Mills' expansion gives
+
+\[
+M_n=\frac{\sigma}{A_n\sqrt{2\pi}}
+e^{-A_n^2/(2\sigma^2)}
+\left(1-\frac{\sigma^2}{A_n^2}+O(A_n^{-4})\right).
+\]
+
+Equality of the old and new Gaussian components at \(C_n-L_n\) gives
+
+\[
+\log\frac{M_{n-1}}{M_n}
+=\frac{\Delta_n^2}{2}-\Delta_nL_n+o(1).
+\]
+
+Combining the two identities yields the necessary defect equation
+
+\[
+\boxed{
+\Delta_n^2-\frac{A_n^2-A_{n-1}^2}{\sigma^2}
+=2\Delta_nL_n+2\log\frac{A_n}{A_{n-1}}+o(1).}
+\tag{3.1}
+\]
+
+The leading critical equation sets the left side to zero. Since the
+right side has order \(C_n\sqrt{\log C_n}\), exact finite-scale geometry
+\(C_n=q_*C_{n-1}\) is impossible.
+
+The missing term is not supplied by posterior normalization. Under the
+closure geometry, every nonadjacent component has relative size
+\(O(e^{-\kappa C_n^2})\); an independent exponent audit permits
+\(\kappa=0.004\) for all sufficiently large \(n\). Hence those
+components cannot cancel (3.1).
+
+\hypertarget{endpoint-stationarity-selects-the-switch-depth}{%
+\subsection{3.3 Endpoint stationarity selects the switch
+depth}\label{endpoint-stationarity-selects-the-switch-depth}}
+
+In the adjacent two-center layer, with \(z=Y-C_n\),
+
+\[
+\pi_{n-1}(z)
+=\frac{1}{1+e^{\Delta_n(z+L_n)}}
++\varepsilon_n(z)+O(e^{-\kappa C_n^2}),
+\]
+
+where the derivative-level closure assumption controls \(\varepsilon_n\)
+at the rates needed below. The exponentially small term accounts only
+for nonadjacent and reflected bands.
+
+At \(t=C_n\), exact differentiation of the fixed-decoder risk and
+standard logistic boundary-layer integrals give
+
+\[
+R_p'(C_n)
+=-\Delta_n^2\varphi(L_n)+\Delta_nL_n\varphi(L_n)
++2\Delta_n\Phi(-L_n)
++O((1+L_n^2)\varphi(L_n)).
+\]
+
+Encoder stationarity \(R_p'(C_n)=-2K(C_n-A_n)\) therefore gives
+
+\[
+\varphi(L_n)
+=\frac{2K(C_n-A_n)}{\Delta_n^2}
+\left(1+O(L_n/\Delta_n)\right).
+\tag{3.2}
+\]
+
+Put
+
+\[
+\eta=(1+K)^{-1/2},\quad
+h_* =\frac{q_*+\eta}{q_*(1+\eta)},\quad
+b_*=1-h_*,\quad d_*=1-q_*^{-1}.
+\]
+
+For the canonical parameters,
+
+\[
+\begin{aligned}
+q_*&=1.07729338968122\ldots,\\
+\eta&=0.980580675690920\ldots,\\
+h_*&=0.964477857547994\ldots,\\
+b_*&=0.035522142452006\ldots,\\
+d_*&=0.071747761957485\ldots .
+\end{aligned}
+\]
+
+Since \(2Kb_*/d_*^2=0.552042382319660\ldots\), (3.2) implies
+
+\[
+\boxed{
+L_n^2=2\log C_n-0.649616154233665\ldots+o(1).}
+\tag{3.3}
+\]
+
+It also recovers the nonzero endpoint-risk law
+
+\[
+R_p(C_n)\sim\frac{2K(C_n-A_n)}{L_n},\qquad
+\frac{R_p(C_n)\sqrt{\log C_n}}{C_n}
+\longrightarrow\sqrt2Kb_*
+=0.002009435824807\ldots .
+\tag{3.4}
+\]
+
+\hypertarget{maxwell-contact-shifts-the-source-threshold}{%
+\subsection{3.4 Maxwell contact shifts the source
+threshold}\label{maxwell-contact-shifts-the-source-threshold}}
+
+Let
+
+\[
+A_n^{(0)}=\frac{C_n+\eta C_{n-1}}{1+\eta}
+\]
+
+be the zero-endpoint-risk contact. The old-branch/new-endpoint Maxwell
+equality is
+
+\[
+\frac{K}{1+K}(A_n-C_{n-1})^2
+=K(C_n-A_n)^2+R_p(C_n)+o(C_n/L_n).
+\]
+
+Using (3.4) and linearizing at \(A_n^{(0)}\) yields
+
+\[
+\boxed{
+A_n=A_n^{(0)}+\frac{1}{(1+\eta)L_n}+o(L_n^{-1}).}
+\tag{3.5}
+\]
+
+The sign is positive: endpoint risk moves the source contact to the
+right.
+
+\hypertarget{stable-center-recurrence}{%
+\subsection{3.5 Stable center
+recurrence}\label{stable-center-recurrence}}
+
+For \(u=C_n/C_{n-1}\) and \(v=C_{n-1}/C_{n-2}\), define
+
+\[
+H(u,v)=(u-1)^2-
+\frac{(u+\eta)^2-(1+\eta/v)^2}
+{\sigma^2(1+\eta)^2}.
+\]
+
+The leading recurrence is \(H(u,v)=0\). Its relevant positive critical
+fixed point \(q_*\) is equivalently characterized by
+
+\[
+(q_*+\eta)^2(q_*+1)
+=\sigma^2q_*^2(1+\eta)^2(q_*-1),
+\]
+
+and equals \(1.07729338968122\ldots\). Put
+
+\[
+\zeta_n=C_n-q_*C_{n-1}.
+\]
+
+At \((q_*,q_*)\),
+
+\[
+H_u=0.112618254346195\ldots,\qquad
+H_v=-0.032915848256387\ldots .
+\]
+
+Equations (3.1) and (3.5) give the stable linearized recurrence
+
+\[
+\boxed{
+\zeta_n
+=0.314869254085127\,\zeta_{n-1}
++1.37266183231035\,L_n+o(L_n).}
+\tag{3.6}
+\]
+
+Since the multiplier is less than one,
+
+\[
+\boxed{
+C_n=q_*C_{n-1}+2.00350347797836\,L_n+o(L_n).}
+\tag{3.7}
+\]
+
+Thus
+
+\[
+\frac{C_n}{C_{n-1}}
+=q_*+2.00350347797836\frac{L_n}{C_{n-1}}
++o\!\left(\frac{L_n}{C_{n-1}}\right),
+\]
+
+so the ratios approach \(q_*\) \textbf{from above}.
+
+Under the stronger uniform closure error \(o(C_{n-1}/L_n)\), the algebra
+continues one order further:
+
+\[
+C_n=q_*C_{n-1}
++2.00350347797836\,L_n
+-\frac{0.0295266675480271}{L_n}
++o(L_n^{-1}).
+\tag{3.8}
+\]
+
+The coefficient in (3.8) is algebraically verified but does not follow
+from the weaker additive-\(o(1)\) profile in the original handoff.
+
+\hypertarget{correct-domain-of-the-local-inverse-profile}{%
+\subsection{3.6 Correct domain of the local inverse
+profile}\label{correct-domain-of-the-local-inverse-profile}}
+
+The exact two-center expansion on the active right layer is
+
+\[
+\boxed{
+\begin{aligned}
+G(C_n+s)=\;&C_n+26s
+-(C_n-A_n)e^{-L_ns-s^2/2}\\
+&-\frac{C_n-A_n}{\Delta_n}s\,e^{-L_ns-s^2/2}+o(1),
+\qquad s\ge0.
+\end{aligned}}
+\tag{3.9}
+\]
+
+The shorter formula in the handoff is uniformly valid with additive
+\(o(1)\) on \(s\ge0\), because \(\sup_{s\ge0}s e^{-L_ns}=1/(eL_n)\). It
+is not valid with additive \(o(1)\) on a fixed two-sided interval. For
+fixed \(s<0\), the omitted term in (3.9) diverges, although it is
+relatively small compared with the leading exponential term.
+
+\hypertarget{superseding-the-original-closure-assumption}{%
+\subsection{3.7 Superseding the original closure
+assumption}\label{superseding-the-original-closure-assumption}}
+
+The original calculation above correctly found the leading recurrence
+but left a logisticity/atomization circle. Sections 8--10 below close
+that circle under a complete consecutive critical-gap skeleton:
+
+\begin{itemize}
+\tightlist
+\item
+  global pinning and stationarity first give the sharp endpoint risk
+  without logisticity;
+\item
+  translated Hermite identities give inverse steepness on the whole
+  microscopic right layer, including inactive microgaps;
+\item
+  that steepness gives the conditional concentration
+  \(T(X)-C_m=O_{\mathbb P}(C_m^{-2}L_m^{-1})\);
+\item
+  half-band estimates and explicit rate margins then reduce the complete
+  posterior to the two adjacent endpoint components.
+\end{itemize}
+
+Accordingly, assumptions 2--4 in Section 3.1 are no longer independent
+hypotheses. They are consequences of the complete consecutive critical
+skeleton in Section 10. Sections 11--13 now prove the existence and
+completeness of that literal global skeleton for every unrestricted
+global optimizer: the midpoint-source exponent argument excludes the
+occupied steep-bridge alternative.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{unconditional-exact-test-function-certificate-for-global-dominance}{%
+\section{4. Unconditional exact test-function certificate for global
+dominance}\label{unconditional-exact-test-function-certificate-for-global-dominance}}
+
+The theorem below is independent of the tail analysis and unconditional.
+
+Assume \(T\in L^2(\gamma_\sigma)\) is matched to \(p=p_T\), is a Bellman
+best response to \(h_p\), \(\mathbb E R_p(T(X))<\infty\), and \(h_p\)
+has linear growth. These conditions ensure that every finite-energy
+competitor is admissible in (2.1).
+
+For \(f\in C_c^\infty(\mathbb R)\), define
+
+\[
+\mathcal B_f(t)=\mathbb E_Z\left[
+-2f'(t+Z)-2\rho(t+Z)f(t+Z)-f(t+Z)^2
+\right].
+\tag{4.1}
+\]
+
+\hypertarget{theorem-4.1-pulled-back-relative-fisher-dual}{%
+\subsection{Theorem 4.1 (pulled-back relative-Fisher
+dual)}\label{theorem-4.1-pulled-back-relative-fisher-dual}}
+
+For every finite-energy measurable encoder \(S\),
+
+\[
+\boxed{
+\operatorname{FI}(p_S\Vert p)
+=\sup_{f\in C_c^\infty}
+\mathbb E\,\mathcal B_f(S(X)).}
+\tag{4.2}
+\]
+
+\textbf{Proof.} Put \(q=p_S\) and \(g=\partial_y\log(q/p)\).
+Hilbert-space duality gives
+
+\[
+\operatorname{FI}(q\Vert p)
+=\sup_f\left\{2\int fqg-\int f^2q\right\}.
+\]
+
+Since \(qg=q'-\rho q\), integration by parts gives
+
+\[
+2\int f(q'-\rho q)-\int f^2q
+=\int q(-2f'-2\rho f-f^2).
+\]
+
+Conditioning on \(S(X)\) gives (4.2). The restriction to \(C_c^\infty\)
+loses nothing because this class is dense in \(L^2(q)\); truncation
+gives the extended-value statement when the Fisher information is
+infinite. \(\square\)
+
+\hypertarget{theorem-4.2-exact-unrestricted-obstacle-criterion}{%
+\subsection{Theorem 4.2 (exact unrestricted obstacle
+criterion)}\label{theorem-4.2-exact-unrestricted-obstacle-criterion}}
+
+The candidate \(T\) is globally optimal if and only if
+
+\[
+\boxed{
+\mathbb E_X\sup_{t\in\mathbb R}
+\{\mathcal B_f(t)-\delta_X(t)\}\le0
+\qquad\text{for every }f\in C_c^\infty(\mathbb R).}
+\tag{4.3}
+\]
+
+\textbf{Proof.} Equations (2.1) and (4.2) show that global dominance is
+equivalent to
+
+\[
+\mathbb E[\mathcal B_f(S(X))-\delta_X(S(X))]\le0
+\quad\text{for every pair }(f,S).
+\]
+
+For fixed compactly supported \(f\), \(\mathcal B_f\) is bounded.
+Moreover,
+
+\[
+\delta_x(t)\ge
+K(x-t)^2-K(x-T(x))^2-R_p(T(x)),
+\]
+
+so \(t\mapsto\mathcal B_f(t)-\delta_x(t)\) is continuous and coercive.
+The measurable maximum theorem supplies a maximizing selector.
+Comparison with \(t=T(x)\), together with the quadratic bound above,
+shows that this selector is in \(L^2(\gamma_\sigma)\). Therefore
+
+\[
+\sup_{S\in L^2}\mathbb E[\mathcal B_f(S(X))-\delta_X(S(X))]
+=\mathbb E\sup_t[\mathcal B_f(t)-\delta_X(t)],
+\]
+
+which proves both directions of (4.3). \(\square\)
+
+Integration by parts under \(p\) gives
+
+\[
+\mathbb E\mathcal B_f(T(X))=-\|f\|_{L^2(p)}^2.
+\]
+
+Hence (4.3) is equivalently the centered gain inequality
+
+\[
+\boxed{
+\mathbb E\!\left[
+\sup_t\{\mathcal B_f(t)-\delta_X(t)\}
+-\mathcal B_f(T(X))
+\right]
+\le\|f\|_{L^2(p)}^2
+\quad\forall f.}
+\tag{4.4}
+\]
+
+If a test \(f\) violates (4.3), its measurable maximizing selector is an
+explicit improving encoder. Conversely, every improving encoder is
+detected by some test function. Thus (4.3) is an exact separation oracle
+for the unrestricted comparison problem.
+
+One may also introduce a source-dependent majorant \(a_f(x)\):
+
+\[
+\mathcal B_f(t)-\delta_x(t)\le a_f(x)\quad\forall(x,t),
+\qquad \mathbb E a_f(X)\le0.
+\tag{4.5}
+\]
+
+Allowing \(a_f\) makes (4.5) necessary and sufficient; its minimal value
+is the pointwise supremum in (4.3). The stronger offset-free pointwise
+demand \(\mathcal B_f(t)\le\delta_x(t)\) is only sufficient and
+generally fails.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{why-local-curvature-cannot-finish-the-global-proof}{%
+\section{5. Why local curvature cannot finish the global
+proof}\label{why-local-curvature-cannot-finish-the-global-proof}}
+
+For a smooth perturbation \(S_\varepsilon=T+\varepsilon v\), let
+
+\[
+M_v(y)=\mathbb E[v(X)\mid T(X)+Z=y].
+\]
+
+Then
+
+\[
+\operatorname{FI}(p_{S_\varepsilon}\Vert p)
+=\varepsilon^2Q_T(v)+o(\varepsilon^2),
+\qquad
+Q_T(v)=\int p\left|
+\partial_y\frac{-(pM_v)'}p
+\right|^2.
+\]
+
+If \(H(x)=\partial_{tt}\delta_x(T(x))\), a necessary tangent condition
+is
+
+\[
+Q_T(v)\le\frac12\mathbb E[H(X)v(X)^2].
+\tag{5.1}
+\]
+
+This condition is strictly weaker than globality. For an affine
+stationary candidate \(T(x)=ax\), set
+
+\[
+r=a\sigma,\quad R=1+r^2,\quad
+\varrho=r/\sqrt R,\quad A=K+R^{-2}.
+\]
+
+In normalized Hermite coordinates \(v=\sum v_nh_n\),
+
+\[
+Q_T(v)=R^{-2}\sum_{n\ge0}(n+1)^2\varrho^{2n}v_n^2.
+\tag{5.2}
+\]
+
+At the smallest canonical affine fixed point \(a\simeq0.04174243\),
+
+\[
+A\simeq0.95825757,\qquad
+C_{\rm loc}\simeq0.91825757,\qquad
+C_{\rm global}\simeq1.45036171.
+\]
+
+Thus that affine fixed point has a strict positive Hessian gap but is
+not globally optimal. No Hessian-only argument can replace the full
+family (4.3).
+
+For tail policies, moving several switching boundaries gives another
+useful necessary condition. If boundary \(A_j\) switches between actions
+separated by \(\Delta_j\), define
+
+\[
+a_j(y)=\gamma_\sigma(A_j)
+[\varphi(y-t_{j,-})-\varphi(y-t_{j,+})],
+\]
+
+\[
+M_{ij}=\int p\,
+\partial_y(a_i/p)\,\partial_y(a_j/p),\qquad
+D_{ij}=\mathbf1_{i=j}K\Delta_j\gamma_\sigma(A_j).
+\]
+
+Every global candidate must satisfy the switch-boundary Gram inequality
+
+\[
+\boxed{D-M\succeq0.}
+\tag{5.3}
+\]
+
+This is a useful falsification test for any computed multiband branch,
+but it is still local and therefore not sufficient for globality.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{interim-ledger-from-the-first-pass}{%
+\section{6. Interim ledger from the first
+pass}\label{interim-ledger-from-the-first-pass}}
+
+The first pass correctly selected the finite-scale correction
+
+\[
+C_n-q_*C_{n-1}
+\sim2.00350347797836\sqrt{2\log C_n}
+\]
+
+and reduced globality to the exact obstacle (4.3), but it still treated
+posterior self-generation as an open weighted fixed point. Sections
+8--10 supersede that part: self-generation is now proved from the
+complete critical skeleton. Sections 11--13 force arbitrarily deep
+finite canonical critical contact germs from unrestricted globality. The
+posterior-owner midpoint theorem literalizes them uniformly, and
+arbitrary-scale annular density plus bounded-depth splicing produces one
+exact cofinal tail. The updated proof ledger is in Section 16.
+
+\hypertarget{transition-to-the-strengthened-proof}{%
+\section{7. Transition to the strengthened
+proof}\label{transition-to-the-strengthened-proof}}
+
+The next sections deliberately separate claims that must not be
+conflated:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  once the complete critical skeleton exists, its finite-scale Gaussian
+  posterior and corrected recurrence are now rigorous;
+\item
+  Sections 11--13 force annular density of critical contact germs and
+  the midpoint bridge theorem literalizes them; the fixed-depth
+  mechanism and bounded-depth annular splice then give exact cofinal
+  indexing;
+\item
+  none of these remote-tail theorems constructs the finite center or
+  certifies a completed central-plus-tail candidate.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{global-pinning-closes-the-endpoint-risk-scale}{%
+\section{8. Global pinning closes the endpoint-risk
+scale}\label{global-pinning-closes-the-endpoint-risk-scale}}
+
+Let \((B_n,C_n)\) be upper range gaps, crossed at sources \(A_n\), and
+put
+
+\[
+J_n=C_n-B_n,\qquad
+D_n=2K(C_n-A_n),\qquad
+e_n(z)=C_n-h(C_n+z).
+\]
+
+Assume only the genuinely geometric/ownership inputs
+
+\[
+J_n\asymp C_n,\qquad D_n\asymp C_n,\qquad
+R(C_n)=o(C_n^2).
+\tag{8.1}
+\]
+
+Pin the entire upper source tail to the upper contact:
+
+\[
+S_n(x)=T(x)\quad(x<A_n),\qquad S_n(x)=C_n\quad(x\ge A_n).
+\]
+
+The Maxwell comparison at \(A_n\) gives
+
+\[
+0\le\delta_x(C_n)
+\le2K(x-A_n)(T(x)-C_n),\qquad x\ge A_n.
+\tag{8.2}
+\]
+
+Gaussian overshoot estimates and the exact global Fisher inequality then
+give the one-sided slack bounds
+
+\[
+\mathbb E[(e_n(Z)_-)^2]=O(1),\qquad
+\mathbb E[|Z|(e_n(Z)_-)^2]=o(C_n).
+\tag{8.3}
+\]
+
+Because the controlled law has no support in \((B_n,C_n)\),
+
+\[
+e_n'\le-e_n(J_n-e_n)
+\]
+
+whenever \(0<e_n<J_n\). If \(L_n\) is the unique literal-midgap crossing
+
+\[
+h(C_n-L_n)=\frac{B_n+C_n}{2},
+\]
+
+comparison with the exact logistic solution yields
+
+\[
+(e_n(z))_+\gtrless
+\frac{J_n}{1+e^{J_n(z+L_n)}}
+\quad\text{on the two sides of }-L_n.
+\tag{8.4}
+\]
+
+The exact translated-risk stationarity identity is
+
+\[
+R'(C_n)=2\mathbb E e_n(Z)+\mathbb E[Ze_n(Z)^2]
+=-D_n.
+\tag{8.5}
+\]
+
+Writing \(u_n=(e_n)_+\) and \(M_n=\mathbb E[-Z u_n(Z)^2]\), (8.1),
+(8.3), and (8.5) give
+
+\[
+M_n=D_n+o(C_n)\asymp C_n.
+\tag{8.6}
+\]
+
+A completed-square estimate applied to (8.4) shows that
+\(L_n\ge\epsilon C_n\) would make \(M_n=o(C_n)\), contradicting (8.6).
+Thus the formerly assumed location estimate is automatic:
+
+\[
+L_n\to\infty,\qquad L_n=o(C_n).
+\tag{8.7}
+\]
+
+Gaussian boundary-layer integration now gives
+
+\[
+M_n\asymp C_n^2\phi(L_n),\qquad
+\frac{M_n}{\mathbb E u_n^2}=L_n(1+o(1)).
+\]
+
+Consequently
+
+\[
+\boxed{L_n^2=2\log C_n+O(1)},
+\qquad
+\boxed{R(C_n)=\frac{2K(C_n-A_n)}{L_n}(1+o(1)).}
+\tag{8.8}
+\]
+
+This is the sharp generalized endpoint-risk theorem. It assumes neither
+a two-center posterior nor plateau atomization.
+
+\hypertarget{translated-inverse-steepness-removes-the-atomization-circle}{%
+\section{9. Translated inverse steepness removes the atomization
+circle}\label{translated-inverse-steepness-removes-the-atomization-circle}}
+
+A second, shorter tail-pinning competitor and the coarse Bellman bounds
+improve (8.3) to
+
+\[
+\mathbb E(e_n^-)^2=O((C_nL_n)^{-1}),\qquad
+\mathbb E[|Z|^r(e_n^-)^2]=O(L_n^{r-1}/C_n).
+\tag{9.1}
+\]
+
+Hermite localization at the endpoint then yields
+
+\[
+R''(C_n)=D_nL_n(1+o(1)),\qquad
+R'''(C_n)=-D_nL_n^2(1+o(1)),
+\tag{9.2}
+\]
+
+and hence
+
+\[
+G'(C_n)=(C_n-A_n)L_n(1+o(1)),\qquad
+G(t)=t+\frac{R'(t)}{2K}.
+\]
+
+More importantly, the exact translated identity is uniform, not merely a
+pointwise Taylor expansion. For every fixed \(\Theta\) and
+\(0\le s\le\Theta/L_n\),
+
+\[
+G(C_n+s)-A_n
+=(C_n-A_n)(1-e^{-L_ns-s^2/2})+26s+o(C_nL_ns),
+\tag{9.3}
+\]
+
+with an error vanishing at \(s=0\). In particular,
+
+\[
+G(C_n+s)-A_n\ge cC_nL_ns.
+\tag{9.4}
+\]
+
+Equation (9.4) holds throughout this microscopic action interval,
+whether a point is selected or lies in a hidden microgap. A coarse
+Bellman bound first places the selected landing action in this interval.
+If \(x=A_n+a\), \(0\le a\le(C_n-A_n)/2\), and \(T(x)=C_n+v\), then
+\(G(T(x))=x\); hence
+
+\[
+0\le v\le\frac{a}{cC_nL_n}.
+\tag{9.5}
+\]
+
+Under the Gaussian Mills law of the source overshoot, (9.5) proves
+
+\[
+\boxed{T(X)-C_n=O_{\mathbb P}(C_n^{-2}L_n^{-1})}
+\tag{9.6}
+\]
+
+inside the new band. This is the missing atomization estimate, now
+derived without assuming single-branch topology.
+
+\hypertarget{complete-posterior-bootstrap-under-the-critical-skeleton}{%
+\section{10. Complete-posterior bootstrap under the critical
+skeleton}\label{complete-posterior-bootstrap-under-the-critical-skeleton}}
+
+The full posterior theorem, in modular form, needs only the upstream
+critical skeleton:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  global monotone Bellman/Fisher optimality and the established
+  regularity;
+\item
+  complete consecutive gaps with \[
+  C_n/C_{n-1}\to q_*,\quad A_n/C_n\to h_*,\quad
+  J_n\sim\eta\Delta_n,
+  \] \[
+  B_n=C_{n-1}+(1-\eta)\Delta_n+o(C_n),\qquad
+  T([A_j,A_{j+1}))\subset[C_j,B_{j+1}];
+  \tag{10.1}
+  \]
+\item
+  either \(R(C_n)=o(C_n^2)\) directly, or the explicit full-output
+  critical equality \[
+  -C_n^{-2}\log p(C_n)\to h_*^2/(2\sigma^2),
+  \tag{10.2}
+  \] which Section 11 upgrades to the small-risk condition.
+\end{enumerate}
+
+Internal microgaps are allowed. Bare geometric ratios in (10.1) do not
+by themselves imply (10.2); an adjacent-band interior could otherwise
+have a lower rate.
+
+At \(y/C_n\to1\), explicit rate comparison gives the uniform nonadjacent
+margins
+
+\[
+E^-_{r\ge2}-E_*=0.0046003097953\ldots,\qquad
+E^+_{r\ge1}-E_*=0.0059742680884\ldots .
+\tag{10.3}
+\]
+
+The adjacent old band is split in half. Its near half is controlled by
+(9.6); its far half needs only monotonicity and \(T(x)\le B_n\). The
+latter has the still-positive exponent margin
+
+\[
+\kappa_*=0.000496850846674\ldots .
+\tag{10.4}
+\]
+
+These estimates hold after the first two output derivatives. Thus the
+full posterior on an \(O(L_n)\) window is the sum of the two adjacent
+endpoint Gaussians, up to uniform negligible errors.
+
+Let \(\widehat L_n\) be the equal-adjacent-component depth. Then
+
+\[
+\Pr(\text{old}\mid Y=C_n-\widehat L_n+s/\Delta_n)
+=\frac1{1+e^s}+o(1),
+\tag{10.5}
+\]
+
+\[
+h=C_n-\frac{\Delta_n}{1+e^s}+o(1).
+\tag{10.6}
+\]
+
+The literal action-gap midpoint depth \(L_n\) is not exactly
+\(\widehat L_n\). The corrected constant is
+
+\[
+\Delta_n(L_n-\widehat L_n)
+=\log\frac{J_n}{2\Delta_n-J_n}+o(1)
+\longrightarrow\log\frac{\eta}{2-\eta}<0.
+\tag{10.7}
+\]
+
+Accordingly the exact adjacent-mass defect is centered at
+\(\widehat L_n\):
+
+\[
+\Delta_n^2-\frac{A_n^2-A_{n-1}^2}{\sigma^2}
+=2\Delta_n\widehat L_n+2\log(A_n/A_{n-1})+o(1).
+\tag{10.8}
+\]
+
+Endpoint contact gives
+
+\[
+\boxed{\phi(\widehat L_n)
+=\frac{2K(C_n-A_n)}{\Delta_n^2}(1+o(1))},
+\qquad
+\boxed{\widehat L_n^2
+=2\log C_n-0.649616154233665+o(1)}.
+\tag{10.9}
+\]
+
+A separate rate comparison proves that the old Maxwell endpoint is owned
+by \(C_{n-1}\), without assuming ownership over the whole branch.
+Maxwell therefore yields
+
+\[
+A_n=\frac{C_n+\eta C_{n-1}}{1+\eta}
++\frac1{(1+\eta)L_n}+o(L_n^{-1}).
+\tag{10.10}
+\]
+
+Before linearizing the center recurrence, its exact implicit form and
+the contraction
+
+\[
+\rho=q_*F'(q_*)=0.3148692541\ldots<1
+\]
+
+first prove \(\zeta_n=C_n-q_*C_{n-1}=O(L_n)\). Only then may the
+quadratic remainders be discarded. The audited result is
+
+\[
+\zeta_n=0.3148692541\,\zeta_{n-1}
++1.3726618323\,L_n+o(L_n),
+\]
+
+\[
+\boxed{C_n=q_*C_{n-1}+2.003503478\,L_n+o(L_n).}
+\tag{10.11}
+\]
+
+The coefficient \(-0.02952667/L_n\) from (3.8) still requires stronger
+pre-normalization errors and is not part of the present theorem. The
+full one-sided inverse is also recovered uniformly for
+\(0\le s\le2L_n\):
+
+\[
+G(C_n+s)=C_n+26s
+-(C_n-A_n)e^{-L_ns-s^2/2}+o(1).
+\tag{10.12}
+\]
+
+Thus finite-scale posterior self-generation is closed from the complete
+critical skeleton. Sections 11--13 now establish that every unrestricted
+optimizer possesses such a literal cofinal skeleton.
+
+\hypertarget{rate-critical-ownership-and-posterior-midpoint-literalization}{%
+\section{11. Rate-critical ownership and posterior midpoint
+literalization}\label{rate-critical-ownership-and-posterior-midpoint-literalization}}
+
+The exact obstacle from Section 4 can decide which finite-scale side of
+a quadratic-rate tie is selected. For any compactly supported smooth
+\(f\), Gaussian integration by parts gives
+
+\[
+\mathcal B_f(t)=\mathbb E[2e_t(Z)f(t+Z)-f(t+Z)^2],
+\qquad e_t(z)=t-h(t+z).
+\tag{11.1}
+\]
+
+At a remote contact \((A_n,C_n)\), take
+
+\[
+f_n(y)=\chi(y-C_n)(C_n-h(y)).
+\]
+
+If \(R(C_n)\ge\varepsilon C_n^2\), score growth places a fixed fraction
+of that risk in a bounded noise window, so
+
+\[
+\mathcal B_{f_n}(C_n)\ge\tfrac12\varepsilon C_n^2.
+\tag{11.2}
+\]
+
+Let \(C_n/r_n\to c\) and \(A_n/r_n\to a\), where \(a\) is the
+rate-minimal positive source producing \(c\). At a continuity point
+\(x<a\), move a slowly shrinking normalized source slice about \(r_nx\)
+to \(C_n\). Bellman comparison at \(A_n\) gives
+
+\[
+0\le\delta_s(C_n)
+\le2K(A_n-s)(C_n-T(s)),\qquad s\in E_n.
+\tag{11.3}
+\]
+
+Minimality implies that continuity points can be chosen arbitrarily
+close to \(a\) with \(\tau(x)=b_x<c\). Choose one close enough that
+\(2K(a-x)(c-b_x)\) is below the gain in (11.2). Its baseline
+\(\mathcal B_{f_n}(T(x_n))\) is then Gaussian-exponentially small. The
+source slice has exponent \(x^2/(2\sigma^2)\), strictly below the
+full-output critical-window exponent \(a^2/(2\sigma^2)\). This
+contradicts the centered obstacle and proves the gap-free lift
+
+\[
+\boxed{
+\text{full-output rate-critical active contact}
+\Longrightarrow R(C_n)=o(r_n^2).}
+\tag{11.4}
+\]
+
+This uses left-minimal source attainment, but neither a pre-existing
+range gap nor pinning. The earlier fixed-slice version also gives a
+quantitative dichotomy: a fixed quadratic endpoint risk forces a fixed
+quadratic deficit below the direct source rate.
+
+At a superidentity contact \(A<C\), Bellman minimality alone gives, for
+all \(s>0\),
+
+\[
+\boxed{R(C-s)-R(C)\ge Ks\{2(C-A)-s\}.}
+\tag{11.5}
+\]
+
+Thus (11.4) and \(C-A\asymp C\) automatically supply a uniform left
+quadratic-risk cliff at each fixed relative distance from \(C\).
+
+If \(u<v\) are arbitrary Bellman contacts with sources \(x_u,x_v\), the
+two Bellman comparisons give
+
+\[
+K(v-u)(2x_u-u-v)
+\le R(v)-R(u)
+\le K(v-u)(2x_v-u-v).
+\tag{11.6}
+\]
+
+Hence risk is \(O(C)\)-Lipschitz on the entire scale-\(C\) contact set,
+regardless of the number of intervening microgaps. But the inference
+from this estimate and (11.5) to an inactive component is false. Let
+\(t=C-s\) be active at source \(x_t\). With \(F_x(v)=K(x-v)^2+R(v)\),
+(11.5) gives exactly
+
+\[
+F_{x_t}(C-s)-F_{x_t}(C)
+\ge 2Ks(x_t-A).
+\tag{11.7}
+\]
+
+Contact ordering permits \(x_t\le A\), so Bellman optimality and (11.7)
+are compatible; the alleged contradiction reduces to source ordering.
+The failure is structural. For \(A=C-d\), \(0<\lambda<1\), the local
+model
+
+\[
+x(C-s)=A-\lambda s,\qquad
+R(C-s)=2Kds-K(1-\lambda)s^2
+\tag{11.7a}
+\]
+
+has \(R(C)=0\), satisfies stationarity and the cliff with extra room,
+and has \((Kt^2+R(t))''=2K\lambda>0\). Thus every point immediately left
+of \(C\) can remain an active contact. This is not asserted to be a
+Gaussian posterior fixed point; it proves that Bellman geometry, risk
+criticality, and the cliff do not literalize the contact. Excluding such
+an occupied steep bridge requires a genuinely posterior/global argument.
+This countermodel is retained because it prevents the posterior argument
+below from being replaced by an invalid Bellman-only shortcut.
+
+That additional global argument is available at the canonical constants.
+The forward references here are logically acyclic: covariance-owner
+extraction first supplies effective subquadratic-risk contacts; the
+risk-to-rate lemma (13.19) and the standalone superidentity lemma (13.6)
+use no literal-gap conclusion. Only then does the midpoint argument
+(11.7b)--(11.7g) produce literal gaps, after which the adjacency and
+splicing arguments use them. First transfer the endpoint to a coalescing
+finite-rate rate-minimal selected representative and normalize \(C_n\)
+to one. If \(a=A_n/C_n\), the global linear bound and (13.6) give the
+compact range
+
+\[
+\frac12\le a\le\frac{10}{\sqrt{101}},\qquad
+1-a\ge v_*:=1-\frac{10}{\sqrt{101}}
+=0.00496280979\ldots.
+\tag{11.7b}
+\]
+
+Suppose an active contact \(t_n/C_n\to1-u\) exists with fixed
+\(0<u\le v_*\), and write its contact source as
+\(A_{t,n}=G(t_n)\).  Choose the monotone Bellman representative with
+\(T(A_{t,n})=t_n\).  Since \(t_n\asymp C_n\), monotonicity first forces
+\(A_{t,n}>0\) eventually: otherwise \(T(0)\ge t_n\), contradicting
+\(T(0)=O(1)\).  The global encoder bound
+\(\lvert T(x)\rvert\le2\lvert x\rvert+C_0\) then gives
+\[
+ \liminf_{n\to\infty}\frac{A_{t,n}}{C_n}
+ \ge \frac{1-u}{2}>0.
+\]
+After passage to a subsequence, write
+\(A_{t,n}/C_n\to a_t\); ordered contact slopes give \(a_t\le a\).
+The cliff, covariance
+rigidity from Section 12, and the sharp owner edge produce a normalized
+posterior action drop \(q>0\), an old action \(b=1-u-q\), and an actual
+owner source \(x>0\) satisfying
+
+\[
+q^2\ge Ku\{2(1-a)-u\},\qquad
+q\le2K(a_t-x)\le2Ka.
+\tag{11.7c}
+\]
+
+The owner fiber may be exponentially thin, but the source interval
+\((x,a_t)\) is macroscopic. A physical-width Gaussian source slab at its
+midpoint \(m=(x+a_t)/2\) has the bare source exponent, and monotonicity
+maps it into \([b,1-u]\). Evaluating a normalized output neighborhood of
+the original endpoint therefore gives
+
+\[
+I(1)\le\frac{m^2}{2\sigma^2}+\frac{(u+q)^2}{2},
+\qquad
+m\le a-\frac{q}{4K}.
+\tag{11.7d}
+\]
+
+Endpoint criticality and the Gaussian source marginal give
+\(I(1)=\psi(1)\ge a^2/(2\sigma^2)\). Hence a necessary condition for the
+bridge contact is
+
+\[
+D_a(u,q):=
+\frac{(a-q/(4K))^2-a^2}{2\sigma^2}
++\frac{(u+q)^2}{2}\ge0.
+\tag{11.7e}
+\]
+
+For \(K=0.04\), \(\sigma=5\),
+
+\[
+D_a(u,q)=1.28125q^2+\left(u-\frac a4\right)q+\frac{u^2}{2}.
+\tag{11.7f}
+\]
+
+This is convex in \(q\). On the admissible interval
+
+\[
+\sqrt{Ku(2v_*-u)}\le q\le2Ka,
+\]
+
+both endpoint values are strictly negative for
+\(a\in[1/2,10/\sqrt{101}]\) and \(0<u\le v_*\); the displayed estimates
+are uniform after the indicated normalization. At the upper endpoint
+this follows from \(u/a+2K\le2v_*+0.08<\sqrt3/(2\sigma)\); at the lower
+endpoint, division by \(q_0=\sqrt{Ku(2v_*-u)}\) gives
+
+\[
+\frac{D_a(u,q_0)}{q_0}
+\le3.75625v_*-\frac18<0.
+\]
+
+Thus (11.7e) is impossible. For every fixed \(0<\eta<v_*\), all contacts
+in \([C_n-v_*C_n,C_n-\eta C_n]\) are eventually excluded. The connected
+inactive component containing the fixed middle annulus has endpoints
+\((B_n,D_n)\), and the every-fixed-cutoff exclusion, (11.6), and Maxwell
+equality give
+
+\[
+\boxed{
+C_n-D_n=o(C_n),\quad
+D_n-B_n\ge\left(\frac{v_*}{2}+o(1)\right)C_n,\quad
+R(D_n)=o(C_n^2),\quad
+D_n-A_n^{\rm gap}\asymp C_n.}
+\tag{11.7g}
+\]
+
+This posterior-owner midpoint theorem repairs literalization without
+using the false Bellman-only inference.
+
+Finally, an exposed strict-old posterior-rate edge obeys a sharp global
+inequality. If action \(c\) at source \(a\) is owned by \(b<c\) at
+source \(x<a\), a source slice at \(x\) moved to \(c\) removes the
+macroscopic noise exponent. The exact obstacle and the two-contact chord
+bound give
+
+\[
+\boxed{c-b\le2K(a-x).}
+\tag{11.8}
+\]
+
+Along a complete exposed owner orbit,
+
+\[
+c_0-c_N\le2K(a_0-a_N).
+\tag{11.9}
+\]
+
+Since the canonical tail gain is at least \(0.9>2K=0.08\), an
+all-strict-old exposed orbit cannot descend to the origin. It must reach
+or accumulate at a positive rate-critical state. Superidentity is
+preserved and amplified:
+
+\[
+c_N-a_N\ge(c_0-a_0)+(1-2K)(a_0-a_N).
+\tag{11.10}
+\]
+
+Under complete one-sided exposure, the alternative that the entire
+positive tail stays below identity is also impossible. If
+\(\overline a\le1\), the established endpoint coupling gives
+
+\[
+\underline a\ge2-\sqrt{1+\sigma^{-2}}
+=0.980196\ldots>\sqrt{1-\sigma^{-2}}.
+\tag{11.11}
+\]
+
+The exposed chain supplies a positive rate-critical state with source
+\(A\), action \(C=rA\), and \(r\le1\). For an older source \(x=sA\), the
+tail gain bounds give \(\underline a sA\le T(x)\le sA<C\) whenever
+\(s<r\). Its doubled source-plus-noise exponent at observation \(C\) is
+at most
+
+\[
+\frac{s^2}{\sigma^2}+(r-\underline a s)^2.
+\]
+
+At
+
+\[
+s=\frac{\underline a r}{\underline a^2+\sigma^{-2}}<r,
+\]
+
+this equals
+
+\[
+\frac{r^2}{1+\sigma^2\underline a^2}
+<\frac1{\sigma^2},
+\tag{11.12}
+\]
+
+where the strict inequality follows from
+\(r^2\le1<\underline a^2+\sigma^{-2}\). This older source beats the
+purported direct critical rate \(A^2/(2\sigma^2)\), a contradiction.
+Therefore a completely exposed canonical tail has \(\overline a>1\).
+Starting the owner chain at a superidentity phase and using (11.10) then
+produces a superidentity critical accumulation.
+
+At the stage of this argument, the remaining caveat was one-sided
+visible exposure: a rate minimizer carried by a thin bridge need not
+visibly supply the source slice used in (11.8), and upper/lower rate
+ties can mix barycentrically. Section 12 removes this caveat without
+assuming a joint large-deviation principle.
+
+\hypertarget{covariance-rigidity-closes-the-phantom-owner-branch}{%
+\section{12. Covariance rigidity closes the phantom-owner
+branch}\label{covariance-rigidity-closes-the-phantom-owner-branch}}
+
+Let \((A_n,C_n)\) be arbitrary remote selected upper contacts at scale
+\(r_n\), and put
+
+\[
+e_n(z)=C_n-h(C_n+z),\qquad
+\frac{R(C_n)}{r_n^2}\to d^2>0.
+\tag{12.1}
+\]
+
+Universal upper-tail pinning gives \(e_n^-/r_n\to0\) in Gaussian
+\(L^2\). Since \(h\) is increasing, \(e_n/r_n\) is decreasing. After
+Helly extraction it converges to a nonnegative decreasing function
+\(e\). The exact stationarity identity
+
+\[
+2\mathbb E e_n(Z)+\mathbb E[Ze_n(Z)^2]
+=2K(A_n-C_n)=O(r_n)
+\tag{12.2}
+\]
+
+implies
+
+\[
+\mathbb E[Z e(Z)^2]=0.
+\]
+
+But \(e^2\) is decreasing, and Stieltjes Gaussian integration by parts
+gives
+
+\[
+\mathbb E[Z e(Z)^2]=\int\phi\,d(e^2)\le0,
+\tag{12.3}
+\]
+
+with equality only for a constant. Hence
+
+\[
+\boxed{e_n(z)/r_n\to d\quad\text{locally uniformly}},
+\qquad
+\boxed{h(C_n+z)/r_n\to b:=c-d<c.}
+\tag{12.4}
+\]
+
+The posterior derivative identity
+
+\[
+h'(y)=\operatorname{Var}(T(X)\mid T(X)+Z=y)
+\tag{12.5}
+\]
+
+then supplies a bounded shift \(z_n\) at which the conditional action
+concentrates at \(b r_n\). Partitioning its source preimage into
+\(O(r_n)\) physical-width bins produces a bin \(E_n\), centered at a
+normalized source \(x\), with conditional posterior fraction
+\(e^{-o(r_n^2)}\). Bayes' identity yields
+
+\[
+p(C_n+z_n)
+\le \mathbb P(X\in E_n)
+\exp\{-\tfrac12(c-b)^2r_n^2+o(r_n^2)\}.
+\tag{12.6}
+\]
+
+A compact probe equal to \((c-b)r_n\) near \(C_n\) has Fisher gain
+\(((c-b)^2-o(1))r_n^2\), while its norm is exponentially smaller than
+\(r_n^2\mathbb P(X\in E_n)\). On the same slice, Bellman comparison
+gives
+
+\[
+\delta_s(C_n)
+\le2K(A_n-s)(C_n-T(s)).
+\]
+
+The exact centered obstacle therefore forces the universal edge
+
+\[
+\boxed{c-b\le2K(a-x).}
+\tag{12.7}
+\]
+
+A direct positive-source likelihood comparison rules out \(b\le0\), so
+\(0<x<a\) and \(0<b<c\). Nested iteration telescopes (12.7), cannot
+reach the origin because the positive-tail gain is at least \(0.9>2K\),
+and has owner gaps tending to zero. A finite-depth diagonal then gives
+positive contacts with \(R=o(r^2)\). Reusing the same posterior
+concentration under the near-identity alternative and the sharp endpoint
+coupling proves \(\overline a>1\). Starting at a fixed superidentity
+phase preserves that margin throughout the diagonal. Running the
+construction on every prescribed divergent scale gives effective
+superidentity contacts with subquadratic endpoint risk in fixed
+proportional action windows. The risk-to-rate theorem in Section 13
+makes those contacts fully critical. It then invokes the midpoint
+theorem (11.7b)--(11.7g), which excludes occupied active bridges and
+turns them into literal gaps of one uniform relative width.
+
+This argument is stronger than the rate-based visible-owner lemma: it
+needs no joint LDP and is insensitive to \(e^{-r^\alpha}\) phantom
+weights and exponentially thin inverse preimages. Its covariance/owner
+portion survived hostile audit after replacing a false
+fixed-bin-fraction claim by the sufficient \(e^{-o(r^2)}\) bound and
+proving owner positivity separately. The later anti-fragmentation
+inference did not survive the deeper audit in Section 11, but the
+posterior-owner midpoint replacement did and has been independently
+re-audited.
+
+\hypertarget{local-critical-adjacency-annular-gap-density-and-exact-no-reset}{%
+\section{13. Local critical adjacency, annular gap density, and exact
+no-reset}\label{local-critical-adjacency-annular-gap-density-and-exact-no-reset}}
+
+Let \((B_n,C_n)\) be one of the literal critical gaps supplied by
+Sections 11--12, crossed at source \(A_n\). Pass to a good joint-rate
+subsequence and normalize \(C=1\). Endpoint criticality supplies a lower
+rate-minimizing source/action pair \((x,b)\) satisfying
+
+\[
+\psi(b)+\frac{(C-b)^2}{2}
+=\frac{A^2}{2\sigma^2},
+\qquad
+\psi(b)\ge\frac{x^2}{2\sigma^2}.
+\tag{13.1}
+\]
+
+The positive-tail upper gain \(b\le2x\) gives
+
+\[
+\boxed{
+\frac bC>\frac{50-\sqrt{76}}{50.5}
+=0.81746\ldots>0.8.}
+\tag{13.2}
+\]
+
+Suppose this predecessor has a strict lower covariance owner
+\((x',b')\). Put
+
+\[
+\delta=b-b'>0,\qquad \Delta=x-x'>0.
+\]
+
+The covariance edge gives \(\delta\le0.08\Delta\). Monotonicity maps the
+whole source interval \((x',x)\) into \([b',b]\), so an ordinary
+physical-width slice inside it keeps the bare Gaussian source exponent.
+Comparing doubled exponents at observation \(C\) gives
+
+\[
+Q_0-Q_b
+=-\frac{(x+x')\Delta}{\sigma^2}
+ +2(C-b)\delta+\delta^2.
+\]
+
+Using \(b'\le2x'\), \(\Delta\ge\delta/0.08\), and \(\sigma^2=25\),
+
+\[
+\boxed{
+\frac{Q_0-Q_b}{\delta}
+\le2C-2.5b-4.75\delta<0.}
+\tag{13.3}
+\]
+
+The ordinary intervening slice would therefore beat the alleged critical
+output rate at \(C\), a contradiction. Every lower predecessor is
+full-output rate-critical at its own center and has \(R(b_n)=o(r_n^2)\).
+
+The needed side-of-identity statement does not follow from (13.1); an
+earlier attempted inequality changes sign at \(b/C=12/13\). The next
+lemma is standalone and does not inherit the literal-gap assumption at
+the start of this section. Let \((x_n,b_n)\) be any positive
+rate-critical selected pair and write
+
+\[
+e_n(z)=b_n-h(b_n+z).
+\]
+
+Since \((e_n^+)^2\) is decreasing, its first Gaussian moment is
+nonpositive. Universal pinning controls the negative part, so
+stationarity gives
+
+\[
+2K(x_n-b_n)=R'(b_n)
+\le2\sqrt{R(b_n)}
+ +\mathbb E[|Z|(e_n^-)^2]
+=o(r_n).
+\tag{13.4}
+\]
+
+Thus \(x\le b\). Put \(\eta_0=b-x\). For a source \(s=x-\gamma\) mapped
+to \(u=b-j\), an ordinary source slab, partitioned into only \(O(r_n)\)
+fixed-width action bins, bypasses arbitrary inverse thinness. Output
+criticality and Bellman optimality give respectively
+
+\[
+j^2\ge\frac{2x\gamma-\gamma^2}{\sigma^2},
+\qquad
+j\le2(\gamma+\eta_0).
+\tag{13.5}
+\]
+
+Writing \(t=\gamma/x\) and maximizing over \(0<t<1\) proves the uniform
+critical-superidentity theorem
+
+\[
+\boxed{
+\frac{b-x}{x}
+\ge\frac{\sqrt{1+4\sigma^2}}{2\sigma}-1
+=\frac{\sqrt{101}}{10}-1
+=0.0049875621\ldots.}
+\tag{13.6}
+\]
+
+Equation (13.6) proves a uniform separation of the action from its
+source. The Bellman-only active-bridge model (11.7a) shows why this
+separation alone does not literalize the contact. Applying the
+posterior-owner midpoint theorem (11.7b)--(11.7g), however, replaces
+every critical predecessor by a literal critical upper gap endpoint at
+\(o(r_n)\) distance, preserving its normalized source and action rates.
+Thus the adjacency and Maxwell conclusions below are unconditional for
+the unrestricted optimizer.
+
+For critical centers \(c_i\), put
+
+\[
+Q_i(y)=\psi(c_i)+\frac{(y-c_i)^2}{2}.
+\]
+
+If \(c_j<c_i\) ties the self site at \(y=c_i\), any critical
+\(c_k\in(c_j,c_i)\) would satisfy
+
+\[
+Q_k(c_i)
+\le\psi(c_j)
+ +\frac{(c_k-c_j)^2+(c_i-c_k)^2}{2}
+<Q_j(c_i),
+\]
+
+a contradiction. Hence \(j=i-1\). Subtracting \(y^2/2\) from the full
+family makes every rate parabola affine; slope ordering then proves
+
+\[
+\boxed{
+I(y)=Q_{i-1}(y),\qquad c_{i-1}<y<c_i,}
+\tag{13.7}
+\]
+
+with a unique normalized rate owner. Noncritical contacts and microgaps
+are thereby grouped into the intervening band.
+
+It remains to obtain derivative-level ownership at the lower Maxwell
+endpoint without assuming H2. Write
+
+\[
+C_-=C_{i-1},\quad C=C_i,\quad
+s=B-C_-,\quad J=C-B\asymp C.
+\]
+
+Monotonicity, \(R(C_-)=o(C^2)\), and pinning at \(B\) first give only
+
+\[
+R(B)=s^2+o(C^2),
+\qquad
+R'(B)\le2s+o(C).
+\tag{13.8}
+\]
+
+Stationarity and Maxwell equality imply
+
+\[
+R'(B)=2K(A-B),
+\qquad
+s^2=K\{J^2-2J(A-B)\}+o(C^2).
+\]
+
+Consequently
+
+\[
+\boxed{
+s\ge\{\sqrt{1+K}-1\}J-o(C)\asymp C.}
+\tag{13.9}
+\]
+
+Only after this macroscopic separation is known may endpoint inverse
+steepness be used. On the near half of the preceding source band,
+
+\[
+T(A_-+a)-C_-
+\le\frac{a}{cC_-L_-}.
+\]
+
+At observation \(B+z\), its exact log-likelihood ratio to the endpoint
+germ is bounded by
+
+\[
+-\frac{A_-a}{\sigma^2}-\frac{a^2}{2\sigma^2}
+ +(B-C_-+z)v-\frac{v^2}{2}.
+\tag{13.10}
+\]
+
+The source loss is \(\Theta(Ca)\), while the channel reward is only
+\(O(a/L_-)\). The far half has a fixed \(\Theta(C^2)\) source loss when
+\(v=o(C)\), and strict rate-cell separation when \(v=\Theta(C)\). Thus
+the complete tilted old band is atomized and
+
+\[
+\boxed{
+R'(B)=2(B-C_-)+o(C).}
+\tag{13.11}
+\]
+
+Stationarity and Maxwell now yield, with \(\eta=(1+K)^{-1/2}\),
+
+\[
+\boxed{
+A_i=\frac{C_i+\eta C_{i-1}}{1+\eta}+o(C_i),}
+\tag{13.12}
+\]
+
+\[
+\boxed{
+B_i=C_{i-1}+(1-\eta)(C_i-C_{i-1})+o(C_i),}
+\]
+
+\[
+\boxed{
+C_i-B_i=\eta(C_i-C_{i-1})+o(C_i).}
+\tag{13.13}
+\]
+
+The adjacent critical-rate tie is
+
+\[
+(C_i-C_{i-1})^2
+=\frac{A_i^2-A_{i-1}^2}{\sigma^2}+o(C_i^2).
+\tag{13.14}
+\]
+
+If the exact predecessor germs splice into one cofinal consecutively
+indexed critical chain, then for \(q_i=C_i/C_{i-1}>1\), equations
+(13.12)--(13.14) give an approximate scalar recurrence. Its complete
+dichotomy is \(q_i\to1\) or
+\(q_i\to q_*\). Literal macroscopic gaps give a uniform lower bound on
+\(q_i-1\), so the boundary branch is impossible:
+
+\[
+\boxed{
+q_i\longrightarrow q_*
+=1.07729338968122\ldots.}
+\tag{13.15}
+\]
+
+The midpoint theorem supplies the literal-gap input, so the preceding
+argument proves the local one-new-critical-well mechanism and every
+fixed-depth canonical predecessor germ. Fixed-depth closure alone is not
+enough: the associated finite-block forest can have arbitrarily deep blocks
+whose roots drift to infinity and no infinite ray. Applying
+covariance-owner descent at every prescribed scale, followed by midpoint
+literalization, supplies the annular literal endpoints needed to splice
+those blocks.
+
+Before giving that closure, it is useful to record why a more obvious
+route does not work. A cumulative Maxwell or cost budget cannot exclude
+resets. With
+
+\[
+G(t)=t+\frac{R'(t)}{2K},
+\]
+
+every gap satisfies the signed identity
+
+\[
+\boxed{\int_B^C\{G(t)-A\}\,dt=0.}
+\tag{13.16}
+\]
+
+The positive obstacle area lies on an unused action interval and
+therefore has zero controlled-state mass. Any genuine source-weighted
+reset penalty at scale \(C\) is instead only
+
+\[
+O\!\left(Ce^{-h^2C^2/(2\sigma^2)}\right),
+\]
+
+which is summable even over infinitely many geometric resets. Endpoint
+risk telescopes with signs, and \(R(t)/t^2\) has no monotonicity. Thus
+the budget route cannot rule out resets. What would suffice is a
+\emph{local} all-test improvement at each reset,
+
+\[
+\operatorname{FI}(p_{S_C}\Vert p)
+-\mathbb E\delta_X(S_C(X))>0,
+\tag{13.17}
+\]
+
+because that contradicts globality one reset at a time. No such reset
+competitor has been proved, but the annular splice below makes it
+unnecessary.
+
+\hypertarget{risk-to-rate-lift}{%
+\subsection{13.1 Risk-to-rate lift}\label{risk-to-rate-lift}}
+
+Let \((A_n,C_n)\) be positive effective selected contacts on a scale
+\(r_n\to\infty\), with \(R(C_n)=o(r_n^2)\). After a good joint-rate
+extraction, replace them by rate-minimal selected representatives
+\((A_n^*,C_n^*)\) with \(C_n^*-C_n=o(r_n)\). The exact two-contact
+inequality (11.6) gives
+
+\[
+|R(C_n^*)-R(C_n)|\le O(r_n)|C_n^*-C_n|=o(r_n^2).
+\tag{13.18}
+\]
+
+If \(I(c)<\psi(c)\), the bounded-window barycentric-attainment theorem
+produces an attained \(b<c\) such that, for every fixed \(M\),
+
+\[
+\sup_{|z|\le M}
+\left(\frac{h(C_n^*+z)}{r_n}-b\right)_+\longrightarrow0.
+\]
+
+On a fixed noise interval this forces \(C_n^*-h(C_n^*+z)\ge(c-b)r_n/2\),
+contradicting (13.18). Hence
+
+\[
+\boxed{I(c)=\psi(c).}
+\tag{13.19}
+\]
+
+The effective-support qualification is automatic for owner contacts.
+Each owner step retains one of only \(O(r_n)\) physical source/action
+bins. The Cantor diagonal depth may be chosen to increase so slowly that
+the cumulative bin loss is \(e^{-o(r_n^2)}\), leaving a finite joint
+quadratic rate. Thus no null-source graph decoration enters (13.19).
+
+\hypertarget{uniform-annular-density-of-literal-critical-gaps}{%
+\subsection{13.2 Uniform annular density of literal critical
+gaps}\label{uniform-annular-density-of-literal-critical-gaps}}
+
+At an arbitrary scale \(r_n\), start the covariance-owner descent from a
+positive-mass graph germ: take a physical unit source slab, partition
+its \(O(r_n)\)-sized action image into unit bins, and retain a heaviest
+bin. This loses only \(O(\log r_n)=o(r_n^2)\) in log mass and avoids a
+null-point selector decoration. If the initial normalized pair is
+\((a_0,c_0)\), the positive-tail gain \(c_0\ge\ell a_0\), \(\ell>2K\),
+and owner telescoping give
+
+\[
+c_\infty\ge c_0-2Ka_0
+\ge c_0\left(1-\frac{2K}{\ell}\right)>0.
+\tag{13.20}
+\]
+
+The terminal contact has subquadratic risk in a fixed proportional
+action window. Equation (13.19) makes every rate-minimal representative
+fully output-critical, and (13.6) makes it uniformly superidentity.
+Consequently there are fixed \(0<\lambda<\Lambda\) and \(v_0>0\) with
+the following sequential annular-density property: for every
+\(r_n\to\infty\), one can select effective Bellman contacts
+\((A_n,C_n)\) such that
+
+\[
+\boxed{
+\lambda r_n\le C_n\le\Lambda r_n,\qquad
+C_n-A_n\ge v_0C_n,\qquad
+R(C_n)=o(r_n^2),\qquad I(c)=\psi(c)
+}
+\tag{13.21}
+\]
+
+on every good joint-rate subsequence with \(C_n/r_n\to c\). This is
+uniform annular density of effective critical contact germs. Equations
+(11.7)--(11.7a) show why Bellman geometry alone cannot literalize them,
+but the midpoint theorem (11.7b)--(11.7g) applies to their rate-minimal
+selected representatives. After a harmless enlargement of
+\([\lambda,\Lambda]\), it produces fixed \(j_0,v_0>0\) and literal gaps
+\((B_n,D_n;A_n^{\rm gap})\) in the same annulus with
+
+\[
+D_n-B_n\ge j_0D_n,\qquad
+D_n-A_n^{\rm gap}\ge v_0D_n,\qquad
+R(D_n)=o(D_n^2).
+\tag{13.21a}
+\]
+
+Let \(m_{\rm gap}(r)\) be the infimum of \(R(D)/D^2\) over exact gaps
+with these uniform geometric bounds and \(\lambda r\le D\le\Lambda r\).
+If \(m_{\rm gap}(r)\not\to0\), running the arbitrary-scale construction
+on a violating scale sequence contradicts its definition. Hence
+
+\[
+\boxed{m_{\rm gap}(r)\longrightarrow0.}
+\tag{13.21b}
+\]
+
+Uniform-width gaps have relatively separated upper endpoints, so there
+are only finitely many candidates in each compact positive annulus and
+the infimum admits an exact deterministic representative.
+
+\hypertarget{bounded-depth-exact-splicing}{%
+\subsection{13.3 Bounded-depth exact
+splicing}\label{bounded-depth-exact-splicing}}
+
+Choose \(Q>\Lambda/\lambda\) and exact minimizing anchor gaps \(E_n\)
+with upper endpoints
+
+\[
+\lambda Q^n\le C_n\le\Lambda Q^n,
+\qquad R(C_n)/C_n^2=m_{\rm gap}(Q^n)\to0.
+\]
+
+Their ratios lie in a fixed interval \((1,Q_{\rm a}]\). Choose a fixed
+integer \(N\) with
+
+\[
+(1-j_0)^NQ_{\rm a}<1.
+\tag{13.22}
+\]
+
+The fixed-depth predecessor theorem, applied at depth \(N\) to the upper
+anchors, gives exact finite arrays of literal critical gaps. Their upper
+endpoints decrease by at least the factor \(1-j_0\), so the array from
+\(E_{n+1}\) crosses the level of \(E_n\) within \(N\) steps. If it
+jumped strictly across \(E_n\) along infinitely many indices, one common
+joint-rate subsequence would contain the two anchors and all \(N\)
+predecessors. Equal-curvature adjacency would then put the critical
+center \(E_n\) strictly between two immediately adjacent critical
+centers, a contradiction. If the centers only coalesced at normalized
+scale, uniform separation of distinct literal gaps makes them the same
+exact gap.
+
+Thus every sufficiently remote adjacent anchor pair is joined by at most
+\(N\) exact predecessor gaps. Concatenating those finite arrays gives
+one exact cofinal skeleton
+
+\[
+\boxed{(B_i,C_i;A_i),\qquad C_i\uparrow\infty,}
+\tag{13.23}
+\]
+
+with \(R(C_i)=o(C_i^2)\), consecutive critical ownership, and
+\(T([A_i,A_{i+1}))\subset[C_i,B_{i+1}]\). Every remote subsequence has a
+fixed anchor depth, so the subsequence principle makes (13.12)--(13.14)
+uniform along the entire exact chain, and (13.15) follows
+unconditionally. Reflection gives the negative tail.
+
+\appendix
+\input{robust_bridge_parameter_extension.tex}
+
+\hypertarget{the-all-test-supremum-is-exactly-the-globality-gap}{%
+\section{14. The all-test supremum is exactly the globality
+gap}\label{the-all-test-supremum-is-exactly-the-globality-gap}}
+
+The exact obstacle (4.3) can be completed one step further. For an
+arbitrary decoder \(g\), define its encoder-best-response value
+
+\[
+\mathcal V(g)
+=\mathbb E_X\inf_t
+\left\{
+K(X-t)^2+\mathbb E_Z[t-g(t+Z)]^2
+\right\}.
+\tag{14.1}
+\]
+
+Let \(h\) be the matched decoder of a Bellman candidate \(T\). Gaussian
+integration by parts and completion of the square give, for every test
+\(f\),
+
+\[
+\boxed{
+\mathcal B_f(t)=R_h(t)-R_{h+f}(t).}
+\tag{14.2}
+\]
+
+Indeed, if \(e_t(z)=t-h(t+z)\), then \(\rho(t+z)=-e_t(z)-z\), so
+
+\[
+\mathcal B_f(t)
+=\mathbb E\{2e_t(Z)f(t+Z)-f(t+Z)^2\}.
+\]
+
+Subtracting the Bellman slack and taking the pointwise supremum yields
+the exact decoder-response identity
+
+\[
+\boxed{
+\Gamma_T(f):=
+\mathbb E_X\sup_t\{\mathcal B_f(t)-\delta_X(t)\}
+=\mathcal V(h)-\mathcal V(h+f).}
+\tag{14.3}
+\]
+
+Thus matched Bellman/posterior equations make \(h\) stationary for
+\(\mathcal V\), but globality requires it to be a global minimizer of
+this nonconvex functional.
+
+There is an even sharper gap formula. For a competitor \(S\), let
+
+\[
+g_S=\partial_y\log(p_S/p).
+\]
+
+The Fisher dual completes as
+
+\[
+\mathbb E\mathcal B_f(S(X))
+=\operatorname{FI}(p_S\Vert p)
+-\|f-g_S\|_{L^2(p_S)}^2.
+\]
+
+Together with (2.1) and the measurable maximum theorem, this gives
+
+\[
+\boxed{
+\Gamma_T(f)
+=\sup_S\left\{
+\overline J(T)-\overline J(S)
+-\|f-g_S\|_{L^2(p_S)}^2
+\right\}.}
+\tag{14.4}
+\]
+
+Smooth compact tests are dense in the relevant score spaces. Therefore
+
+\[
+\boxed{
+\sup_{f\in C_c^\infty}\Gamma_T(f)
+=\overline J(T)-J^*,}
+\tag{14.5}
+\]
+
+where \(J^*\) is the unrestricted optimum. Equation (14.5) is a
+no-shortcut theorem: checking all tests is not a routine local
+verification after free-boundary matching; its optimum is exactly the
+original global suboptimality gap.
+
+The same identity also blocks a tempting uniqueness shortcut. If
+\(T_1,T_2\) are two global optimizers and
+\(d=h_2-h_1 =\partial_y\log(p_2/p_1)\), then cross-comparison gives
+
+\[
+\boxed{
+\operatorname{FI}(p_2\Vert p_1)
+=\mathbb E\delta_X^{\,1}(T_2(X)),\qquad
+\Gamma_{T_1}(d)=0.}
+\tag{14.6}
+\]
+
+Here \(\Gamma_{T_1}(d)=0\) is understood in the completed finite-energy
+score space, equivalently as the limit of compactly supported smooth
+truncations; the cross score need not itself be compactly supported.
+
+Both quantities in the first equality may be positive: cross-globality
+forces exact saturation, not equality of the output laws. In fact, for
+\(h_\lambda=h_1+\lambda d\), posterior orthogonality gives the corridor
+
+\[
+J^*\le\mathcal V(h_\lambda)
+\le J^*+\min\left\{
+\lambda^2\operatorname{FI}(p_1\Vert p_2),
+(1-\lambda)^2\operatorname{FI}(p_2\Vert p_1)
+\right\}.
+\tag{14.7}
+\]
+
+Thus decoder interpolation need not be flat or convex between two
+distinct global minima. A uniqueness proof needs exact tail
+synchronization or a strict full cross-score inequality, neither of
+which follows from tail contraction.
+
+This also explains the scope of the favorable remote-boundary
+calculation. The \(q_*\) tail has response factor
+
+\[
+\chi_*=0.271488449\ldots<1
+\]
+
+on its adjacent boundary block, with asymptotically negligible remote
+off-diagonal rows. That does not control compact central tests, creation
+of new actions, nonadjacent reassignment, macroscopic band mergers, or
+delocalized center-tail modes. A direct all-test proof must control all
+of them, or be replaced by an exact
+branch-classification/global-lower-bound theorem.
+
+\hypertarget{central-free-boundaries-existence-versus-selection}{%
+\section{15. Central free boundaries: existence versus
+selection}\label{central-free-boundaries-existence-versus-selection}}
+
+The central problem has an exact convex-envelope formulation. Put
+
+\[
+a(t)=Kt^2+R(t),\qquad
+H(t)=\frac{(a^{**})'(t)}{2K}.
+\tag{15.1}
+\]
+
+The encoder is the generalized inverse of \(H\), its controlled law is
+\(d(\Phi_\sigma\circ H)\), and this law regenerates \(p,h,R,a\). On an
+occupied interval,
+
+\[
+H(t)=t+\frac{R'(t)}{2K}.
+\]
+
+On a range gap \((B_j,C_j)\), \(H=A_j\) and the exact Maxwell conditions
+are
+
+\[
+\boxed{
+a'(B_j)=a'(C_j)
+=\frac{a(C_j)-a(B_j)}{C_j-B_j}
+=2KA_j.}
+\tag{15.2}
+\]
+
+Two useful structural facts can be proved without solving that nonlinear
+system.
+
+First, every compact action interval contains only finitely many
+nondegenerate range gaps. The function \(a\) is real analytic. A contact
+with its lower convex envelope cannot have \(a''<0\), while every
+noncontact component contains a point with \(a''<0\); otherwise \(a\)
+would be convex there and coincide with its endpoint chord. A nonzero
+real-analytic \(a''\) has only finitely many sign components on a
+compact interval. Thus the compact core is a finite-gap, though still
+function-valued and nonlocal, free-boundary problem.
+
+Second, an exact occupied tail germ has at most one central
+continuation. If two matched monotone Bellman encoders have the same
+inverse \(H\) on one open occupied action interval, then their analytic
+risks satisfy \(R_1-R_2=c\) globally. With
+
+\[
+\rho_i=(\log p_i)',\qquad
+u_i=\sqrt{p_i},\qquad
+q_i=-4u_i''/u_i=-2\rho_i'-\rho_i^2,
+\]
+
+Gaussian integration by parts gives
+
+\[
+R_i=1-\varphi*q_i.
+\tag{15.3}
+\]
+
+Gaussian injectivity implies \(q_2=q_1+c\). For
+\(\mathcal L_1=-4d^2/dy^2-q_1\),
+
+\[
+\mathcal L_1u_1=0,\qquad
+\mathcal L_1u_2=cu_2.
+\]
+
+Cutoff self-adjointness and positivity of \(u_1,u_2\) force \(c=0\);
+ground-state simplicity gives \(p_1=p_2\). Gaussian deconvolution and
+uniqueness of monotone transport then give \(T_1=T_2\) almost
+everywhere.
+
+This exact-germ theorem does not make the asymptotic tail data unique.
+The leading recurrence is forward contractive: an interval of finite
+entry ratios has the same limit \(q_*\), while backward continuation
+amplifies a perturbation near the fixed point by
+
+\[
+\frac1{F'(q_*)}=3.421399\ldots.
+\]
+
+The corrected recurrence does define a sharper center-dependent tail
+phase. Writing \(s_*=2.00350347797836\ldots\), summability of
+\(q_*^{-n}L_n\) gives
+
+\[
+\boxed{
+\Lambda=\lim_{n\to\infty}q_*^{-n}C_n\in(0,\infty),\qquad
+C_n=\Lambda q_*^n-
+\frac{s_*}{q_*-1}L_n+o(L_n).}
+\tag{15.4}
+\]
+
+Relabeling the exact chain multiplies \(\Lambda\) by a power of \(q_*\),
+so the intrinsic phase is \(\vartheta=\log_{q_*}\Lambda\pmod1\). The
+proved scalar asymptotic tail equations are compatible with a continuum
+of such phases; this does not assert that each phase is realized by a
+Bellman policy. \(\Lambda\) is fixed only after the entire
+center-plus-tail branch is fixed. Recentering changes every center by
+one constant and hence leaves both limits \(q_*^{-n}C_n^\pm\) unchanged.
+Thus centering alone does not synchronize the positive and negative
+phases; reflection merely swaps them.
+
+Moreover, changing the central controlled law changes the Gaussian
+posterior analytically on every remote interval. Exact matching
+therefore requires a center-dependent tail response, not finitely many
+Cauchy data.
+
+Existence of a global optimizer is known, so some central connector
+exists nonconstructively. The finite-gap theorem applies to its compact
+core. Section 13 now supplies one exact cofinal \(q_*\) gap skeleton on
+each tail. What it does not supply is the exact occupied analytic germ
+between those gaps or the center-dependent branch selected by the
+asymptotic data.
+
+\hypertarget{updated-exact-proof-ledger}{%
+\section{16. Updated exact proof
+ledger}\label{updated-exact-proof-ledger}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Obligation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Remaining input
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sharp endpoint risk from a critical macroscopic gap & Proved; applicable
+on every global-optimizer tail & (8.8), (11.7g), (13.23) \\
+Adjacent atomization through hidden microgaps & Proved for every
+global-optimizer tail & (9.6), (13.23) \\
+Full posterior two-center regeneration & Proved for every
+global-optimizer tail & Skeleton bootstrap plus (13.23) \\
+Literal-midgap/equal-odds correction & Proved for every global-optimizer
+tail & (10.7)--(10.8) \\
+Leading \(q_*\) recurrence and \(+2.0035L_n\) correction & Proved for
+every global-optimizer tail & (10.11), (13.12)--(13.15), (13.23) \\
+Rate-criticality \(\Rightarrow\) finite endpoint ownership & Proved from
+left-minimal source attainment, without a gap & (11.4) \\
+Critical cliff \(\Rightarrow\) literal owned gap & \textbf{False as
+previously stated} & Exact cancellation (11.7) and active-bridge model
+(11.7a) \\
+Critical superidentity contact \(+\) posterior owner \(\Rightarrow\)
+literal gap & Proved at the canonical constants & Midpoint-source
+exponent contradiction, (11.7b)--(11.7g) \\
+All-strict-old visibly exposed owner orbit & Excluded; also forces
+\(\overline a>1\) & (11.8)--(11.12) \\
+Multicomponent phantom/barycentric owner mixing & Proved impossible &
+Covariance rigidity and (12.5)--(12.7) \\
+Effective superidentity contacts at every remote scale, within fixed
+multiplicative factors & Proved & Owner iteration, arbitrary-scale
+diagonalization, (13.19)--(13.21) \\
+Literal macroscopic critical-gap extraction & Proved & Posterior
+midpoint bridge exclusion and Maxwell transfer \\
+Strict-old predecessor at a literal critical center & Proved impossible
+& Monotone intervening slice and (13.3) \\
+Positive critical center is uniformly superidentity & Proved & Pinning,
+slab/bin criticality, Bellman comparison, (13.6) \\
+Fixed-depth critical adjacency and Maxwell geometry & Proved & Rate
+cells, midpoint literalization, and two-stage endpoint bootstrap \\
+Effective subquadratic contact risk \(\Rightarrow\) full output
+criticality & Proved & Rate-minimal replacement and bounded-window
+strict-old contradiction, (13.18)--(13.19) \\
+Uniform annular density of effective critical contacts & Proved &
+Arbitrary-scale owner descent and (13.20)--(13.21) \\
+Uniform annular density of literal critical gaps & Proved & (11.7g),
+(13.21a)--(13.21b) \\
+Exact cofinal/no-reset critical indexing & Proved & Bounded-ratio
+anchors and fixed-depth splice, (13.22)--(13.23) \\
+\(q_*\) selection on the exact cofinal critical chain & Proved &
+Approximate recurrence plus uniform literal macro-gaps \\
+Maxwell-area or accumulated reset budget & Ruled out as a closure route
+& Signed area is exactly zero; Gaussian-weighted reset costs are
+summable \\
+Existence of an optimizer and its actual central connector & Proved
+nonconstructively & Direct-method optimizer existence \\
+Finitely many free boundaries in every compact core & Proved & Analytic
+curvature/contact argument \\
+Central minimizer with a frozen exterior and restricted global
+certificate & Proved & Compact law minimization and exact Fisher
+identity \\
+Uniqueness from a prescribed exact occupied tail germ & Proved &
+Analytic risk continuation, Gaussian injectivity, ground-state
+simplicity \\
+Continuation from asymptotic \(q_*,h_*,L_n\) data & Open & Asymptotic
+data do not specify an exact tail germ \\
+Center-dependent tail response and branch selection & Open & Solve the
+fully coupled nonlocal free-boundary system \\
+Global dominance of a completed candidate & Open & Prove
+\(\Gamma_T(f)\le0\) for every test using (14.3), equivalently make
+(14.5) vanish \\
+Explicit optimizer identification / exact value / uniqueness & Open &
+Requires branch selection and global certification \\
+\end{longtable}
+
+The unrestricted optimizer is therefore \textbf{not yet identified}, but
+its remote tail is now forced: every global optimizer has exact cofinal
+positive and negative critical skeletons, the local Maxwell geometry
+holds uniformly, and their ratios converge to \(q_*\) with the
+finite-scale posterior law of Section 10. The Bellman-only
+literalization route was false, but the posterior-owner midpoint
+argument supplies the missing global contradiction. What remains is
+exact center-dependent branch selection and an unrestricted certificate
+for a completed branch. Asymptotic tail data do not specify an exact
+occupied germ, and (14.5) shows that the all-test supremum is exactly
+the remaining globality gap.
+
+\hypertarget{reproducible-certified-computational-checkpoint}{%
+\section{17. Reproducible certified computational
+checkpoint}\label{reproducible-certified-computational-checkpoint}}
+
+The transcript-only policy reported at \(0.166922317532977655\) and the
+stronger transcript-only lower bound \(0.0343110519\) cannot be
+replayed: their policy tables, interval manifests, and root certificates
+are absent. They are not used here.
+
+A public UCP controller was instead reconstructed with 2,000 source
+cells. Interpreting its encoder table as an exact step map and its
+decoder table as an exact piecewise-linear map with constant exterior
+continuation makes every cost integral a finite combination of Gaussian
+masses and truncated first and second moments. A 128-bit Arb evaluation
+gives
+
+\[
+J_{\rm step+PL}\in
+[0.16692443257904120885891118538422360613,
+ 0.16692443257904120885891118538422376701].
+\tag{17.1}
+\]
+
+The older information-theoretic converse is also reproducible with a
+directed scalar root enclosure and gives \(J^*>0.02760480\). Therefore
+the rigorous canonical bracket presently reproduced in this workspace is
+
+\[
+\boxed{
+0.02760480<J^*
+<0.166924432579041208858911185384224.}
+\tag{17.2}
+\]
+
+The continuous branchwise version with its recomputed posterior decoder
+has the high-accuracy diagnostic value \(0.16692435153521185\), but that
+number is not outward-rounded. The certified interval in (17.1), not the
+diagnostic value, is the rigorous upper bound used in this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{Witsenhausen1968}
+H. S. Witsenhausen,
+\emph{A counterexample in stochastic optimum control},
+\emph{SIAM Journal on Control}, vol. 6, no. 1, pp. 131--147, 1968.
+\href{https://doi.org/10.1137/0306011}{doi:10.1137/0306011}.
+
+\bibitem{WuVerdu2011}
+Y. Wu and S. Verd\'u,
+\emph{Witsenhausen's counterexample: A view from optimal transport theory},
+in \emph{Proceedings of the 50th IEEE CDC--ECC}, pp. 5732--5737, 2011.
+\href{https://doi.org/10.1109/CDC.2011.6160829}
+{doi:10.1109/CDC.2011.6160829}.
+
+\bibitem{McEneaneyHan2015}
+W. M. McEneaney and S. H. Han,
+\emph{Optimization formulation and monotonic solution method for the
+Witsenhausen problem},
+\emph{Automatica}, vol. 55, pp. 55--65, 2015.
+\href{https://doi.org/10.1016/j.automatica.2015.02.026}
+{doi:10.1016/j.automatica.2015.02.026}.
+
+\bibitem{AjorlouJadbabaie2021}
+A. Ajorlou and A. Jadbabaie,
+\emph{Local optimality of almost piecewise-linear quantizers for
+Witsenhausen's problem},
+\emph{IEEE Transactions on Automatic Control}, vol. 66, no. 7,
+pp. 3152--3168, 2021.
+\href{https://doi.org/10.1109/TAC.2020.3016931}
+{doi:10.1109/TAC.2020.3016931}.
+
+\bibitem{TsengTang2017}
+S.-H. Tseng and A. Tang,
+\emph{A local search algorithm for the Witsenhausen's counterexample},
+in \emph{Proceedings of the 56th IEEE CDC}, pp. 5014--5019, 2017.
+\href{https://doi.org/10.1109/CDC.2017.8264401}
+{doi:10.1109/CDC.2017.8264401}.
+
+\bibitem{GroverParkSahai2013}
+P. Grover, S. Y. Park, and A. Sahai,
+\emph{The finite-dimensional Witsenhausen counterexample},
+\emph{IEEE Transactions on Automatic Control}, vol. 58, no. 9,
+pp. 2344--2359, 2013.
+\href{https://doi.org/10.1109/TAC.2013.2257595}
+{doi:10.1109/TAC.2013.2257595}.
+
+\bibitem{Saldi2019}
+N. Sald{\i},
+\emph{A topology for team policies and existence of optimal team policies in
+stochastic team theory},
+\emph{Operations Research Letters}, vol. 47, no. 5, pp. 419--424, 2019.
+\href{https://arxiv.org/abs/1711.00639}{arXiv:1711.00639}.
+
+\bibitem{SaldiYukselLinder2017}
+N. Sald{\i}, S. Y\"uksel, and T. Linder,
+\emph{Finite model approximations and asymptotic optimality of quantized
+policies in decentralized stochastic control},
+\emph{IEEE Transactions on Automatic Control}, vol. 62, no. 5,
+pp. 2360--2373, 2017.
+\href{https://arxiv.org/abs/1511.04657}{arXiv:1511.04657}.
+
+\bibitem{GuoShamaiVerdu2005}
+D. Guo, S. Shamai, and S. Verd\'u,
+\emph{Mutual information and minimum mean-square error in Gaussian channels},
+\emph{IEEE Transactions on Information Theory}, vol. 51, no. 4,
+pp. 1261--1282, 2005.
+\href{https://doi.org/10.1109/TIT.2005.844072}
+{doi:10.1109/TIT.2005.844072}.
+
+\end{thebibliography}
+
+\end{document}

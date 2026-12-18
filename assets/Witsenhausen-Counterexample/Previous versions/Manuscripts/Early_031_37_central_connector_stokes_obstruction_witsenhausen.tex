@@ -1,0 +1,768 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,mathrsfs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{hypertexnames=false}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\TV}{\operatorname{TV}}
+
+\title{The central connector is a Stokes-scale matching problem\\
+\large Exact closure, conditional recovery, and a finite-data obstruction
+for the canonical Witsenhausen optimizer}
+\author{Continuation memorandum}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The universal far-tail theorem for the canonical Witsenhausen problem
+determines literal gaps, the ratio $q_*$, and the first
+$\sqrt{\log C}$ correction for every unrestricted global optimizer.  This
+note asks whether those data close the finite central connector.  We give
+an exact answer.  The matched posterior/free-boundary system does close as
+one nonlinear operator on the generalized inverse $H$, but the operator is
+genuinely infinite dimensional.  If the exact exterior controlled law is
+known, then the entire central law is equivalent to one bilateral Laplace
+transform.  An exact output germ on any open interval recovers that
+transform and hence recovers the central connector uniquely.  In contrast,
+at a critical tail center $C_n$ a bounded central change enters the output
+only at relative scale
+\[
+ \exp\{-(\beta_*-o(1)) C_n^2\},
+ \qquad \beta_*=0.48139564924599\ldots .
+\]
+It is therefore invisible to every algebraic tail expansion, including the
+$q_*$ law, its stable power mode, and all finite powers of $C_n^{-1}$.
+
+We also prove a local finite-data no-go theorem.  In any occupied central
+interval, no continuous finite vector of posterior, Maxwell, or tail
+boundary observables can identify the central controlled law among nearby
+laws, even after mass, mean, and any prescribed finite collection of linear
+moment constraints are imposed.  The proof is an exact Borsuk--Ulam
+argument, not a dimension count.  This does not rule out uniqueness inside
+the much smaller set of globally matched Bellman solutions.  It does prove
+that the already established far-tail asymptotics are not boundary data of
+sufficient strength to select that solution.  The missing matching datum is
+the full exponentially small Laplace/Stokes function, or equivalently one
+exact occupied output germ.  No uniqueness or exact-value claim is made.
+
+The exact return operator nevertheless has a useful strict monotonicity:
+its CDF pairing is precisely the symmetric relative Fisher information.
+We derive the corresponding central/tail splice inequalities for any two
+hypothetical global branches.  Bellman convexification has the same sign,
+not the opposite sign needed for synchronization, and the two directed
+splice tests collapse to one sign-indefinite Fisher rectangle term.  In the
+far tail this undecided term is itself at the Stokes scale above.
+\end{abstract}
+
+\section{Model and the exact inverse free-boundary operator}
+
+Let
+\[
+ X\sim N(0,\sigma^2),\qquad Z\sim N(0,1),\qquad K=k^2,
+\]
+and let $T$ denote the controlled-state map.  For a controlled-state law
+$\mu$ put
+\[
+ p_\mu=\varphi*\mu,\qquad
+ q_\mu=-4\frac{(\sqrt{p_\mu})''}{\sqrt{p_\mu}},\qquad
+ c_\mu=\varphi*q_\mu .
+\]
+Gaussian integration by parts gives the fixed-decoder risk
+\[
+ R_\mu(t)=1-c_\mu(t).
+\]
+
+We first record the exact closure in a form which makes its dimensionality
+visible.  Let $H:\R\to\R$ be a continuous nondecreasing proper map for
+which the law below has finite second moment and all displayed Gaussian
+convolutions are finite.  Define the Stieltjes probability law
+\begin{equation}
+ \mu_H=d(\Phi_\sigma\circ H).
+ \tag{1.1}
+\end{equation}
+Flat intervals of $H$ are range gaps of the generalized inverse.  Set
+\begin{equation}
+ \begin{split}
+ p_H&=\varphi*\mu_H,\qquad
+ q_H=-4(\sqrt{p_H})''/\sqrt{p_H},\qquad c_H=\varphi*q_H,\\
+ A_H(t)&=Kt^2-c_H(t),\qquad
+ \mathcal F(H)=\frac{1}{2K}\,\partial A_H^{**}.
+ \end{split}
+ \tag{1.2}
+\end{equation}
+Here $A_H^{**}$ is the lower convex envelope, and $\partial A_H^{**}$
+is its monotone subgradient graph.  When a single-valued convention is
+needed, one may take the right derivative.
+
+\begin{proposition}[Exact posterior--obstacle closure]
+\label{prop:closure}
+A monotone encoder $T$ and its matched posterior decoder are
+person-by-person optimal if and only if the generalized inverse $H$ of $T$
+satisfies
+\begin{equation}
+ H=\mathcal F(H)
+ \tag{1.3}
+\end{equation}
+as monotone graphs.  Its controlled law is then (1.1), and $T$ is the
+generalized inverse of $H$.  On a noncontact interval $(B,C)$, (1.3) is
+equivalent to the Maxwell equations
+\begin{equation}
+ A_H'(B)=A_H'(C)
+ =\frac{A_H(C)-A_H(B)}{C-B}.
+ \tag{1.4}
+\end{equation}
+Global team optimality is equivalent to (1.3) together with
+\begin{equation}
+ \FI(p_S\Vert p_H)
+ \le \E\,\delta_X^H(S(X))
+ \qquad\text{for every finite-energy encoder }S,
+ \tag{1.5}
+\end{equation}
+where $\delta^H$ is the fixed-decoder Bellman slack.
+\end{proposition}
+
+\begin{proof}
+The Bellman objective, up to the $t$-independent term $Kx^2+1$, is
+\[
+ A_H(t)-2Kxt.
+\]
+Its minimizers are precisely the contact points of $A_H$ with
+$A_H^{**}$ at which $2Kx\in\partial A_H^{**}(t)$.  Hence the monotone
+Bellman selector is the generalized inverse of
+$(2K)^{-1}\partial A_H^{**}$.  Its pushforward law has distribution
+function $\Phi_\sigma\circ H$, which proves both directions of (1.3).
+The chord characterization of a component on which
+$A_H>A_H^{**}$ gives (1.4).  Finally, the exact fixed-decoder identity
+\[
+ \overline J(S)-\overline J(T)
+ =\E\delta_X^H(S(X))-\FI(p_S\Vert p_H)
+\]
+gives (1.5).
+\end{proof}
+
+Proposition~\ref{prop:closure} is an exact closure, but it is not a finite
+shooting equation: Gaussian convolution, the ground-state quotient, and
+convexification act on the whole graph of $H$.
+
+\section{The exact central datum is a bilateral Laplace transform}
+
+Fix $M>0$ and split a controlled law as
+\[
+ \mu=\nu+\tau,qquad
+ \nu=\mu|_{[-M,M]},\qquad
+ \tau=\mu|_{\R\setminus[-M,M]}.
+\]
+The two measures are subprobabilities.  Define
+\begin{equation}
+ \mathscr L_\nu(z)
+ :=\int_{-M}^M e^{zt-t^2/2}\,\nu(dt),\qquad z\in\mathbb C.
+ \tag{2.1}
+\end{equation}
+
+\begin{theorem}[Exact central recovery from one output germ]
+\label{thm:recovery}
+The function $\mathscr L_\nu$ is entire of exponential type at most $M$,
+and
+\begin{equation}
+ p_\mu(y)-p_\tau(y)=\varphi(y)\mathscr L_\nu(y)
+ \qquad(y\in\R).
+ \tag{2.2}
+\end{equation}
+Consequently, if the exact exterior law $\tau$ and the exact output density
+$p_\mu$ on any nonempty open real interval are known, then $\nu$ is uniquely
+determined.  If the source-to-action order is fixed, monotone transport then
+recovers the central encoder uniquely.
+\end{theorem}
+
+\begin{proof}
+For $|t|\le M$,
+$|e^{zt-t^2/2}|\le e^{M|z|}$, so dominated differentiation proves that
+(2.1) is entire and has the asserted type.  The Gaussian identity
+\[
+ \varphi(y-t)=\varphi(y)e^{yt-t^2/2}
+\]
+gives (2.2).  Hence an output germ and $\tau$ determine
+$\mathscr L_\nu$ on an open interval.  The identity theorem determines it
+on $\mathbb C$.  Its derivatives at zero are
+\[
+ \mathscr L_\nu^{(r)}(0)
+ =\int_{-M}^M t^r e^{-t^2/2}\,\nu(dt),\qquad r\ge0.
+\]
+If two central measures give the same transform, their difference,
+weighted by the strictly positive function $e^{-t^2/2}$, annihilates all
+polynomials.  Polynomials are uniformly dense in $C([-M,M])$, so the
+weighted signed measure, and hence the original signed measure, is zero.
+The last claim is uniqueness of one-dimensional monotone transport from the
+atomless Gaussian source.
+\end{proof}
+
+The theorem identifies the datum which an exact central shooting method
+would have to match.  It is the whole function $\mathscr L_\nu$, not a
+finite tuple of endpoint values.
+
+\section{The exact center-return mismatch and its linearization}
+
+Suppose that an exact exterior controlled law $\tau$ and an occupied
+exterior inverse germ $H_{\rm ext}$ on an open action interval
+$I_{\rm ext}$ are prescribed.  For a central law $\nu$ define
+\begin{equation}
+ \mathfrak M_\tau(\nu)(t)
+ :=t-\frac{1}{2K}\frac{d}{dt}
+       \bigl(\varphi*q_{\nu+\tau}\bigr)(t)-H_{\rm ext}(t),
+ \qquad t\in I_{\rm ext}.
+ \tag{3.1}
+\end{equation}
+This is the exact center-to-tail return mismatch.  An exact continuation of
+the prescribed occupied germ must satisfy
+\begin{equation}
+ \mathfrak M_\tau(\nu)\equiv0\quad\hbox{on }I_{\rm ext}.
+ \tag{3.2}
+\end{equation}
+Since the first two terms in (3.1) are real analytic, (3.2) is an equality
+of analytic germs and therefore represents countably many scalar equations
+at any one point of $I_{\rm ext}$.
+
+There is an exact monotonicity identity, but it is an
+infinite-dimensional one.  For two central laws $\nu_1,\nu_2$ with the
+same exterior $\tau$ and the same central mass, let $F_i$ be the CDF of
+$\mu_i=\nu_i+\tau$, and put
+\[
+ G_i(t)=t-\frac{1}{2K}(\varphi*q_i)'(t).
+\]
+
+\begin{theorem}[Strict cumulative-distribution monotonicity]
+\label{thm:monotone}
+With the notation above,
+\begin{equation}
+ \boxed{
+ 2K\int_\R (F_2-F_1)(G_2-G_1)\,dt
+ =\FI(p_2\Vert p_1)+\FI(p_1\Vert p_2).}
+ \tag{3.3}
+\end{equation}
+The common value is nonnegative and is zero if and only if
+$\nu_1=\nu_2$.  The same formula holds with $G_i$ replaced by any common
+reference-subtracted return mismatch, because the reference cancels in the
+difference.
+\end{theorem}
+
+\begin{proof}
+The ground-state identity gives
+\[
+ \FI(p_2\Vert p_1)+\FI(p_1\Vert p_2)
+ =\int_\R(p_2-p_1)(q_2-q_1).
+\]
+Write $\Delta F=F_2-F_1$ and $\Delta c=\varphi*(q_2-q_1)$.
+Symmetry of Gaussian convolution and Stieltjes integration by parts give
+\[
+ \int(p_2-p_1)(q_2-q_1)
+ =\int \Delta c\,d\Delta F
+ =-\int \Delta F\,\Delta c'
+ =2K\int \Delta F\,(G_2-G_1).
+\]
+There is no boundary term because the exterior laws and central masses are
+the same, so $\Delta F$ is compactly supported.  Relative Fisher
+information vanishes in both directions exactly when $p_1=p_2$.
+Gaussian deconvolution then gives $\mu_1=\mu_2$, hence
+$\nu_1=\nu_2$.
+\end{proof}
+
+The linearization makes the infinite-order character exact.  Let
+$p=\varphi*(\nu+\tau)$, $\rho=(\log p)'$, and perturb $\nu$ by a compactly
+supported signed measure $\xi$ of total mass zero.  Put
+\begin{equation}
+ \dot p=\varphi*\xi,qquad \ell=\frac{\dot p}{p}.
+ \tag{3.4}
+\end{equation}
+Since $q=-2\rho'-\rho^2$, direct differentiation gives
+\begin{equation}
+ \dot q=-2\ell''-2\rho\ell'.
+ \tag{3.5}
+\end{equation}
+Consequently
+\begin{equation}
+ \boxed{
+ D\mathfrak M_\tau(\nu)[\xi]
+ =\frac1K\frac{d}{dt}\,
+   \varphi*\bigl(\ell''+\rho\ell'\bigr).}
+ \tag{3.6}
+\end{equation}
+
+\begin{theorem}[Full-germ injectivity but finite-jet degeneracy]
+\label{thm:return}
+Assume the base law has the established cofinal forced tails, and let
+$\xi$ be supported in a fixed compact central interval with $\xi(\R)=0$.
+Then
+\begin{equation}
+ D\mathfrak M_\tau(\nu)[\xi]\equiv0
+ \quad\hbox{on one nonempty open interval}
+ \qquad\Longrightarrow\qquad \xi=0.
+ \tag{3.7}
+\end{equation}
+Thus the full analytic return germ sees every central direction.
+
+In contrast, for every finite collection of points and derivative orders,
+the map
+\begin{equation}
+ \xi\longmapsto
+ \left(
+  \partial_t^{r_j}D\mathfrak M_\tau(\nu)[\xi](t_j)
+ \right)_{j=1}^N
+ \tag{3.8}
+\end{equation}
+has an infinite-dimensional kernel, even after any prescribed finite
+collection of linear moment constraints is imposed on $\xi$.
+
+Finally, every nonzero smooth compactly supported mass-preserving direction
+$\xi$ produces a return variation which takes both signs on $\R$:
+\begin{equation}
+ \inf_t D\mathfrak M_\tau(\nu)[\xi](t)<0<
+ \sup_t D\mathfrak M_\tau(\nu)[\xi](t).
+ \tag{3.9}
+\end{equation}
+Hence the natural return map has no pointwise order monotonicity with which
+to bracket a mass-preserving central shooting parameter.
+
+If $\Xi(t)=\xi((\! -\infty,t])$, the infinitesimal version of
+Theorem~\ref{thm:monotone} is the positive energy identity
+\begin{equation}
+ \boxed{
+ K\int_\R \Xi(t)D\mathfrak M_\tau(\nu)[\xi](t)\,dt
+ =\int_\R p(y)|\ell'(y)|^2\,dy.}
+ \tag{3.10}
+\end{equation}
+Thus the return is strictly monotone in the CDF pairing even though its
+pointwise variation necessarily changes sign.
+\end{theorem}
+
+\begin{proof}
+Suppose the left side of (3.7) vanishes on an open interval.  Analyticity
+and (3.6) show that $(\varphi*\dot q)'=0$ on $\R$.  Hence
+$\varphi*\dot q=d$ for a constant $d$, and injectivity of Gaussian
+convolution on tempered distributions gives $\dot q=d$.  Equation (3.5)
+then becomes
+\begin{equation}
+ (p\ell')'=-\frac d2p.
+ \tag{3.11}
+\end{equation}
+Now
+\[
+ p\ell'=\dot p'-\rho\dot p.
+\]
+The compact support of $\xi$ gives Gaussian decay of $\dot p$ and
+$\dot p'$, while the matched global score $\rho$ has at most linear
+growth.  Therefore $p\ell'\to0$ at both infinities.  Integrating (3.11)
+over $\R$ yields $d=0$.  A second integration gives $p\ell'=0$, so
+$\ell$ is constant.  Thus $\dot p=ap$; integration and $\xi(\R)=0$ give
+$a=0$.  Gaussian injectivity finally gives $\xi=0$.
+
+For (3.8), smooth compactly supported signed densities satisfying mass and
+any finite moment constraints form an infinite-dimensional vector space.
+The displayed finite vector is linear on that space, so its kernel remains
+infinite dimensional.
+
+The forced-tail lower envelope and the compact support of $\xi$ imply that
+$\ell$ and all derivatives in (3.5) decay Gaussian-fast relative to the
+tail output.  Thus $D\mathfrak M_\tau(\nu)[\xi]$ is continuous and
+integrable, tends to zero at both infinities, and
+\[
+ \int_\R D\mathfrak M_\tau(\nu)[\xi](t)\,dt=0
+\]
+by (3.6).  It is not identically zero by (3.7).  A nonzero continuous
+integrable function of zero integral must take both signs, proving (3.9).
+
+Finally, expanding Theorem~\ref{thm:monotone} for
+$\nu_2=\nu+\varepsilon\xi$ gives
+\[
+ 2K\int \Xi D\mathfrak M_\tau(\nu)[\xi]
+ =2\int p|\ell'|^2.
+\]
+Division by two proves (3.10).  Equivalently, it follows directly from
+$\int\dot p\dot q=2\int p|\ell'|^2$ and Stieltjes integration by parts.
+\end{proof}
+
+\begin{theorem}[Exact occupied-germ uniqueness]
+\label{thm:germ}
+If two fully matched monotone Bellman policies have the same inverse on one
+open occupied interval, then they are identical.
+\end{theorem}
+
+\begin{proof}
+On that interval
+$H_i=t+R_i'/(2K)$, so analyticity makes $R_1-R_2$ constant globally.
+Writing $u_i=\sqrt{p_i}$ and
+$q_i=-4u_i''/u_i$, Gaussian injectivity gives $q_2-q_1=d$ for the same
+constant.  The nonnegative ground-state forms of
+$-4d^2/dy^2-q_1$ and $-4d^2/dy^2-q_2$, tested respectively at $u_2$ and
+$u_1$, give $d\ge0$ and $-d\ge0$.  Hence $d=0$; ground-state simplicity,
+Gaussian deconvolution, and monotone transport give equality of the two
+policies.  Theorem~\ref{thm:return} is the infinitesimal central-law version
+of this exact-germ rigidity.
+\end{proof}
+
+\begin{corollary}[Exact exterior-law rigidity]
+\label{cor:exterior}
+Let two matched monotone Bellman policies have controlled laws
+$\mu_1,\mu_2$.  If, for some $M<\infty$,
+\[
+ \mu_1|_{\R\setminus[-M,M]}=\mu_2|_{\R\setminus[-M,M]},
+\]
+then the policies are identical.  Hence two distinct matched branches
+cannot differ only in a compact central law: their difference must leak,
+however weakly, into every sufficiently remote tail.
+\end{corollary}
+
+\begin{proof}
+Equality of the exterior measures and of total mass makes their CDFs equal
+on both exterior rays.  Therefore their source inverse maps
+$H_i=\Phi_\sigma^{-1}\circ F_i$ agree there.  The cofinal literal-gap
+theorem supplies open occupied intervals arbitrarily far out; on any one
+of them Bellman matching gives
+\[
+ G_i(t)=t+\frac{R_i'(t)}{2K}=H_i(t).
+\]
+Thus the two occupied inverse germs agree.  Theorem~\ref{thm:germ} finishes
+the proof.
+\end{proof}
+
+\section{Why the universal tail expansion cannot see the center}
+
+We now use the established canonical far-tail theorem as an input.  Write
+$C_n$ for a positive critical center, $A_n$ for its source threshold, and
+$M_n=\Pr\{A_n\le X<A_{n+1}\}$.  The complete posterior bootstrap gives
+\begin{equation}
+ p_\mu(C_n)=\varphi(0)M_n(1+o(1)),qquad
+ \log M_n=-\frac{A_n^2}{2\sigma^2}-\log A_n+O(1),
+ \tag{4.1}
+\end{equation}
+and
+\begin{equation}
+ \frac{A_n}{C_n}\longrightarrow
+ h_*:=\frac{q_*+\eta}{q_*(1+\eta)},qquad
+ \eta=(1+K)^{-1/2}.
+ \tag{4.2}
+\end{equation}
+
+\begin{theorem}[Central information is beyond all algebraic tail orders]
+\label{thm:stokes}
+Let $\delta\nu$ be a finite signed measure supported in $[-M,M]$, and put
+$\delta p=\varphi*\delta\nu$.  Along the canonical critical centers,
+\begin{equation}
+ \frac{|\delta p(C_n)|}{p_\mu(C_n)}
+ \le
+ \exp\{-(\beta_*-o(1))C_n^2\},
+ \tag{4.3}
+\end{equation}
+where
+\begin{equation}
+ \beta_*:=\frac12-\frac{h_*^2}{2\sigma^2}>0.
+ \tag{4.4}
+\end{equation}
+For $(K,\sigma)=(0.04,5)$,
+\begin{equation}
+ h_*=0.964477857547994\ldots,qquad
+ \boxed{\beta_*=0.48139564924599\ldots.}
+ \tag{4.5}
+\end{equation}
+The same estimate, with an additional polynomial factor in $C_n$, holds
+for every fixed derivative $\delta p^{(r)}(C_n)$.  Uniformly on windows
+$|y-C_n|=o(C_n)$, its right side is
+$\exp\{-(\beta_*-o(1))C_n^2\}$.  If $\mu+\delta\nu$ is another positive
+law with the same exterior part, the perturbation of every fixed finite jet
+of the posterior score on such a window is therefore $o(C_n^{-N})$ for
+every $N<\infty$.
+\end{theorem}
+
+\begin{proof}
+For $C_n>M$,
+\[
+ |\delta p(C_n)|
+ \le \|\delta\nu\|_{\TV}\,\varphi(C_n-M).
+\]
+Divide by (4.1) and take logarithms.  Equations (4.1)--(4.2) give
+\begin{align*}
+ \log\frac{|\delta p(C_n)|}{p_\mu(C_n)}
+ &\le -\frac{(C_n-M)^2}{2}
+       +\frac{A_n^2}{2\sigma^2}+O(\log C_n)\\
+ &=-\left(\frac12-\frac{h_*^2}{2\sigma^2}+o(1)\right)C_n^2,
+\end{align*}
+which is (4.3).  Differentiating the Gaussian kernel multiplies it by a
+Hermite polynomial in $C_n-t$, yielding only a fixed polynomial factor.
+The same argument is uniform when $|y-C_n|=o(C_n)$.  Since
+$p_\mu^{(r)}/p_\mu$ grows at most polynomially on the posterior windows
+used in the tail bootstrap, the quotient rule transfers the estimate to
+every fixed logarithmic derivative.  A negative quadratic exponential is
+smaller than every power, proving the last assertion.
+\end{proof}
+
+\begin{remark}[What the exponent means]
+The source band producing $C_n$ has logarithmic mass
+$-h_*^2C_n^2/(2\sigma^2)$, whereas a bounded central action must cross a
+unit-noise distance $C_n+O(1)$ and pays exponent $-C_n^2/2+O(C_n)$.
+Their difference is $-(\beta_*-o(1))C_n^2$.  Thus the center is a
+Stokes-scale forcing of the tail problem.  Adding arbitrarily many powers
+of $C_n^{-1}$ to the $q_*$ expansion cannot reveal it.
+\end{remark}
+
+\section{An exact finite-data no-go theorem}
+
+The preceding estimate concerns asymptotic expansions.  The following
+topological statement is independent of any expansion.
+
+\begin{theorem}[No finite continuous posterior summary identifies a
+central law]
+\label{thm:borsuk}
+Let $I$ be a bounded open action interval and let a central subprobability
+$\nu_0$ have a Lebesgue density bounded below by a positive constant on
+some compact subinterval $J\Subset I$.  Let $N<\infty$, and let
+\begin{equation}
+ \Psi:\mathcal U\longrightarrow\R^N
+ \tag{5.1}
+\end{equation}
+be any continuous vector of observables on a neighborhood $\mathcal U$ of
+$\nu_0$ in the weak topology.  The observables may include finitely many
+values or derivatives of $p$, the posterior score, $q$, $c=\varphi*q$,
+the analytic Bellman inverse, Maxwell residuals, or finite-cut tail phase
+proxies, whenever the selected quantities are continuous on $\mathcal U$.
+
+Then every sufficiently small neighborhood of $\nu_0$ contains two
+distinct positive central laws $\nu_+$ and $\nu_-$ such that
+\begin{equation}
+ \Psi(\nu_+)=\Psi(\nu_-),\qquad
+ \nu_+(I)=\nu_-(I)=\nu_0(I).
+ \tag{5.2}
+\end{equation}
+The pair can simultaneously be required to have the same mean and the same
+values of any prescribed finite family of linear moment constraints.
+\end{theorem}
+
+\begin{proof}
+Include the constant function, the identity function, and all prescribed
+linear constraints in one finite list.  The space $C_c^\infty(J)$ has an
+infinite-dimensional subspace annihilating that list.  Choose $N+1$
+linearly independent functions $g_0,\ldots,g_N$ in this subspace.  For
+$a=(a_0,\ldots,a_N)\in\R^{N+1}$ put
+\[
+ \nu_a=\nu_0+\left(\sum_{j=0}^N a_jg_j(t)\right)dt.
+\]
+On a sufficiently small Euclidean sphere $S^N_\varepsilon$, the lower
+density bound for $\nu_0$ makes every $\nu_a$ positive, and every imposed
+linear constraint is unchanged.  Shrinking $\varepsilon$ also puts all
+$\nu_a$ in $\mathcal U$.
+
+The map $a\mapsto\Psi(\nu_a)$ is continuous from $S^N_\varepsilon$ to
+$\R^N$.  By the Borsuk--Ulam theorem there is an $a$ on that sphere for
+which
+\[
+ \Psi(\nu_a)=\Psi(\nu_{-a}).
+\]
+Linear independence of the $g_j$ and $a\ne0$ imply
+$\nu_a\ne\nu_{-a}$.  Taking $\nu_+=\nu_a$ and
+$\nu_-=\nu_{-a}$ proves the result.
+\end{proof}
+
+\begin{remark}[Precise scope]
+Theorem~\ref{thm:borsuk} concerns the posterior map on nearby admissible
+central laws.  The two laws produced by Borsuk--Ulam need not both solve the
+Bellman fixed point, much less the all-test globality inequalities.  Hence
+the theorem does not disprove uniqueness of the global optimizer.  It does
+disprove a different, commonly implicit step: one cannot replace the
+nonlocal posterior by finitely many tail boundary numbers and then infer
+that the central law has been identified.
+\end{remark}
+
+\section{Cross-splice synchronization: exact inequalities and the remaining
+sign obstruction}
+
+The strict CDF monotonicity suggests comparing two hypothetical global
+branches by swapping only a tail.  This can be carried out exactly.  Let
+$T_1,T_2$ be two global encoders, let $p_i$ be their output densities, and
+let $\delta_x^{\,i}$ be the Bellman slack for the decoder matched to
+$T_i$.  For a measurable source set $E$, define the splice
+\[
+ S_E(x)=\begin{cases}
+ T_2(x),&x\in E,\\
+ T_1(x),&x\notin E,
+ \end{cases}
+ \qquad p_E=\varphi*((S_E)_\#\gamma_\sigma).
+\]
+No monotonicity of the raw splice is needed: it is an admissible encoder,
+and monotone rearrangement to the same controlled law could only reduce its
+first-stage cost.
+
+\begin{theorem}[Complementary-splice Fisher superadditivity]
+\label{thm:splice}
+For every measurable partition $E,E^c$,
+\begin{align}
+ \boxed{\FI(p_2\Vert p_1)
+ \ge \FI(p_E\Vert p_1)+\FI(p_{E^c}\Vert p_1),}
+ \tag{6.1}\\
+ \boxed{\FI(p_1\Vert p_2)
+ \ge \FI(p_E\Vert p_2)+\FI(p_{E^c}\Vert p_2).}
+ \tag{6.2}
+\end{align}
+Consequently, violation of either inequality by one central/tail swap
+rules out coexistence of the two complete branches as global optimizers.
+\end{theorem}
+
+\begin{proof}
+The exact slack identity and globality of $T_1$ give
+\[
+ \FI(p_E\Vert p_1)
+ \le \E\!\left[\mathbf 1_E(X)
+          \delta_X^{\,1}(T_2(X))\right].
+\]
+The analogous bound for $E^c$ and addition yield
+\[
+ \FI(p_E\Vert p_1)+\FI(p_{E^c}\Vert p_1)
+ \le \E\delta_X^{\,1}(T_2(X)).
+\]
+Because both endpoint policies have the same global value, their full
+cross-slack identity makes the last term exactly
+$\FI(p_2\Vert p_1)$.  This proves (6.1).  Starting from $T_2$, the splice
+$S_E$ replaces it by $T_1$ on $E^c$, while $S_{E^c}$ replaces it on $E$.
+The same argument proves (6.2).
+\end{proof}
+
+The inequalities are sharp necessary tests, but they do not automatically
+have the strict orientation needed for synchronization.  This can be seen
+at two complementary levels.
+
+\begin{proposition}[Bellman projection has the same sign as CDF
+monotonicity]
+\label{prop:samesign}
+For any two matched monotone Bellman policies, not necessarily global, put
+$\Delta G=G_2-G_1$.  Then for every source point $x$,
+\begin{equation}
+ \boxed{
+ -2K\int_{T_1(x)}^{T_2(x)}\Delta G(t)\,dt
+ =\delta_x^{\,1}(T_2(x))+\delta_x^{\,2}(T_1(x))\ge0.}
+ \tag{6.3}
+\end{equation}
+After averaging,
+\begin{equation}
+ \boxed{
+ \int_\R(F_2-F_1)\Delta G\,dt
+ =-\E\int_{T_1(X)}^{T_2(X)}\Delta G(t)\,dt\ge0.}
+ \tag{6.4}
+\end{equation}
+Thus convex-envelope/Bellman projection reinforces, rather than reverses,
+the sign in Theorem~\ref{thm:monotone}.
+\end{proposition}
+
+\begin{proof}
+Let $\Delta c=c_2-c_1$, so $\Delta c'=-2K\Delta G$.
+The quadratic first-stage terms cancel when the two cross slacks are added,
+and $R_i=1-c_i$ gives
+\[
+ \delta_x^{\,1}(T_2(x))+\delta_x^{\,2}(T_1(x))
+ =\Delta c(T_2(x))-\Delta c(T_1(x)).
+\]
+This is (6.3), and nonnegativity is pointwise Bellman optimality.  For any
+integrable $g$, the common-source monotone coupling obeys
+\[
+ \E\int_{T_1(X)}^{T_2(X)}g(t)\,dt
+ =-\int_\R(F_2-F_1)(t)g(t)\,dt.
+\]
+Taking $g=\Delta G$ proves (6.4).
+\end{proof}
+
+There is also an exact relative-Fisher chain-rule obstruction.  Relative to
+$p=p_1$, write
+\[
+ a=p_E-p,\qquad b=p_{E^c}-p.
+\]
+Then $p_2=p+a+b$, and (6.1) says that the rectangle defect
+\begin{equation}
+ \mathfrak X_p(a,b)
+ :=\FI(p+a+b\Vert p)-\FI(p+a\Vert p)-\FI(p+b\Vert p)
+ \tag{6.5}
+\end{equation}
+must be nonnegative.  Since
+$\FI(r\Vert p)=I(r)-\int r q_p$, all affine terms cancel and
+\begin{equation}
+ \boxed{
+ \mathfrak X_p(a,b)
+ =2\int_0^1\!\!\int_0^1\!\!\int_\R
+ r_{s,t}
+ \left(\frac{a}{r_{s,t}}\right)'
+ \left(\frac{b}{r_{s,t}}\right)'
+ dy\,ds\,dt,}
+ \qquad
+ r_{s,t}=p+sa+tb.
+ \tag{6.6}
+\end{equation}
+The four corner densities are positive, and $r_{s,t}$ is their convex
+bilinear interpolation, so the formula has no positivity ambiguity.
+
+The reverse-reference condition (6.2) is not an independent hidden sign.
+Indeed, using $p_2=p+a+b$ and
+$(p+a)+(p+b)=p+p_2$, the ground-state identity gives exactly
+\[
+ \FI(p_1\Vert p_2)-\FI(p_E\Vert p_2)-\FI(p_{E^c}\Vert p_2)
+ =\mathfrak X_p(a,b).
+\]
+Thus both directed splice tests reduce to the same Fisher rectangle defect.
+
+To prove (6.6), note that
+\[
+ D^2I_r[a,b]
+ =2\int r\left(\frac ar\right)'
+             \left(\frac br\right)'.
+\]
+Twice applying the fundamental theorem of calculus on the unit rectangle
+gives (6.6).  The last integrand is a bilinear Dirichlet pairing and has no
+fixed sign.  For example, at sufficiently small amplitude, choosing
+$b=a$ makes its leading term positive, whereas choosing
+$b=-\lambda a$ with $0<\lambda<1$ makes it negative while all four corner
+densities remain positive.  Relative Fisher information alone therefore
+cannot supply the sign required by (6.1).
+
+For a central/tail partition, Theorem~\ref{thm:stokes} shows why this
+failure is especially severe: the overlap between the direct central
+output perturbation and a remote tail perturbation is beyond all algebraic
+orders.  The sign of (6.6) is then a Stokes-scale quantity.  A certified
+negative value would exclude a proposed pair by Theorem~\ref{thm:splice},
+but the universal $q_*$ tail equations do not determine that sign.
+
+\section{Exact status of central branch selection}
+
+The results above separate three levels of boundary information.
+
+\begin{enumerate}
+\item The universal data $q_*$, the $\sqrt{\log C_n}$ correction, tail
+phase, and stable algebraic mode do not select the center.  Direct central
+information lies at relative scale
+$\exp\{-(0.4813956\ldots-o(1))C_n^2\}$.
+
+\item Finitely many exact posterior or Maxwell observations also do not
+identify a nearby central law before Bellman/global restrictions are
+imposed, by Theorem~\ref{thm:borsuk}.
+
+\item An exact exterior controlled law together with one exact output germ
+does identify the center, by Theorem~\ref{thm:recovery}.  Equivalently, the
+full entire function $\mathscr L_\nu$ is sufficient boundary data.
+\end{enumerate}
+
+Thus the nonlocal posterior map can be closed exactly by
+Proposition~\ref{prop:closure}, but it cannot be reduced to the finite
+asymptotic shooting problem suggested by the leading tail recurrence.  To
+finish the unrestricted canonical problem one must still prove that the
+global all-test inequalities select one fixed point of (1.3), or determine
+the full Laplace/Stokes datum and show that its matched branch is globally
+dominant.  The present derivation closes the nature of the missing datum;
+it does not manufacture it, and therefore does not claim the exact optimizer,
+value, oddness, or uniqueness.
+
+\end{document}

@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\mmse}{\mathsf{mmse}}
+\title{Hostile Replay Audit of the Piecewise $m=128$\\Exact-Binary Matching Converses}
+\author{Independent certificate audit}
+\date{3 August 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Three frozen Arb certificates for the canonical scalar Witsenhausen problem
+were independently replayed and their mathematical reductions, finite covers,
+hashes, and rendered proof memoranda were audited.  No defect was found.  The
+level-$64$ and level-$128$ certificates prove $J^*\ge0.1045$ and
+$J^*\ge0.1046$.  The refined 192-cell, level-$256$ replay proves the stronger
+bound
+\[
+ \boxed{J^*\ge\frac{1047}{10000}=0.1047.}
+\]
+This memorandum records the checks needed to distinguish a directed proof
+from a plausible numerical computation.
+\end{abstract}
+
+\section{Reduction and coefficients}
+
+For the shifted source
+\[
+ x_i(r)=5\Phi^{-1}\left(\frac{i+r}{128}\right),
+ \qquad i=0,\ldots,127,
+\]
+the exact quantile decomposition and concavity of Gaussian-channel MMSE give
+\[
+ J^*\ge\int_0^1V(P_{128,r})\,dr.
+\]
+After sorting the controlled states, revealing a perfect-matching label to
+the decoder can only lower the second-stage cost.  For a matched source pair
+$i<j$, put $\Delta=x_j-x_i$ and let $d\ge0$ be its action separation.  After
+minimizing the common translation, the pair contributes at least
+\[
+ \frac1{128}\inf_{d\ge0}
+ \left\{\frac K2(\Delta-d)^2+g(d)\right\},
+ \qquad K=\frac1{25},
+\]
+where $g(d)=2B(d)$ and $B(d)$ is the equiprobable binary-input MMSE.  The
+factor audit is exact: the pair has probability $2/128$, its revealed MMSE is
+$(2/128)B(d)=g(d)/128$, and its minimized two-point transport is
+$K(\Delta-d)^2/(2\cdot128)$.
+
+The reflection identity
+\[
+ x_i(1-r)=-x_{127-i}(r)
+\]
+proves $V(P_{128,1-r})=V(P_{128,r})$.  Thus doubling the directed integral
+over $[0,1/2]$ is exact; no uncomputed symmetry remainder is present.
+
+\section{Binary penalty and action cover}
+
+The exact binary formula is
+\[
+ B(d)=d^2\int_0^\infty
+ \frac{\varphi(y+d/2)}{1+e^{-dy}}\,dy.
+\]
+Writing
+\[
+ A_n(d)=\int_0^\infty\varphi(y+d/2)e^{-ndy}\,dy,
+\]
+the sequence $A_n(d)$ decreases pointwise in $n$.  Every even alternating
+partial sum is therefore a lower bound.  The code's $2N$-term expression,
+with $N=64$, $128$, or $256$, is exactly $2B_N(d)$ after using
+$2\Q(z)=\operatorname{erfc}(z/\sqrt2)$.
+
+The bridge from rational midpoints to action boxes uses
+\[
+ |g'(d)|\le4d\Q(d/2)+\frac32d^2\varphi(d/2)\le\frac{14}{5}.
+\]
+The first inequality follows by differentiating the exact integral.  The
+second was replayed on 16,000 outward-rounded Arb cells covering $[0,16]$;
+Mills' inequality gives the decreasing tail envelope
+$(8+3d^2/2)\varphi(d/2)$ beyond $16$.  Its replay digest was identical in
+both runs.
+
+The independent overlap minorant
+\[
+ f(d)=d^2\Q(d/2)\le g(d)
+\]
+was also audited.  Its endpoint-minimum property follows from the single
+interior maximum.  The curvature signs used by the code were independently
+re-certified by 160-bit Arb on 4,096 cells in each bounded range:
+\[
+ f''\ge0\text{ on }[0,3/4],\qquad
+ f''\le0\text{ on }[8/5,7/2].
+\]
+For $d\ge4$, writing $z=d/2\ge2$ makes
+\[
+ f''(d)=2\Q(z)+(z^3-4z)\varphi(z)\ge0
+\]
+immediate.  Hence the midpoint tangents, concave secants, and constant
+endpoint minorants used in the script are all valid.
+
+The finite action cover is
+$[0,1]\cup[1,4]\cup[4,32]$.  The largest retained directed source-gap upper
+endpoint was independently found to be less than $8.435$, so the assertion
+$32>\Delta$ has a wide margin.  On $d\ge32$, $g\ge0$ and the transport term
+gives the exact omitted-tail lower bound.  Splitting a heap box preserves the
+cover.  Floating-point midpoints choose only which box to split; the final
+answer takes the directed minimum over every surviving Arb box.
+
+\section{Source cells, matchings, and monotonicity}
+
+All eight frozen matching tuples were independently parsed.  Each contains
+64 disjoint pairs and covers every index $0,\ldots,127$ once.  The SHA-256
+prefixes of the tuple representations agree with all eight prefixes printed
+in the proof memoranda.
+
+For a source gap $\Delta_{ij}(r)$, differentiation shows its only possible
+stationary shift is
+\[
+ r_* = \frac{128-i-j}{2}.
+\]
+The audit checked every retained cell--pair combination for both the 96-cell
+and 192-cell covers: no $r_*$ lies in the interior of its source cell.  The
+endpoint ordering used by the scripts is therefore correct.  On the 192-cell
+cover the eight schedule counts are
+\[
+ (58,30,8,19,31,19,15,12).
+\]
+Six design cuts cross cell interiors; this is harmless.  The midpoint
+schedule freezes one perfect matching on the whole cell, and every perfect
+matching gives a valid revealed-label lower bound for every $r$ in that
+cell.  The cut $1/4$ is an exact cell boundary.
+
+At $r=0$, only the source gap of the unique pair containing atom $0$
+diverges.  On the first cell this is exactly the pair $(0,1)$ in matching
+$\mathcal M_0$.  Dropping its entire nonnegative contribution is rigorous;
+all remaining endpoint quantiles are finite.
+
+\section{Replay manifest and verdict}
+
+\begin{center}\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & level $64$ & level $128$ & refined level $256$\\
+\midrule
+claimed target & $209/2000$ & $523/5000$ & $1047/10000$\\
+directed lower & $0.1045482392\ldots$
+               & $0.1046200217\ldots$ & $0.1047118752\ldots$\\
+source cells & 96 & 96 & 192\\
+action refinements & 240 & 240 & 400\\
+pair programs & 6,143 & 6,143 & 12,287\\
+quantile calls & 12,414 & 12,414 & 24,702\\
+cell digest prefix & \texttt{fe984a148b960569}
+                   & \texttt{cd3afc1f705fda02} & \texttt{3ff6fe02c425ae1a}\\
+script SHA prefix & \texttt{1aceddc723ef1aeb}
+                  & \texttt{44a4d06e80dcec75} & \texttt{8461285e606e1a1f}\\
+exit status & \texttt{CERTIFIED} & \texttt{CERTIFIED} & \texttt{CERTIFIED}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The common Lipschitz digest is
+\begin{center}\small
+\texttt{debebdb71df233dcd1691772c4140dc70c9017819869135220c6602daf345725}.
+\end{center}
+The full script hashes, replay values, call counts, and digests agree exactly
+with the three TeX memoranda.  Their PDFs contain the same values and hashes;
+all four pages of each rendered cleanly.  The refined lower endpoint exceeds
+$0.1047$ by $1.1875170595\times10^{-5}$, while its Arb radius is below
+$1.7\times10^{-39}$.  As a nonrigorous but independent
+sanity check, a 100-node Gauss--Hermite evaluation of the exact binary MMSE,
+followed by independent scalar minimization at all 96 source-cell midpoints,
+gave $0.1068610792$, safely above both directed bounds.
+
+No gap was found in the schedules, pair genie, coefficients, alternating
+series, local bridge, source monotonicity, reflection, action tail, or Arb
+aggregation.  The stronger replayed conclusion is therefore
+\[
+ \boxed{J^*\ge0.1047.}
+\]
+
+\end{document}

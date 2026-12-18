@@ -1,0 +1,1139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{mathpazo}
+\ifdefined\pdfmapfile
+  \pdfmapfile{+cm.map}
+  \pdfmapfile{+cmextra.map}
+  \pdfmapfile{+euler.map}
+  \pdfmapfile{+latxfont.map}
+  \pdfmapfile{+symbols.map}
+  \pdfmapfile{+pazo.map}
+  \pdfmapfile{+pdftex35.map}
+\fi
+\hypersetup{
+  pdftitle={Global Variational Certificates, the Exact Affine Phase, and Dual-Potential Obstructions in Witsenhausen's Counterexample},
+  pdfauthor={Research memorandum},
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+\setlist{nosep}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathcal P_2(\R)}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Argmax}{\operatorname*{Argmax}}
+\newcommand{\Argmin}{\operatorname*{Argmin}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cN}{\mathcal N}
+
+\title{Global Variational Certificates, the Exact Affine Phase, and Dual-Potential Obstructions in Witsenhausen's Counterexample}
+\author{Research memorandum}
+\date{31 July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the scalar Gaussian Witsenhausen problem through its controlled-state law.  The first contribution is a sharp Gaussian-smoothing inequality that bounds relative Fisher information after Gaussian convolution by quadratic Wasserstein distance.  Combined with an exact affine gap identity, it yields a complete parameter-space characterization of when an affine policy is the unique global optimum, and shows Wasserstein instability of every stationary affine candidate outside that phase.  We next derive an exact fixed-decoder slack identity and a Schr\"odinger--Bellman dual formula whose maximizers are in bijection with globally optimal controlled-state laws.  These results distinguish global selection from person-by-person stationarity and put the Maxwell/contact geometry of range gaps into a single framework.  Finally, we prove that any polynomial globally maximizing Schr\"odinger potential is necessarily quadratic and produces an affine policy, whereas the canonical analytic representative of every maximizing potential is unbounded below on both tails.  We carefully separate these results from known regularity and slopey-quantizer results, and from tail-rigidity and blow-down statements whose technical proofs are not yet manuscript-complete.  In particular, no closed-form nonlinear optimizer for the canonical instance is claimed.
+\end{abstract}
+
+\section{Model and scope}
+
+Let
+\[
+ X\sim\cN(0,\sigma^2),\qquad Z\sim\cN(0,1),\qquad X\perp Z,
+\]
+and let the first controller choose the controlled state $U=T(X)$.  The second controller observes $Y=U+Z$.  In controlled-state notation the objective is
+\begin{equation}
+ J(T,h)=\E\left[k^2(X-T(X))^2+(T(X)-h(T(X)+Z))^2\right].
+ \label{eq:model}
+\end{equation}
+Here $k,\sigma>0$.  We write $\gamma_s=\cN(0,s^2)$, use $\varphi$ for the density of $\gamma_1$, and identify a law with its density when unambiguous.
+
+The purpose of this memorandum is twofold.  First, it records complete proofs of the results that survive an adversarial audit.  Second, it prevents structural reformulations from being mistaken for a closed-form solution of the nonlinear problem.  We have not found the sharp smoothing constant, the resulting exact affine phase boundary, the global slack packaging, the combined Schr\"odinger--Bellman dual, or the potential-class obstructions in the sources reviewed.  We make no claim of exhaustive priority: every novelty statement is contingent on a systematic comparison with the control, information-theoretic, optimal-transport, and spectral literatures.
+
+\subsection{What is prior work}
+
+Witsenhausen proved existence, centering properties, and the affine subproblem \cite{Witsenhausen1968}.  Wu and Verd\'u reduced the problem to an optimization over the controlled-state law and proved that, for a positive analytic source density, every global first-controller map is strictly increasing, unbounded, piecewise real analytic, and has a real-analytic left inverse \cite{WuVerdu2011}.  Thus strict increase, absence of atoms, and analytic inverse structure are not new here.  McEneaney and Han derived quantile-space necessary conditions and a monotone numerical method \cite{McEneaneyHan2015}.  Ajorlou and Jadbabaie proved local optimality and constant-factor performance of almost piecewise-linear, or slopey, quantizers in an asymptotic regime \cite{AjorlouJadbabaie2020}; local slopey optimality is therefore also prior work.  Tweedie's formula, Brown's Gaussian-channel identity, and the Fisher/ground-state transform used below are classical.
+
+Recent work on vector-valued variants continues to describe the exact
+globally optimal scalar strategy and cost as open \cite{ZhaoOechteringLeTreust2024}.
+
+Bansal and Ba\c{s}ar identified a related cross-term-free nonclassical Gaussian team for which affine laws are globally optimal, while treating the Witsenhausen-type cross-term regime numerically \cite{BansalBasar1987}.  Their global affine theorem treats the cross-term-free subclass, whereas Theorem~\ref{thm:phase} below concerns the original scalar Witsenhausen objective, including its cross term; an equation-by-equation comparison remains necessary before making a priority claim.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}X}
+\toprule
+Statement & Status here & Qualification \\
+\midrule
+Law-space reduction; strict increase; analytic left inverse & Prior work & Wu--Verd\'u \cite{WuVerdu2011}. \\
+Slopey quantizers are local minima & Prior work & Ajorlou--Jadbabaie \cite{AjorlouJadbabaie2020}. \\
+Sharp Gaussian smoothing in $\FI/W_2^2$ & Proved & Exact unattained constant; Section~\ref{sec:smoothing}. \\
+Exact affine phase diagram & Proved & Unique affine/global phase and instability; Section~\ref{sec:affine}. \\
+Global Fisher-slack certificate & Proved & Necessary and sufficient against all competitors; Section~\ref{sec:slack}. \\
+Schr\"odinger--Bellman global class & Proved & Exact infinite-dimensional equivalence, not a closed form; Section~\ref{sec:dual}. \\
+No-polynomial nonlinear $q^*$; unbounded tails & Proved & Polynomial maximizer implies affine; each canonical maximizing potential is unbounded below on each tail; Section~\ref{sec:closed}. \\
+Tail-gain rigidity; o-minimal exclusion & Conditional & Proof program isolated in Section~\ref{sec:frontier}. \\
+Blow-down covering; fixed log-window oscillation & Preliminary & Not retained as theorems. \\
+``$4/3$ global slopey constant'' & Unverified & No complete retained statement or proof; omitted. \\
+Oddness or uniqueness in nonlinear phase & Open & Reflection invariance alone is insufficient. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Law-space and Fisher identities}
+
+Let $\mu=T_\#\gamma_\sigma$.  For fixed $\mu$, the second-stage optimum is the posterior mean and the first-stage optimum is the monotone quadratic transport from $\gamma_\sigma$ to $\mu$.  Consequently \cite{WuVerdu2011}
+\begin{equation}
+ J^*_{k,\sigma}
+ =\min_{\mu\in\Pp}
+ \left\{k^2W_2^2(\gamma_\sigma,\mu)+\mmse(U\mid U+Z)\right\}.
+ \label{eq:lawred}
+\end{equation}
+Put $p_\mu=\varphi*\mu$ and $s_\mu=(\log p_\mu)'$.  Tweedie's formula and Brown's identity give
+\begin{equation}
+ h_\mu(y)=y+s_\mu(y),\qquad
+ \mmse(U\mid U+Z)=1-I(p_\mu),
+ \label{eq:brown}
+\end{equation}
+where $I(p)=\int (p'/p)^2p$.  Hence
+\begin{equation}
+ 1-J^*_{k,\sigma}
+ =\max_{\mu\in\Pp}
+ \left\{I(\varphi*\mu)-k^2W_2^2(\gamma_\sigma,\mu)\right\}.
+ \label{eq:maxlaw}
+\end{equation}
+
+For later use, if $p=\varphi*\mu$, $s=(\log p)'$, and
+$V(y)=\Var(U\mid U+Z=y)$, differentiation under the posterior gives
+\begin{equation}
+ s'(y)=V(y)-1.
+ \label{eq:scorederivative}
+\end{equation}
+
+\begin{lemma}[Gaussian-mixture posterior growth]
+\label{lem:mixturegrowth}
+Let $\mu\in\Pp$, $p=\varphi*\mu$, $s=(\log p)'$, and
+$V(y)=\Var(U\mid U+Z=y)$.  There is $C_\mu<\infty$ such that
+\begin{equation}
+ s(y)^2+V(y)\le C_\mu(1+y^2),
+ \qquad |s'(y)|\le C_\mu(1+y^2).
+ \label{eq:postgrowth}
+\end{equation}
+Consequently
+\begin{equation}
+ q_p(y):=-2s'(y)-s(y)^2=2-2V(y)-s(y)^2
+ \label{eq:qpost}
+\end{equation}
+satisfies $-C_\mu(1+y^2)\le q_p(y)\le2$.  The posterior mean
+$h_p(y)=y+s(y)$ has linear growth, and $b_p=\varphi*q_p$ is finite on
+$\R$ and extends to an entire function.
+\end{lemma}
+
+\begin{proof}
+Choose $M\ge1$ for which $m=\mu([-M,M])>0$, put
+$a=|y|+M$, and write $D=|U-y|$.  Since
+$p(y)\ge m\varphi(a)$, splitting the posterior integral at $D=2a$
+gives
+\begin{align*}
+ \E[D^2\mid U+Z=y]
+ &\le 4a^2+
+ \frac{\int_{D>2a}D^2\varphi(D)\,\mu(du)}{m\varphi(a)}\\
+ &\le4a^2+\frac{4a^2\varphi(2a)}{m\varphi(a)}
+ \le C_\mu(1+y^2).
+\end{align*}
+The second inequality uses that $d^2\varphi(d)$ is decreasing for
+$d\ge2$ and $a\ge1$.  The posterior identities
+\[
+ s(y)=\E[U-y\mid U+Z=y],\qquad
+ V(y)+s(y)^2=\E[(U-y)^2\mid U+Z=y]
+\]
+and \eqref{eq:scorederivative} prove \eqref{eq:postgrowth} and
+\eqref{eq:qpost}.  The bound on $h_p$ follows immediately.  Finally,
+the Gaussian convolution of a quadratic-growth function is entire:
+for complex $z$, every differentiated integrand is dominated on compact
+$z$-sets by a polynomial in $y$ times
+$\exp[-(y-\operatorname{Re}z)^2/2]$.  Dominated differentiation proves
+the last assertion.
+\end{proof}
+
+\section{A sharp Gaussian-smoothing inequality}
+\label{sec:smoothing}
+
+For positive densities $p,q$, define relative Fisher information
+\[
+ \FI(p\|q)=\int p\left|(\log p)'-(\log q)'\right|^2.
+\]
+
+\begin{theorem}[Sharp Fisher--Wasserstein smoothing]
+\label{thm:smoothing}
+Let $r\ge0$, $t>0$, $R_t=r^2+t$, and $\nu\in\Pp$.  Then
+\begin{equation}
+ \FI\!\left(\nu*\gamma_{\sqrt t}\,\middle\|\,\gamma_{\sqrt{R_t}}\right)
+ \le
+ \frac1{t^2}\left(1+\frac r{\sqrt{R_t}}\right)^2
+ W_2^2(\nu,\gamma_r).
+ \label{eq:sharp-smoothing}
+\end{equation}
+For $r>0$, equality occurs only for $\nu=\gamma_r$.  The displayed constant is nevertheless sharp: it is the supremum of the ratio over $\nu\ne\gamma_r$ and is not attained.  At $r=0$, every point mass $\delta_b$ attains equality, so strictness fails.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound]
+First suppose $r>0$.  For $u>0$, set
+\[
+ P_u=\nu*\gamma_{\sqrt u},\quad
+ Q_u=\gamma_{\sqrt{r^2+u}},\quad
+ H(u)=\KL(P_u\|Q_u),\quad I(u)=\FI(P_u\|Q_u).
+\]
+Relative de Bruijn gives, for $0<s<t$,
+\begin{equation}
+ H(s)-H(t)=\frac12\int_s^t I(u)\,du.
+ \label{eq:debruijn}
+\end{equation}
+Moreover $(r^2+u)^2I(u)$ is nonincreasing.  Indeed, define
+\[
+ \overline P_{\tau(u)}=(D_{1/\sqrt{r^2+u}})_\#P_u,
+ \qquad
+ \tau(u)=\frac12\log\frac{r^2+u}{r^2}.
+\]
+This is the standard Ornstein--Uhlenbeck semigroup, and scaling gives
+$\overline I(\tau(u))=(r^2+u)I(u)$.  Its $\Gamma_2$ identity is
+\[
+ \frac{d}{d\tau}\overline I(\tau)
+ =-2\overline I(\tau)
+ -2\int\left|
+ \left(\log\frac{\overline p_\tau}{\varphi}\right)''
+ \right|^2\overline p_\tau
+ \le-2\overline I(\tau).
+\]
+Thus relative Fisher information contracts at least as $e^{-2\tau}$;
+scaling back yields
+\begin{equation}
+ I(u)\ge \frac{R_t^2}{(r^2+u)^2}I(t),\qquad u\le t.
+ \label{eq:FIback}
+\end{equation}
+Since $H(t)\ge0$, \eqref{eq:debruijn}--\eqref{eq:FIback} imply
+\begin{equation}
+ H(s)\ge \frac{I(t)R_t(t-s)}{2(r^2+s)}.
+ \label{eq:Hlower}
+\end{equation}
+
+Gaussian-channel data processing gives the complementary estimate
+\begin{equation}
+ H(s)\le \frac{W_2^2(\nu,\gamma_r)}{2s}.
+ \label{eq:KLcontract}
+\end{equation}
+To see this, let $(X,G)$ be an optimal coupling of $\nu$ and $\gamma_r$, and compare on the joint space the kernels $\cN(X,s)$ and $\cN(G,s)$.  Marginalization and the Gaussian KL formula yield
+\[
+ \KL(\mathcal L(X+\sqrt sZ)\|\mathcal L(G+\sqrt sZ))
+ \le \frac{\E(X-G)^2}{2s}.
+\]
+Combining \eqref{eq:Hlower} and \eqref{eq:KLcontract},
+\[
+ I(t)\le \frac{r^2+s}{sR_t(t-s)}W_2^2(\nu,\gamma_r).
+\]
+The minimizing value is
+\[
+ s_*=r(\sqrt{R_t}-r)=\frac{rt}{\sqrt{R_t}+r}.
+\]
+Substitution gives \eqref{eq:sharp-smoothing}.
+
+For strictness, equality in the data-processing step at the optimizing
+$s_*$ would require
+\[
+ \exp\!\left(\frac{(x-g)y-(x^2-g^2)/2}{s}\right)
+\]
+to depend only on $y$ for almost every $(x,g)$ in the transport coupling.  Thus $x-g$ and $x^2-g^2$ must both be constant.  If $x-g\ne0$, then $x+g$ is constant as well, contradicting the nondegenerate Gaussian marginal of $g$.  Hence $x=g$ almost surely and $\nu=\gamma_r$, so every nontrivial competitor makes the final bound strict.
+
+If $r=0$, let $X\sim\nu$ and $Y=X+\sqrt tZ$.  The score identity gives
+\[
+ (\log p_Y)'(Y)+\frac Yt=\frac1t\E[X\mid Y].
+\]
+Consequently
+\[
+ \FI(p_Y\|\gamma_{\sqrt t})
+ =\frac1{t^2}\E\bigl[\E(X\mid Y)^2\bigr]
+ \le\frac{\E X^2}{t^2}
+ =\frac{W_2^2(\nu,\delta_0)}{t^2}.
+\]
+For $\nu=\delta_b$ the conditional-expectation inequality is an equality.
+\end{proof}
+
+\begin{proof}[Proof of sharpness]
+Assume $r>0$; the case $r=0$ was settled by point-mass translations above.  Write $\varphi_v$ for the density of $\cN(0,v)$.  Put $R=r^2+t$ and $\alpha=r/\sqrt R$.  For $L\to\infty$, set
+\[
+ \varepsilon_L=L^{-1/2},\quad
+ a_L=(\alpha-\varepsilon_L)L,\quad
+ A_L=[a_L,a_L+L^{-2}],\quad
+ m_L=\gamma_r(A_L),
+\]
+and move the mass in $A_L$ to the atom at $L$:
+\[
+ \nu_L=\gamma_r-\gamma_r|_{A_L}+m_L\delta_L.
+\]
+The coupling implementing this move gives
+\begin{equation}
+ W_2^2(\nu_L,\gamma_r)
+ \le m_L(1-\alpha+\varepsilon_L)^2L^2(1+o(1)).
+ \label{eq:spikew2}
+\end{equation}
+On $B_L=[L-L^{1/3},L+L^{1/3}]$, put
+\[
+ \eta_L=(\gamma_r-\gamma_r|_{A_L})*\varphi_t,
+ \qquad S_L(y)=m_L\varphi_t(y-L),
+ \qquad P_L=\eta_L+S_L.
+\]
+The added output spike exponentially dominates the residual output.
+Indeed, uniformly on $B_L$,
+\[
+ \log\frac{m_L\varphi_t(y-L)}{\varphi_R(y)}
+ =\frac{\alpha}{r^2}L^{3/2}-O(L^{4/3})\longrightarrow+\infty,
+\]
+while $0\le\eta_L\le\varphi_R$.  Moreover, if $G\sim\gamma_r$,
+\begin{align*}
+ |\eta_L'(y)|
+ &\le\int\frac{|y-x|}{t}\varphi_t(y-x)\,\gamma_r(dx)\\
+ &=\varphi_R(y)\E\left[
+ \frac{|y-G|}{t}\,\middle|\,G+\sqrt tZ=y\right]\\
+ &\le\varphi_R(y)
+ \left(\frac{|y|}{R}+\frac r{\sqrt{tR}}\right).
+\end{align*}
+It follows uniformly on $B_L$ that
+$\eta_L/S_L=o(1)$ and $\eta_L'/S_L=o(1)$.  Hence
+\[
+ \frac{P_L'}{P_L}=-\frac{y-L}{t}+o(1),
+\]
+and therefore
+\[
+ \partial_y\log\frac{P_L}{\varphi_R}(y)
+ =-\frac{y-L}{t}+\frac yR+o(1)
+ =\frac LR+o(L)
+\]
+uniformly on $B_L$, while $P_L(B_L)\ge m_L(1-o(1))$.  Hence
+\begin{equation}
+ \FI(P_L\|\gamma_{\sqrt R})
+ \ge \frac{m_LL^2}{R^2}(1-o(1)).
+ \label{eq:spikefi}
+\end{equation}
+Equations \eqref{eq:spikefi} and \eqref{eq:spikew2} give a limit inferior
+at least
+\[
+ \frac1{R^2(1-\alpha)^2}
+ =\frac1{t^2}\left(1+\frac r{\sqrt R}\right)^2.
+\]
+The upper bound already proved gives the matching limit superior.  Also
+$W_2^2(\nu_L,\gamma_r)\lesssim m_LL^2\to0$, since $m_L$ has Gaussian
+decay.
+\end{proof}
+
+\begin{remark}
+An OU-channel upper bound that optimizes to the same time dependence follows from Lemma~3.6 of Chewi, Eichinger, and Pooladian \cite{ChewiEichingerPooladian2026}.  Their Proposition~3.10 gives a rare-tail lower construction within a constant factor for the normalization treated there.  The displacement above identifies the exact supremal constant and equality cases.
+\end{remark}
+
+\section{Exact affine phase}
+\label{sec:affine}
+
+For a general affine law $T(x)=ax+b$,
+\[
+ J_{\mathrm{aff}}(a,b)
+ =k^2\bigl[(1-a)^2\sigma^2+b^2\bigr]
+ +\frac{a^2\sigma^2}{1+a^2\sigma^2}.
+\]
+Thus a globally optimal affine law has $b=0$.  A negative $a$ is
+strictly improved by $|a|$, and $a=0$ has a negative right derivative.
+Accordingly every globally optimal affine law has $a>0$ and is an
+interior stationary point.  For $T(x)=ax$, put
+\[
+ r=a\sigma,\qquad R=1+r^2,\qquad A=k^2+R^{-2}.
+\]
+The affine cost, parameterized by the controlled-state standard deviation $r$, is
+\begin{equation}
+ J_{\mathrm{aff}}(r)=k^2(\sigma-r)^2+\frac{r^2}{1+r^2}.
+ \label{eq:affcost}
+\end{equation}
+An interior stationary point satisfies
+\begin{equation}
+ k^2(\sigma-r)=\frac r{R^2},
+ \qquad\text{equivalently}\qquad
+ k^2(1-a)=\frac a{R^2}.
+ \label{eq:stationarity}
+\end{equation}
+
+\begin{theorem}[Exact affine gap]
+\label{thm:gap}
+Let $r$ satisfy \eqref{eq:stationarity}.  For every $\nu\in\Pp$, with $p_\nu=\nu*\gamma_1$,
+\begin{equation}
+ J(\nu)-J(\gamma_r)
+ =A W_2^2(\nu,\gamma_r)
+ -\FI(p_\nu\|\gamma_{\sqrt R}).
+ \label{eq:gap}
+\end{equation}
+Here $J(\nu)$ denotes the law-reduced objective in \eqref{eq:lawred}.
+\end{theorem}
+
+\begin{proof}
+Let $G\sim\cN(0,1)$ and write the monotone transport to $\nu$ as $Q(G)=rG+d(G)$.  Then $W_2^2(\nu,\gamma_r)=\E d^2$.  The first-stage gap is
+\[
+ k^2\E d^2-2k^2(\sigma-r)\E[Gd].
+\]
+For $Y=Q(G)+Z$,
+\[
+ \FI(p_\nu\|\gamma_{\sqrt R})
+ =I(p_\nu)-\frac2R+\frac{\E Y^2}{R^2}.
+\]
+Using $\mmse=1-I$ and $\E Q^2-r^2=2r\E[Gd]+\E d^2$, the second-stage gap equals
+\[
+ -\FI(p_\nu\|\gamma_{\sqrt R})
+ +\frac{2r\E[Gd]+\E d^2}{R^2}.
+\]
+The cross terms cancel by \eqref{eq:stationarity}, proving \eqref{eq:gap}.
+\end{proof}
+
+\begin{corollary}[Affine globality and instability]
+\label{cor:affcriterion}
+A stationary affine law with $r>0$ is the unique global optimum, up to
+the usual source and observation null sets, if and only if
+\begin{equation}
+ A\ge C_\sharp(r),\qquad
+ C_\sharp(r)=\left(1+\frac r{\sqrt{1+r^2}}\right)^2.
+ \label{eq:criterion}
+\end{equation}
+If $A<C_\sharp(r)$, it is not even a local minimum in the $W_2$ topology: rare-tail laws $\nu_n\to\gamma_r$ in $W_2$ have strictly smaller cost.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:smoothing} with $t=1$ in \eqref{eq:gap}.  Strictness gives uniqueness when $A\ge C_\sharp$.  When $A<C_\sharp$, the sharpness sequence in Theorem~\ref{thm:smoothing} has a Fisher-to-Wasserstein ratio exceeding $A$ and its $W_2$ distance tends to zero.
+\end{proof}
+
+Define, for $0<\theta<1$,
+\begin{equation}
+ S(\theta)=\frac1{(2-\theta)\sqrt{1-\theta^2}},
+ \qquad
+ K(\theta)=(1+\theta)\sqrt{\theta(2-\theta)}.
+ \label{eq:SK}
+\end{equation}
+Both functions are strictly increasing, $S(0+)=1/2$, $S(1-)=\infty$, $K(0+)=0$, and $K(1-)=2$.
+
+\begin{theorem}[Complete affine phase diagram]
+\label{thm:phase}
+If $\sigma\le1/2$, a unique affine policy is globally optimal for every $k>0$.  If $\sigma>1/2$, let $\theta_\sigma$ be the unique solution of $S(\theta_\sigma)=\sigma$.  Then a unique affine policy is globally optimal exactly when
+\begin{equation}
+ k\ge K(\theta_\sigma).
+ \label{eq:phase}
+\end{equation}
+If $\sigma>1/2$ and $k<K(\theta_\sigma)$, every stationary affine policy is $W_2$-unstable.
+\end{theorem}
+
+\begin{proof}
+Parameterize $r$ by $\theta=r/\sqrt{1+r^2}$.  The stationarity equation becomes
+\begin{equation}
+ \sigma=F_k(\theta)
+ :=\frac{\theta}{\sqrt{1-\theta^2}}
+ \left(1+\frac{(1-\theta^2)^2}{k^2}\right),
+ \label{eq:Fk}
+\end{equation}
+whereas \eqref{eq:criterion} is $k\ge K(\theta)$.  On the eligibility boundary $k=K(\theta)$, direct simplification gives $F_k(\theta)=S(\theta)$.
+
+Every globally optimal affine law is an interior stationary law by the
+preceding $a,b$ argument.  Conversely, an eligible stationary point is
+globally optimal by Corollary~\ref{cor:affcriterion}; two eligible points
+cannot coexist because each would be the unique global law.  It remains
+only to decide when an eligible stationary point exists.
+
+If an eligible stationary $\theta$ exists, then $k\ge K(\theta)$ implies
+$\sigma=F_k(\theta)\le S(\theta)$.  For $\sigma>1/2$, monotonicity gives $\theta\ge\theta_\sigma$ and hence $k\ge K(\theta_\sigma)$.  Conversely, if $K(\theta_\sigma)\le k<2$, let $\theta_k=K^{-1}(k)$.  Then
+\[
+ F_k(\theta_\sigma)\le S(\theta_\sigma)=\sigma
+ \le S(\theta_k)=F_k(\theta_k),
+\]
+so continuity gives an eligible stationary point between them.  If
+$k\ge2$, then $K(\theta)<2\le k$ for every $0<\theta<1$; a crossing
+exists because $F_k(0+)=0$ and $F_k(1-)=\infty$, and every crossing is
+eligible.  If $\sigma\le1/2$ and $k<2$, use $F_k(0+)=0$ and
+$F_k(\theta_k)=S(\theta_k)\ge1/2$: the intermediate-value crossing lies
+in $(0,\theta_k]$, where $K(\theta)\le k$.  This completes the proof.
+\end{proof}
+
+For the canonical instance $(k,\sigma)=(0.2,5)$,
+\[
+ \theta_\sigma\approx0.9805664,\qquad K(\theta_\sigma)\approx1.9801924.
+\]
+Thus it lies far inside the nonlinear phase.  Its three stationary affine gains are approximately $0.04174243$, $0.30319605$, and $0.95825757$; all violate \eqref{eq:criterion}.
+
+\section{Maxwell geometry and an exact global slack identity}
+\label{sec:slack}
+
+Fix a candidate controlled-state law $\mu\in\mathcal P_2(\R)$, output density $p=\varphi*\mu$, score $s=(\log p)'$, and posterior mean $h(y)=y+s(y)$.  Define
+\begin{equation}
+ q_p(y)=-2s'(y)-s(y)^2=-4\frac{(\sqrt p)''(y)}{\sqrt p(y)},
+ \qquad b_p=\varphi*q_p.
+ \label{eq:qp}
+\end{equation}
+
+\begin{lemma}[Fixed-decoder potential]
+The fixed-decoder risk at state $t$ is
+\begin{equation}
+ R_p(t):=\E_Z[(t-h(t+Z))^2]=1-b_p(t).
+ \label{eq:fixedrisk}
+\end{equation}
+Consequently, a first-controller best response satisfies
+\begin{equation}
+ T(x)\in\Argmin_t\{k^2(x-t)^2+1-b_p(t)\}.
+ \label{eq:bestresponse}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $t-h(t+Z)=-(Z+s(t+Z))$, Gaussian integration by parts gives
+\[
+ R_p(t)=1+\E[2s'(t+Z)+s(t+Z)^2]=1-(\varphi*q_p)(t).
+\]
+\end{proof}
+
+Put $A_p(t)=k^2t^2-b_p(t)$ and let $A_p^{**}$ be its lower convex envelope.  Active controlled states are contact points $A_p=A_p^{**}$, with
+\begin{equation}
+ 2k^2x\in\partial A_p^{**}(T(x)).
+ \label{eq:contact}
+\end{equation}
+Open noncontact intervals generate jumps/range gaps.  Their endpoints obey the usual equal-slope/equal-area Maxwell conditions.  This is a global best-response formulation for a fixed decoder; it is not yet global team optimality.  Since Lemma~\ref{lem:mixturegrowth} makes $b_p$ entire, every selected point satisfies the first-order condition
+\begin{equation}
+ G_p(T(x))=x,
+ \qquad
+ G_p(t):=t-\frac{b_p'(t)}{2k^2}.
+ \label{eq:fixedleftinverse}
+\end{equation}
+Thus every fixed-posterior-decoder best-response selector is strictly increasing.  Equivalently, $A_p^{**}$ has no corner at a contact point: a convex minorant touching the differentiable $A_p$ there has the singleton subgradient $\{A_p'(t)\}$.  Noncontact intervals, and hence jumps and range gaps, remain possible.
+
+Write $\overline J(S)=\inf_gJ(S,g)$.  Call $(T,p)$ self-consistent when
+$p=\varphi*(T_\#\gamma_\sigma)$, $h_p$ is its posterior-mean decoder,
+and $T$ is a fixed-$h_p$ best response almost everywhere.  For such a
+pair, define the pointwise fixed-decoder slack
+\begin{equation}
+ \delta_x(t)=k^2(x-t)^2+R_p(t)
+ -\bigl[k^2(x-T(x))^2+R_p(T(x))\bigr].
+ \label{eq:slack}
+\end{equation}
+Then $\delta_x(t)\ge0$ for every $t$ and for $\gamma_\sigma$-almost
+every $x$.
+
+\begin{theorem}[Universal Fisher-slack certificate]
+\label{thm:slack}
+For every measurable competitor $S$ with
+$\E(X-S(X))^2<\infty$, if $p_S=\varphi*(S_\#\gamma_\sigma)$, then all
+terms below are finite and
+\begin{equation}
+ \boxed{
+ \overline J(S)-\overline J(T)
+ =\E\,\delta_X(S(X))-\FI(p_S\|p).
+ }
+ \label{eq:slackidentity}
+\end{equation}
+Consequently, $T$ is globally optimal if and only if
+\begin{equation}
+ \FI(p_S\|p)\le\E\,\delta_X(S(X))
+ \qquad\text{for every such competitor }S.
+ \label{eq:globalcertificate}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $Y_S=S(X)+Z$ and let
+$h_S(y)=\E[S(X)\mid Y_S=y]$.  Lemma~\ref{lem:mixturegrowth} makes
+$h_p$ a linear-growth function, so $h_p(Y_S),h_S(Y_S)\in L^2$.
+Orthogonal projection gives
+\[
+ J(S,h_p)=\overline J(S)
+ +\E[(h_S(Y_S)-h_p(Y_S))^2],
+\]
+whereas self-consistency gives $J(T,h_p)=\overline J(T)$.  The cost
+difference with the old decoder is exactly $\E\delta_X(S(X))$.
+Tweedie's formula identifies the projection gain as
+\[
+ \E[(h_S(Y_S)-h_p(Y_S))^2]
+ =\int p_S|(\log p_S)'-(\log p)'|^2
+ =\FI(p_S\|p).
+\]
+Subtracting proves \eqref{eq:slackidentity} without an
+$\infty-\infty$ ambiguity; \eqref{eq:globalcertificate} follows.
+\end{proof}
+
+This theorem displays the missing term in local slopey arguments.  The nonnegative fixed-decoder slack measures first-controller stability, while the Fisher term is the global benefit from adapting the decoder.  Local stationarity or a Hessian within a slopey family controls neither all competitors nor the Fisher gain.
+
+\section{Schr\"odinger--Bellman global dual parametrization}
+\label{sec:dual}
+
+Define the convex set of form-admissible potentials
+\begin{equation}
+ \mathfrak Q=
+ \left\{q\in L^1_{\mathrm{loc}}(\R):
+ q\le2\ \text{a.e.},\quad
+ 4\int|f'|^2-\int qf^2\ge0
+ \ \forall f\in C_c^\infty(\R)
+ \right\}.
+ \label{eq:Q}
+\end{equation}
+Thus $-4d^2/dy^2-q$ is nonnegative in quadratic-form sense.  Define the Gaussian-integrable subclass
+\begin{equation}
+ \mathfrak Q_G=
+ \left\{q\in\mathfrak Q:
+ \int\varphi(y-t)(2-q(y))\,dy<\infty
+ \quad\forall t\in\R\right\}.
+ \label{eq:QG}
+\end{equation}
+For $q\in\mathfrak Q_G$, put
+\begin{equation}
+ c_q(t)=2-\int\varphi(y-t)(2-q(y))\,dy\le2.
+ \label{eq:cq}
+\end{equation}
+This is finite and entire: after factoring out $e^{-y^2/2}$, the
+hypothesis gives a bilateral moment-generating function finite at every
+real argument, and domination at two slightly larger real arguments
+justifies every complex derivative on compact sets.  Define
+\begin{equation}
+ \mathcal B_{k,\sigma}(q)
+ =\int\gamma_\sigma(dx)\sup_t\{c_q(t)-k^2(x-t)^2\},
+ \label{eq:B}
+\end{equation}
+The displayed integral is finite for every $q\in\mathfrak Q_G$, since
+$c_q(0)-k^2x^2\le\sup_t\{c_q(t)-k^2(x-t)^2\}\le2$.
+
+\begin{lemma}[Fisher ground-state dual]
+\label{lem:ground}
+Let $p=\varphi*\mu$ with $\mu\in\Pp$.  Then
+\begin{equation}
+ I(p)=\sup_{q\in\mathfrak Q}\int pq,
+ \label{eq:fisherdual}
+\end{equation}
+where the pairing is extended from above.  The unique saturating potential is
+\begin{equation}
+ q_p=-4\frac{(\sqrt p)''}{\sqrt p}.
+ \label{eq:groundpotential}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $q\in\mathfrak Q$, put $g=2-q\ge0$ and define
+\[
+ \mathfrak a_q[f]
+ =4\int|f'|^2-2\int f^2+\int gf^2,
+ \qquad
+ D(\mathfrak a_q)=H^1(\R)\cap L^2(g\,dy).
+\]
+This is a closed, lower-bounded form.  Cutoff followed by local smooth
+approximation shows that $C_c^\infty$ is a form core, so the defining
+inequality for $\mathfrak Q$ makes its closure nonnegative.  Define
+\[
+ \int pq:=2-\int p(2-q)\in[-\infty,2].
+\]
+Put $u=\sqrt p$.  Brown's identity gives $I(p)\le1$, hence $u\in H^1$.
+If $\int pg=\infty$, then $\int pq=-\infty$ and the desired inequality
+is trivial.  Otherwise $u\in D(\mathfrak a_q)$ and
+\[
+ 0\le\mathfrak a_q[u]=I(p)-\int pq.
+\]
+
+For $q_p$ in \eqref{eq:groundpotential}, the ground-state transform on
+$C_c^\infty$ gives
+\begin{equation}
+ 4\int|f'|^2-\int q_pf^2
+ =4\int p\left|\left(\frac f{\sqrt p}\right)'\right|^2\ge0,
+ \label{eq:gst}
+\end{equation}
+and \eqref{eq:scorederivative} yields
+\[
+ q_p=2-2V-s^2\le2,
+\]
+so $q_p\in\mathfrak Q$.  Saturation follows without a boundary
+integration by parts:
+\[
+ \int pq_p
+ =2-2\E V(Y)-\E s(Y)^2
+ =2-2(1-I(p))-I(p)=I(p).
+\]
+If another $q$ saturates, then $\mathfrak a_q[u]=0$.  Cauchy--Schwarz
+for the nonnegative form gives $\mathfrak a_q(u,v)=0$ for every
+form-domain $v$, hence $-4u''-qu=0$ distributionally and
+$q=q_p$ almost everywhere.
+\end{proof}
+
+\begin{theorem}[Exact Schr\"odinger--Bellman dual]
+\label{thm:dual}
+The exact global value is
+\begin{equation}
+ \boxed{
+ 1-J^*_{k,\sigma}=\max_{q\in\mathfrak Q_G}\mathcal B_{k,\sigma}(q).
+ }
+ \label{eq:dualvalue}
+\end{equation}
+The maximum is attained.  If $q$ maximizes $\mathcal B$, every measurable selector
+\begin{equation}
+ T_q(x)\in\Argmax_t\{c_q(t)-k^2(x-t)^2\}
+ \label{eq:bellmanselector}
+\end{equation}
+is strictly increasing, belongs to $L^2(\gamma_\sigma)$, and is globally optimal.  Conversely, every globally optimal encoder, modulo $\gamma_\sigma$-null sets, is the monotone Bellman selector generated by $q_p$ in \eqref{eq:groundpotential}, and $q_p$ maximizes $\mathcal B$ over $\mathfrak Q_G$.
+\end{theorem}
+
+\begin{proof}
+For $q\in\mathfrak Q_G$, the function
+$F_q(x,t)=c_q(t)-k^2(x-t)^2$ is jointly continuous and locally uniformly
+coercive in $t$.  Its maximum is attained, its value is continuous, and
+the compact argmax correspondence has a Borel selector.  Comparison
+with a fixed $t_0$ gives
+\begin{equation}
+ |T_q(x)|
+ \le2|x|+|t_0|+\frac{\sqrt{2-c_q(t_0)}}{k}.
+ \label{eq:lineargrowth}
+\end{equation}
+The quadratic crossing inequality shows that every selector is
+nondecreasing.  Differentiability at a selected point gives
+\[
+ c_q'(T_q(x))-2k^2(T_q(x)-x)=0,
+ \qquad
+ \left(t-\frac{c_q'(t)}{2k^2}\right)_{t=T_q(x)}=x,
+\]
+so a selector is strictly increasing.  Its graph is therefore the
+one-dimensional optimal $W_2$ coupling.  If
+$\mu=(T_q)_\#\gamma_\sigma$ and $p=\varphi*\mu$, the comparator bound
+makes $c_q(T_q(X))$ integrable.  Tonelli's theorem, applied to
+$2-q\ge0$, gives
+\[
+ \mathcal B(q)=\int pq-k^2W_2^2(\gamma_\sigma,\mu)
+ \le I(p)-k^2W_2^2(\gamma_\sigma,\mu)
+ \le1-J^*.
+\]
+
+Conversely, take an existing global law $\mu^*$, put
+$p^*=\varphi*\mu^*$ and $q^*=q_{p^*}$.  Lemma~\ref{lem:mixturegrowth}
+shows that $q^*\in\mathfrak Q_G$.  Evaluating the Bellman supremum at
+the monotone transport generating $\mu^*$ gives
+\[
+ \mathcal B(q^*)\ge I(p^*)-k^2W_2^2(\gamma_\sigma,\mu^*)=1-J^*.
+\]
+Thus equality holds and the maximum is attained.  If $q$ maximizes and
+$T_q$ is a selector, both inequalities in the first display are equalities.
+Hence its law is globally optimal and Lemma~\ref{lem:ground} forces
+$q=q_p$.
+
+Finally, an arbitrary global encoder must itself be the monotone
+quadratic transport to its law; otherwise replacing its source--state
+coupling by that transport would strictly lower the first-stage cost.
+For its potential $q_p$, the preceding evaluation gives
+$\mathcal B(q_p)=1-J^*$.  The pointwise Bellman payoff dominates the
+payoff of the original monotone encoder and the two integrals are equal;
+their nonnegative difference therefore vanishes almost everywhere.
+Thus the original encoder is the Bellman selector generated by $q_p$.
+\end{proof}
+
+For a maximizing $q$, let $p=\varphi*((T_q)_\#\gamma_\sigma)$ and $u=\sqrt p$.  Complementarity gives
+\begin{equation}
+ \left(-4\frac{d^2}{dy^2}-q(y)\right)u(y)=0,
+ \qquad
+ h(y)=y+2\frac{u'(y)}{u(y)}.
+ \label{eq:schr}
+\end{equation}
+The normalized positive form-domain zero mode is unique.  Indeed, the
+ground-state transform extends by closure to the form domain, and any
+zero vector $v$ satisfies
+\[
+ \int p\left|\left(\frac v{\sqrt p}\right)'\right|^2=0,
+\]
+hence is proportional to $\sqrt p$.  Gaussian convolution is injective, so
+\begin{equation}
+ \widehat\mu(\xi)=e^{\xi^2/2}\widehat{u^2}(\xi)
+ \label{eq:deconv}
+\end{equation}
+determines $\mu$, and monotone transport determines $T$ almost
+everywhere.  Thus, with potentials understood modulo Lebesgue-a.e.
+equality, controlled-state laws identified as measures, and encoders
+understood modulo $\gamma_\sigma$-a.e. equality, maximizing potentials,
+global controlled-state laws, and monotone global encoders are in
+bijection.  For a proposed nonmaximizing $q$, however, a zero mode,
+Gaussian deconvolution, and Bellman self-consistency produce only a
+person-by-person candidate.  The global condition
+$q\in\Argmax_{\mathfrak Q_G}\mathcal B$ cannot be dropped.
+
+For fixed $p$, $q_p$ uniquely maximizes $q\mapsto\int pq$ over $\mathfrak Q\cap L^1(p)$ and is exposed in the $L^1(p)$ topology.  No unqualified exposed-point statement is made in bare $L^1_{\mathrm{loc}}$.  The functional $\mathcal B$ and its domain $\mathfrak Q_G$ are convex.  If a Bellman selector is unique almost everywhere and $r$ is an admissible, finitely paired direction, Danskin's theorem gives
+\[
+ D\mathcal B(q)[r]=\int p_qr.
+\]
+At a self-consistent point this yields the normal-cone inequality
+$\int p_q(\widetilde q-q)\le0$ for every finitely paired
+$\widetilde q\in\mathfrak Q_G$.  With nonunique selectors, the
+directional derivative is described by the output-law subdifferential.
+These conditions are necessary person-by-person/KKT conditions, not
+sufficient conditions for the global maximum of a convex functional
+over a convex set.
+
+\begin{lemma}[Analytic Bellman geometry at a global maximizer]
+\label{lem:analytic}
+For a maximizing $q=q_p$, the function $q$ is real analytic and there
+is $C<\infty$ such that
+\begin{equation}
+ -C(1+y^2)\le q(y)\le2.
+ \label{eq:qgrowth}
+\end{equation}
+Consequently $c_q$ is finite and entire.  On the active range,
+\begin{equation}
+ G_q(t):=t-\frac{c_q'(t)}{2k^2},\qquad G_q(T_q(x))=x.
+ \label{eq:leftinverse}
+\end{equation}
+Thus $T_q$ is strictly increasing, has no constant cells, and its law has no atoms.  If $A_q(t)=k^2t^2-c_q(t)$, the convex envelope $A_q^{**}$ has no corners at contact points; noncontact intervals, and therefore jumps/range gaps, remain possible.
+\end{lemma}
+
+\begin{proof}
+The growth claim is Lemma~\ref{lem:mixturegrowth}.  Gaussian convolution
+makes $p$ entire and strictly positive on the real line, so $q_p$ is real
+analytic there; the same lemma makes $c_q$ entire.  Differentiating the
+Bellman objective at a selected point gives \eqref{eq:leftinverse}; the
+same $t$ cannot be selected at two distinct $x$ values.  At a contact
+point, a convex function lying below and touching the differentiable
+$A_q$ has the singleton subgradient $\{A_q'(t)\}$, so a corner is
+impossible.
+\end{proof}
+
+\begin{corollary}[Affine-region rigidity]
+\label{cor:affineregion}
+Let $T$ be globally optimal.  If, on a set of positive Lebesgue measure,
+$T(x)=ax+b$ almost everywhere for some constants $a,b$, then $a>0$ and
+$T(x)=ax+b$ almost everywhere on $\R$.  In the centered problem, $b=0$.
+Thus a nonlinear global policy has no exactly affine source region of
+positive measure.
+\end{corollary}
+
+\begin{proof}
+Strict increase excludes $a=0$.  If $a<0$, two ordered points of the
+positive-measure agreement set at which the almost-everywhere identity
+holds would contradict the strict increase of $T$; hence $a>0$.  On the
+positive-measure agreement set,
+\eqref{eq:leftinverse} gives $G_q(ax+b)=x$.  The real-analytic function
+$x\mapsto G_q(ax+b)-x$ has a positive-measure zero set and is therefore
+identically zero.  Hence $G_q(t)=(t-b)/a$ on $\R$; applying this identity
+to $G_q(T(x))=x$ gives $T(x)=ax+b$ almost everywhere.  The centering
+property gives $b=0$.
+\end{proof}
+
+The regularity conclusion of Lemma~\ref{lem:analytic} is consistent with, but not new relative to, Wu and Verd\'u \cite{WuVerdu2011}.  The new content of Theorem~\ref{thm:dual}, if confirmed by a full literature audit, is the global form-spectral value formula and its two-way Bellman characterization.
+
+\section{Closed forms and exact dual-potential class obstructions}
+\label{sec:closed}
+
+\subsection{The affine closed form}
+
+When Theorem~\ref{thm:phase} places the problem in the affine-global phase, let $a$ be the eligible stationary gain, $r=a\sigma$, and $R=1+r^2$.  Then
+\begin{equation}
+ \boxed{
+ q^*(y)=\frac2R-\frac{y^2}{R^2},\qquad
+ c_{q^*}(t)=\frac{2R-1-t^2}{R^2}.
+ }
+ \label{eq:affineq}
+\end{equation}
+The Bellman selector is
+\[
+ T(x)=\frac{k^2}{k^2+R^{-2}}x=ax.
+\]
+This is the only genuine closed-form maximizing potential obtained in this study.
+
+\subsection{No polynomial nonlinear maximizing potential}
+
+\begin{theorem}[Polynomial rigidity]
+\label{thm:poly}
+If a globally maximizing potential $q\in\mathfrak Q_G$ is a polynomial, then it has the quadratic form
+\begin{equation}
+ q(y)=2\beta-\beta^2(y-m)^2,\qquad 0<\beta<1,
+ \label{eq:harmonic}
+\end{equation}
+and the controlled-state law is Gaussian.  For the centered Witsenhausen problem $m=0$, and the global encoder is affine.  In particular, no strict nonlinear-phase optimizer has polynomial $q^*$.
+\end{theorem}
+
+\begin{proof}
+Let $u=\sqrt p$ be the positive normalized zero mode, so $u''=-(q/4)u$.  Since $q\le2$ globally, a nonconstant polynomial $q$ has even degree and negative leading coefficient.  On the other hand, because $p=\varphi*\mu$, choosing a bounded interval with positive $\mu$ mass gives the universal lower bound
+\begin{equation}
+ p(y)\ge c\exp\left(-\frac{(|y|+C)^2}{2}\right).
+ \label{eq:gausslower}
+\end{equation}
+Suppose $d=\deg q>2$.  On the positive tail, for some $c_0>0$,
+\[
+ u''=-\frac q4u\ge c_0y^du.
+\]
+There $u''>0$.  Positivity and square integrability force $u'<0$ and
+$u\downarrow0$.  For each large $R$, set
+$\lambda_R=\sqrt{c_0}\,R^{d/2}$.  On $[R,\infty)$,
+$u''\ge\lambda_R^2u$.  We claim
+$u'(R)+\lambda_Ru(R)\le0$.  Otherwise, for
+$w=u'+\lambda_Ru$ one has $w'\ge\lambda_Rw$; integrating first this
+inequality and then $u'+\lambda_Ru=w$ forces an exponentially growing
+component of $u$, contradicting $u\in L^2$.  Since the claim holds at
+every large $R$,
+\[
+ (\log u)'(R)\le-\sqrt{c_0}\,R^{d/2}.
+\]
+Integration gives $\log u(y)\le C-c_1y^{1+d/2}$, contradicting
+\eqref{eq:gausslower} because $d>2$.
+
+If $q$ is constant, a positive constant violates the quadratic-form
+inequality by long cutoff functions; zero gives affine zero modes; and
+a negative constant gives exponential solutions, none nonzero and
+square integrable on both tails.  Thus $\deg q=2$.  Write
+$q(y)=\lambda-\beta^2(y-m)^2$ with $\beta>0$.  The operator
+\[
+ -4\frac{d^2}{dy^2}+\beta^2(y-m)^2-\lambda
+\]
+has eigenvalues $2\beta(2n+1)-\lambda$.  A positive zero mode is the
+ground state, so $\lambda=2\beta$.  Thus \eqref{eq:harmonic} holds, with
+\[
+ u(y)=\left(\frac{\beta}{2\pi}\right)^{1/4}
+ \exp[-\beta(y-m)^2/4],\qquad p=\cN(m,1/\beta).
+\]
+Gaussian deconvolution gives $\mu=\cN(m,1/\beta-1)$, which requires
+$\beta\le1$, and monotone transport from $\gamma_\sigma$ is affine.
+The endpoint $\beta=1$ would give $\mu=\delta_m$ and a constant
+encoder, contradicting the strict Bellman left-inverse property for
+$k,\sigma>0$.  Thus $\beta<1$, and centering forces $m=0$.
+\end{proof}
+
+\begin{theorem}[Two-sided unboundedness of canonical maximizing potentials]
+\label{thm:unboundedtails}
+Every maximizing equivalence class has the canonical analytic
+representative $q_p=-4(\sqrt p)''/\sqrt p$ associated with its global
+output density.  This representative is unbounded below on each tail:
+for every $R>0$,
+\begin{equation}
+ \inf_{y\ge R}q(y)=-\infty,
+ \qquad
+ \inf_{y\le-R}q(y)=-\infty.
+ \label{eq:unboundedtails}
+\end{equation}
+Consequently no bounded finite Gaussian-RBF potential, nor any
+bounded-output finite sigmoid or tanh network used directly as the
+potential, can equal $q^*$.
+\end{theorem}
+
+\begin{proof}
+The Bellman estimate \eqref{eq:lineargrowth} and the Gaussian source
+make $U=T(X)$ sub-Gaussian.  Splitting
+$p(y)=\E\varphi(y-U)$ according to $|U|\le|y|/2$ gives constants
+$C,c>0$ such that
+\begin{equation}
+ p(y)\le Ce^{-cy^2}
+ \qquad (|y|\text{ large}).
+ \label{eq:gaussupper}
+\end{equation}
+Indeed, the first part is bounded by $\varphi(|y|/2)$ and the second by
+$\|\varphi\|_\infty\mathbb P(|U|>|y|/2)$.
+
+Fix the canonical representative $q=q_p$.  Suppose, toward a
+contradiction, that $q$ were bounded below on a positive tail.  Since
+$q\le2$, there is $M$ with $|q(y)|\le M$ there.
+For the positive zero mode $u=\sqrt p$, put $z=u'/u$.  The Riccati
+equation is
+\[
+ z'=-\frac q4-z^2.
+\]
+The function $z$ cannot cross below a fixed negative constant.  More
+precisely, if $v=-z>\sqrt{M/2}$ at some sufficiently large point, then
+\[
+ v'=\frac q4+v^2\ge-\frac M4+v^2\ge\frac12v^2.
+\]
+Comparison with $w'=w^2/2$ forces finite-time blow-up, which would make
+the global positive solution $u$ vanish at a finite point.  Hence
+$z(y)\ge-K$ on that tail for some $K$, and integration gives
+$u(y)\ge C_1e^{-Ky}$.  This contradicts
+$u(y)=\sqrt{p(y)}\le C_2e^{-cy^2/2}$ from
+\eqref{eq:gaussupper}.  Reflection proves the negative-tail assertion.
+Every potential class named in the conclusion is bounded, so the
+exclusion follows.
+\end{proof}
+
+\subsection{Why the nonlinear \texorpdfstring{$q^*$}{q-star} has not been selected}
+
+For every candidate law $\mu$, the formula
+$q_\mu=-4(\sqrt{\varphi*\mu})''/\sqrt{\varphi*\mu}$ automatically supplies a zero-energy ground state.  Therefore the Schr\"odinger equation alone selects nothing.  Bellman self-consistency adds the person-by-person equations, but suboptimal KKT points also satisfy them.  The remaining condition
+\begin{equation}
+ q^*\in\Argmax_{q\in\mathfrak Q_G}\mathcal B_{k,\sigma}(q)
+ \label{eq:remaining}
+\end{equation}
+is an infinite-dimensional convex maximization over the convex set of
+Gaussian-integrable, form-admissible potentials.  Replacing the original
+problem by \eqref{eq:remaining} is a useful exact characterization, but
+calling it a closed form would be circular.
+
+Moreover, uniqueness of the nonlinear maximizing potential has not been proved.  Reflection preserves $\mathfrak Q_G$ and $\mathcal B$; uniqueness would force an even potential and an odd encoder, but reflection invariance alone does not establish either conclusion.
+
+\section{The rigorous frontier}
+\label{sec:frontier}
+
+This section records the strongest remaining direction without promoting incomplete estimates to theorems.
+
+\begin{conjecture}[Tail-gain rigidity]
+\label{conj:tail}
+If a globally optimal encoder has a finite one-sided limit
+\[
+ \lim_{x\to+\infty}\frac{T(x)}x=a,
+\]
+then the entire global policy is affine.  The analogous statement holds on the negative tail.
+\end{conjecture}
+
+A coherent proof program has been identified.  Monotonicity plus $T(x)/x\to a$ should yield, by a one-sided Laplace principle,
+\[
+ \frac{(\log p)'(y)}y\to-\frac1R,\qquad
+ \frac{R_p(t)}{t^2}\to\frac1{R^2},\qquad R=1+a^2\sigma^2.
+\]
+Scaling the exact Bellman best response would then force
+$k^2(1-a)=a/R^2$ and $a>0$.  A rare source-tail interval whose old controlled value is just below $(a\sigma/\sqrt R)L$, moved to $L$, has leading fixed-decoder slack
+\[
+ m_L\bigl(k^2+R^{-2}\bigr)\left(1-\frac{a\sigma}{\sqrt R}\right)^2L^2
+\]
+and leading decoder-adaptation gain $m_LL^2/R^2$.  The global slack inequality would imply exactly the affine eligibility condition \eqref{eq:criterion}; Theorem~\ref{thm:phase} would then force the whole law to be Gaussian and $T$ affine.  What remains for a publication-grade proof is an exclusion of the sublinear case $a=0$, a complete posterior-Laplace lemma under only monotonicity and positive tail-gain convergence, and uniform derivative estimates for the diagonal rare-spike construction.
+
+\begin{proposition}[Conditional o-minimal obstruction]
+\label{prop:omin}
+Assume Conjecture~\ref{conj:tail}.  In a strict nonlinear phase, no
+Bellman-maximizing $q$ can have finite-valued
+$c_q=\varphi*q$ definable in an o-minimal expansion of the real field.
+\end{proposition}
+
+\begin{proof}
+If $c_q$ were definable, the argmax graph in \eqref{eq:bellmanselector} would be definable and definable choice would give a definable selector $T$.  The crossing inequality makes it nondecreasing, and \eqref{eq:lineargrowth} makes $T(x)/x$ bounded on each tail.  O-minimal monotonicity gives a finite tail limit.  Theorem~\ref{thm:dual} makes $T$ global, and Conjecture~\ref{conj:tail} then forces affinity, contradicting the strict nonlinear-phase assumption.
+\end{proof}
+
+On an active interval, \eqref{eq:leftinverse} gives
+\begin{equation}
+ \frac{c_q'(t)}t=2k^2\left(1-\frac{G_q(t)}t\right).
+ \label{eq:dualtail}
+\end{equation}
+Thus tail-gain rigidity would say directly that a nonlinear global dual certificate cannot possess settled quadratic slope asymptotics.  This is the correct route to a rigorous ``no conventional tame closed form'' theorem.  It does not exclude deliberately oscillatory special functions.
+
+A proposed blow-down/rate-function covering inequality may eventually prove stronger multiscale recurrence, but exponential tightness, posterior gradient convergence, nondifferentiable rate functions, and localized decoder adaptation have not all been closed.  In particular, mere failure of a tail limit does not imply fixed-amplitude oscillation in every bounded logarithmic window.  That stronger claim is not retained here.
+
+\section{Conclusions and exact status}
+
+The global optimizer set has the exact necessary-and-sufficient dual
+parametrization
+\[
+ \mathcal T^*_{k,\sigma}
+ =
+ \left\{
+ [T_q]_{\gamma_\sigma}:
+ \begin{array}{l}
+ q\in\Argmax_{q\in\mathfrak Q_G}\mathcal B_{k,\sigma}(q),\\[1mm]
+ T_q(x)\in\Argmax_{t\in\R}
+ \{c_q(t)-k^2(x-t)^2\}
+ \quad\gamma_\sigma\text{-a.e.}
+ \end{array}
+ \right\}.
+\]
+For a maximizing $q$, saturation determines the normalized positive
+form-domain zero mode, Gaussian deconvolution determines the
+controlled-state law, and monotone transport determines a unique
+selector class.  This is an exact global dual parametrization, not a
+closed-form characterization: identifying
+$\Argmax_{\mathfrak Q_G}\mathcal B$ remains an infinite-dimensional
+global-selection problem.
+
+Together with known Wu--Verd\'u regularity, every member is strictly
+increasing and unbounded, is piecewise real analytic, has a real-analytic
+left inverse, and may have jumps/range gaps; the encoder has no
+plateaus, and its controlled-state law has no atoms.
+Corollary~\ref{cor:affineregion} further says that a nonlinear
+global policy has no exactly affine region of positive measure.  This is
+the precise distinction from local slopey-quantizer results: slopey laws
+can be accurate approximations and restricted-family local minima, but
+their literal affine pieces cannot be pieces of an exact nonlinear
+global optimizer.  This rigidity statement is recorded as a useful
+direct corollary of the prior analytic-left-inverse regularity, not as an
+independent novelty claim.
+
+The most self-contained candidate contribution is
+Theorems~\ref{thm:smoothing}--\ref{thm:phase}: the exact sharp smoothing
+constant, affine gap, and complete affine phase boundary.  A second
+candidate contribution is Theorems~\ref{thm:slack},
+\ref{thm:dual}, \ref{thm:poly}, and \ref{thm:unboundedtails}: a universal
+global certificate, the spectral--Bellman dual, and exact
+dual-potential class obstructions.  These novelty assessments remain
+conditional on a broader literature review.
+
+For the canonical nonlinear instance, there is no defensible
+closed-form $q^*$ in this memorandum.  What is proved is that every
+maximizing potential has a canonical representative that is real
+analytic, nonpolynomial, and unbounded below on both tails; consequently
+none is a bounded finite-RBF potential or a bounded-output finite
+sigmoid/tanh network used directly as the potential.  The spectral
+fixed-point equations by themselves do not select among the nonlinear
+candidates.  Producing an explicit nonlinear maximizing potential would
+still solve the unresolved global-selection step.
+
+\begin{thebibliography}{99}
+
+\bibitem{Witsenhausen1968}
+H. S. Witsenhausen,
+``A counterexample in stochastic optimum control,''
+\emph{SIAM Journal on Control}, vol. 6, no. 1, pp. 131--147, 1968.
+\href{https://doi.org/10.1137/0306011}{doi:10.1137/0306011}.
+
+\bibitem{WuVerdu2011}
+Y. Wu and S. Verd\'u,
+``Witsenhausen's counterexample: A view from optimal transport theory,''
+in \emph{Proc. 50th IEEE CDC--ECC}, pp. 5732--5737, 2011.
+\href{https://doi.org/10.1109/CDC.2011.6160829}{doi:10.1109/CDC.2011.6160829}.
+
+\bibitem{BansalBasar1987}
+R. Bansal and T. Ba\c{s}ar,
+``Stochastic teams with nonclassical information revisited: When is an
+affine law optimal?''
+\emph{IEEE Transactions on Automatic Control}, vol. 32, no. 6,
+pp. 554--559, 1987.
+\href{https://doi.org/10.1109/TAC.1987.1104636}{doi:10.1109/TAC.1987.1104636}.
+
+\bibitem{McEneaneyHan2015}
+W. M. McEneaney and S. H. Han,
+``Optimization formulation and monotonic solution method for the Witsenhausen problem,''
+\emph{Automatica}, vol. 55, pp. 55--65, 2015.
+\href{https://doi.org/10.1016/j.automatica.2015.02.026}{doi:10.1016/j.automatica.2015.02.026}.
+
+\bibitem{AjorlouJadbabaie2020}
+A. Ajorlou and A. Jadbabaie,
+``Local optimality of almost piecewise-linear quantizers for Witsenhausen's problem,''
+\emph{IEEE Transactions on Automatic Control}, vol. 66, no. 7, pp. 3152--3168, 2021.
+\href{https://arxiv.org/abs/1604.03806}{arXiv:1604.03806}.
+
+\bibitem{ChewiEichingerPooladian2026}
+S. Chewi, K. Eichinger, and A.-A. Pooladian,
+``Near-Lipschitz stability of the Kim--Milman flow map,'' 2026.
+\href{https://arxiv.org/abs/2606.23383}{arXiv:2606.23383}.
+
+\bibitem{ZhaoOechteringLeTreust2024}
+M. Zhao, T. J. Oechtering, and M. Le Treust,
+``Optimal Gaussian strategies for vector-valued Witsenhausen
+counterexample with non-causal state estimator,'' 2024.
+\href{https://arxiv.org/abs/2408.02807}{arXiv:2408.02807}.
+
+\bibitem{vanDenDries1998}
+L. van den Dries,
+\emph{Tame Topology and O-minimal Structures}.
+Cambridge University Press, 1998.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,422 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array,microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{xurl,seqsplit}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\W}{W_2}
+
+\title{The Canonical Witsenhausen Problem:\\
+Certified Status and Breakthrough Ledger\\
+\large Exact reductions, a new ternary converse, and the unresolved optimizer}
+\author{Continuation research memorandum}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the canonical scalar Witsenhausen instance
+$K=k^2=1/25$, $X\sim N(0,25)$, and unit observation noise, the strongest
+fully directed value bracket in this research stack is
+\[
+ \boxed{\frac9{80}=0.1125\le J^*<0.166924377582014.}
+\]
+The new lower endpoint follows from an exact pointwise ternary-Gaussian
+MMSE inequality, a fixed $m=128$ triple partition, and a 128-bit Arb cover
+of all source phases and two-dimensional action branches.  Its directed
+endpoint is $0.1125360445919601117\ldots$.  A separate implementation
+independently certifies $0.1102492317017463\ldots>0.11$.
+
+The exact unrestricted optimizer, exact numerical value, and uniqueness
+are \emph{not} determined.  What is determined exactly is the law-space
+variational problem, a monotone finite-source hierarchy whose supremum is
+$J^*$, existence and subsequential recovery of optimizers, non-atomicity of
+every optimizer, and a fixed countable all-test criterion for globality.
+This ledger separates those theorems from local certificates, conditional
+tail results, exploratory numerics, and refuted shortcuts.  It is therefore
+a reproducible research checkpoint, not a claim to have completed the
+classical open problem.
+\end{abstract}
+
+\section{Problem and exact law-space reduction}
+
+Let $X\sim N(0,25)$ and $Z\sim N(0,1)$ be independent.  For measurable
+controllers $T,h$, put
+\begin{equation}
+ J(T,h)=\E\left\{\frac1{25}(X-T(X))^2+
+                  (T(X)-h(T(X)+Z))^2\right\},
+ \qquad J^*=\inf_{T,h}J(T,h).
+ \label{eq:team}
+\end{equation}
+If $\mu$ is the controlled-state law, monotone rearrangement and the
+posterior-mean decoder give the exact one-dimensional reduction
+\begin{equation}
+ \boxed{
+ J^*=\inf_{\mu\in\mathcal P_2(\R)}\cF(\mu),\qquad
+ \cF(\mu)=\frac1{25}\W^2(N(0,25),\mu)+\mmse(U\mid U+Z).}
+ \label{eq:law}
+\end{equation}
+Writing $p_\mu=\varphi*\mu$, Brown's identity gives
+\begin{equation}
+ \mmse(U\mid U+Z)=1-\FI(p_\mu),\qquad
+ \FI(p)=\int_\R\frac{|p'(y)|^2}{p(y)}\,dy.
+ \label{eq:brown}
+\end{equation}
+Thus the open problem is a concrete nonconvex minimization over probability
+laws, not an ambiguity about the admissible controller class.
+
+\section{Current certified value bracket}
+
+\subsection{New lower endpoint: the ternary pair-half converse}
+
+For the equiprobable binary Gaussian channel at separation $d$, let
+$B(d)$ denote its MMSE and set $g(d)=2B(d)$.  For an equiprobable ordered
+ternary input $0,d_1,d_1+d_2$, set $G_3=3\,\mmse$.  The new algebraic
+ingredient is the following pointwise inequality.
+
+\begin{theorem}[Ternary pair-half inequality]
+For every $d_1,d_2\ge0$,
+\begin{equation}
+ \boxed{
+ G_3(d_1,d_2)\ge\frac12\{g(d_1)+g(d_2)+g(d_1+d_2)\}.}
+ \label{eq:pairhalf}
+\end{equation}
+\end{theorem}
+
+At a fixed observation, abbreviate the three positive likelihoods by
+$a,b,c$ and the gaps by $p,q$.  Twice the ternary integrand minus the sum
+of the three binary integrands is, after multiplication by $a+b+c$, the
+quadratic form $Ap^2+2Cpq+Bq^2$, where $A,B>0$ and
+\begin{equation}
+ AB-C^2=
+ \frac{2a^2b^2c^2(a+b+c)}{(a+b)(a+c)(b+c)}>0.
+ \label{eq:det}
+\end{equation}
+This proves \eqref{eq:pairhalf} before integration.
+
+The shifted $128$-quantile source on $0\le r\le1/2$ is partitioned into
+$42$ disjoint triples and the singleton atoms $0,1$.  For one triple with
+source gaps $\Delta_1,\Delta_2$ and action gaps $d_1,d_2$, translation
+optimization and \eqref{eq:pairhalf} give the exact lower program
+\begin{align}
+ \frac1{128}\inf_{d_1,d_2\ge0}\biggl\{
+ &\frac1{75}\bigl[(\Delta_1-d_1)^2+(\Delta_2-d_2)^2
+ +(\Delta_1+\Delta_2-d_1-d_2)^2\bigr]\notag\\
+ &+\frac12\{g(d_1)+g(d_2)+g(d_1+d_2)\}\biggr\}.
+ \label{eq:tripleprogram}
+\end{align}
+The coupling $d_{13}=d_{12}+d_{23}$ is retained throughout; dropping it
+destroys most of the bound.
+
+The primary certificate uses $16$ exact source cells, $8{,}000$ rational
+action-box refinements per triple program, a $64$-pair even alternating
+lower series for $g$, and the certified global bound $|g'|\le14/5$.  It
+covers $[0,16]^2$ explicitly and the complement analytically.  The replay
+gives
+\begin{equation}
+ 2\int_0^{1/2}L_{128}(r)\,dr
+ \in[0.11253604459196011171902143237736140046
+       \ \pm4.64\times10^{-39}],
+ \label{eq:ternaryendpoint}
+\end{equation}
+and therefore proves
+\begin{equation}
+ \boxed{J^*\ge\frac9{80}=0.1125.}
+ \label{eq:lower}
+\end{equation}
+The primary script SHA-256 is
+\begin{center}\scriptsize
+\seqsplit{0930ac5201effff5f5a0752cf656d4533677d2b0ef95f6642625aea5c254ec49}.
+\end{center}
+The schedule digest is
+\begin{center}\scriptsize
+\seqsplit{6b7d688fa10894955a31819c0820be03c5839bf8096e198f51ce6341e6815dbf},
+\end{center}
+and the final source-cell/triple digest is
+\begin{center}\scriptsize
+\seqsplit{4344c0a41f2702e7f26c76bf475b137d4d24f2514fca21921377b299240576cf}.
+\end{center}
+
+A separately implemented cross-check, with independently materialized
+reflection and tail logic, returns
+\begin{equation}
+ 0.11024923170174630978076746797283429693\ldots>0.11
+ \label{eq:independent}
+\end{equation}
+in $18.87$ seconds.  Its script SHA-256 is
+\begin{center}\scriptsize
+\seqsplit{dbd43f45e94a09baaecfa84f1882be07388f312e5df779a9270200b104594827}.
+\end{center}
+The faster checkpoint does not prove $0.1125$ by itself; it independently
+checks the theorem's normalization, reflection, integration, and action-tail
+architecture.
+
+\subsection{Strict feasible upper endpoint}
+
+An outward-rounded split of the frozen $2{,}000$-cell feasible encoder,
+followed by the exact translation
+\[
+ T_c=T-m,\qquad h_c(y)=h(y+m)-m,
+\]
+preserves the second-stage error pathwise and decreases the first-stage cost
+by $Km^2$.  The directed result is
+\begin{equation}
+ \boxed{J^*<0.166924377582014.}
+ \label{eq:upper}
+\end{equation}
+The translation certificate SHA-256 is
+\begin{center}\scriptsize
+\seqsplit{30d2e9bbee559a3fd5ad2c17bc27e8f025193830700be1230a1f6f593e9cb7f4}.
+\end{center}
+Combining \eqref{eq:lower} and \eqref{eq:upper} gives the current bracket
+\begin{equation}
+ \boxed{0.1125\le J^*<0.166924377582014.}
+ \label{eq:bracket}
+\end{equation}
+
+\section{Exact structural results that are already closed}
+
+\subsection{Monotone finite-source hierarchy}
+
+For an atomless source $P$ with quantile $Q$, define
+\[
+ P_{m,r}=\frac1m\sum_{i=0}^{m-1}
+ \delta_{Q((i+r)/m)},\qquad
+ \underline J_m(P)=\int_0^1V(P_{m,r})\,dr.
+\]
+Source-law concavity and the exact shifted-quantile barycenter yield
+\begin{equation}
+ \underline J_m(P)\le V(P),\qquad
+ \underline J_{qm}(P)\ge\underline J_m(P).
+ \label{eq:hierarchy}
+\end{equation}
+If
+$D_m=\int_0^1\W^2(P,P_{m,r})\,dr$, then
+\begin{equation}
+ 0\le V(P)-\underline J_m(P)
+ \le2\sqrt{K\underline J_m(P)D_m}+KD_m,
+ \label{eq:gapmodulus}
+\end{equation}
+and $D_m\to0$.  Consequently
+\begin{equation}
+ \boxed{V(P)=\sup_{n\ge0}\underline J_{2^n}(P).}
+ \label{eq:exacthierarchy}
+\end{equation}
+This is an exact characterization of the value as a directed limit, but it
+does not supply a finite closed-form endpoint.
+
+\subsection{Existence and recovery of optimizers}
+
+Gaussian-channel MMSE is weakly continuous at every finite-second-moment
+limit, without assuming convergence of the approximating second moments.
+Together with transport coercivity, this proves existence of a minimizing
+law in \eqref{eq:law}.  Exact optimizers of suitably selected dyadic
+finite-source programs form a minimizing sequence; every weakly convergent
+subsequence converges in $W_2$ to a global minimizing law, and the monotone
+first controllers converge in $L^2$.  Their posterior-mean decoders also
+converge in $L^2$ under the natural common-noise coupling.
+
+Thus the optimizer set is nonempty and constructively recoverable by a
+directed hierarchy.  The theorem does not prove that the recovered limit is
+independent of the selected subsequence.
+
+\subsection{Every optimizer is centered and non-atomic}
+
+Translation invariance of MMSE shows that every minimizing law is centered.
+More strongly, if an encoder is constant on a positive-probability source
+set, a bounded mean-zero split of that plateau has strictly negative first
+variation while the decoder is held fixed.  Hence no globally optimal
+encoder has a positive-probability plateau, and no finite or countably
+atomic controlled-state law is globally optimal.  In particular, no finite
+table can be the exact optimizer, even when its feasible cost is extremely
+accurate.
+
+\subsection{A fixed countable exact globality test}
+
+For a matched Bellman candidate $T$, the Fisher--Bellman comparison can be
+written as inequalities $\Gamma_T(f)\le0$ over
+$f\in C_c^\infty(\R)$, with
+\[
+ \sup_f\Gamma_T(f)=J(T)-J^*.
+\]
+A candidate-independent countable $C^1$-dense family of compactly supported
+smooth tests suffices.  This replaces an uncountable quantifier by a fixed
+countable exact certificate, but no candidate has yet passed every test with
+a uniform residual bound.
+
+\section{Uniqueness and symmetry: exact balances and rigorous no-go results}
+
+Reflection preserves \eqref{eq:law}.  Therefore an asymmetric optimizer
+would have a distinct reflected partner, while uniqueness would imply
+symmetry.  Neither conclusion follows from invariance alone.
+
+For a centered law $\mu$, put
+$\bar\mu=(\mu+\mu^{\mathrm R})/2$ and
+$\Delta_W=\W^2(\gamma_5,\mu)-\W^2(\gamma_5,\bar\mu)$.  If
+$p=\varphi*\mu$, $s=p+p^{\mathrm R}$, and $\theta=p/s$, then
+\begin{equation}
+ \cF(\bar\mu)-\cF(\mu)
+ =-K\Delta_W+\frac12\int_\R
+ s\frac{|\theta'|^2}{\theta(1-\theta)}\,dy.
+ \label{eq:symbalance}
+\end{equation}
+The sign needed for a generic symmetry proof is false even on the complete
+certified low-cost sublevel.  A 192-bit certificate constructs a centered
+asymmetric $4{,}000$-atom feasible law with
+\begin{align}
+ \cF(\mu)&<0.166924377582014,\notag\\
+ \cF(\bar\mu)-\cF(\mu)&>0.00018.
+ \label{eq:lowsublevelnogo}
+\end{align}
+This law is not asserted to be optimal.  The theorem proves that centering
+and low cost alone cannot establish optimizer symmetry; an
+optimizer-specific Bellman or all-competitor hypothesis is indispensable.
+
+Two additional obstructions are preserved:
+\begin{itemize}
+\item the law functional is not displacement convex, and the natural odd
+  reflection midpoint can be strictly worse;
+\item a continuum of centered non-atomic laws can have exactly the same
+  remote transport/gap skeleton outside a compact source interval while
+  their Gaussian outputs and posterior fields differ by nonzero
+  Gaussian-flat terms on every tail interval.  Hence tail skeleton plus
+  analyticity does not identify the exact posterior germ.
+\end{itemize}
+Neither obstruction proves nonuniqueness; each closes a tempting but invalid
+route to uniqueness.
+
+\section{Additional multiway theorem and rejected shortcut}
+
+For four equiprobable actions, a perfect matching may be selected as a
+measurable function of the observation and its pair label revealed.  If
+$\varphi_i(y)=\varphi(y-u_i)$, this gives the rigorous lower bound
+\begin{equation}
+ \mmse(U\mid U+Z)\ge\frac14\int_\R\max_M
+ \sum_{(i,j)\in M}(u_i-u_j)^2
+ \frac{\varphi_i(y)\varphi_j(y)}{\varphi_i(y)+\varphi_j(y)}\,dy.
+ \label{eq:q4}
+\end{equation}
+A complete local Arb replay proves $V_{(6,10,12,14)}(r)\ge0.112$ for
+$r\in[0.49,0.5]$.  A full phase-integrated four-group theorem is not yet
+claimed.
+
+An attempted acceleration subtracted only $W_2^2(\mu,\nu)$ from a
+mismatched-decoder risk.  It would require
+\[
+ I(p_\mu\Vert p_\nu)\le W_2^2(\mu,\nu),
+\]
+which is false.  A 128-bit binary counterexample certifies
+\begin{equation}
+ I(p_\mu\Vert p_\nu)>0.00102782895091844
+ >\frac1{1024}=W_2^2(\mu,\nu).
+ \label{eq:fisherw2nogo}
+\end{equation}
+The invalid contraction was quarantined before use in any value theorem;
+the active four-way genie and ternary converse do not invoke it.
+
+\section{What remains open}
+
+The following three questions remain genuinely unresolved.
+\begin{enumerate}
+\item \textbf{Optimizer.}  The minimizing law exists and can be recovered
+  subsequentially from exact finite-source optimizers, but no explicit
+  infinite law or controller has been proved to be that minimizer.
+\item \textbf{Exact numerical value.}  The directed hierarchy converges
+  exactly, but the current finite certificates leave the nonzero bracket
+  \eqref{eq:bracket}.  No lower certificate matches the feasible upper
+  endpoint.
+\item \textbf{Uniqueness.}  Reflection, displacement, linear-mixture, and
+  tail-analyticity arguments do not close uniqueness.  No two distinct
+  global laws have been exhibited either.
+\end{enumerate}
+
+Accordingly, it would be mathematically false to label the classical open
+problem solved.  The exact remaining closure can be stated cleanly: produce
+one non-atomic infinite candidate and either (i) verify the full countable
+Fisher--Bellman certificate with a uniform residual argument, or (ii) match
+its cost by the directed finite-source hierarchy; then separately prove
+isolation of that minimizer, or exhibit a distinct minimizer.
+
+\section{Reproducibility manifest}
+
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}
+>{\raggedright\arraybackslash}p{0.25\textwidth}
+>{\raggedright\arraybackslash}p{0.44\textwidth}
+>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+Result & Primary artifact & Status \\
+\midrule
+\endfirsthead
+\toprule
+Result & Primary artifact & Status \\
+\midrule
+\endhead
+Ternary $J^*\ge0.1125$ &
+\path{certified_m128_ternary_pairhalf_lower_bound_witsenhausen.tex/.pdf}
+and \path{certify_m128_ternary_pairhalf_arb.py} &
+Directed primary replay; independent architecture check \\
+Independent $J^*>0.11$ &
+\path{certify_m128_ternary_pairhalf_independent_crosscheck_arb.py} &
+Hostile-audit PASS \\
+Exact-binary $J^*\ge0.1047$ &
+\path{certified_m128_piecewise_exact_binary_matching_n256_refined_witsenhausen.tex/.pdf} &
+Independent full replay PASS \\
+Strict feasible upper &
+\path{exact_value_dual_obstruction_and_split_descent.tex/.pdf} &
+192-bit directed certificate \\
+Exact hierarchy &
+\path{certified_global_law_space_hierarchy.tex/.pdf} &
+Proved theorem \\
+Optimizer recovery &
+\path{optimizer_recovery_from_finite_source_hierarchy.tex/.pdf} &
+Proved theorem \\
+Adaptive four-way genie &
+\path{observation_adaptive_q4_matching_genie.tex/.pdf} &
+Theorem plus local replay; no global q4 claim \\
+Fisher--$W_2$ shortcut &
+\path{fisher_wasserstein_contraction_no_go.tex/.pdf} &
+Certified counterexample \\
+Low-sublevel symmetrization &
+\path{low_cost_linear_mixture_symmetrization_obstruction.tex/.pdf} &
+Certified no-go; no optimizer claim \\
+Tail skeleton/germ &
+\path{tail_skeleton_exact_germ_nonidentification.tex/.pdf} &
+Proved nonidentification theorem \\
+\bottomrule
+\end{longtable}
+
+\begin{remark}[Research-level novelty]
+The ternary pair-half inequality, its directed triple converse, the exact
+shifted-source hierarchy/recovery combination, and the two certified no-go
+examples are candidate research-level contributions.  A targeted source
+search did not reveal these exact combined statements, but formal novelty
+requires a broader literature review and peer review.  Certification proves
+the mathematics encoded by the stated theorems; it does not by itself prove
+bibliographic priority.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Witsenhausen1968}
+H.~S. Witsenhausen,
+``A counterexample in stochastic optimum control,''
+\emph{SIAM Journal on Control}, 6(1), 1968.
+\url{https://doi.org/10.1137/0306011}.
+
+\bibitem{GroverParkSahai}
+P.~Grover, S.~Y. Park, and A.~Sahai,
+``Approximately optimal solutions to the finite-dimensional Witsenhausen
+counterexample,'' arXiv:1003.0514.
+\url{https://arxiv.org/abs/1003.0514}.
+\end{thebibliography}
+
+\end{document}

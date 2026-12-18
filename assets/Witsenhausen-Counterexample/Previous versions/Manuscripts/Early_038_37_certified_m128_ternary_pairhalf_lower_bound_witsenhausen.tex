@@ -1,0 +1,333 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\mmse}{\operatorname{mmse}}
+\title{A Certified Ternary Pair-Half Converse:\\
+$J^*\ge 9/80$ for the Canonical Witsenhausen Problem}
+\author{Computer-assisted proof memorandum}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+We consider the canonical scalar Witsenhausen instance
+\[
+ K=k^2=\frac1{25},\qquad X\sim N(0,25),\qquad N\sim N(0,1).
+\]
+No regularity, symmetry, monotonicity, or finite-alphabet assumption is made
+on either controller.
+
+\begin{theorem}\label{thm:main}
+For the unrestricted Witsenhausen value,
+\[
+ \boxed{\displaystyle J^*\ge \frac{9}{80}=0.1125.}
+\]
+\end{theorem}
+
+The proof combines an exact three-way posterior identity with a new algebraic
+minorant, then certifies the resulting two-spacing programs by directed Arb
+interval arithmetic.
+
+\section{Exact finite-source barycenter}
+For $0<r<1$, define the equiprobable $128$-point source
+\begin{equation}\label{eq:quantiles}
+ x_i(r)=5\Phi^{-1}\!\left(\frac{i+r}{128}\right),\qquad
+ P_{128,r}=\frac1{128}\sum_{i=0}^{127}\delta_{x_i(r)}.
+\end{equation}
+If $I$ is uniform on $\{0,\ldots,127\}$ and $R$ is uniform on $[0,1]$,
+then $(I+R)/128$ is uniform on $[0,1]$.  Consequently
+\begin{equation}\label{eq:barycenter}
+ N(0,25)=\int_0^1P_{128,r}\,dr.
+\end{equation}
+For a fixed controller pair the expected cost is linear in the source law;
+its infimum over all controller pairs is therefore concave in that law.
+Writing $V(P)$ for this unrestricted value, \eqref{eq:barycenter} gives
+\begin{equation}\label{eq:concavity}
+ J^*=V(N(0,25))\ge\int_0^1V(P_{128,r})\,dr.
+\end{equation}
+
+\section{A three-way Gaussian-MMSE inequality}
+For two equiprobable atoms at distance $d$, put
+\[
+ B(d)=\mmse\{0,d\mid Z+N\},\qquad g(d)=2B(d).
+\]
+If $a(y)=\varphi(y)$ and $b(y)=\varphi(y-d)$, posterior-variance
+integration gives
+\begin{equation}\label{eq:binary}
+ g(d)=d^2\int_{\R}\frac{a(y)b(y)}{a(y)+b(y)}\,dy.
+\end{equation}
+
+For three equiprobable atoms $0,d_1,d_1+d_2$, let
+\(\phi_i(y)=\varphi(y-z_i)\), $S=\phi_1+\phi_2+\phi_3$, and define
+\[
+ T(d_1,d_2)=\mmse\{0,d_1,d_1+d_2\mid Z+N\},\qquad
+ G_3(d_1,d_2)=3T(d_1,d_2).
+\]
+The identity
+$\operatorname{Var}(Z\mid y)=\sum_{i<j}\pi_i(y)\pi_j(y)(z_i-z_j)^2$
+gives the exact formula
+\begin{equation}\label{eq:ternary}
+G_3(d_1,d_2)=\int_{\R}
+\frac{d_1^2\phi_1\phi_2+d_2^2\phi_2\phi_3
+ +(d_1+d_2)^2\phi_1\phi_3}{S}\,dy.
+\end{equation}
+
+\begin{lemma}[Ternary pair-half minorant]\label{lem:pairhalf}
+For every $d_1,d_2\ge0$,
+\begin{equation}\label{eq:pairhalf}
+ G_3(d_1,d_2)\ge\frac12\{g(d_1)+g(d_2)+g(d_1+d_2)\}.
+\end{equation}
+The inequality holds pointwise in $y$ before integration.
+\end{lemma}
+
+\begin{proof}
+Fix $y$ and abbreviate $a=\phi_1(y)$, $b=\phi_2(y)$,
+$c=\phi_3(y)$, $p=d_1$, and $q=d_2$.  After multiplying by
+$S=a+b+c$, twice the ternary integrand minus the three binary integrands is
+\begin{align}
+D(p,q)&=p^2\frac{ab(a+b-c)}{a+b}
+ +q^2\frac{bc(b+c-a)}{b+c}
+ +(p+q)^2\frac{ac(a+c-b)}{a+c}\notag\\
+&=\alpha p^2+2\gamma pq+\beta q^2,
+\end{align}
+where
+\begin{equation}
+\begin{aligned}
+\alpha&=\frac{a^2(ab+ac+b^2+c^2)}{(a+b)(a+c)}>0,\\
+\beta&=\frac{c^2(a^2+ac+b^2+bc)}{(a+c)(b+c)}>0,\\
+\gamma&=\frac{ac(a+c-b)}{a+c}.
+\end{aligned}
+\end{equation}
+Direct cancellation yields
+\begin{equation}
+ \alpha\beta-\gamma^2
+ =\frac{2a^2b^2c^2(a+b+c)}{(a+b)(a+c)(b+c)}>0.
+\end{equation}
+Thus $D$ is a positive-definite quadratic form.  Divide by $S$ and
+integrate, using \eqref{eq:binary} and \eqref{eq:ternary}.
+\end{proof}
+
+Unlike a genie that retains only the best one of three binary pairs,
+Lemma~\ref{lem:pairhalf} retains one half of all three pair overlaps
+simultaneously.
+
+\section{Revealed triples and their exact control geometry}
+Take one source triple $x_i<x_j<x_k$ and write its two source gaps as
+\[
+ \Delta_1=x_j-x_i,\qquad \Delta_2=x_k-x_j,\qquad
+ \Delta_t=\Delta_1+\Delta_2=x_k-x_i.
+\]
+Reveal the triple label to the second controller.  Sorting the three
+controlled states does not change their equally weighted output law; by the
+rearrangement inequality it can only decrease the first-stage quadratic cost
+when paired in order with the source atoms.  Let the controlled gaps be
+$d_1,d_2\ge0$ and put $e_s=\Delta_s-d_s$.  Optimizing their common
+translation gives
+\begin{equation}\label{eq:translation}
+ \frac K3\min_t\sum_{\ell=1}^3(z_\ell+t-x_\ell)^2
+ =\frac{2K}{9}(e_1^2+e_1e_2+e_2^2).
+\end{equation}
+The triple has probability $3/128$.  Equations
+\eqref{eq:pairhalf}--\eqref{eq:translation} therefore imply the unconditional
+contribution
+\begin{align}
+\frac1{128}\inf_{d_1,d_2\ge0}\biggl\{
+ &\frac{K}{3}\bigl[e_1^2+e_2^2+(e_1+e_2)^2\bigr]\notag\\[-2mm]
+ &\quad+\frac12\bigl[g(d_1)+g(d_2)+g(d_1+d_2)\bigr]\biggr\}.
+\label{eq:triple-program}
+\end{align}
+This is a genuinely two-dimensional program, but its displayed lower bound
+is the half-sum of three one-dimensional source/action components.  Inside
+each component the transport coefficient is
+\begin{equation}\label{eq:A0}
+ A_0=\frac{2K}{3}=\frac{2}{75};
+\end{equation}
+the overall factor $1/2$ in \eqref{eq:triple-program} recovers $K/3$.
+
+\section{Frozen 128-point triple schedule}
+On $0\le r\le1/2$ the certificate uses the following fixed $42$ triples:
+\begin{center}\small
+\begin{tabular}{@{}llllll@{}}
+$(2,6,14)$&$(3,7,17)$&$(4,10,21)$&$(5,12,25)$&$(8,18,34)$&$(9,19,35)$\\
+$(11,23,40)$&$(13,26,44)$&$(15,29,48)$&$(16,31,55)$&$(20,36,57)$&$(22,39,60)$\\
+$(24,42,63)$&$(27,45,67)$&$(28,46,68)$&$(30,49,71)$&$(32,52,74)$&$(33,54,77)$\\
+$(37,58,80)$&$(38,59,81)$&$(41,83,110)$&$(43,65,87)$&$(47,69,90)$&$(50,72,92)$\\
+$(51,73,94)$&$(53,75,95)$&$(56,78,97)$&$(61,82,101)$&$(62,84,102)$&$(64,86,104)$\\
+$(66,88,105)$&$(70,91,107)$&$(76,96,111)$&$(79,98,112)$&$(85,103,115)$&$(89,106,117)$\\
+$(93,109,119)$&$(99,113,121)$&$(100,114,122)$&$(108,118,124)$&$(116,123,126)$&$(120,125,127)$
+\end{tabular}
+\end{center}
+Atoms $0$ and $1$ are singleton reveal classes.  They contribute exactly
+zero and, importantly, remove all infinite source-quantile endpoints from the
+retained triple programs.  Executable assertions verify that the triples and
+singletons cover $\{0,\ldots,127\}$ exactly once.  Their canonical tuple
+SHA-256 is
+\begin{center}\scriptsize
+\texttt{6b7d688fa10894955a31819c0820be03c5839bf8096e198f51ce6341e6815dbf}.
+\end{center}
+
+For $1/2\le r\le1$, use the reflected triple
+$(127-k,127-j,127-i)$.  Indeed,
+\[
+ x_{127-i}(1-r)=-x_i(r),
+\]
+so reflection merely interchanges the two source gaps.  Program
+\eqref{eq:triple-program} is invariant under this interchange.  Hence the
+certified half-integral may be doubled exactly.
+
+\section{Directed action-box certificate}
+The exact binary overlap is minorized at rational points by the even
+alternating truncation
+\begin{equation}\label{eq:h64}
+ h_{64}(d)=d^2\sum_{n=0}^{127}(-1)^n
+ e^{n(n+1)d^2/2}
+ \operatorname{erfc}\!\left(\frac{(2n+1)d}{2\sqrt2}\right)\le g(d).
+\end{equation}
+The finite geometric identity on the positive half-line proves the direction
+of \eqref{eq:h64}; no asymptotic truncation is used.  Differentiating the
+exact overlap integral also gives
+\begin{equation}\label{eq:lipschitz}
+ |g'(d)|\le R(d):=4d\Q(d/2)+\frac32d^2\varphi(d/2)\le\frac{14}{5}.
+\end{equation}
+The last inequality is certified on $16{,}000$ rational Arb cells covering
+$[0,16]$ and by Mills' inequality on the remaining tail.  Thus, for a
+rational interval $D=[d_-,d_+]$ with midpoint $c$, a certified lower bound is
+\begin{equation}\label{eq:gbox}
+ \underline g_D=\max\left\{0,\min(f(d_-),f(d_+)),
+ h_{64}(c)-\Lambda_D\frac{d_+-d_-}{2}\right\},
+\end{equation}
+where $f(d)=d^2\Q(d/2)\le g(d)$ and
+$\Lambda_D=\min\{14/5,\sup_D R\}$.  The function $f$ has a single interior
+maximum, so its interval minimum is at an endpoint.
+
+The code additionally uses affine minorants $\ell(d)=s d+c\le f(d)\le g(d)$:
+midpoint tangents on the certified convex ranges $[0,3/4]$ and $[4,\infty)$,
+secants on the certified concave range $[8/5,7/2]$, and the constant endpoint
+minimum elsewhere.  For a source-gap interval $\mathcal D$ and action interval
+$D$, it takes the maximum of the separated bound
+\begin{equation}
+ A_0\operatorname{dist}(\mathcal D,D)^2+\underline g_D
+\end{equation}
+and the affine joint bound
+\begin{equation}\label{eq:affinejoint}
+ c+\min_{\Delta\in\mathcal D}s\Delta-\frac{s^2}{4A_0}.
+\end{equation}
+Equation \eqref{eq:affinejoint} follows by minimizing
+$A_0(\Delta-d)^2+c+s d$ over all real $d$, so it remains a lower bound on
+every restricted action box.
+
+Divide $[0,1/2]$ into the $16$ exact source cells
+$[c/32,(c+1)/32]$.  Gaussian-quantile gap monotonicity encloses
+$\Delta_1,\Delta_2,\Delta_t$ by their Arb endpoint values.  For an action
+rectangle $D_1\times D_2$, the code sums one component bound for each of
+\[
+ (\mathcal D_1,D_1),\qquad(\mathcal D_2,D_2),\qquad
+ (\mathcal D_t,D_1+D_2),
+\]
+and multiplies by $1/2$.  This is exactly the decomposition in
+\eqref{eq:triple-program}; independent interval relaxation can only lower it.
+
+The initial action cover is the $16$ Cartesian products generated by
+\[
+ [0,1],\quad[1,4],\quad[4,8],\quad[8,16].
+\]
+For each source-cell/triple program, a priority queue performs exactly $8000$
+rational midpoint splits.  Float midpoints only select the next box; the
+reported bound is the directed Arb minimum over every surviving proof box.
+
+The largest source-gap upper endpoint in the entire retained schedule is
+certified as
+\[
+ \Delta_{41,110}<7.755572841872636<16.
+\]
+The complement of $[0,16]^2$ is covered analytically.  If $d_1\ge16$, then
+$d_1+d_2\ge16$ as well, and nonnegativity of the omitted terms gives
+\begin{equation}\label{eq:tail1}
+ F\ge\frac K3\{(16-\Delta_{1,+})^2+(16-\Delta_{t,+})^2\}.
+\end{equation}
+If $d_2\ge16$, the analogous bound uses $\Delta_{2,+}$ and
+$\Delta_{t,+}$.  Taking the smaller of these two quantities covers the whole
+action-square complement.  This proves global two-dimensional spacing
+coverage, including every collapse and separation branch.
+
+\section{Frozen replay}
+The certificate is
+\begin{center}\small
+\texttt{output/certificates/certify\_m128\_ternary\_pairhalf\_arb.py},
+\end{center}
+with SHA-256
+\begin{center}\scriptsize
+\texttt{0930ac5201effff5f5a0752cf656d4533677d2b0ef95f6642625aea5c254ec49}.
+\end{center}
+Replay it with
+\begin{verbatim}
+cd output/certificates
+PYTHONPATH=../../external/python_deps python -u \
+  certify_m128_ternary_pairhalf_arb.py
+\end{verbatim}
+The defaults are $128$-bit Arb, $16$ source cells, $8000$ action refinements
+per triple program, $64$ alternating-series pairs, and target $9/80$.
+The replay returns
+\begin{equation}
+2\int_0^{1/2}L_{128}(r)\,dr
+\in[0.11253604459196011171902143237736140046\pm4.64\cdot10^{-39}],
+\end{equation}
+which is strictly larger than $9/80$.
+
+There are $672$ triple programs and $2142$ Gaussian-quantile evaluations.
+The final caches contain $5103$ action intervals and $3164$ alternating-series
+points.  The source-cell/triple digest is
+\begin{center}\scriptsize
+\texttt{4344c0a41f2702e7f26c76bf475b137d4d24f2514fca21921377b299240576cf},
+\end{center}
+and the independent Lipschitz-cover digest is
+\begin{center}\scriptsize
+\texttt{debebdb71df233dcd1691772c4140dc70c9017819869135220c6602daf345725}.
+\end{center}
+The final-hash replay completed in $493.54$ seconds in the recorded environment.
+Every source and action domain is covered, every transcendental comparison is
+outward rounded, and the target affects only the final directed comparison.
+Together with \eqref{eq:concavity}, this proves Theorem~\ref{thm:main}.
+
+As a faster audit checkpoint, the separately frozen executable
+\begin{center}\small
+\texttt{output/certificates/certify\_m128\_ternary\_pairhalf\_0112\_crosscheck\_arb.py}
+\end{center}
+has SHA-256
+\begin{center}\scriptsize
+\texttt{e725b9a0182d3732951ae1f16456425207a2aed297474ecfb28da26e2a87c209}.
+\end{center}
+It uses $4000$ refinements and target $14/125$, returning
+\[
+0.11223589231105245800053084704072591936\ldots
+\]
+with cell digest
+\begin{center}\scriptsize
+\texttt{dcac6ec898da57909f3902bcc3bf57cd298c45f22410d9c6c400a42aefef3eae}.
+\end{center}
+
+The still shorter independent replay checkpoint
+\begin{center}\small
+\texttt{output/certificates/certify\_m128\_ternary\_pairhalf\_011\_crosscheck\_arb.py}
+\end{center}
+has SHA-256
+\begin{center}\scriptsize
+\texttt{8c1dc6b039d8a5147910d1b3424063478b24f53d2bfe019876b40911a07030de}.
+\end{center}
+It uses $1000$ refinements and target $11/100$, and returns
+\[
+0.11013245446808353078498371272614399159\ldots
+\]
+with cell digest
+\begin{center}\scriptsize
+\texttt{1e159136f4f89c3c2c8aca29adad8ea89cc12f4517acccd4ee235fe601e513f1}.
+\end{center}
+All three executables exit nonzero if their directed target comparison fails.
+
+\end{document}
