@@ -1,0 +1,596 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,array,microtype}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\W}{W_2}
+\newcommand{\Argmin}{\operatorname*{Argmin}}
+\newcommand{\Argmax}{\operatorname*{Argmax}}
+
+\title{The Canonical Witsenhausen Problem:\\
+Exact Analytical Frontier after Branch-Selection Audits\\[3pt]
+\large Optimizer class, universal tail rigidity, and the irreducible remaining theorem}
+\author{Research synthesis}
+\date{4 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the canonical scalar Witsenhausen instance, we consolidate the exact
+analytical results that survive hostile audit.  The unrestricted optimizer
+set is represented equivalently in controlled-law space, by a
+Schr\"odinger ground-state dual, by a positive one-function problem, and by
+a matched monotone free-boundary system with one fixed countable family of
+necessary-and-sufficient global obstacle tests.  A finite-dimensional
+centroid hierarchy recovers the \emph{entire} optimizer set in Hausdorff
+distance; consequently its near-minimizer diameters converge exactly to the
+diameter of the unrestricted optimizer set.  Every global optimizer also
+has a cofinal literal-gap skeleton with a universal asymptotic ratio
+$q_*=1.07729338968122\ldots$ and an intrinsic tail phase.
+
+We then record three sharp branch-selection obstructions.  Picone energy is
+paid exactly by cross-Bellman slack rather than forced to vanish.  Every
+measurable finite-switching inequality, including the exact recentering
+gain, can hold for a distinct centered monotone Gaussian-channel pair.
+Finally, the universal tail recurrence does not synchronize the intrinsic
+phase: the available remote-tail cross inequalities asymptotically lose all
+phase information.  We also exhibit three exact affine mutual-best-response
+solutions, invalidating a recent unrestricted uniqueness claim for the
+person-by-person equations.
+
+These are genuine analytical advances, but they do not identify a unique
+canonical nonlinear optimizer.  The exact missing statement is
+$\operatorname{diam}\cM=0$, equivalently the collapse of a specified sequence
+of compact finite-dimensional near-minimizer sets, together with an
+all-test certificate for the surviving branch.  Claiming a complete
+solution without proving that statement would be false.
+\end{abstract}
+
+\tableofcontents
+
+\section{Canonical problem and exact reduction}
+
+Let $X\sim N(0,25)$ and $Z\sim N(0,1)$ be independent, and set
+$K=k^2=1/25$.  For measurable first and second controllers $T,h$, define
+\begin{equation}
+ J(T,h)=\E\left[K\{X-T(X)\}^2+
+             \{T(X)-h(T(X)+Z)\}^2\right].
+ \label{eq:team}
+\end{equation}
+For a fixed controlled-state law $\mu$, the posterior mean is the optimal
+second controller, and monotone rearrangement is the optimal coupling with
+the Gaussian source.  If $\gamma_5=N(0,25)$, $\varphi$ is the $N(0,1)$
+density, and $p_\mu=\varphi*\mu$, Brown's identity therefore gives
+\begin{equation}
+ \boxed{
+ J^*=\min_{\mu\in\mathcal P_2(\R)}\cF(\mu),\qquad
+ \cF(\mu)=K\W^2(\gamma_5,\mu)+1-I(p_\mu),}
+ \label{eq:law}
+\end{equation}
+where $I(p)=\int |p'|^2/p$.  The minimum is attained.  Its monotone
+transport $T=Q_\mu\circ\Phi_5$ and posterior mean
+$h(y)=y+(\log p_\mu)'(y)$ recover a global team policy.
+
+In quantile coordinates, put $Q(s)=5\Phi^{-1}(s)$ and let $\mathcal C$ be
+the closed cone of nondecreasing functions in $L^2(0,1)$.  Then
+\begin{equation}
+ \mathcal J(q)=K\int_0^1|Q(s)-q(s)|^2\,ds+
+ \mmse(q(U)\mid q(U)+Z),
+ \qquad
+ \cM=\Argmin_{q\in\mathcal C}\mathcal J(q).
+ \label{eq:quantile}
+\end{equation}
+The compact set $\cM$ is the intrinsic complete optimizer set.  Translation
+descent shows that all $q\in\cM$ are centered.
+
+\section{Exact unrestricted optimizer class}
+
+For a positive density $p$, put
+\[
+ u=\sqrt p,\qquad \rho=(\log p)',\qquad
+ q_p=-4\frac{u''}{u},\qquad h(y)=y+\rho(y).
+\]
+Use the exact ground-state form domain
+\[
+ \mathfrak Q_G=\left\{q\in L^1_{\rm loc}(\R):
+ \begin{array}{l}
+ q\le2\ \text{a.e.},\quad
+ 4\int|v'|^2-\int qv^2\ge0
+       \quad(v\in C_c^\infty),\\[-1mm]
+ \varphi*(2-q)(t)<\infty\quad(t\in\R)
+ \end{array}\right\}.
+\]
+For $q\in\mathfrak Q_G$, define the everywhere-finite analytic function
+\[
+ c_q(t)=2-\varphi*(2-q)(t),
+ \qquad
+ \mathcal B(q)=\E_X\sup_t\{c_q(t)-K(X-t)^2\}.
+\]
+This definition avoids assigning a possibly ambiguous standalone
+convolution to the negative part of $q$.  The corresponding exact
+normalized positive domain is
+\[
+ \mathcal U_G=\left\{u\in C^2(\R)\cap H^1(\R):
+ u>0,\ \|u\|_2=1,\ -4u''/u\in\mathfrak Q_G\right\}.
+\]
+
+\begin{theorem}[Four equivalent global descriptions]
+The following data determine each other uniquely, modulo null sets and
+the normalization $\int u^2=1$:
+\begin{enumerate}
+\item a law $\mu\in\Argmin\cF$;
+\item a maximizer $q\in\Argmax_{\mathfrak Q_G}\mathcal B$;
+\item a normalized positive minimizer over $\mathcal U_G$ of
+\[
+ \mathscr E(u)=1+\E_X\inf_t
+ \left\{K(X-t)^2+4\varphi*\frac{u''}{u}(t)\right\};
+\]
+\item a matched monotone Bellman policy satisfying the countable global
+obstacle test in Theorem~\ref{thm:alltest} below.
+\end{enumerate}
+The maps are
+\[
+ p=\varphi*\mu,\qquad u=\sqrt p,\qquad
+ q=-4u''/u,
+ \qquad T=Q_\mu\circ\Phi_5,
+\]
+and
+\begin{equation}
+ \boxed{J^*=\min_\mu\cF(\mu)
+       =1-\max_{q\in\mathfrak Q_G}\mathcal B(q)
+       =\min_{u\in\mathcal U_G}\mathscr E(u).}
+ \label{eq:fourway}
+\end{equation}
+\end{theorem}
+
+The equality mechanism is exact.  For positive probability densities in
+the finite-energy domain, the ground-state identity
+\begin{equation}
+ I(r)-\int rq_p=\FI(r\Vert p)
+ \label{eq:ground}
+\end{equation}
+turns the dual inequality into equality only at the normalized positive
+zero mode.  Gaussian convolution is injective and monotone transport in
+one dimension is unique, so no information is lost in the chain.
+
+For a matched policy $T$, define
+\[
+ R(t)=\E_Z[t-h(t+Z)]^2,\qquad
+ \delta_x(t)=K(x-t)^2+R(t)-K\{x-T(x)\}^2-R(T(x)).
+\]
+For $f\in C_c^\infty(\R)$ put
+\begin{align*}
+ \mathcal B_f(t)&=\E_Z[-2f'(t+Z)-2\rho(t+Z)f(t+Z)-f(t+Z)^2],\\
+ \Gamma_T(f)&=\E_X\sup_t\{\mathcal B_f(t)-\delta_X(t)\}.
+\end{align*}
+
+\begin{theorem}[Exact all-test selector]
+\label{thm:alltest}
+There is one candidate-independent countable $C^1$-dense family
+$\{f_j\}_{j\ge1}\subset C_c^\infty(\R)$, containing zero, such that
+\begin{equation}
+ \boxed{
+ J(T)-J^*=\sup_{j\ge1}\Gamma_T(f_j),\qquad
+ T\text{ is global}\iff \Gamma_T(f_j)\le0\quad\forall j.}
+ \label{eq:alltest}
+\end{equation}
+Thus person-by-person stationarity is not being substituted for global
+optimality: the final quantifier is necessary and sufficient.
+\end{theorem}
+
+The Bellman selector has the convex-envelope representation
+\begin{equation}
+ A(t)=Kt^2+R(t),\qquad
+ H(t)=\frac{(A^{**})'(t)}{2K},\qquad
+ \mu=d(\Phi_5\circ H),\qquad T=H^{-1}_{\rm gen}.
+ \label{eq:fb}
+\end{equation}
+Together with $p=\varphi*\mu$, $q=-4(\sqrt p)''/\sqrt p$, and
+$R=1-c_q$, this is a closed nonlocal free-boundary system.  On each
+noncontact gap $(\alpha,\beta)$, the Maxwell conditions are
+\[
+ A'(\alpha)=A'(\beta)
+ =\frac{A(\beta)-A(\alpha)}{\beta-\alpha}.
+\]
+There are only finitely many nondegenerate gaps in each compact action
+interval.
+
+\section{Finite-dimensional recovery of the entire optimizer set}
+
+Let $\mathcal C_m\subset\mathcal C$ be the monotone functions constant on
+the equal quantile cells $[\ell/m,(\ell+1)/m)$.  Define
+\[
+ U_m=\min_{q\in\mathcal C_m}\mathcal J(q),\qquad
+ d_m=\|Q-\Pi_mQ\|_2.
+\]
+An explicit Gaussian-tail envelope gives a computable number $e_m\downarrow0$
+such that $\|q-\Pi_mq\|_2\le e_m$ for every $q\in\cM$.  Put
+\[
+ \alpha_m=2Kd_me_m,
+ \qquad
+ \cA_m=\{q\in\mathcal C_m:\mathcal J(q)\le U_m+2\alpha_m\}.
+\]
+
+\begin{theorem}[Complete set recovery]
+Along dyadic refinement,
+\begin{equation}
+ U_{2^n}\downarrow J^*,\qquad
+ d_H(\cA_{2^n},\cM)\longrightarrow0
+ \quad\text{in }L^2(0,1).
+ \label{eq:Hausdorff}
+\end{equation}
+Equivalently,
+\begin{equation}
+ \cM=\bigcap_{N\ge1}\overline{\bigcup_{n\ge N}\cA_{2^n}}^{L^2}.
+ \label{eq:Kuratowski}
+\end{equation}
+Every $\cA_m$ is the feasible set of a compact finite-dimensional global
+program involving only a finite Gaussian-mixture MMSE integral.
+\end{theorem}
+
+\begin{proposition}[Exact diameter limit]
+\label{prop:diameter}
+For nonempty compact sets in a metric space,
+\[
+ |\operatorname{diam}A-\operatorname{diam}B|
+ \le2d_H(A,B).
+\]
+Consequently
+\begin{equation}
+ \boxed{
+ \lim_{n\to\infty}\operatorname{diam}_{L^2}(\cA_{2^n})
+ =\operatorname{diam}_{L^2}(\cM),}
+ \label{eq:diamlimit}
+\end{equation}
+and the intrinsic uniqueness question is exactly
+\begin{equation}
+ \boxed{
+ \cM\text{ is a singleton}
+ \iff\lim_{n\to\infty}\operatorname{diam}(\cA_{2^n})=0.}
+ \label{eq:diamcriterion}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $a_1,a_2\in A$, choose $b_i\in B$ with
+$d(a_i,b_i)\le d_H(A,B)+\varepsilon$.  Then
+$d(a_1,a_2)\le\operatorname{diam}B+2d_H(A,B)+2\varepsilon$.
+Take suprema, let $\varepsilon\downarrow0$, and interchange $A,B$.
+Equation~\eqref{eq:diamlimit} follows from \eqref{eq:Hausdorff}.
+\end{proof}
+
+This is stronger than convergence of selected minimizers: it retains
+approximants to every hypothetical limiting branch.  It also identifies an
+exact, non-tautological finite-dimensional target.  What has not been
+proved is an analytic estimate forcing the diameter in
+\eqref{eq:diamcriterion} to zero.
+
+The same recovery gives a sharper isolation bridge.  Let
+$r_m=\operatorname{rad}(\cA_m)$ and let $c_m$ be its Chebyshev center.
+Then $r_m\to\operatorname{rad}(\cM)$ and
+\begin{equation}
+ \boxed{\qquad
+ \cM\subset B_{L^2}(c_m,r_m+2e_m).
+ \qquad}
+ \label{eq:Chebyshev}
+\end{equation}
+Hence an analytically known global branch $T^\dagger$, isolated among
+matched policies in $B(T^\dagger,\rho)$, is globally unique as soon as one
+finite program verifies
+\[
+ \|c_m-T^\dagger\|_2+r_m+2e_m<\rho.
+\]
+This is the exact noncircular bridge from a local mixed
+branch/free-boundary spectral gap to global uniqueness.
+
+There is also a compact-core localization which explains why the tail
+cannot close the diameter by itself.  If every optimizer obeys the common
+envelope $|q(s)|\le2|Q(s)|+C$, define
+\[
+ D_R=\sup_{q_0,q_1\in\cM}
+ \left(\int_{\{|Q|\le R\}}|q_1-q_0|^2ds\right)^{1/2},
+\]
+\[
+ \tau_R^2=32\E[X^2\mathbf1_{\{|X|>R\}}]
+            +8C^2\Pr(|X|>R).
+\]
+Then, with $D=\operatorname{diam}\cM$,
+\begin{equation}
+ \boxed{D_R\le D\le\sqrt{D_R^2+\tau_R^2},
+        \qquad D_R\uparrow D.}
+ \label{eq:corediam}
+\end{equation}
+Likewise, for a hypothetical distinct global pair,
+\[
+ \FI(p_j\Vert p_i)
+ =\lim_{R\to\infty}\E[\mathbf1_{\{|X|\le R\}}
+       \delta_X^{\,i}(T_j(X))].
+\]
+Thus both nonzero branch distance and positive Picone/cross-Bellman energy
+are compact-core quantities; their direct remote-tail shares vanish.
+
+\section{Universal far-tail rigidity}
+
+The companion proof derives and then uses the standard consequences of
+global optimality: the monotone representative, matched Bellman contact,
+linear-growth and pinning bounds, and finite risk.  No additional
+finite-quantizer ansatz or preselected numerical branch is assumed.
+
+\begin{theorem}[Forced geometric jump skeleton]
+The monotone representative of every unrestricted canonical global
+optimizer has, on each tail, a cofinal sequence of literal action gaps
+$(B_n,C_n)$ crossed at source thresholds $A_n$.  With
+\[
+ \eta=\frac5{\sqrt{26}},
+\]
+one has
+\begin{align}
+ A_n&=\frac{C_n+\eta C_{n-1}}{1+\eta}+o(C_n),\label{eq:An}\\
+ B_n&=C_{n-1}+(1-\eta)(C_n-C_{n-1})+o(C_n),\label{eq:Bn}\\
+ \frac{C_n}{C_{n-1}}&\longrightarrow q_*,\label{eq:qratio}
+\end{align}
+where $q_*>1$ is the unique root of
+\begin{equation}
+ (q+\eta)^2(q+1)=25(1+\eta)^2q^2(q-1),
+ \qquad q_*=1.07729338968122\ldots .
+ \label{eq:qstar}
+\end{equation}
+If $L_n$ is the adjacent posterior switching depth, then
+\begin{align}
+ L_n^2&=2\log C_n-0.649616154233665+o(1),\label{eq:Ln}\\
+ C_n&=q_*C_{n-1}+2.003503478\,L_n+o(L_n).
+ \label{eq:correctedrec}
+\end{align}
+\end{theorem}
+
+In particular the jumps remain macroscopic:
+\[
+ \frac{C_n-B_n}{C_n}\longrightarrow
+ \eta\left(1-\frac1{q_*}\right)=0.0703544688995\ldots .
+\]
+The theorem excludes every exact finite-spline or settled-linear-tail
+ansatz.  It does not determine the finite central connector.
+
+Summing the stable recurrence gives
+\begin{equation}
+ \Lambda=\lim_{n\to\infty}q_*^{-n}C_n\in(0,\infty),
+ \qquad
+ \vartheta=\log_{q_*}\Lambda\pmod1.
+ \label{eq:phase}
+\end{equation}
+This circle-valued phase is invariant under reindexing; centering does not
+fix it, and reflection swaps the positive and negative phases.
+
+\section{Exact cross identities and why they do not select a branch}
+
+Suppose $T_i,T_j$ are two hypothetical global encoders, with output
+densities $p_i=u_i^2$, canonical potentials $q_i=-4u_i''/u_i$, and
+free-boundary convex functions $\Psi_i=A_i^{**}/(2K)$.  Then
+\begin{equation}
+ \FI(p_j\Vert p_i)
+ =\E\delta_X^{\,i}(T_j(X))
+ \ge2K\E D_{\Psi_i}(T_j(X),T_i(X)).
+ \label{eq:Bregman}
+\end{equation}
+Here
+\[
+ D_{\Psi_i}(b,a)=\Psi_i(b)-\Psi_i(a)-\Psi_i'(a)(b-a)
+\]
+is the convex Bregman divergence at an active point.
+Picone's identity gives the exact saturation
+\begin{equation}
+ 4\int u_i^2\left|\left(\frac{u_j}{u_i}\right)'\right|^2
+ =\FI(p_j\Vert p_i)
+ =\int p_j(q_j-q_i)
+ =\E\delta_X^{\,i}(T_j(X)).
+ \label{eq:Picone}
+\end{equation}
+For a distinct pair this is positive in both directions.  Hence
+$q_i-q_j$, $T_i-T_j$, and the corresponding risk-landscape difference
+must cross; pointwise order and elementary Sturm comparison cannot force
+equality.
+
+For a measurable source set $E$, splice the two encoders in complementary
+ways, and let $p_E,p_{E^c}$ be the two output densities.  Put
+\[
+ \Sigma=p_i+p_j=p_E+p_{E^c},\quad r_i=p_i/\Sigma,
+ \quad r_E=p_E/\Sigma,
+\]
+\[
+ \mathfrak D_\Sigma(r)=\int\Sigma\frac{|r'|^2}{r(1-r)},
+ \qquad
+ m_E=\E[\mathbf1_E(T_j-T_i)].
+\]
+Exact recentering and score decomposition give
+\begin{equation}
+ \boxed{
+ \mathfrak D_\Sigma(r_i)-\mathfrak D_\Sigma(r_E)-2Km_E^2
+ =\{J(\widehat S_E)-J^*\}+\{J(\widehat S_{E^c})-J^*\}\ge0.}
+ \label{eq:switching}
+\end{equation}
+
+\begin{theorem}[All switching cuts are insufficient without contact]
+At $K=1/25$, take
+\[
+ T_0(x)=\operatorname{sgn}x,\qquad
+ T_\varepsilon(x)=(1+\varepsilon)\operatorname{sgn}x.
+\]
+For every sufficiently small nonzero $\varepsilon$, these are distinct,
+odd, centered, monotone encoders with unit-Gaussian output channels, and
+for \emph{every} measurable $E$ they satisfy the complete necessary
+inequality extracted from \eqref{eq:switching}, namely
+\[
+ \mathfrak D_\Sigma(r_0)-\mathfrak D_\Sigma(r_E)\ge2Km_E^2.
+\]
+\end{theorem}
+
+The proof is analytic.  The second-order binary Dirichlet drop is
+controlled by a cross coefficient $c$ satisfying
+\[
+ 4c=\int p(1-\tanh^2 y)
+ \{\tanh^2y+2y\tanh y+y^2(1-\tanh^2y)\}\,dy,
+\]
+and the elementary restriction $|y|\le1$ yields
+\[
+ c>\frac9{880}>\frac1{100}=\frac K4,
+\]
+which pays the complete $2Km_E^2$ centering term uniformly over all cuts.
+The pair has plateaus and is not a matched Bellman solution.  Therefore the
+theorem does not prove nonuniqueness; it proves that the matched
+free-boundary/contact equation is indispensable to any uniqueness proof.
+
+\section{The tail phase is invisible to current pairwise limits}
+
+For two hypothetical global tail phases $\Lambda_1,\Lambda_2$, put
+\[
+ d=\operatorname{dist}\!\left(
+ \log_{q_*}\frac{\Lambda_1}{\Lambda_2},\mathbb Z\right).
+\]
+If $d>0$, the optimizers' gap lattices remain macroscopically separated:
+\begin{equation}
+ \inf_{k\in\mathbb Z}\liminf_{n\to\infty}
+ \frac{|C_n^{(1)}-C_{n+k}^{(2)}|}
+      {C_n^{(1)}+C_{n+k}^{(2)}}
+ =\tanh\!\left(\frac{d\log q_*}{2}\right)>0.
+ \label{eq:phaseseparation}
+\end{equation}
+Nevertheless, the remote part of the exact min-of-endpoint certificate is
+bounded by
+\begin{equation}
+ O\!\left(R e^{-R^2/50}\right),
+ \label{eq:tailblind}
+\end{equation}
+which is super-exponential in the geometric cell index.  The two
+complementary tail-splice relative-Fisher inequalities also converge to
+equalities for every phase.  Therefore taking a remote-cut limit erases
+the very datum that \eqref{eq:phaseseparation} distinguishes.  A successful
+argument needs a signed finite-cut coefficient or an exact central-to-tail
+return germ.
+
+If two matched policies agree exactly on one occupied open interval, then
+analytic continuation of the canonical potential, uniqueness of the
+positive Schr\"odinger ground state, Gaussian deconvolution, and monotone
+transport force the policies to agree everywhere.  The asymptotic tail
+skeleton does not supply such exact germ equality.
+
+\section{Audit of person-by-person uniqueness}
+
+The coupled person-by-person equations do not have a unique canonical
+solution.  For an affine encoder/decoder pair
+\[
+ T_a(x)=ax,\qquad h_a(y)=b_ay,\qquad
+ b_a=\frac{25a^2}{1+25a^2},
+\]
+the decoder is the exact conditional mean.  The first controller's fixed
+decoder objective is a strictly convex quadratic, and its unique response
+has gain
+\[
+ a=\frac{K}{K+(1-b_a)^2}.
+\]
+The resulting equation has the three positive solutions
+\begin{equation}
+ \boxed{
+ a_-=\frac{5-\sqrt{21}}{10},\qquad
+ 25a_0^3+a_0-1=0,
+ \qquad
+ a_+=\frac{5+\sqrt{21}}{10}.}
+ \label{eq:threeaffine}
+\end{equation}
+Each pair is a genuine mutual global best response within the two
+one-controller subproblems.  Therefore any theorem claiming unrestricted
+$L^2\times L^2$ uniqueness of these coupled equations is false under the
+natural probability-space interpretation.  Multiplying a norm by a scalar
+leaves every Lipschitz quotient unchanged; more basically, no strict
+contraction on a common invariant set can have these three fixed points.
+A local inverse-function theorem cannot establish global uniqueness.
+These affine points are not claimed
+to be team-global; they show exactly why person-by-person uniqueness cannot
+select the nonlinear global branch.
+
+\section{The exact theorem still required for a complete solution}
+
+Let $\mathscr C_{\rm FB}$ be the centered matched free-boundary solutions
+of \eqref{eq:fb}, before the global tests are imposed.  The exact optimizer
+set is
+\begin{equation}
+ \Argmin J=\left\{T\in\mathscr C_{\rm FB}:
+       \sup_j\Gamma_T(f_j)=0\right\}.
+ \label{eq:exactset}
+\end{equation}
+Combining Theorem~\ref{thm:alltest} and
+Proposition~\ref{prop:diameter}, a complete unique solution requires the
+following two linked statements:
+\begin{equation}
+ \boxed{
+ \begin{gathered}
+ \text{construct one }T_\star\in\mathscr C_{\rm FB}
+ \text{ and prove }\Gamma_{T_\star}(f_j)\le0\quad\forall j,\\
+ \operatorname{diam}\cM=0
+ \quad\Longleftrightarrow\quad
+ \lim_{n\to\infty}\operatorname{diam}\cA_{2^n}=0.
+ \end{gathered}}
+ \label{eq:missing}
+\end{equation}
+The first line proves unrestricted globality of the constructed branch;
+the second excludes every competing global branch.  A local Hessian gap,
+a person-by-person fixed point, a finite numerical policy, or a finite tail
+expansion proves neither line.
+
+The results above sharply reduce the unknown, but no argument in the
+current stack proves \eqref{eq:missing}.  In particular:
+\begin{itemize}
+\item the weighted inverse-slope Bregman inequality lacks a strict reverse
+factor;
+\item finite switching, even with every cut and exact centering, is not a
+selector without contact geometry;
+\item the universal $q_*$ recurrence retains a neutral phase and loses that
+phase in the available limiting cross identities;
+\item occupied-germ rigidity needs exact equality, whereas Hausdorff
+recovery supplies only metric approximation.
+\end{itemize}
+
+Accordingly, the exact global policy \emph{class} and universal tail
+geometry are now analytical theorems in this research draft, while the
+intrinsic branch-selection statement remains open.  The companion
+manuscripts contain the complete proofs and the hostile-audit details:
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.50\textwidth}
+                >{\raggedright\arraybackslash}p{0.41\textwidth}}
+\toprule
+Manuscript & Main content\\
+\midrule
+{\scriptsize\path{witsenhausen_exact_optimizer_class_and_isolation.tex}}
+& Four-way class, all-test theorem, Bregman/Picone identities, switching
+and isolation audit.\\
+{\scriptsize\path{corrected_optimizer_set_hierarchy_witsenhausen.tex}}
+& Hausdorff recovery, finite diameter criterion, and withdrawal of the
+false relative-Fisher/Wasserstein shortcut.\\
+{\scriptsize\path{intrinsic_diameter_compact_core_isolation.tex}}
+& Exact diameter/radius limits, Chebyshev enclosure, compact-core
+localization, and the local-to-global isolation bridge.\\
+{\scriptsize\path{far_tail_rigidity_witsenhausen.tex}}
+& Full universal literal-gap and $q_*$ tail proof.\\
+{\scriptsize\path{phase_synchronization_obstruction.tex}}
+& Intrinsic phase and precise tail-blindness theorems.\\
+{\scriptsize\path{audit_2025_pbp_uniqueness_witsenhausen.tex}}
+& Exact affine counterexamples and proof audit of the recent PbP claim.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

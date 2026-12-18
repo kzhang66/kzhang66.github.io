@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\dist}{\operatorname{dist}}
+\numberwithin{equation}{section}
+
+\title{Intrinsic Diameter, Compact-Core Localization, and the Exact\\
+Isolation Bridge for the Canonical Witsenhausen Problem}
+\author{Analytical continuation note}
+\date{4 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\mathcal M$ be the complete unrestricted optimizer set of the
+canonical scalar Witsenhausen problem and let $\mathcal A_m$ be the
+finite equal-quantile near-minimizer sets from the corrected monotone
+hierarchy.  We strengthen Hausdorff recovery in three ways.  First,
+the finite diameters and Chebyshev radii converge to the corresponding
+intrinsic quantities of $\mathcal M$.  Second, the minimal enclosing ball
+of $\mathcal A_m$, enlarged by the explicit recovery error $2e_m$, is a
+rigorous all-optimizer enclosure.  Third, this enclosure closes the precise
+logical gap between a mixed branch/free-boundary Hessian calculation and
+global uniqueness: if one analytically isolates a global branch in a ball
+which contains one such finite enclosure, that branch is the unique global
+optimizer.
+
+We then prove a compact-core localization theorem.  The entire $L^2$
+diameter and every cross-Picone energy of a hypothetical distinct global
+pair are determined, up to a vanishing error, on a bounded source core.
+Consequently, even granting the strongest claimed universal $q_*$ tail
+theorem and its favorable remote response factor, the tail equations do
+not collapse the optimizer-set diameter.  Their recurrence retains a
+neutral phase, while remote source mass makes the direct tail contribution
+to both branch distance and cross-Bellman slack vanish.  The exact Hessian
+budget is likewise compatible with a nonzero double-well chord, and Picone
+is a positive saturation identity rather than a contraction.  Thus these
+ingredients do not prove $\operatorname{diam}(\mathcal M)=0$.  The exact
+remaining selector is a compact-core strict inequality (or, equivalently,
+vanishing finite Chebyshev radius), not another tail asymptotic equation.
+No uniqueness or closed-form optimizer is claimed here.
+\end{abstract}
+
+\section{Optimizer set and corrected finite hierarchy}
+
+Let $Q(s)=5\Phi^{-1}(s)$ and let $\mathcal C$ be the closed cone of
+nondecreasing functions in $L^2(0,1)$.  For $q\in\mathcal C$, write
+\[
+ \mathcal J(q)=K\int_0^1|Q-q|^2ds+\operatorname{mmse}(q_\#ds),
+ \qquad K=\frac1{25},
+\]
+and put
+\[
+ J^*=\min_{q\in\mathcal C}\mathcal J(q),\qquad
+ \mathcal M=\{q\in\mathcal C:\mathcal J(q)=J^*\}.
+\]
+The set $\mathcal M$ is nonempty and compact in $L^2(0,1)$.
+
+Let $\mathcal C_m$ be the cone of nondecreasing functions constant on the
+$m$ equal-quantile cells, let $U_m=\min_{\mathcal C_m}\mathcal J$, and let
+\[
+ \mathcal A_m
+ =\{q\in\mathcal C_m:\mathcal J(q)\le U_m+2\alpha_m\}.
+\]
+The corrected hierarchy supplies explicit $e_m,\alpha_m\downarrow0$ such
+that
+\begin{align}
+ \sup_{q\in\mathcal M}\dist(q,\mathcal A_m)&\le2e_m,
+ \label{eq:one-sided}\\
+ \mathcal A_m&\subset
+ \{q\in\mathcal C:\mathcal J(q)\le J^*+3\alpha_m\}.
+ \label{eq:sublevel}
+\end{align}
+Define the intrinsic sublevel-stability modulus
+\begin{equation}
+ \omega(\varepsilon)=
+ \sup\{\dist(q,\mathcal M):q\in\mathcal C,
+                   \ \mathcal J(q)\le J^*+\varepsilon\}.
+ \label{eq:omega}
+\end{equation}
+Strong compactness of minimizing sequences gives
+$\omega(\varepsilon)\downarrow0$ as $\varepsilon\downarrow0$.
+
+\section{Exact diameter transfer and a sharper global enclosure}
+
+For a nonempty bounded set $A$ in a Hilbert space define
+\[
+ \operatorname{diam}(A)=\sup_{a,b\in A}\|a-b\|,
+ \qquad
+ \operatorname{rad}(A)=\inf_c\sup_{a\in A}\|a-c\|.
+\]
+For compact $A$, the latter infimum is attained at its unique Chebyshev
+center.
+
+\begin{theorem}[finite diameter and radius converge exactly]
+\label{thm:diameter}
+Put
+\[
+ D=\operatorname{diam}(\mathcal M),\quad
+ D_m=\operatorname{diam}(\mathcal A_m),\quad
+ r=\operatorname{rad}(\mathcal M),\quad
+ r_m=\operatorname{rad}(\mathcal A_m).
+\]
+Then
+\begin{align}
+ D-4e_m&\le D_m\le D+2\omega(3\alpha_m),
+ \label{eq:diam-bounds}\\
+ d_H(\mathcal A_m,\mathcal M)
+ &\le\max\{2e_m,\omega(3\alpha_m)\},
+ \label{eq:H-bound}\\
+ |r_m-r|&\le d_H(\mathcal A_m,\mathcal M).
+ \label{eq:rad-bound}
+\end{align}
+Consequently
+\begin{equation}
+ \boxed{\quad D_m\longrightarrow D,\qquad r_m\longrightarrow r.\quad}
+ \label{eq:exact-limits}
+\end{equation}
+In particular, the following are equivalent:
+\[
+ \mathcal M\text{ is a singleton},\qquad
+ D_m\to0,\qquad r_m\to0.
+\]
+\end{theorem}
+
+\begin{proof}
+For any two nonempty bounded sets $A,B$,
+\[
+ |\operatorname{diam}(A)-\operatorname{diam}(B)|\le2d_H(A,B),
+ \qquad
+ |\operatorname{rad}(A)-\operatorname{rad}(B)|\le d_H(A,B).
+\]
+The second inequality follows by enlarging any enclosing ball of one set
+by $d_H(A,B)$; the first follows by approximating both endpoints of a
+pair.  Equations \eqref{eq:one-sided}--\eqref{eq:sublevel} and
+\eqref{eq:omega} give \eqref{eq:H-bound}.  They already prove
+\eqref{eq:rad-bound} and the limits.  For the sharper lower bound in
+\eqref{eq:diam-bounds}, choose a diameter-attaining pair in the compact
+set $\mathcal M$ and approximate each endpoint within $2e_m$ by an element
+of $\mathcal A_m$.  For the upper bound, approximate each endpoint of a
+diameter pair in $\mathcal A_m$ within $\omega(3\alpha_m)$ by
+$\mathcal M$.
+\end{proof}
+
+\begin{theorem}[Chebyshev all-optimizer enclosure]
+\label{thm:enclosure}
+Let $c_m$ be the Chebyshev center of $\mathcal A_m$.  Then
+\begin{equation}
+ \boxed{\qquad
+ \mathcal M\subset
+ B_{L^2}\bigl(c_m,r_m+2e_m\bigr).
+ \qquad}
+ \label{eq:enclosure}
+\end{equation}
+The center and radius are obtained from the finite-dimensional compact
+program
+\[
+ r_m^2=\min_{c\in\R^m}\max_{u\in\mathcal A_m}
+              \frac1m\sum_{\ell=0}^{m-1}(u_\ell-c_\ell)^2.
+\]
+This enclosure is never worse than the earlier ball centered at an
+arbitrary selected member of $\mathcal A_m$.
+\end{theorem}
+
+\begin{proof}
+For $q\in\mathcal M$, choose $a\in\mathcal A_m$ with
+$\|q-a\|_2\le2e_m$ using \eqref{eq:one-sided}.  Then
+$\|q-c_m\|_2\le2e_m+\|a-c_m\|_2\le2e_m+r_m$.
+\end{proof}
+
+\begin{corollary}[exact bridge from local branch isolation to global uniqueness]
+\label{cor:bridge}
+Suppose $T^\dagger\in\mathcal M$ is analytically known to be the only
+global matched policy in $B(T^\dagger,\rho)$; for example, the mixed
+within-branch/free-boundary Hessian gap, its uniform nonlinear remainder,
+and a topology-changing obstacle margin have all been verified there.
+If, for one $m$,
+\begin{equation}
+ \|c_m-T^\dagger\|_2+r_m+2e_m<\rho,
+ \label{eq:bridge}
+\end{equation}
+then $\mathcal M=\{T^\dagger\}$.
+\end{corollary}
+
+\begin{proof}
+Equation \eqref{eq:enclosure} and the triangle inequality place every
+global optimizer in $B(T^\dagger,\rho)$, where isolation leaves only
+$T^\dagger$.
+\end{proof}
+
+Corollary~\ref{cor:bridge} is the exact noncircular way in which a local
+mixed Hessian calculation can finish a global proof.  Neither local
+positivity alone nor Hausdorff recovery alone is enough; the finite
+enclosure must fit inside the analytically verified isolation ball.
+
+\section{The optimizer-set diameter lives in the compact source core}
+
+Every global monotone representative obeys the common envelope
+\begin{equation}
+ |q(s)|\le2|Q(s)|+C,
+ \label{eq:envelope}
+\end{equation}
+where $C$ depends only on the canonical parameters and a fixed feasible
+upper value.  Put $X\sim N(0,25)$ and define
+\begin{equation}
+ \tau_R^2=
+ 32\E[X^2\mathbf1_{\{|X|>R\}}]
+ +8C^2\Pr(|X|>R).
+ \label{eq:tauR}
+\end{equation}
+Then $\tau_R\downarrow0$ explicitly by Gaussian tail integration.
+
+\begin{theorem}[uniform compact-core localization]
+\label{thm:core}
+For $R>0$ let
+\[
+ D_R=\sup_{q_0,q_1\in\mathcal M}
+ \left(\int_{\{|Q|\le R\}}|q_1-q_0|^2ds\right)^{1/2}.
+\]
+Then
+\begin{equation}
+ \boxed{\qquad
+ D_R\le D\le\sqrt{D_R^2+\tau_R^2},
+ \qquad D_R\uparrow D.
+ \qquad}
+ \label{eq:core-diameter}
+\end{equation}
+Thus a positive optimizer-set diameter must be witnessed on a bounded
+source core; its direct remote-tail contribution is uniformly negligible.
+\end{theorem}
+
+\begin{proof}
+For every pair $q_0,q_1\in\mathcal M$, \eqref{eq:envelope} gives
+\[
+ |q_1-q_0|^2\le(4|Q|+2C)^2\le32Q^2+8C^2.
+\]
+Integrating on $\{|Q|>R\}$ proves the upper bound in
+\eqref{eq:core-diameter}; the lower bound is immediate.  Letting
+$R\to\infty$ proves the limit.
+\end{proof}
+
+There is an analogous localization of the exact Picone identity.  Let
+$T_i$ be two hypothetical global policies, $p_i=u_i^2$ their output
+densities, $q_i=-4u_i''/u_i$, and $\delta_x^{,i}$ the Bellman slack of
+the $i$th matched landscape.  Then
+\begin{equation}
+ 4\int u_i^2\left|\left(\frac{u_j}{u_i}\right)'\right|^2
+ =\FI(p_j\Vert p_i)
+ =\E\delta_X^{,i}(T_j(X)).
+ \label{eq:picone}
+\end{equation}
+The established linear bounds on a fixed global pair imply
+$0\le\delta_X^{,i}(T_j(X))\le C_{ij}(1+X^2)$.  Hence
+\begin{equation}
+ \boxed{\quad
+ \FI(p_j\Vert p_i)
+ =\lim_{R\to\infty}
+ \E[\mathbf1_{\{|X|\le R\}}
+       \delta_X^{,i}(T_j(X))].\quad}
+ \label{eq:picone-core}
+\end{equation}
+If the pair is distinct, this common quantity is positive.  Picone
+therefore locates a positive cross energy, but it does not force it to
+vanish; remote tail blocks account for an arbitrarily small part of its
+Bellman-slack representation.
+
+\section{Why Hessian, Picone, and the universal tail do not close}
+
+We now grant, for the purpose of the strongest possible uniqueness attack,
+the complete universal-tail conclusion: every global optimizer has cofinal
+critical centers
+\begin{equation}
+ C_n=\Lambda q_*^n-\frac{s_*}{q_*-1}L_n+o(L_n),
+ \qquad q_*=1.07729338968122\ldots,
+ \label{eq:qstar}
+\end{equation}
+and the adjacent remote boundary block has response factor
+$\chi_*=0.271488449\ldots<1$.  The conclusion below is therefore
+independent of whether one treats the long tail proof as established or as
+a conditional input.
+
+\begin{theorem}[non-closure of the three current uniqueness mechanisms]
+\label{thm:noclosure}
+The following consequences, even taken together, do not force
+$D=\operatorname{diam}(\mathcal M)$ to vanish:
+\begin{enumerate}
+\item the endpoint Hessian inequalities and the exact integrated curvature
+budget along a common-source chord;
+\item the two strict positive Picone/cross-Bellman saturation identities;
+\item the universal recurrence \eqref{eq:qstar} and the strict remote
+response $\chi_*<1$.
+\end{enumerate}
+More precisely:
+\begin{enumerate}
+\item[(a)] for a chord between two hypothetical global policies, with
+$d^2=\E(T_1-T_0)^2$, the exact Fisher Hessian $\mathsf H_s$ obeys
+\[
+ \mathsf H_0,\mathsf H_1\le2Kd^2,
+ \qquad\int_0^1\mathsf H_sds=2Kd^2.
+\]
+These relations are compatible with every $d>0$: the nonnegative
+double-well cost profile
+\[
+ \mathcal J(T_s)-J^*=a s^2(1-s)^2,
+ \qquad a>0,
+\]
+has zero endpoint derivatives, nonnegative endpoint second derivatives,
+and realizes exactly such a zero-average curvature budget.
+\item[(b)] for a distinct pair, \eqref{eq:picone} is strictly positive on
+both orientations.  It is an equality between two positive quantities,
+not a strict contraction.  Equation \eqref{eq:picone-core} shows that its
+direct tail contribution vanishes.
+\item[(c)] the homogeneous phase mode of \eqref{eq:qstar} is
+$\delta C_n=q_*\delta C_{n-1}$, so $\delta C_n/C_n$ does not decay.
+The factor $\chi_*<1$ contracts a local shape/boundary block, not the
+free multiplicative phase $\Lambda$.  By Theorem~\ref{thm:core}, direct
+control of arbitrarily remote blocks cannot control $D$ without a uniform
+return estimate through the compact core.
+\end{enumerate}
+Consequently a proof based on these ingredients still requires a new
+compact-core strict inequality; no limiting tail or quadratic-form sign
+currently supplies it.
+\end{theorem}
+
+\begin{proof}
+Part (a) follows by differentiating the displayed double-well profile:
+if $g(s)=as^2(1-s)^2$, then
+$\mathcal J''(T_s)=g''(s)=2Kd^2-\mathsf H_s$, while
+$g'(0)=g'(1)=0$.  Thus the endpoint and integrated Hessian relations have
+an explicit nonzero-distance algebraic model and contain no coercive
+contradiction.  Part (b) is exactly \eqref{eq:picone}--\eqref{eq:picone-core}.
+For part (c), linearizing the leading recurrence gives the displayed
+phase mode.  Compact-core localization then shows that a remote block gap,
+even if uniform on every sufficiently remote block, leaves the finite core
+uncontrolled.  These three facts establish the stated non-closure.
+\end{proof}
+
+This theorem does not construct two global optimizers.  It proves the
+narrower, rigorous point needed for the present proof audit: the displayed
+content of the current Hessian, Picone, and $q_*$ results has no implication
+$D=0$.  A deeper identity coupling the tail return to the compact core could
+still prove uniqueness, but that identity is precisely what is missing.
+
+\section{The exact remaining selector}
+
+For a matched Bellman policy $T$, let $\Gamma_T(f_j)$ be the fixed
+candidate-independent countable Fisher--Bellman all-test family.  The exact
+identity
+\begin{equation}
+ \sup_{j\ge1}\Gamma_T(f_j)=J(T)-J^*
+ \label{eq:alltest}
+\end{equation}
+gives the complete analytical class
+\begin{equation}
+ \mathcal M=\left\{T:\ T\text{ is matched/free-boundary and }
+                    \Gamma_T(f_j)\le0\ \text{for every }j\right\}.
+ \label{eq:class}
+\end{equation}
+Equation \eqref{eq:alltest} is exact but cannot be used as a shortcut:
+maximizing over all tests is the original global suboptimality gap.
+
+The remaining intrinsic selector may now be stated in either of two
+equivalent, fully precise forms:
+\begin{equation}
+ \boxed{
+ \begin{aligned}
+ &\text{prove }\lim_{m\to\infty}r_m=0
+   \quad(\text{equivalently }\lim D_m=0),\\
+ &\text{or identify }T^\dagger\text{ satisfying \eqref{eq:class}, prove a
+ mixed-mode isolation radius }\rho,\\
+ &\text{and verify the finite enclosure condition \eqref{eq:bridge}.}
+ \end{aligned}}
+ \label{eq:selector}
+\end{equation}
+The universal tail theorem restricts every member of \eqref{eq:class}; it
+does not choose the member.  The missing datum is a strict compact-core
+return/cross-score inequality strong enough to establish one of the two
+lines in \eqref{eq:selector}.
+
+\end{document}

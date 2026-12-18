@@ -1,0 +1,245 @@
+% A finite globality/slab insert for the canonical Witsenhausen manuscript.
+% This note is self-contained at the theorem level and is meant to replace
+% the unnecessarily strong finite-dimensional analytic-tail hypothesis.
+
+\subsection{A compact residual cover for the matched-value slab}
+
+For a canonical monotone encoder $S$, let $h_S$ be its posterior mean and
+write
+\[
+ \mathfrak r(S)
+ :=J(S)-\mathcal V_{\rm dec}(h_S)
+ =\mathbb E\!\left[
+ C_{h_S}(X,S(X))-\inf_t C_{h_S}(X,t)\right],
+ \qquad
+ C_h(x,t)=K(x-t)^2+R_h(t).
+\]
+Then $\mathfrak r\ge0$, and $\mathfrak r(S)=0$ exactly when the canonical
+representative of $S$ is a posterior-matched Bellman selector (up to the
+irrelevant null-set choice of selector).  In particular every unrestricted
+global policy has zero residual.
+
+Let $\mathscr E_U$ be the centered monotone common-envelope class containing
+all global policies of cost at most $U$.  Adjoin all its equal-cell
+conditional expectations and take the $L^2$ closure; denote this
+projection-stable compact hull by $\mathscr E_U^P$.  Conditional Jensen
+preserves the common moment/tail bounds.  Equip the hull with the quantile
+$L^2(0,1)$ metric $d$.  The Gaussian smoothing and the common sub-Gaussian
+envelope imply that $J$ and $\mathfrak r$ are uniformly continuous on
+$\mathscr E_U^P$.  More precisely, there are computable moduli
+\begin{equation}
+ |J(S)-J(V)|\le\omega_J(d(S,V)),\qquad
+ |\mathfrak r(S)-\mathfrak r(V)|\le\omega_r(d(S,V)),
+ \label{eq:residual-moduli}
+\end{equation}
+where $\omega_J(s),\omega_r(s)\downarrow0$ as $s\downarrow0$.
+No finite-policy ansatz is used in this statement.
+
+Here is the continuity audit.  If $S_n\to S$ in quantile $L^2$, couple
+$U_n=S_n(X)$ and $U=S(X)$.  For every $k\ge0$,
+\[
+ \|p_{S_n}^{(k)}-p_S^{(k)}\|_\infty
+ \le \|\varphi^{(k+1)}\|_\infty\,\mathbb E|U_n-U|.
+\]
+On each fixed observation core, a fixed positive amount of central source
+mass and the pointwise action envelope give a policy-independent positive
+lower bound for $p_S$.  Hence $h_{S_n}=y+p_{S_n}'/p_{S_n}$ converges
+uniformly on cores.  The same envelope gives a uniform sub-Gaussian action
+tail and, by splitting the posterior integral at $|u|=C(1+|y|)$, a common
+linear bound for $h_S(y)$.  Dominated convergence then gives locally uniform
+convergence of $R_{h_{S_n}}$.
+
+For $|x|\le A$, comparison with $t=0$ confines every minimizer of
+$K(x-t)^2+R_{h_{S_n}}(t)$ to one common compact action interval.  The
+Bellman infima therefore converge uniformly on source cores.  Comparison
+with $t=0$ also gives an integrable quadratic source-tail majorant.  This
+proves convergence of $\mathcal V_{\rm dec}(h_{S_n})$; the identical
+core/tail argument proves convergence of the posterior MMSE and hence of
+$J(S_n)$.  The monotone envelope class and its projection hull are
+$L^2$-compact by Helly selection, dominated convergence, and the uniform
+projection estimate below, so continuity is uniform.  Making the three
+truncation radii directed and using the displayed Gaussian derivative bound
+produces the computable moduli in \eqref{eq:residual-moduli}.
+
+Let $P_m$ be equal-quantile conditional expectation.  Suppose
+\begin{equation}
+ \sup_{S\in\mathscr E_U}d(S,P_mS)\le e_m,
+ \qquad e_m\downarrow0,
+ \label{eq:residual-projection}
+\end{equation}
+with the already available explicit envelope bound.  Put
+$a_m=\omega_J(e_m)$ and $b_m=\omega_r(e_m)$.
+
+The currently recorded envelope projection constant can be sharpened by a
+factor four in its core term.  With
+\begin{align*}
+ C&=\sqrt2\left(5+\sqrt{\overline J/K}\right)
+       +\sqrt{2\overline J/K},
+ &A_m&=\Phi^{-1}(1-1/m),\\
+ M_m&=10A_m+C,
+ &\tau_m^2&=200\{A_m\varphi(A_m)+1/m\}
+       +40C\varphi(A_m)+2C^2/m,
+\end{align*}
+every monotone global-policy quantile $g$ obeying
+$|g(s)|\le2|Q(s)|+C$ satisfies
+\begin{equation}
+ \boxed{\|g-P_mg\|_2^2\le \widetilde e_m^2
+ :=\frac{M_m^2}{m}+\tau_m^2.}
+ \label{eq:popoviciu-projection}
+\end{equation}
+Indeed, on a central quantile cell $I_i$, Popoviciu's inequality gives
+\[
+ \int_{I_i}|g-(g)_{I_i}|^2
+ \le\frac{\operatorname{osc}_{I_i}(g)^2}{4m}.
+\]
+Monotonicity gives
+$\sum_{i\,\mathrm{central}}\operatorname{osc}_{I_i}(g)\le2M_m$, so the
+sum of the central errors is at most $M_m^2/m$.  Conditional expectation is
+an $L^2$ contraction, and direct Gaussian-tail integration bounds the two
+extreme-cell errors by $\tau_m^2$.  The older constant
+$4M_m^2/m+\tau_m^2$ omitted Popoviciu's factor $1/4$.
+For the replayed $m=4096$ data, the new formula is approximately
+$\widetilde e_{4096}=1.33839$ rather than $1.85988$; the formula, not this
+rounded evaluation, is the directed certificate.
+
+\begin{theorem}[Finite projected-residual slab certificate]
+\label{thm:projected-residual-slab}
+Let $T$ be an exactly validated matched branch and put $c=J(T)$.  Suppose a
+finite score-net calculation has proved all its tests nonpositive, with
+score approximation error $\varepsilon$.  Let $\mathcal B_m$ be a finite
+directed box cover of the finite-dimensional set
+\[
+ \left\{u\in P_m\mathscr E_U:
+ c-\varepsilon-a_m\le J(u)\le c+a_m\right\}.
+\]
+Assume there are finitely many exactly validated matched anchors $A_i$, with
+$J(A_i)\ge c$ and neighborhoods $N_i$, such that every matched policy in
+$N_i$ has cost at least $c$.  If every box $B\in\mathcal B_m$ satisfies at
+least one of
+\begin{align}
+ &\inf_{u\in B}\mathfrak r(u)>b_m,
+ \tag{R}\label{eq:box-residual}\\
+ &\inf_{u\in B}J(u)\ge c+a_m,
+ \tag{V}\label{eq:box-value}\\
+ &\{S\in\mathscr E_U:P_mS\in B\}\subset N_i
+   \quad\hbox{for some $i$},
+ \tag{A}\label{eq:box-anchor}
+\end{align}
+then $T$ is unrestricted team-global.
+\end{theorem}
+
+\begin{proof}
+If $T$ were not global, let $S$ be a global policy.  The finite score-net
+gap theorem gives
+\[
+ 0<c-J(S)\le\varepsilon.
+\]
+Set $u=P_mS$.  Since a global policy is matched,
+$\mathfrak r(S)=0$.  Equations \eqref{eq:residual-moduli}--
+\eqref{eq:residual-projection} give
+\[
+ c-\varepsilon-a_m\le J(u)<c+a_m,
+ \qquad \mathfrak r(u)\le b_m.
+\]
+Thus $u$ belongs to a box in $\mathcal B_m$.  Alternative (R) is
+impossible.  Under (V),
+$J(S)\ge J(u)-a_m\ge c$, also impossible.  Under (A), $S$ is a matched
+policy in $N_i$, so again $J(S)\ge c$.  Every alternative is a
+contradiction.
+\end{proof}
+
+All quantities in (R) and (V) are finite-dimensional Gaussian-mixture
+integrals plus a one-dimensional coercive Bellman infimum.  Directed
+Gaussian truncation and interval branch-and-bound therefore make them
+ordinary finite checks.  Condition (A) can be verified by
+\[
+ \sup_{u\in B}d(u,A_i)+e_m<\operatorname{rad}(N_i).
+\]
+The theorem covers only the score-selected narrow slab; it neither
+enumerates all matched policies nor constructs a finite-dimensional exact
+tail parametrization.
+
+Concretely, for a cell vector $u=(u_1,\ldots,u_m)$ the only posterior data
+needed by the residual calculation are
+\[
+ p_u(y)=\frac1m\sum_{i=1}^m\varphi(y-u_i),\qquad
+ h_u(y)=\frac{\sum_i u_i\varphi(y-u_i)}
+              {\sum_i\varphi(y-u_i)},
+\]
+followed by
+\[
+ R_{h_u}(t)=\int\{t-h_u(t+z)\}^2\varphi(z)\,dz,qquad
+ \mathcal V_{\rm dec}(h_u)
+ =\int g_5(x)\inf_t\{K(x-t)^2+R_{h_u}(t)\}\,dx.
+\]
+The quadratic term makes the $t$-infimum uniformly coercive on every
+directed source truncation, and the common envelope supplies the discarded
+tail bound.
+
+Thus the verifier is a literal finite branch-and-bound procedure.  Start
+from the ordered, centered cell-vector box supplied by the envelope; discard
+boxes whose directed $J$ interval misses the score-selected slab; certify
+(R), (V), or (A) on each remaining box; and bisect every undecided box.
+For fixed $m$, compactness and interval convergence guarantee termination
+whenever the three certified alternatives have a positive margin.  Failure
+to terminate is not reported as a proof: one increases $m$ (thereby reducing
+$a_m,b_m$) or validates an additional matched anchor exposed by the
+undecided boxes.
+
+\begin{theorem}[Compact Lojasiewicz matched-value principle]
+\label{thm:compact-lojasiewicz-values}
+Let
+\[
+ \mathscr M_U=\{S\in\mathscr E_U:\mathfrak r(S)=0\}
+\]
+be compact.  Assume that for every $S_0\in\mathscr M_U$ there are a
+neighborhood $N(S_0)$, constants $C>0$, $0<\theta\le1$, and a continuous
+matched residual $\mathcal R\ge0$, with
+$\mathcal R^{-1}(0)=\mathscr M_U$, such that
+\begin{equation}
+ |J(S)-J(S_0)|^{1-\theta}
+ \le C\,\mathcal R(S)
+ \qquad(S\in N(S_0)).
+ \label{eq:matched-lojasiewicz}
+\end{equation}
+Then $J(\mathscr M_U)$ is finite.  Hence every named matched value has a
+strict empty slab immediately below it unless a lower matched value does not
+exist at all.
+\end{theorem}
+
+\begin{proof}
+For $S\in\mathscr M_U\cap N(S_0)$, the right side of
+\eqref{eq:matched-lojasiewicz} is zero, so $J(S)=J(S_0)$.  Thus $J$ is
+locally constant on the compact space $\mathscr M_U$.  Finitely many of the
+neighborhoods $N(S_0)$ cover $\mathscr M_U$, and each contributes only one
+value.  The image is therefore finite.
+\end{proof}
+
+The usual Lojasiewicz--Simon gradient inequality implies
+\eqref{eq:matched-lojasiewicz} whenever the canonical team functional is
+analytic on a fixed contact chart, its Hessian is Fredholm there, and the
+chosen residual controls the gradient norm.  An invertible Maxwell return
+linearization is the simplest special case: the analytic inverse-function
+theorem gives an isolated matched anchor and hence condition (A) directly.
+For moving switches one must include the Maxwell endpoint residuals.
+
+This replacement makes the logical burden precise.  Validation of the named
+branch alone cannot imply the slab: the three exact affine matched branches
+already disprove such an implication.  What is additionally required is
+either the finite residual cover in Theorem~\ref{thm:projected-residual-slab}
+or a tail-uniform Fredholm/Lojasiewicz estimate on the complete narrow
+matched shell.  A candidate-local Hessian gap does not control a distant
+sequence of matched branches whose values converge to $c$.
+
+Compactness and analyticity by themselves cannot fill this gap in infinite
+dimension.  On $\ell^2$, with $b_n=2^{-n}$, the continuous quartic
+polynomial
+\[
+ F(x)=\sum_{n\ge1}(x_n^2-b_n^2)^2
+\]
+is real entire.  Its critical set is the compact Hilbert cube
+$\prod_n\{0,\pm b_n\}$, while its critical values are all subset sums of
+$\{b_n^4\}$ and hence form an infinite compact set.  At the accumulation
+point $0$ the Hessian has diagonal entries $-4b_n^2\to0$ and is not
+Fredholm.  Thus the Fredholm/tail estimate in the preceding paragraph is
+load-bearing rather than a technical preference.

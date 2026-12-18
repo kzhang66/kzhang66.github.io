@@ -1,0 +1,121 @@
+\head{3. An independently prescribed original occupied-cell family}
+At every original optimum with $J\le167/1000$, define
+$Q(u)=Ku^2+r(u)$ and, on occupied actions,
+$\kappa(u)=Q'(u)/(2K)$. The new result guarantees a complete occupied
+interval inside $(-23/2,23/2)$ of length $1/275$. On that interval,
+\[
+ \frac8{25}<Q''<9,\quad 4<\kappa'<113,\quad
+ |\kappa|<14,\quad \frac1{200}<f<\frac{19}{2}.
+\]
+In particular, partition $[-23/2,23/2]$ into the 12,650 prescribed cells
+\[
+ I_j=\left[-\frac{23}{2}+\frac j{550},
+                 -\frac{23}{2}+\frac{j+1}{550}\right],
+ \qquad 0\le j<12650.
+\]
+At least one entire cell is occupied and has law mass $>1/110000$.
+No numerical branch, symmetry, unknown head, or supplied exterior is
+assumed in this conclusion.
+
+\textbf{Gaussian risk geometry.} For any fixed decoder, let
+$r(u)=\E(u-h(u+Z))^2$. A two-endpoint quadratic completion, followed by
+Jensen's inequality, proves the following midpoint rule:
+\[
+ r(u),r(v)\le t\le\tfrac14,\quad (u-v)^2<8t
+ \quad\Longrightarrow\quad r((u+v)/2)<t\quad(u\ne v).
+\]
+Successive midpoint interpolation fills the interval. For endpoints
+$\pm a$, writing $x=a^2$, the binary Bayes lower bound gives
+\[
+ \frac{r(a)+r(-a)}2\ge
+ x e^{-x/2}\E\operatorname{sech}(\sqrt{x}Z)
+ \ge \frac{x e^{-x/2}}{\sqrt{1+x}}.
+\]
+The last inequality uses $\cosh s\le e^{s^2/2}$. The last expression
+exceeds $1/4$ on $x\in[1/2,15/4]$, by elementary exponential bounds.
+Hence each connected component of $\{r\le1/4\}$ has width less than
+$\sqrt2$, and points in distinct components are separated by more than
+$\sqrt{15}$. At most six such components can meet an interval of length
+23: seven selected points would span more than $6\sqrt{15}>23$.
+
+\textbf{Source and cost must be bounded together.} On the event where
+the complete pointwise total cost is at most $1/4$,
+$|U-X|\le5/2$. Thus $|U|\ge23/2$ on that same event implies $|X|\ge9$.
+Markov's inequality and an elementary Gaussian Mills bound therefore give
+\[
+ \Pr\{|U|<23/2,\ L(U)\le1/4\}
+ >1-4(167/1000)-9/100=121/500.
+\]
+This coupling removes the much larger loss caused by separately bounding
+the tail of $U$ with its second moment.
+
+\newpage
+\head{3 continued. From six good components to a full cell}
+Retained original-optimizer structure, rechecked in the companion proof,
+gives $Q''>8/25$ throughout $\{r\le1/4\}$ and a risk barrier above
+$379/1000$ in every actual occupied-support gap. In particular a
+low-risk component cannot contain an intervening support gap.
+
+On a low-risk component, $r''=Q''-2K>6/25$, and the analytic total-cost
+function can be written
+\[
+ L(u)=r(u)+\frac{r'(u)^2}{4K},\qquad
+ L'(u)=\frac{r'(u)Q''(u)}{2K}.
+\]
+Since $r'$ is strictly increasing there, $L$ decreases and then increases,
+or is monotone. Its sublevel $L\le1/4$ is an interval. Intersecting it with
+occupied support and the chosen core preserves the interval property.
+Consequently the good set in the previous page is carried by at most six
+fully occupied intervals. One has mass greater than $121/3000$.
+
+The retained Gaussian curvature upper bound gives $Q''<9$ on this good
+set and thus $f<19/2$. Its action length therefore exceeds
+\[
+ \frac{121}{3000}\frac2{19}=\frac{121}{28500}
+ >\frac1{275}.
+\]
+Throughout it, $|\kappa-u|\le5/2$ and $|u|<23/2$, so $|\kappa|<14$.
+The exact Gaussian bound $\rho_5(14)>1/800$, together with
+$\kappa'>4$, gives $f>1/200$. A complete interval of length $1/275$
+contains a full cell of the width-$1/550$ grid, whose mass is greater than
+\[
+ \frac1{200}\frac1{550}=\frac1{110000}.
+\]
+The proof covers endpoints by selecting a closed subinterval strictly
+inside the longer good interval; null endpoints have no effect on mass.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Guaranteed quantity & Retained Round 79 & Round 82 \\
+\midrule
+Prescribed cells & 1,260,000 & 12,650 \\
+Occupied interval length & $1/21000$ & $1/275$ \\
+Captured cell mass & $>1/105000000$ & $>1/110000$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is a finite capture of a nondegenerate part of every original
+optimizer. The good set has mass exceeding $121/500$ and comprises at most
+six intervals in the specified core; one interval has mass exceeding
+$121/3000$. Its profile is still unknown. Actions outside that good set,
+other occupied components, and the exterior remain to be controlled.
+Thus the theorem is not a complete optimizer-containing constructive
+class in the sense requested.
+
+The earlier eight-component, 72,000-cell derivation is retained in the
+proof archive as a separately checked intermediate result. The sharper
+12,650-cell theorem above uses the coupled event and direct interval
+argument; it does not depend on the intermediate endpoint-deletion
+calculation.
+
+The restriction also survives unbiased rounding to an action grid without
+losing good-set mass: expand each good interval by the grid spacing. An
+exact dynamic program checks the largest mass covered by at most six
+short, separated windows in $O(6N)$ operations. Its implementation passed
+4,368 exhaustive small integer cases and a rational case. This is a
+practical necessary-law rejection test, not a new LP lower certificate;
+the objective approximation debt remains separate. An additional audited
+corollary shows that every genuine Maxwell jump has common conditional
+stage cost greater than $1/4$.

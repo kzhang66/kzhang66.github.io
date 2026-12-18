@@ -1,0 +1,1814 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,tabularx,array,enumitem,microtype,fancyhdr}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,
+            citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{
+  pdftitle={New Advances on Witsenhausen's Counterexample: Concise Technical Supplement},
+  pdfauthor={Research synthesis},
+  pdfsubject={Audited core results and the exact remaining effective-optimizer theorem}
+}
+
+\definecolor{deepblue}{HTML}{193B68}
+\definecolor{softblue}{HTML}{EDF4FB}
+\definecolor{softgold}{HTML}{FFF7E6}
+\definecolor{proofgreen}{HTML}{1F6B45}
+\definecolor{opengold}{HTML}{8A5A00}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\W}{W_2}
+\newcommand{\Argmin}{\operatorname*{Argmin}}
+\newcommand{\Argmax}{\operatorname*{Argmax}}
+\newcommand{\proved}{\textcolor{proofgreen}{\textsc{proved}}}
+\newcommand{\openstatus}{\textcolor{opengold}{\textsc{remaining}}}
+
+\setlist[itemize]{leftmargin=1.35em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.55em,itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.11}
+\setlength{\headheight}{13pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Witsenhausen: concise technical supplement}
+\fancyhead[R]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\title{\textbf{New Advances on Witsenhausen's Counterexample}\\[3pt]
+\large Concise technical supplement: exact results and the remaining theorem}
+\author{Research synthesis}
+\date{8 August 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+For the canonical scalar Witsenhausen problem we give a compact proof record
+of the conclusions that presently survive full audit.  The problem reduces
+exactly to transport plus Gaussian-channel MMSE and has equivalent law,
+Schr\"odinger, positive-ground-state, and matched Bellman descriptions.  A
+fixed countable family of finite-amplitude tests is necessary and sufficient
+for unrestricted globality.  Finite monotone programs recover the entire
+optimizer set and compute the exact value with directed error.  An ordinary
+finite-injury algorithm converges to one unrestricted global controller, so
+an exact classical limit solution exists without uniqueness.  The limit need
+not have a computable stopping modulus, however; an ordinary Type--2 exact
+controller is equivalent to a summable directed branch packet or a computable
+shrinking path through the global sublevel tree.  Randomization does not
+weaken this selection requirement.
+
+For an independently proposed numerical branch, we prove a uniformly complete
+actual-preimage residual hierarchy.  It yields a globality proof from an
+independently exhibited finite cover of every residual-zero point in the
+near-below slab by validated whole-line anchors; bare existence of that cover
+is itself equivalent to globality.  We also prove why the most natural analytic-atlas route
+does not automatically provide those anchors: moving a Maxwell cut is only
+H\"older-$1/2$ in policy $L^2$, no analytic scalar reparameterization repairs
+it, and infinitely many independent cuts force a non-Fredholm Hessian in any
+$L^2$-compatible desingularization.  A Galerkin--trace scalar nevertheless
+gives an exact whole-line inverse test on each fixed contact stratum.
+Consequently the remaining traditional task is precise: produce one
+computable whole-line matched branch together with either a summable directed
+globality packet or a terminating actual-preimage slab cover.  That final
+instantiation is not claimed here.
+\end{abstract}
+
+\noindent\fcolorbox{deepblue}{softblue}{%
+\begin{minipage}{0.955\textwidth}
+\textbf{Scope.}
+Every displayed statement marked \proved\ is an exact theorem in the present
+proof record.  The finite-injury limit is an exact unrestricted optimizer,
+but it is only limit-computable without a stabilization modulus.  No closed
+form, ordinary Type--2 computable optimizer, closed-form value, or uniqueness
+theorem is asserted.  The sole unresolved obligation retained in this
+supplement is stated in Section~\ref{sec:remaining}; conditional tail
+recurrences, floating continuations, chronological campaign logs, and
+duplicate no-go arguments have been removed.
+\end{minipage}}
+
+\tableofcontents
+
+\section{Canonical problem and controlled-law reduction}
+\label{sec:model}
+
+Let $X\sim N(0,25)$ and $Z\sim N(0,1)$ be independent, and put
+$K=k^2=1/25$.  Write $T(x)=x+u_1(x)$ for the controlled state and let $h$
+be the second controller.  The cost is
+\begin{equation}
+ J(T,h)=\E\!\left[K\{X-T(X)\}^2+
+              \{T(X)-h(T(X)+Z)\}^2\right].
+ \label{eq:team}
+\end{equation}
+Policies are identified modulo the relevant null sets.  For a controlled law
+$\mu$, let $S\sim\mu$, $p_\mu=\varphi*\mu$, where $\varphi$ is the standard
+Gaussian density, and let $\gamma_5=N(0,25)$.  The posterior mean is
+\[
+ h_\mu(y)=y+(\log p_\mu)'(y),
+\]
+and Brown's identity gives
+\[
+ \mmse(S\mid S+Z)=1-I(p_\mu),\qquad
+ I(p)=\int_{\R}\frac{|p'(y)|^2}{p(y)}\,dy.
+\]
+For a prescribed $\mu$, monotone rearrangement is the unique least quadratic
+cost coupling with the Gaussian source.  Therefore
+\begin{equation}
+ \boxed{
+ J^*=\min_{\mu\in\mathcal P_2(\R)}\cF(\mu),\qquad
+ \cF(\mu)=K\W^2(\gamma_5,\mu)+1-I(\varphi*\mu).}
+ \label{eq:law}
+\end{equation}
+The minimum is attained by standard static-team existence theory
+\cite{Saldi2019}.  Its monotone transport
+$T_\mu=Q_\mu\circ\Phi_5$ and posterior decoder $h_\mu$ recover a global
+team policy.  We write
+\[
+ J(T)=\inf_hJ(T,h)=J(T,h_T)
+\]
+for the posterior-rematched cost.
+
+\subsection{No affine germ}
+
+Wu and Verd\'u's regularity theorem gives every global encoder a strictly
+increasing, unbounded representative with a real-analytic left inverse
+$H:\R\to\R$ satisfying $H\circ T=\mathrm{id}$
+\cite{WuVerdu2011}.
+
+\begin{theorem}[No affine germ --- \proved]
+\label{thm:no-affine-germ}
+No unrestricted global encoder for the canonical parameters is affine on a
+nonempty open source interval.  In particular, an exact optimizer has neither
+an affine tail nor a finite-band piecewise-affine representation.
+\end{theorem}
+
+\begin{proof}
+If $T(x)=ax+b$ on an open interval, strict increase gives $a>0$.  Hence
+$H(s)=(s-b)/a$ on an open interval.  The identity theorem extends this
+formula to all $s\in\R$, so $T(x)=ax+b$ globally.  Translation invariance of
+MMSE and the control cost force $b=0$ at an affine optimum.  For
+$T_\lambda(x)=\lambda x$ the exact reduced cost factors as
+\begin{equation}
+ F(\lambda)=(1-\lambda)^2+
+ \frac{25\lambda^2}{1+25\lambda^2},\qquad
+ F(\lambda)-\frac{24}{25}
+ =\frac{(25\lambda^2-25\lambda+1)^2}
+ {25(1+25\lambda^2)}\ge0.
+ \label{eq:affine-cost-factor}
+\end{equation}
+The admissible sign pair $T(x)=h(x)=5\operatorname{sgn}(x)$ instead has
+\begin{equation}
+ J=2\left(1-\sqrt{\frac2\pi}\right)+100\Phi(-5)
+ =0.4042595435\ldots<\frac{24}{25}.
+ \label{eq:sign-separation}
+\end{equation}
+Thus a global encoder is not globally affine, and analytic continuation
+excludes every affine germ.
+\end{proof}
+
+This theorem does not rule out staircase or slopey-quantizer approximations;
+it rules out identifying any finite such approximation, or an affine tail
+attached to it, with the exact continuum policy.
+
+\section{Exact unrestricted optimizer class}
+\label{sec:class}
+
+For a positive output density $p$, put
+\[
+ u=\sqrt p,\qquad \rho=(\log p)',\qquad
+ V_p=-4\frac{u''}{u},\qquad h(y)=y+\rho(y).
+\]
+Use the potential domain
+\[
+ \mathfrak Q_G=\left\{V\in L^1_{\rm loc}(\R):
+ \begin{array}{l}
+ V\le2\ \text{a.e.},\quad
+ 4\int|v'|^2-\int Vv^2\ge0\quad(v\in C_c^\infty),\\[-1mm]
+ \varphi*(2-V)(t)<\infty\quad(t\in\R)
+ \end{array}\right\}.
+\]
+For $V\in\mathfrak Q_G$, define
+\[
+ c_V(t)=2-\varphi*(2-V)(t),\qquad
+ \mathcal B(V)=\E_X\sup_t\{c_V(t)-K(X-t)^2\},
+\]
+and
+\[
+ \mathcal U_G=\{u\in C^2\cap H^1:u>0,\ \|u\|_2=1,
+                    -4u''/u\in\mathfrak Q_G\}.
+\]
+
+\begin{theorem}[Four exact global descriptions --- \proved]
+\label{thm:fourway}
+The following determine one another uniquely, modulo null sets and
+$\int u^2=1$:
+\begin{enumerate}
+ \item a law $\mu\in\Argmin\cF$;
+ \item a potential $V\in\Argmax_{\mathfrak Q_G}\mathcal B$;
+ \item a normalized positive minimizer over $\mathcal U_G$ of
+ \[
+  \mathscr E(u)=1+\E_X\inf_t\left\{K(X-t)^2+
+                   4\varphi*\frac{u''}{u}(t)\right\};
+ \]
+ \item a matched monotone Bellman/free-boundary policy passing the global
+ all-test criterion in Theorem~\ref{thm:alltest}.
+\end{enumerate}
+The maps are
+\[
+ p=\varphi*\mu,\quad u=\sqrt p,\quad V=-4u''/u,\quad
+ T=Q_\mu\circ\Phi_5,
+\]
+and
+\begin{equation}
+ \boxed{J^*=\min_\mu\cF(\mu)
+       =1-\max_{V\in\mathfrak Q_G}\mathcal B(V)
+       =\min_{u\in\mathcal U_G}\mathscr E(u).}
+ \label{eq:fourway}
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof mechanism]
+For positive finite-energy densities $r,p$,
+\begin{equation}
+ I(r)-\int rV_p=\FI(r\Vert p),\qquad
+ \FI(r\Vert p)=\int r\left|\{\log(r/p)\}'\right|^2.
+ \label{eq:ground}
+\end{equation}
+The right side is nonnegative and vanishes exactly at $r=p$.  Combining
+\eqref{eq:ground} with the pointwise quadratic envelope gives weak duality;
+the posterior output of a minimizing controlled law gives equality and the
+normalized positive zero mode.  Gaussian convolution is injective, and the
+one-dimensional monotone transport is unique.  Thus equality loses neither
+the controlled law nor its policy.  The final equivalence follows from the
+all-test theorem below.
+\end{proof}
+
+An admissible matched candidate is a monotone $T\in L^2(\gamma_5)$ with
+linear growth, posterior law $p_T=\varphi*(T_\#\gamma_5)$, decoder
+$h_T=y+(\log p_T)'$, finite cost, and the pointwise Bellman condition
+\begin{equation}
+ T(x)\in\Argmin_{t\in\R}\{K(x-t)^2+R_T(t)\},\qquad
+ R_T(t)=\E_Z[t-h_T(t+Z)]^2.
+ \label{eq:matched}
+\end{equation}
+Its Bellman slack is
+\[
+ \delta_x^T(t)=K(x-t)^2+R_T(t)
+ -K\{x-T(x)\}^2-R_T(T(x)).
+\]
+For $f\in C_c^\infty(\R)$, set
+\begin{align*}
+ \mathcal B_f^T(t)
+  &=\E_Z[-2f'(t+Z)-2(\log p_T)'(t+Z)f(t+Z)-f(t+Z)^2],\\
+ \Gamma_T(f)&=\E_X\sup_t\{\mathcal B_f^T(t)-\delta_X^T(t)\}.
+\end{align*}
+
+\begin{theorem}[Exact all-test selector --- \proved]
+\label{thm:alltest}
+There is a candidate-independent countable $C^1$-dense family
+$\{f_j\}_{j\ge1}\subset C_c^\infty(\R)$, containing zero, such that every
+admissible matched candidate satisfies
+\begin{equation}
+ \boxed{J(T)-J^*=\sup_{j\ge1}\Gamma_T(f_j),\qquad
+ T\text{ is global}\iff \Gamma_T(f_j)\le0\quad\forall j.}
+ \label{eq:alltest}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For an arbitrary competitor $S$, posterior projection and Gaussian
+integration by parts give the exact relative-policy identity
+\begin{equation}
+ \boxed{J(S)-J(T)=\E\,\delta_X^T(S(X))
+       -\FI(p_S\Vert p_T).}
+ \label{eq:relative-policy-gap}
+\end{equation}
+The variational representation
+\[
+ \FI(p_S\Vert p_T)=
+ \sup_{f\in C_c^\infty}\int p_S\{-2f'-2(\log p_T)'f-f^2\}
+\]
+and global reoptimization of $S(X)$ for fixed $f$ convert
+$J(T)-\inf_SJ(S)$ exactly to $\sup_f\Gamma_T(f)$.  Compact truncation and
+$C^1$ density reduce the supremum to a fixed countable family.  Since
+$f=0$ gives $\Gamma_T(0)=0$ for a matched candidate, the supremum is zero
+exactly at globality.
+\end{proof}
+
+For later use define, for any decoder $g$,
+\[
+ \mathcal V_{\rm dec}(g)=
+ \E_X\inf_t\{K(X-t)^2+\E_Z|t-g(t+Z)|^2\}.
+\]
+If $F'=f$ and $u_f=\sqrt{p_T}\,e^{F/2}$, then direct expansion gives
+\begin{equation}
+ \Gamma_T(f)=J(T)-\mathcal V_{\rm dec}(h_T+f).
+ \label{eq:all-test-decoder-value}
+\end{equation}
+Thus the tests are finite-amplitude global comparisons, not first-order
+stationarity conditions.  This distinction is essential: a positive
+Schr\"odinger zero mode or posterior-matched Bellman fixed point alone does
+not prove team globality.
+
+\subsection{Finite score prefixes}
+
+The all-test family admits a noncircular finite approximation.  For a matched
+candidate with law $\mu$, output $p$, and potential $q=V_p$, define
+\[
+ \mathscr L(\nu,V)=\int p_\nu V-K\W^2(\gamma_5,\nu),\qquad
+ D_T(\nu)=\mathscr L(\mu,q)-\mathscr L(\nu,q)\ge0.
+\]
+Whenever $\sqrt{p_\nu}$ belongs to the closed form domain of
+$-4\partial_y^2-V$, put
+\[
+ \mathsf E_\nu(V)=I(p_\nu)-\int p_\nu V;
+\]
+otherwise set it to $+\infty$.  Completion against $p$ gives the exact
+spectral remainder
+\begin{equation}
+ \boxed{\mathscr L(\nu,V)-\mathscr L(\mu,q)
+ =\FI(p_\nu\Vert p)-D_T(\nu)-\mathsf E_\nu(V).}
+ \label{eq:dual-spectral-mismatch}
+\end{equation}
+The ground-form constraint makes $\mathsf E_\nu(V)\ge0$; equality forces
+$V=V_{p_\nu}$.  Thus the missing term in a restricted potential family is
+exactly relative Fisher information to its zero mode, not an unidentified
+duality slack.
+
+Let $S$ range over global competitors and write
+$g_S=(\log p_S)'-(\log p_T)'$.  The completed-square representation of
+$\Gamma_T$ gives, for every $f\in C_c^\infty$,
+\begin{equation}
+ \Gamma_T(f)\ge J(T)-J^*-
+ \|f-g_S\|_{L^2(p_S)}^2.
+ \label{eq:finite-score-gap}
+\end{equation}
+The common optimizer envelope makes these scores uniformly totally bounded.
+For completeness, suppose
+\[
+ |S(x)|\le a|x|+b,\qquad |(\log p_T)'(y)|\le c_0+c_1|y|.
+\]
+Put $P(t)=2\Phi(-t)$, $M(t)=2\{t\varphi(t)+\Phi(-t)\}$,
+$m_2=25a^2+10ab\sqrt{2/\pi}+b^2$.  For $R>b$, set
+$c=(R-b)/2$, $\ell=c/a$, and
+\begin{align*}
+ \Theta(R)={}&(4+3b^2)P(\ell/5)+75a^2M(\ell/5)\\
+ &+(1+3b^2+75a^2)P(c)+3M(c),\\
+ \tau_g(R)={}&2\left\{M(R/2)+\frac{4m_2}{R^2}\right\}
+              +4(c_0^2+c_1^2)\Theta(R).
+\end{align*}
+Conditional Jensen for the Gaussian score and a source/noise tail split give
+\begin{equation}
+ \int_{|y|>R}p_S(y)g_S(y)^2dy\le\tau_g(R)\longrightarrow0.
+ \label{eq:score-tail-net}
+\end{equation}
+On $[-L,L]$, $L=R+1$, Gaussian smoothing and a common density floor give
+uniform bounds $\|g_S\|_\infty\le G_0$ and
+$\|g_S'\|_\infty\le G_1$.  Quantize the nodal values of the degree-$n$
+Bernstein approximants with mesh $\delta$ and multiply by a fixed smooth
+cutoff equal to one on $[-R,R]$.  The resulting finite family
+$\mathcal F_{R,n,\delta}\subset C_c^\infty$ satisfies
+\begin{equation}
+ \boxed{
+ \min_{f\in\mathcal F_{R,n,\delta}}
+ \|g_S-f\|_{L^2(p_S)}^2
+ \le\varepsilon(R,n,\delta):=
+ \left(\frac{LG_1}{\sqrt n}+\frac\delta2\right)^2+\tau_g(R).}
+ \label{eq:finite-score-net}
+\end{equation}
+Taking $n\to\infty$, $\delta\downarrow0$, and then $R\to\infty$ makes
+$\varepsilon$ vanish uniformly over global competitors.
+
+\begin{theorem}[Finite score prefix plus empty slab --- \proved]
+\label{thm:finite-globality-slab}
+Let $T$ be an exactly validated matched branch.  Suppose directed calculation
+proves
+\[
+ \Gamma_T(f)\le0\quad(f\in\mathcal F_{R,n,\delta})
+\]
+and, over the complete matched class containing all global policies,
+\[
+ J(S)<J(T)\quad\Longrightarrow\quad J(T)-J(S)\ge\eta
+\]
+for some $\eta>\varepsilon(R,n,\delta)$.  Then $T$ is unrestricted
+team-global.
+\end{theorem}
+
+\begin{proof}
+If a global $S$ had smaller value, \eqref{eq:finite-score-gap} and
+\eqref{eq:finite-score-net} would give
+$J(T)-J^*\le\varepsilon$, while the empty-slab hypothesis gives
+$J(T)-J^*\ge\eta$, a contradiction.
+\end{proof}
+
+Only the narrow matched slab immediately below the named branch must be
+excluded.  A local index of that branch alone gives no such exclusion.
+
+\section{Scalar Maxwell closure and pairwise rigidity}
+\label{sec:maxwell}
+
+The Bellman condition has a one-dimensional free-boundary form.  With
+\[
+ A(t)=Kt^2+R_T(t),\qquad
+ H(t)=\frac{(A^{**})'(t)}{2K},
+\]
+the controlled law and encoder are
+\begin{equation}
+ \mu=d(\Phi_5\circ H),\qquad T=H^{-1}_{\rm gen}.
+ \label{eq:freeboundary}
+\end{equation}
+On every noncontact gap $(\alpha,\beta)$,
+\[
+ A'(\alpha)=A'(\beta)=
+ \frac{A(\beta)-A(\alpha)}{\beta-\alpha}.
+\]
+Thus the common-slope and common-chord Maxwell equations are consequences of
+the global convex envelope, not independent local matching rules.
+
+For a matched output density $p$, put
+\[
+ q_p=-4\frac{(\sqrt p)''}{\sqrt p},\qquad
+ G_p(t)=t-\frac{(\varphi*q_p)'(t)}{2K}.
+\]
+Conversely, for an admissible real-analytic $G$, define
+\[
+ A_G(t)=2K\int_0^tG(r)dr,\quad
+ H_G=\frac{(A_G^{**})'}{2K},\quad
+ \mu_G=d(\Phi_5\circ H_G),\quad p_G=\varphi*\mu_G
+\]
+and
+\[
+ (\mathfrak PG)(t)=t-\frac1{2K}\frac d{dt}
+ \left[\varphi*\left\{-4\frac{(\sqrt{p_G})''}{\sqrt{p_G}}\right\}\right](t).
+\]
+Admissibility requires $H_G$ continuous and onto, finite second moment, and
+finite displayed convolutions.
+
+\begin{theorem}[Scalar Maxwell closure and occupied-germ rigidity ---
+\proved]
+\label{thm:maxwell-rigidity}
+Admissible matched monotone Bellman policies are in bijection with solutions
+of
+\begin{equation}
+ \boxed{G=\mathfrak PG.}
+ \label{eq:scalar-maxwell}
+\end{equation}
+Let two branches have inverse fields $G_i$, convexified inverse graphs $H_i$,
+output ground states $u_i=\sqrt{p_i}$, and potentials $q_i=-4u_i''/u_i$.
+The two branches coincide globally under any of the following conditions:
+\begin{enumerate}
+ \item $G_0=G_1$ on a set with a finite accumulation point;
+ \item $H_0=H_1$ on a set accumulating inside a common occupied contact
+ interval;
+ \item the centered encoders are local translates on a nondegenerate common
+ occupied interval;
+ \item for two team-global branches, one of $G_0-G_1$, $H_0-H_1$,
+ $h_0-h_1$, $R_0-R_1$, or $q_0-q_1$ has a pointwise sign;
+ \item for two team-global branches, $q_1-q_0$ has at most one sign change.
+\end{enumerate}
+Consequently distinct global branches must differ on every occupied band and
+cross in every natural coordinate; their potential difference has at least
+two sign changes.
+\end{theorem}
+
+\begin{proof}[Proof outline with the decisive identities]
+The fixed-point construction is exactly the chain
+$G\mapsto A_G^{**}\mapsto\mu_G\mapsto p_G\mapsto G_{p_G}$, and its inverse
+is the free-boundary representation \eqref{eq:freeboundary}.  On a common
+contact band,
+\[
+ (\varphi*q_i)'(t)=2K\{t-G_i(t)\}.
+\]
+Equality of inverse germs makes $\varphi*(q_1-q_0)$ constant.  Gaussian
+bilateral-Laplace injectivity makes $q_1-q_0$ constant, and equality of the
+ground energies makes that constant zero.  Ground-state uniqueness,
+deconvolution, and monotone transport then identify the policies.
+
+For the single-crossing statement, the Wronskian
+$W=u_1'u_0-u_1u_0'$ obeys
+\begin{equation}
+ W'=-\frac14(q_1-q_0)u_0u_1,\qquad
+ \left(\frac{u_1}{u_0}\right)'=\frac{W}{u_0^2}.
+ \label{eq:wronskian-rigidity}
+\end{equation}
+At most one sign change makes $p_1/p_0$ monotone.  The centered output laws
+are then stochastically ordered and hence equal.  For a local translate by
+$b$, analytic continuation yields
+$q_1(v+b)=q_0(v)+2Kbv+C$; the variational identity gives the translated
+ground-state mean the sign of $b$, while centering requires the opposite,
+so $b=0$.  Pointwise order in the other coordinates is transferred through
+the same analytic and stochastic-order identities.
+\end{proof}
+
+The scalar equation does not make $\mathfrak P$ an order map.  On a strictly
+convex affine input $G_0(t)=gt$, perturb by $e^{\lambda t}$.  Direct
+differentiation gives
+\begin{equation}
+ D\mathfrak P(G_0)[e^{\lambda\cdot}](t)=C_0e^{\alpha t}Q(t),
+ \label{eq:maxwell-order-derivative}
+\end{equation}
+where $C_0>0$ and the quadratic $Q$ has discriminant
+$\alpha^2(5+4\alpha^2S)>0$.  Hence the returned direction changes sign.
+The map is neither isotone nor antitone even before a contact set moves, so
+monotone iteration cannot select the global branch.
+
+There is a finite-amplitude comparison that will remain useful in any
+uniqueness proof.
+
+\begin{theorem}[Max-potential interlacing --- \proved]
+\label{thm:max-potential}
+If two global branches satisfy, for some $c>0$,
+\begin{equation}
+ (q_1-q_0)(cu_1-u_0)\le0\quad\text{on }\R,
+ \label{eq:max-potential-alignment}
+\end{equation}
+then they coincide.  Thus every distinct pair must satisfy
+\begin{equation}
+ \sup_{\{q_1>q_0\}}\frac{u_1}{u_0}>
+ \inf_{\{q_1<q_0\}}\frac{u_1}{u_0}.
+ \label{eq:max-potential-interlace}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Under \eqref{eq:max-potential-alignment},
+$w=\min\{u_0,cu_1\}$ is a positive distributional supersolution for
+$\widehat q=\max\{q_0,q_1\}$.  The ceiling $\widehat q\le2$ and Gaussian
+integrability are preserved, so $\widehat q$ is dual admissible.  If the
+branches were distinct, testing the dual value on either global law would
+give
+\[
+ \mathcal B(\widehat q)\ge1-J^*+
+ \int p_i(\widehat q-q_i)>1-J^*,
+\]
+contradicting Theorem~\ref{thm:fourway}.
+\end{proof}
+
+These rigidity results sharply constrain multiplicity, but they do not
+construct a Type--2 branch or prove that the constrained pair cannot exist.
+
+\begin{theorem}[Strict global splice lattice --- \proved]
+\label{thm:strict-splice}
+Let $T_0,T_1$ be distinct global policies.  For a measurable source splice
+$E$, assume $E\cap\{T_1\ne T_0\}$ has positive source measure and $E^c$
+contains an open source interval on which $T_0$ is continuous and strictly
+increasing.  Put
+\[
+ S_E=\mathbf1_ET_1+\mathbf1_{E^c}T_0,\quad
+ \bar S_E=\mathbf1_{E^c}T_1+\mathbf1_ET_0,\quad
+ m_E=\E[\mathbf1_E(T_1-T_0)].
+\]
+Then
+\begin{equation}
+ I(p_0)+I(p_1)-I(p_{S_E})-I(p_{\bar S_E})>2Km_E^2.
+ \label{eq:strict-splice}
+\end{equation}
+For the min--max cut this yields
+\begin{equation}
+ I(p_0)+I(p_1)-I(p_{T_0\vee T_1})-I(p_{T_0\wedge T_1})
+ >\frac K2\{\E|T_1-T_0|\}^2.
+ \label{eq:strict-lattice}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Adding the exact costs of the two complementary recentered splices gives the
+weak inequality.  Equality would make both splices global.  Uniqueness of
+one-dimensional quadratic transport identifies each actual splice with its
+canonical monotone representative.  On the unchanged open interval this
+upgrades the almost-everywhere translated equality to pointwise equality;
+Theorem~\ref{thm:maxwell-rigidity} then forces the original branches to
+coincide, a contradiction.  For the min--max cut, centering gives
+$|m_E|=\E|T_1-T_0|/2$.
+\end{proof}
+
+The strict sign is necessary for coexistence, but no optimizer-specific
+reverse inequality is known.  Therefore it is a rigidity test, not yet a
+uniqueness proof.
+
+\section{Three exact shortcut obstructions}
+\label{sec:shortcuts}
+
+The unresolved globality step is not caused by overlooking a standard fixed
+point, convexification, or core/tail separation.
+
+\subsection{Person-by-person fixed points are not global certificates}
+
+For a decoder $h$, put
+$R_h(s)=\E_Z\{s-h(s+Z)\}^2$ and
+$C_h(x,s)=K(s-x)^2+R_h(s)$.  A global pair is posterior matched and satisfies
+$T(x)\in\Argmin_sC_h(x,s)$, but the converse fails exactly.
+
+\begin{theorem}[Three affine mutual best responses --- \proved]
+\label{thm:three-affine-pbp}
+The full-function-space person-by-person equations have three positive affine
+fixed points
+\begin{equation}
+ a_- =\frac{5-\sqrt{21}}{10},\qquad
+ 25a_0^3+a_0-1=0,\qquad
+ a_+=\frac{5+\sqrt{21}}{10}.
+ \label{eq:affine-pbp-roots}
+\end{equation}
+Their costs are
+\begin{equation}
+ J(T_{a_-})=J(T_{a_+})=\frac{24}{25},\qquad
+ J(T_{a_0})=2-3a_0+a_0^2=1.1823397054\ldots,
+ \label{eq:affine-pbp-costs}
+\end{equation}
+and all three are nonglobal.
+\end{theorem}
+
+\begin{proof}
+Let $T_a(x)=ax$ and $h_a(y)=b_ay$.  Posterior matching gives
+$b_a=25a^2/(1+25a^2)$.  For this decoder the unique global first response is
+linear with
+\[
+ a=\frac K{K+(1-b_a)^2}.
+\]
+Elimination yields
+\[
+ (25a^2-25a+1)(25a^3+a-1)=0,
+\]
+giving the three roots.  Equation \eqref{eq:affine-cost-factor} gives the
+outer costs; at the cubic root, $b_{a_0}=1-a_0$, giving the middle cost.
+The sign policy \eqref{eq:sign-separation} is strictly cheaper than all
+three.
+\end{proof}
+
+Thus posterior matching, pointwise Bellman minimization, Maxwell equations,
+and local Jacobian invertibility do not imply team globality.
+
+\subsection{Controlled-law convexification erases MMSE}
+
+\begin{theorem}[Output-law convex-envelope obstruction --- \proved]
+\label{thm:clconv}
+On $(\mathcal P_2(\R),\W)$, the greatest lower-semicontinuous convex
+functional below $\mu\mapsto\mmse(\mu)$ is identically zero.
+\end{theorem}
+
+\begin{proof}
+For each fixed decoder its squared-error risk is affine in $\mu$, so MMSE,
+the infimum of those affine risks, is concave.  It is nonnegative and
+vanishes at every point mass.  If $G$ is convex, lower semicontinuous, and
+$G\le\mmse$, then $G(\delta_x)\le0$ for all $x$.  Convexity gives $G\le0$
+on every finitely supported law, and their $\W$ density plus lower
+semicontinuity gives $G\le0$ everywhere.  The zero functional is itself an
+admissible minorant.
+\end{proof}
+
+Hence convexifying the controlled-law objective collapses its estimation
+term and leaves
+\[
+ \inf_\mu K\W^2(\gamma_5,\mu)=0.
+\]
+This does not invalidate
+the fixed-decoder action envelope $A_h^{**}$; it rules out a law-space convex
+relaxation as the missing converse.
+
+\subsection{The Gaussian posterior couples core and tail}
+
+\begin{proposition}[Gaussian core--tail nonlocality --- \proved]
+\label{prop:tail-nonlocality}
+If $\varphi*\mu$ and $\varphi*\nu$ agree on a nonempty open observation
+interval, then $\mu=\nu$.  The same conclusion holds if their posterior-mean
+decoders agree on such an interval.
+\end{proposition}
+
+\begin{proof}
+The difference of the smoothed densities is real analytic, so local equality
+extends to the line.  Fourier transformation and the nonvanishing Gaussian
+multiplier give $\mu=\nu$.  If the decoders agree, Tweedie's identity gives
+$(\log p_\mu)'=(\log p_\nu)'$ locally; hence $p_\mu=Cp_\nu$ locally and then
+globally, with normalization forcing $C=1$.
+\end{proof}
+
+Therefore a finite core and genuine tail cannot be solved independently:
+every tail change perturbs the analytic decoder throughout the core.  A
+directed inverse theorem must carry a whole-line tail remainder.
+
+\section{Computable value and finite recovery of the optimizer set}
+\label{sec:value}
+
+For a source law $P\in\mathcal P_2(\R)$ define
+\[
+ \mathsf V(P)=\inf_{\mu\in\mathcal P_2(\R)}
+       \{K\W^2(P,\mu)+\mmse(\mu)\}.
+\]
+For an atomic source this still equals the deterministic team value: a
+transport kernel is an average of deterministic maps, while MMSE is concave
+in the action law, so one deterministic component is no more expensive than
+the kernel.
+
+\begin{theorem}[Square-root source stability --- \proved]
+\label{thm:sqrt-source-stability}
+For all $P,Q\in\mathcal P_2(\R)$,
+\begin{equation}
+ \boxed{\left|\sqrt{\mathsf V(P)}-\sqrt{\mathsf V(Q)}\right|
+ \le\sqrt K\,\W(P,Q).}
+ \label{eq:sqrt-source-stability}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For fixed $\mu$, the Wasserstein triangle inequality and Minkowski's
+inequality in $\R^2$ give
+\[
+ \sqrt{K\W^2(P,\mu)+\mmse(\mu)}
+ \le\sqrt{K\W^2(Q,\mu)+\mmse(\mu)}+\sqrt K\W(P,Q).
+\]
+Take the infimum and then interchange $P,Q$.
+\end{proof}
+
+Put $Q(s)=5\Phi^{-1}(s)$.  For $m\ge2$ and $0<r<1$, set
+\[
+ x_i(r)=Q\!\left(\frac{i+r}{m}\right),\quad0\le i<m,
+\]
+and let $V_m(r)$ be the exact deterministic value for the equiprobable
+source on these atoms:
+\begin{equation}
+ V_m(r)=\min_{u_0\le\cdots\le u_{m-1}}
+ \left\{\frac Km\sum_i|x_i(r)-u_i|^2+\mmse(U_{\boldsymbol u})\right\}.
+ \label{eq:shifted-finite-value}
+\end{equation}
+Set $L_m=\int_0^1V_m(r)\,dr$ and
+$d_m=\|Q-\Pi_mQ\|_{L^2(0,1)}$, where $\Pi_m$ is conditional expectation on
+the equal quantile cells.
+
+\begin{theorem}[Dyadic vanishing-genie value recovery --- \proved]
+\label{thm:dyadic-genie}
+For every integer $q\ge2$,
+\begin{equation}
+ \boxed{L_m\le L_{qm}\le J^*,\qquad
+ 0\le J^*-L_m\le2\sqrt{2KJ^*}\,d_m.}
+ \label{eq:dyadic-genie-rate}
+\end{equation}
+Consequently $L_{2^n}\uparrow J^*$.
+\end{theorem}
+
+\begin{proof}
+If $S\sim\operatorname{Unif}(0,1)$ and $R_m=\{mS\}$, revealing $R_m$ to
+controller~2 produces value $L_m$, so $L_m\le J^*$.  Since
+$R_{qm}=\{qR_m\}$ is a function of $R_m$, the $m$-genie reveals at least as
+much as the $qm$-genie, proving monotonicity.  Let $P_{m,r}$ be the shifted
+atomic source law and $d_{m,r}=\W(\gamma_5,P_{m,r})$.  Lifting an optimizer
+of \eqref{eq:shifted-finite-value} to the atomless source and using the
+triangle inequality gives
+\[
+ V_m(r)\ge J^*-2\sqrt{KJ^*}\,d_{m,r}.
+\]
+Direct quantile-cell integration yields
+$\int_0^1d_{m,r}^2dr=2d_m^2$.  Cauchy--Schwarz proves
+\eqref{eq:dyadic-genie-rate}.
+\end{proof}
+
+The Gaussian projection error is explicit.  With
+$z_i=\Phi^{-1}(i/m)$ and $\varphi(z_0)=\varphi(z_m)=0$,
+\begin{equation}
+ d_m^2=25\left[1-m\sum_{i=0}^{m-1}
+ \{\varphi(z_i)-\varphi(z_{i+1})\}^2\right].
+ \label{eq:gaussian-quantile-projection}
+\end{equation}
+Moreover $d_m=O((m\log m)^{-1/2})$.  All finite-source minima in
+\eqref{eq:shifted-finite-value} are coercive finite-dimensional global
+programs with nonnegative Gaussian-mixture integral representations, so
+interval branch-and-bound and directed tail integration compute them.
+Hence $J^*$ is an ordinary computable real.
+
+There is also a one-program two-sided bracket.  Let
+\[
+ \bar x_i=m\int_{i/m}^{(i+1)/m}Q(s)ds
+\]
+and let $V_m^{\rm c}$ be the exact finite value with equiprobable source
+atoms $\bar x_i$.  Lifting an ordered action vector to the corresponding
+Gaussian source cells gives the orthogonal identity
+\begin{equation}
+ U_m=V_m^{\rm c}+Kd_m^2,
+ \label{eq:centroid-finite-identity}
+\end{equation}
+while source stability gives
+\begin{equation}
+ \boxed{
+ \max\left\{L_m,
+ \left(\sqrt{V_m^{\rm c}}-\sqrt Kd_m\right)_+^2\right\}
+ \le J^*\le U_m.}
+ \label{eq:centroid-bracket}
+\end{equation}
+For ordered actions $u_0\le\cdots\le u_{m-1}$ and
+$p_u=m^{-1}\sum_i\varphi(\cdot-u_i)$, the cancellation-free formula
+\begin{equation}
+ \mmse(U_{\boldsymbol u})=
+ \frac1{m^2}\sum_{i<j}(u_i-u_j)^2
+ \int_\R\frac{\varphi(y-u_i)\varphi(y-u_j)}{p_u(y)}dy
+ \label{eq:finite-mixture-mmse}
+\end{equation}
+is analytic through collision faces.  Pooling contiguous collisions and
+using nonnegative tail integrands gives terminating directed quadrature.
+Thus \eqref{eq:centroid-bracket}, not a floating local solve, is an ordinary
+algorithm for $J^*$.
+
+A faster nonuniform packet is useful for approximate policies.  Clip
+$N(0,\sigma^2)$ at $[-R,R]$, divide the core into $n$ intervals, retain the
+two tails, and replace every cell by its conditional centroid.  Let
+$P_{n,R}$ be the resulting law and $d_{n,R}=\W(P,P_{n,R})$.
+
+\begin{theorem}[Clipped Gaussian source packet --- \proved]
+\label{thm:clipped-source-packet}
+If $v_{n,R}=\mathsf V(P_{n,R})$ and $a=R/\sigma$, then
+\begin{align}
+ d_{n,R}^2&\le\frac{R^2}{n^2}
+ +2\sigma^2\{(1+a^2)\Phi(-a)-a\varphi(a)\},
+ \label{eq:clipped-source-error}\\
+ (\sqrt{v_{n,R}}-\sqrt Kd_{n,R})_+^2
+ &\le\mathsf V(P)\le v_{n,R}+Kd_{n,R}^2.
+ \label{eq:clipped-source-bracket}
+\end{align}
+With $R=2\sigma\sqrt{\log n}$, the error is
+$d_{n,R}=O(\sqrt{\log n}/n)$.
+\end{theorem}
+
+\begin{proof}
+Popoviciu's inequality bounds the central conditional variance by
+$R^2/n^2$.  Using $\pm R$ instead of the optimal tail centroids bounds the
+two tails by the second term in \eqref{eq:clipped-source-error}.  The lower
+bound in \eqref{eq:clipped-source-bracket} follows from
+Theorem~\ref{thm:sqrt-source-stability}; lifting the atomic policy to its
+source cells preserves MMSE and adds exactly $Kd_{n,R}^2$ to transport cost,
+giving the upper bound.  Mills' inequality gives the displayed rate.
+\end{proof}
+
+Value computation does not itself choose a coherent exact branch.  To state
+the selection issue precisely, use quantile coordinates and the monotone cone
+\[
+ \mathcal C=\{g\in L^2(0,1):g\text{ is nondecreasing}\},\qquad
+ \mathcal J(g)=K\|Q-g\|_2^2+\mmse(g(U)),
+\]
+with $U\sim\operatorname{Unif}(0,1)$, and put
+$\cM=\Argmin_{g\in\mathcal C}\mathcal J(g)$.  Translation descent centers
+every member of $\cM$, and the near-global centered monotone sublevels obey a
+common integrable envelope; in particular $\cM$ is strongly compact.
+
+Let $\mathcal C_m$ be the nondecreasing functions constant on the $m$ equal
+quantile cells, set $U_m=\min_{\mathcal C_m}\mathcal J$, and let
+$e_m\downarrow0$ be a uniform projection bound for the optimizer envelope.
+Put $\alpha_m=2Kd_me_m$ and
+\[
+ \mathcal A_m=\{g\in\mathcal C_m:\mathcal J(g)\le U_m+2\alpha_m\}.
+\]
+
+\begin{theorem}[Complete optimizer-set recovery --- \proved]
+\label{thm:optimizer-recovery}
+Along dyadic refinement,
+\begin{equation}
+ U_{2^n}\downarrow J^*,\qquad
+ d_H(\mathcal A_{2^n},\cM)\longrightarrow0
+ \quad\text{in }L^2(0,1).
+ \label{eq:hausdorff}
+\end{equation}
+Consequently
+\begin{equation}
+ \boxed{\lim_n\operatorname{diam}(\mathcal A_{2^n})
+ =\operatorname{diam}(\cM),\qquad
+ \cM\text{ is a singleton}\iff
+ \operatorname{diam}(\mathcal A_{2^n})\to0.}
+ \label{eq:diameter}
+\end{equation}
+If $c_m,r_m$ are the Chebyshev center and radius of $\mathcal A_m$, then
+\begin{equation}
+ \cM\subset B_{L^2}(c_m,r_m+2e_m).
+ \label{eq:cheb}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $g\in\cM$, cell averaging preserves monotonicity and gives
+$\|g-\Pi_mg\|_2\le e_m$.  Conditional-centroid orthogonality and the
+Gaussian channel comparison bound imply that $\Pi_mg$ lies in
+$\mathcal A_m$, so every optimizer is asymptotically represented.  Conversely,
+every sequence $g_m\in\mathcal A_m$ lies in a common near-global envelope;
+strong precompactness yields a convergent subsequence.  Lower semicontinuity,
+$U_m\downarrow J^*$, and $\alpha_m\to0$ put every cluster point in $\cM$.
+This proves Hausdorff convergence.  Diameter, radius, and
+\eqref{eq:cheb} are continuous consequences for nonempty compact sets.
+\end{proof}
+
+The hierarchy can be centered exactly.  Since MMSE is translation invariant,
+for $\bar g=\int_0^1g$,
+\begin{equation}
+ \mathcal J(g+c)=\mathcal J(g)+2Kc\bar g+Kc^2.
+ \label{eq:centered-translation}
+\end{equation}
+Every optimizer and every finite minimizer is therefore centered.  Let
+$\mathcal A_m^0=\{g\in\mathcal A_m:\int g=0\}$.
+
+\begin{theorem}[Centered finite isolation --- \proved]
+\label{thm:centered-isolation}
+Along dyadic refinement,
+\[
+ d_H(\mathcal A_{2^n}^0,\cM)\longrightarrow0.
+\]
+If $c_m^0,r_m^0$ are the Chebyshev center and radius of
+$\mathcal A_m^0$, then
+\begin{equation}
+ \cM\subset B_{L^2}(c_m^0,r_m^0+2e_m).
+ \label{eq:centered-cheb}
+\end{equation}
+Let $g^\dagger$ be a centered proposed branch and $\rho>2e_m$.  If directed
+finite calculation proves
+\begin{equation}
+ \inf_{\substack{u\in\mathcal C_m,\ \int u=0\\
+       \|u-g^\dagger\|_2\ge\rho-2e_m}}\mathcal J(u)
+ >\overline J_{\rm feas}+3\alpha_m,
+ \label{eq:centered-exclusion}
+\end{equation}
+then every unrestricted optimizer lies in $B(g^\dagger,\rho)$.  If
+$g^\dagger$ is the only global matched policy in that ball, it is the unique
+unrestricted optimizer.
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:centered-translation} makes recentering cost-decreasing and
+preserves monotonicity, so the Hausdorff proof of
+Theorem~\ref{thm:optimizer-recovery} restricts to the centered cone.
+If a global $g$ lay outside $B(g^\dagger,\rho)$, its cell projection would
+be at distance at least $\rho-e_m$ before the harmless centering correction
+and would have cost within the finite projection guard.  The strict finite
+lower bound \eqref{eq:centered-exclusion} contradicts the feasible global
+upper bound.  The final assertion combines this unrestricted enclosure with
+local matched isolation.
+\end{proof}
+
+The theorem recovers every optimizer and gives a finite local-to-global
+bridge, but neither a positive limiting diameter nor diameter collapse has
+been certified for the canonical problem.
+
+\section{Exact classical-limit optimizer}
+\label{sec:limit}
+
+The finite hierarchy contains enough information to select a global branch
+without assuming uniqueness.  The key point is to distinguish an ordinary
+algorithmic stage stream from a computable convergence modulus.
+
+Let $\mathscr E$ be an effectively compact centered monotone envelope
+containing every near-global policy.  Fix computable rational covers
+$F_n=(c_{n,0},\ldots,c_{n,N_n-1})$ of radii $r_n=2^{-n-6}$.  Join centers
+at adjacent levels when
+\begin{equation}
+ \|c_{n,i}-c_{n+1,j}\|_2<r_n+r_{n+1}.
+ \label{eq:master-coherent-adjacency}
+\end{equation}
+For a finite adjacent path $\sigma=(i_0,\ldots,i_n)$ define the closed cell
+\begin{equation}
+ D_\sigma=\mathscr E\cap
+ \bigcap_{j=0}^n\overline B(c_{j,i_j},r_j).
+ \label{eq:master-coherent-cell}
+\end{equation}
+Computable finite-source bounds give rational $B_k$ with
+$J^*\le B_k<J^*+2^{-k-2}$.  Mark $\sigma$ excluded once effective compactness
+certifies
+\begin{equation}
+ \mathscr E\subset\{g:\mathcal J(g)>B_k\}\cup
+ \bigcup_{j=0}^n\{g:\|g-c_{j,i_j}\|_2>r_j\}
+ \label{eq:master-coherent-exclusion}
+\end{equation}
+for some $k$.  This occurs exactly when $D_\sigma\cap\cM=\varnothing$.
+
+\begin{theorem}[Effective selector and oracle removal --- \proved]
+\label{thm:effective-selector}
+There is an ordinary finite-injury algorithm producing centered monotone
+rational staircases $z_s$ and a deterministically specified
+$g^\Delta\in\cM$ such that
+\begin{equation}
+ \boxed{z_s\longrightarrow g^\Delta\quad\text{strongly in }L^2(0,1).}
+ \label{eq:finite-injury-selector}
+\end{equation}
+No computable convergence modulus is asserted.  Thus $g^\Delta$ is
+limit-computable, or $\Delta^0_2$.  One halting-oracle jump yields a fast
+Cauchy name.  A computable global stability modulus, or the singleton
+assertion $\cM=\{g_*\}$, removes the jump.
+\end{theorem}
+
+\begin{proof}
+At stage $s$, dovetail the exclusion searches and choose the lexicographically
+first adjacent length-$s$ path with no excluded prefix; output its terminal
+center $z_s$.  Some such path always exists because every optimizer passes
+through the covers.  For each fixed level, finite branching and K\"onig's
+lemma imply that every prefix without an infinite good extension is
+eventually injured.  Hence the selected prefix at each level stabilizes to a
+good nested path.  If $q_n^\Delta$ is its eventual level-$n$ center, the
+adjacency radii give a Cauchy limit and
+\[
+ \|q_n^\Delta-g^\Delta\|_2\le r_n<2^{-n}.
+\]
+No prefix that meets $\cM$ is excluded, while an empty limiting cell would be
+eventually excluded by compactness; hence $g^\Delta\in\cM$.  The stage stream
+is computable, but deciding the last injury at level $n$ is a $0'$ question.
+Under uniqueness or a computable stability modulus, finite covers certify a
+single shrinking cluster at each requested precision, giving ordinary
+termination.
+\end{proof}
+
+Choose the right-continuous monotone representative of $g^\Delta$ and define
+\begin{align}
+ T^\Delta(x)&=g^\Delta(\Phi(x/5)),
+ &U_1^\Delta(x)&=T^\Delta(x)-x,\label{eq:finite-injury-original-first}\\
+ p_\Delta(y)&=\int_0^1\varphi(y-g^\Delta(s))\,ds,
+ &U_2^\Delta(y)&=
+ \frac{\int_0^1g^\Delta(s)\varphi(y-g^\Delta(s))\,ds}
+      {\int_0^1\varphi(y-g^\Delta(s))\,ds}.
+ \label{eq:finite-injury-original-second}
+\end{align}
+
+\begin{corollary}[Exact global optimizer in deterministic-limit form ---
+\proved]
+\label{cor:complete-limit-solution}
+The policy $(U_1^\Delta,U_2^\Delta)$ is an unrestricted team-global solution.
+Its value is the computable real
+\begin{equation}
+ J^*=\lim_{n\to\infty}L_{2^n}=\lim_{m\to\infty}U_m.
+ \label{eq:limit-value}
+\end{equation}
+The canonical $T^\Delta$ is strictly increasing and unbounded, has a
+real-analytic left inverse, and is not affine on any nonempty open interval.
+It satisfies the whole-line Bellman--Maxwell conditions and
+\begin{equation}
+ \boxed{\Gamma_{T^\Delta}(f_j)\le0\quad(j\ge1),\qquad
+ \sup_j\Gamma_{T^\Delta}(f_j)=0.}
+ \label{eq:limit-branch-all-tests}
+\end{equation}
+Equivalently, every admissible competitor $S$ obeys
+\begin{equation}
+ \FI(p_S\Vert p_\Delta)\le\E\,\delta_X^\Delta(S(X)).
+ \label{eq:limit-branch-unrestricted-fisher}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:effective-selector} gives $g^\Delta\in\cM$; posterior
+matching therefore gives the global policy and its value.  The value limits
+come from Section~\ref{sec:value}.  Global-optimizer regularity and
+Theorem~\ref{thm:no-affine-germ} give the shape conclusions.  Team globality
+implies the pointwise Bellman condition and its Maxwell equalities, while
+Theorem~\ref{thm:alltest} gives \eqref{eq:limit-branch-all-tests}; inserting
+\eqref{eq:relative-policy-gap} gives
+\eqref{eq:limit-branch-unrestricted-fisher}.
+\end{proof}
+
+This is a literal exact solution in a classical limiting sense.  It is not
+the traditional computable/analytical solution: the stage number required
+for a prescribed $L^2$ error is unknown.
+
+\section{What an ordinary computable optimizer requires}
+\label{sec:effective}
+
+A directed branch packet consists of centered monotone rational staircases
+$q_n$, computable positive numbers $b_n,\beta_n$, cofinal dyadic indices
+$m_n$, and directed enclosures satisfying
+\begin{align}
+ \|q_{n+1}-q_n\|_2&\le b_n,
+ &\sum_{k\ge n}b_k&\le\beta_n\downarrow0,
+ \label{eq:branch-cauchy-packet}\\
+ \underline U_{m_n}&\le U_{m_n},
+ &\mathcal J(q_n)&\le\overline J_n,
+ &\varepsilon_n:=\overline J_n-
+ (\underline U_{m_n}-\alpha_{m_n})&\downarrow0.
+ \label{eq:branch-value-packet}
+\end{align}
+All rates in this definition are ordinary computable moduli.
+
+\begin{theorem}[Effective one-branch promotion --- \proved]
+\label{thm:one-branch-promotion}
+Every directed branch packet converges with
+\begin{equation}
+ \boxed{\|q_n-q_\infty\|_2\le\beta_n,\qquad q_\infty\in\cM.}
+ \label{eq:promoted-one-branch}
+\end{equation}
+Thus $q_\infty$ and its Gaussian posterior decoder form an ordinary Type--2
+computable unrestricted global policy.  No uniqueness assumption is needed.
+\end{theorem}
+
+\begin{proof}
+The summable tail gives a computable Cauchy modulus.  Strong $L^2$ convergence
+implies Wasserstein--two convergence of the action laws, under which the
+unit-Gaussian MMSE is continuous.  Since
+\[
+ J^*\ge U_{m_n}-\alpha_{m_n}
+ \ge\underline U_{m_n}-\alpha_{m_n},
+\]
+we have $0\le\mathcal J(q_n)-J^*\le\varepsilon_n\to0$.
+Continuity gives $\mathcal J(q_\infty)=J^*$.
+\end{proof}
+
+\begin{theorem}[Effective one-branch equivalence --- \proved]
+\label{thm:effective-one-branch-equivalence}
+The following are equivalent, without uniqueness:
+\begin{enumerate}
+ \item $\cM$ contains an ordinary Type--2 computable point;
+ \item a directed branch packet exists;
+ \item one fixed computable shrinking cover tree of the effective envelope
+ contains a computable nested path of diameter at most $2^{-n}$, every cell
+ of which meets $\cM$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Items 2 and 3 give fast Cauchy limits in $\cM$; for item 3 choose rational
+centers of the nested cells and use computability of $J^*$ to append the
+value packets.  Conversely, approximate a computable $g\in\cM$ by rational
+monotone staircases on a geometric schedule.  Computability of $\mathcal J$,
+the finite-source programs, and their explicit value rate supplies the
+directed gaps, while the cells containing the approximations give the nested
+path.
+\end{proof}
+
+Thus a computable exact controller is not obtained merely by evaluating more
+finite optimizers; it is exactly the missing coherent, summably controlled
+branch selection.
+
+\subsection{Randomization does not remove the selection problem}
+
+For a private randomized encoder, let $\pi$ be its source/action coupling,
+with marginals $\gamma_5$ and $\mu$, and set
+\[
+ \mathcal R(\pi)=K\int|x-t|^2d\pi(x,t)+\mmse(\mu).
+\]
+
+\begin{theorem}[Randomization rigidity and effective purification ---
+\proved]
+\label{thm:effective-randomization-rigidity-master}
+For every such coupling,
+\begin{equation}
+ \mathcal R(\pi)\ge K\W^2(\gamma_5,\mu)+\mmse(\mu)\ge J^*.
+ \label{eq:randomization-rigidity-master}
+\end{equation}
+Equality holds precisely when $\mu$ is globally optimal and
+\begin{equation}
+ \pi=(\mathrm{id},T_\mu)_\#\gamma_5,\qquad
+ T_\mu(x)=Q_\mu\{\Phi(x/5)\}.
+ \label{eq:randomization-graph-master}
+\end{equation}
+A Type--2 computable exact private strategic measure therefore computes a
+Type--2 deterministic optimizer, and conversely.  Likewise, an exact
+computable public mixture supported on $\cM$ computes a support point in
+$\cM$.  Hence computable exact private randomization, computable exact public
+randomization, and a computable deterministic optimizer are equivalent.
+\end{theorem}
+
+\begin{proof}
+The first inequality is the quadratic optimal-transport bound, and equality
+forces the unique one-dimensional monotone transport graph.  Marginalization
+computes $\mu$ from a computable strategic measure; the quantile isometry
+$\|Q_{\mu_n}-Q_\mu\|_2=\W(\mu_n,\mu)$ computes $T_\mu$, and Gaussian
+convolution computes its decoder.  For a public computable measure $\nu$ on
+the effectively compact envelope, recursively cover a positive-$\nu$-measure
+open set by finitely many shrinking balls and semidecide one positive-measure
+child.  Their centers form a computable Cauchy sequence in
+$\operatorname{supp}\nu\subset\cM$.
+\end{proof}
+
+\subsection{Source-response cusps recover optimizer diameter}
+
+For a source quantile $q$, define
+\begin{equation}
+ V(q)=\inf_v\{K\|q-v\|_2^2+\mmse(v)\}.
+ \label{eq:source-value-master}
+\end{equation}
+For all sufficiently small perturbations the minimization may be restricted
+to the established common compact monotone envelope.  We use the convention
+\[
+ D^+V(Q;r)=\lim_{h\downarrow0}\frac{V(Q+hr)-V(Q)}h,\qquad
+ D^-V(Q;r)=\lim_{h\downarrow0}\frac{V(Q-hr)-V(Q)}{-h}.
+\]
+Let $\mathcal D$ be the dense class of smooth bounded-derivative unit
+directions.  Danskin's theorem gives
+\begin{equation}
+ D^+V(Q;r)=\min_{v\in\cM}2K\langle Q-v,r\rangle,
+ \quad
+ D^-V(Q;r)=\max_{v\in\cM}2K\langle Q-v,r\rangle,
+ \label{eq:source-value-derivatives-master}
+\end{equation}
+and therefore the exact identity
+\begin{equation}
+ \boxed{\operatorname{diam}\cM=\frac1{2K}
+ \sup_{r\in\mathcal D}\{D^-V(Q;r)-D^+V(Q;r)\}.}
+ \label{eq:source-diameter-master}
+\end{equation}
+Thus the entire failure of uniqueness is precisely the maximal source-value
+cusp, not merely a coordinatewise upper bound.
+
+This identity has a finite complete form.  Let $C_\eta$ be a finite smooth
+$\eta$-net of the compact optimizer envelope and, for $\epsilon>4\eta$, put
+\[
+ \mathcal R_{\epsilon,\eta}=
+ \left\{\frac{c_i-c_j}{\|c_i-c_j\|_2}:
+ \|c_i-c_j\|_2\ge\epsilon-2\eta\right\}.
+\]
+Use the convention $\max\varnothing=-\infty$.
+For admissibly small $h>0$, define
+\[
+ \kappa_h(r)=
+ \frac{V(Q-hr)-V(Q)-Kh^2}{-h}
+ -\frac{V(Q+hr)-V(Q)-Kh^2}{h}.
+\]
+Then
+\begin{equation}
+ \max_{r\in\mathcal R_{\epsilon,\eta}}\kappa_h(r)
+ <2K(\epsilon-4\eta)
+ \quad\Longrightarrow\quad \operatorname{diam}\cM<\epsilon.
+ \label{eq:finite-source-diameter-packet}
+\end{equation}
+Conversely, if $\operatorname{diam}\cM<\epsilon$, some rational $\eta,h$
+satisfy this strict finite packet.  Hence packets at every dyadic scale are
+equivalent to uniqueness and, under effective compactness, compute the
+unique Type--2 optimizer without an assumed derivative modulus.
+
+Reflection can be separated from uniqueness.  With
+$(\mathscr Rv)(s)=-v(1-s)$ and $H_-\!=\!\{r:\mathscr Rr=-r\}$,
+\begin{equation}
+ \sup_{v\in\cM}\|v-\mathscr Rv\|_2
+ =\frac1{2K}\sup_{\substack{r\in H_-\cap\mathcal D}}
+ \{D^-V(Q;r)-D^+V(Q;r)\}.
+ \label{eq:reflection-cusp-master}
+\end{equation}
+Here $V(Q+hr)=V(Q-hr)$, so one-sided perturbed-source values suffice to
+certify oddness.  No canonical strict packet in
+\eqref{eq:finite-source-diameter-packet} has been verified.  Indeed the
+canonical affine-restricted envelope already has the two active roots
+$a_\pm=(5\pm\sqrt{21})/10$ and source cusp $2\sqrt{21}/25$ in direction
+$Q/5$, despite posterior--Bellman matching.  This is not full nonuniqueness,
+because a nonlinear policy has much lower cost; together with exact
+two-point-source coexistence, it proves only that symmetry, Gaussian
+smoothing, and concavity cannot supply the missing strict signs.
+
+\section{Actual-preimage globality certificates}
+\label{sec:preimage}
+
+For a canonical monotone policy $q$, let $h_q$ be its posterior decoder and
+define the exact Bellman residual
+\begin{equation}
+ \mathfrak r(q)=J(q)-\mathcal V_{\rm dec}(h_q)
+ =\E\!\left[C_{h_q}(X,q(X))-\inf_tC_{h_q}(X,t)\right]\ge0.
+ \label{eq:matched-bellman-residual}
+\end{equation}
+It vanishes exactly at posterior-matched Bellman selectors.  Every team-global
+policy has zero residual.  A residual certificate must retain enough
+preimage information: near a genuine Maxwell switch, moving the cut changes
+policy distance at first order but changes cost and residual only at fourth
+order.
+
+Nor does candidate-relative Fisher information hide an additional converse.
+For any matched candidate $T$ and competitor $q$, posterior Pythagoras gives
+\begin{equation}
+ \int R_T(q(s))\,ds=\mmse(q)+\FI(p_q\Vert p_T),
+ \qquad
+ \int\delta_{Q(s)}^T(q(s))\,ds-\FI(p_q\Vert p_T)=J(q)-J(T).
+ \label{eq:candidate-pythagoras-master}
+\end{equation}
+Thus a hierarchy enclosing the difference on the left of the second identity
+is exactly an objective lower-bound hierarchy, not a new separation
+mechanism.  It does
+give the useful exterior cut
+$\|Q-q\|_2<\sqrt{J(T)/K}$ for every strict improving competitor, but the
+remaining compact transport ball still requires the actual residual or an
+equivalent unrestricted comparison.
+
+\begin{proposition}[Quartic visibility of a Maxwell switch --- \proved]
+\label{prop:maxwell-switch-quartic}
+Suppose a global branch has a source switch at $a$ between analytic actions
+$b<c$, with $d=c-b$.  Move the switch by $\epsilon>0$ and rematch the
+posterior, obtaining $T_\epsilon$.  Then
+\begin{align}
+ \|T_\epsilon-T\|_{L^2(\gamma_5)}^2
+ &=d^2g_5(a)\epsilon+O(\epsilon^2),
+ \label{eq:switch-L2-leading}\\
+ 0\le J(T_\epsilon)-J(T)
+ &\le Kd\,g_5(a)\epsilon^2+O(\epsilon^3).
+ \label{eq:switch-cost-leading}
+\end{align}
+If $p=\varphi*(T_\#\gamma_5)$ and
+\[
+ \mathcal G_p(b,c)=\int p(y)
+ \left|\partial_y\frac{\varphi(y-b)-\varphi(y-c)}{p(y)}\right|^2dy,
+\]
+then more precisely
+\begin{equation}
+ J(T_\epsilon)-J(T)=
+ \{Kd\,g_5(a)-g_5(a)^2\mathcal G_p(b,c)\}\epsilon^2+o(\epsilon^2).
+ \label{eq:moving-switch-schur}
+\end{equation}
+Consequently the value gap can be quartic in policy $L^2$.
+\end{proposition}
+
+\begin{proof}
+The policies differ on an interval of length $\epsilon$, giving the first
+line.  With the decoder frozen, the two tied branch costs separate as
+$2Kd(x-a)+O((x-a)^2)$; integration gives the upper bound, while globality
+gives the lower bound.  The output-density perturbation is
+$\epsilon g_5(a)(\varphi_b-\varphi_c)+O(\epsilon^2)$ in weighted score norm.
+The exact relative-Fisher identity \eqref{eq:relative-policy-gap} subtracts
+its squared norm and yields \eqref{eq:moving-switch-schur}.
+\end{proof}
+
+This immediately invalidates a uniform positive residual margin on every
+small $L^2$ annulus around an anchor.  The sound replacement evaluates the
+residual of the unsampled policy in its actual inverse-action coordinates.
+
+The obstruction persists at the sharp floor of the earlier label-only
+sampling packet.  To record this without its obsolete implementation detail,
+take a fixed source partition with $m$ equal core cells on $[-R,R]$ and two
+Gaussian tails.  Let $d_0$ be its advertised root-mean-square source error,
+$e_0$ the advertised action error, and $\theta=1-2\delta>0$ the guard
+survival probability.  Put $a=R/5$, $\tau=\Phi(-a)$,
+$\phi=\varphi(a)$, and
+\begin{equation}
+ \widetilde d^{\,2}=\frac{R^2}{m^2}+
+ 50\left\{a\phi+\tau-\frac{\phi^2}{\tau}\right\}.
+ \label{eq:strict-source-d-master}
+\end{equation}
+
+\begin{proposition}[Strict source slack and label-floor obstruction ---
+\proved]
+\label{prop:equality-floor-obstruction-master}
+Every refinement $\mathcal P$ of the fixed source partition satisfies
+\begin{equation}
+ \|X-\E(X\mid\mathcal P)\|_2<\widetilde d<d_0,
+ \qquad
+ d_0^2-\widetilde d^{\,2}=
+ 50\frac{(\phi-a\tau)^2}{\tau}>0.
+ \label{eq:source-gap-square-master}
+\end{equation}
+If $T$ is a centered global branch with a nondegenerate paired Maxwell
+switch and $A_0=2Kd_0e_0/\theta$, then for all sufficiently small distances
+$r>0$ there is a centered monotone wrong-side switch policy $q_r$ and an
+exact guarded labelled phase sample $u_r$ such that
+\begin{equation}
+ \|q_r-T\|_2=r,\qquad J(u_r)-J(T)<A_0,\qquad
+ \mathfrak r(u_r)<A_0.
+ \label{eq:hybrid-sharp-floor-master}
+\end{equation}
+Thus labels and this uniform residual floor alone cannot exclude the anchor
+annulus.
+\end{proposition}
+
+\begin{proof}
+On one Gaussian tail the mass, first moment, and second moment are
+$\tau$, $5\phi$, and $25(a\phi+\tau)$.  The sum of the two tail conditional
+variances is therefore
+$50\{a\phi+\tau-\phi^2/\tau\}$.  Strict Popoviciu on each nondegenerate core
+cell, followed by subtraction from the advertised bound, gives the square in
+\eqref{eq:source-gap-square-master}; strictness uses
+$\phi>a\tau$.  Along a paired delayed-switch path,
+$J(q_r)-J(T)=O(r^4)$.  Its own sampling partition refines the source
+partition, so phase averaging uses the strictly smaller cross error
+$2K\widetilde d e_0$.  The positive gap
+$2Ke_0(d_0-\widetilde d)/\theta$ absorbs the quartic branch cost for small
+$r$, yielding a phase below $J(T)+A_0$.  Globality gives
+$0\le\mathfrak r(u_r)\le J(u_r)-J(T)<A_0$.
+\end{proof}
+
+This proposition is why the hierarchy below retains the actual inverse cuts
+and evaluates the unsampled preimage residual at zero floor.
+
+In source-quantile coordinates, take an inverse action bin
+$I_k=[c_k-h,c_k+h]$ with source cuts $t_{k-1},t_k$ and define
+\begin{align}
+ W_k&=t_k-t_{k-1},&
+ M_{k,r}&=\int_{t_{k-1}}^{t_k}(q-c_k)^rds,&
+ A_{k,r}&=\int_{t_{k-1}}^{t_k}Q^rds,
+ \label{eq:preimage-moments-master}\\
+ C_k^{Qq}&=\int_{t_{k-1}}^{t_k}
+ \left(q-c_k-\frac{M_{k,1}}{W_k}\right)
+ \left(Q-\frac{A_{k,1}}{W_k}\right)ds.
+ \label{eq:preimage-cross-moment-master}
+\end{align}
+The central transport contribution is exactly
+\begin{align}
+ K\int_{t_{k-1}}^{t_k}(q-Q)^2ds=K\bigg[&A_{k,2}+W_kc_k^2
+ +2c_kM_{k,1}+M_{k,2}-2c_kA_{k,1}\notag\\
+ &-\frac{2M_{k,1}A_{k,1}}{W_k}-2C_k^{Qq}\bigg].
+ \label{eq:preimage-transport-master}
+\end{align}
+The covariance $C_k^{Qq}$ is the one extra coordinate that removes the
+central transport relaxation.
+
+The estimation part has a similarly finite decomposition.  At a binary
+score-tree node let $P_0,P_1$ be the unnormalized child output densities,
+$D_i=P_i'$, and put
+\[
+ z=\frac{D_0P_1-P_0D_1}{P_0+P_1},\qquad
+ \omega=\frac{P_0P_1}{P_0+P_1}.
+\]
+Every compact test $f$ supplies the directed bound
+\begin{equation}
+ \mathcal D_{\rm node}\ge2\int fz-\int f^2\omega.
+ \label{eq:weighted-score-node}
+\end{equation}
+Fisher telescoping sums these node increments and the within-bin leaves.
+The latter admit an elementary sharp-enough bound.
+
+\begin{proposition}[Small-bin Gaussian retention --- \proved]
+\label{prop:small-bin-retention}
+If $U$ is supported on an interval of diameter $\Delta\le2$, then
+\begin{equation}
+ \mmse(U\mid U+Z)\ge
+ \left(1-\frac{\Delta^2}{4}\right)\operatorname{Var}(U).
+ \label{eq:small-bin-retention}
+\end{equation}
+Consequently replacing each exact within-bin MMSE leaf by the right side
+loses at most $\Delta^4/16$ after normalization.
+\end{proposition}
+
+\begin{proof}
+For the posterior mean $h$, $h'(y)=\operatorname{Var}(U\mid Y=y)\le
+\Delta^2/4$.  With independent $Y,Y'$, monotonicity and Lipschitz continuity
+give
+\[
+ \{h(Y)-h(Y')\}^2\le\frac{\Delta^2}{4}
+ \{h(Y)-h(Y')\}(Y-Y').
+\]
+Taking half-expectations and using
+$\operatorname{Cov}(h(Y),Y)=\operatorname{Var}(U)$ proves
+\eqref{eq:small-bin-retention}; Popoviciu bounds the remaining variance.
+\end{proof}
+
+Moments through order four give the finite Taylor enclosure
+\[
+ P_k(y)=\sum_{r=0}^4\frac{M_{k,r}}{r!}
+ \partial_u^r\varphi(y-u)\big|_{u=c_k}+\mathcal E_{k,4}(y),
+\]
+with an explicit fifth-derivative remainder uniform on every bounded action
+bin.  Gaussian tails and the common second-moment envelope handle the two
+unbounded bins.  Refining the bin width makes both the leaf loss and Taylor
+remainder vanish uniformly.
+
+Finally choose finitely many first-response actions $t_j$ and put
+$r_j(q)=R_{h_q}(t_j)$.  Then
+\begin{equation}
+ \overline{\mathcal V}_{\{t_j\}}(q)=
+ \E\min_j\{K(X-t_j)^2+r_j(q)\}
+ \ge\mathcal V_{\rm dec}(h_q).
+ \label{eq:finite-response-hull}
+\end{equation}
+All quadratics have the same $KX^2$ term, so their lower envelope is the
+lower hull of finitely many affine functions.  Its breakpoints and Gaussian
+integrals are directedly computable.  Refining the response mesh on a
+coercively localized action interval, then expanding that interval, makes
+the upper bound converge uniformly.
+
+On a directed box $B$ of cut/moment coordinates, a weighted Fisher tree,
+within-bin MMSE bounds, and Gaussian Taylor enclosures give a lower bound
+$L_B^{\rm pre}\le\inf_{q\in B}J(q)$.  A finite response mesh gives an upper
+bound
+$\overline V_B^{\rm pre}\ge\sup_{q\in B}\mathcal V_{\rm dec}(h_q)$.
+The sign is therefore
+\begin{equation}
+ \boxed{\inf_{q\in B}\mathfrak r(q)
+ \ge L_B^{\rm pre}-\overline V_B^{\rm pre}.}
+ \label{eq:preimage-residual-lower-master}
+\end{equation}
+
+\begin{theorem}[Uniform actual-preimage hierarchy and matched slab ---
+\proved]
+\label{thm:preimage-hierarchy-complete-master}
+On every compact centered monotone common-envelope class, refinement of the
+action cutoff and bins, moment/Taylor data, compact score tests, observation
+core, and response mesh yields finite covers of the actual cut/moment image
+for which the bounds in \eqref{eq:preimage-residual-lower-master} converge
+uniformly to the true objective and decoder value.
+
+Let $T$ be a validated matched branch of cost $c$.  Suppose a finite score
+prefix implies $c-\varepsilon_s\le J^*<c$ whenever $T$ is nonglobal.  Suppose
+there are finitely many validated whole-line anchor neighborhoods $N_i$ such
+that every matched $q\in N_i$ satisfies $J(q)\ge c$.  If these neighborhoods
+contain every zero of $\mathfrak r$ in the compact slab
+\begin{equation}
+ c-\varepsilon_s\le J(q)\le c,
+ \label{eq:near-below-slab}
+\end{equation}
+then some finite refinement proves that $T$ is unrestricted global.  If the
+envelope and tail/modulus data are effective, infeasible coordinate boxes
+and anchor containment are semidecidable, and all anchor inequalities are
+directed, exhaustive refinement terminates with that proof.
+\end{theorem}
+
+\begin{proof}
+The common envelope makes $q^2$ and $(Q-q)^2$ uniformly integrable, while
+\eqref{eq:preimage-cross-moment-master} makes the central transport exact.
+Gaussian derivative bounds make the output Taylor errors uniform.  Fisher
+information is the supremum of its quadratic compact-test functionals; on a
+compact class, finite test prefixes converge uniformly after small-mass
+faces are charged to their second-moment budget.  A common output-core density
+floor and decoder envelope make posterior risk uniformly equicontinuous, so
+a finite response mesh is uniformly accurate from above.  This proves the
+first assertion and the sign in \eqref{eq:preimage-residual-lower-master}.
+
+Remove the open anchor neighborhoods from the compact slab.  The remainder
+contains no zero of the continuous residual, so it is empty or has
+$\beta=\min\mathfrak r>0$.  A finite refinement with total error below
+$\beta/2$ excludes it.  A hypothetical lower global policy would lie in the
+slab and have zero residual, hence would be either excluded or inside an
+$N_i$, where the displayed matched-value property is a contradiction.  Under the effective hypotheses,
+dovetail refinement, infeasibility, and containment tests until this strict
+cover appears.
+\end{proof}
+
+The theorem is both sound and uniformly complete.  Its uninstantiated datum
+is exactly the finite family of whole-line anchors covering all residual-zero
+points in \eqref{eq:near-below-slab}, together with directed value separation.
+This datum is not a weaker existential lemma: since every global policy is
+matched,
+\begin{equation}
+ \min\{J(q):\mathfrak r(q)=0\}=J^*.
+ \label{eq:matched-minimum-master}
+\end{equation}
+Hence the bare assertion that neighborhoods cover every matched point below
+$c$ while every matched point in each neighborhood has value at least $c$
+is equivalent to $T$ already being global.  Only an independently exhibited
+directed anchor/box transcript adds new information.
+
+\section{Why an ordinary analytic policy-space atlas does not close the slab}
+\label{sec:fredholm}
+
+On a fixed, phase-pinned contact skeleton, let $\mathcal B$ be the
+Bellman-normalized smooth response operator.  The smooth Hessian has the form
+$L_s=I-\mathcal B^*\mathcal B$.
+
+\begin{proposition}[Fixed-skeleton Fredholm closure --- \proved]
+\label{prop:fixed-skeleton-fredholm-master}
+If the exact whole-line response trace is finite, then $L_s$ is self-adjoint
+Fredholm of index zero.  Adjoining finitely many Maxwell-cut coordinates in
+a bounded analytic block Hessian preserves index zero.
+\end{proposition}
+
+\begin{proof}
+Finite trace makes $\mathcal B^*\mathcal B$ trace class and hence compact, so
+$I-\mathcal B^*\mathcal B$ is Fredholm of index zero.  A finite-dimensional
+direct sum and finite-rank mixed blocks preserve the index.
+\end{proof}
+
+The qualitative fixed-skeleton result does not extend to a conventional
+whole-policy analytic chart.
+
+\begin{theorem}[Maxwell cut motion is not analytic in policy $L^2$ ---
+\proved]
+\label{thm:switch-not-analytic-master}
+Let two continuous branches meet a source cut $a$ with nonzero jump
+$d=T_+(a)-T_-(a)$, and move the cut from $a$ to $a+s$.  Then
+\begin{equation}
+ \boxed{\|T_s-T_0\|_{L^2(\gamma_5)}^2
+ =d^2g_5(a)|s|+o(|s|).}
+ \label{eq:switch-snowflake-master}
+\end{equation}
+The map is not differentiable at zero.  For every nonconstant real-analytic
+scalar $\psi$ with $\psi(0)=0$, the map
+$r\mapsto T_{\psi(r)}$ is not real analytic as an $L^2$-valued map.
+\end{theorem}
+
+\begin{proof}
+For $s>0$ the policies differ, to leading order, only on $(a,a+s)$;
+continuity gives \eqref{eq:switch-snowflake-master}, and $s<0$ is identical.
+If the first nonzero Taylor term of $\psi$ has order $m$, then
+$\|T_{\psi(r)}-T_0\|_2=C|r|^{m/2}+o(|r|^{m/2})$.  Odd $m$ gives a
+half-integral order incompatible with a Hilbert-valued Taylor series.  If
+$m=2k$, all lower Taylor coefficients vanish, but
+$(T_{\psi(r)}-T_0)/r^k$ has nonzero norm and converges weakly to zero because
+its support shrinks to $\{a\}$; no strong Taylor coefficient exists.
+\end{proof}
+
+\begin{corollary}[Infinite-switch non-Fredholm obstruction --- \proved]
+\label{cor:infinite-switch-nonfredholm-master}
+Suppose a global branch has infinitely many independently movable
+nondegenerate switches.  In any Hilbert desingularization compatible with
+policy distance, a pure switch coordinate has
+$s_j=r_j|r_j|+o(r_j^2)$.  If the reduced energy is twice Fr\'echet
+differentiable there, its Hessian has infinite-dimensional kernel and is not
+Fredholm.
+\end{corollary}
+
+\begin{proof}
+Proposition~\ref{prop:maxwell-switch-quartic} gives
+$0\le J(T_{s_j})-J(T)=O(s_j^2)=O(r_j^4)$.  Hence the Hessian quadratic form
+vanishes on every independent switch vector.  Positivity at a global branch
+puts all of them in the kernel.
+\end{proof}
+
+Thus the required anchor atlas, if it exists, must be stratified in raw-cut
+and weighted tail coordinates with separately proved coverage and residual
+control.  A fixed-skeleton inverse remains useful within each stratum.  Let
+$v$ be a smooth occupied-band displacement and let $\beta$ collect finitely
+many reflected switch motions.  With Bellman metric $M_T$, smooth response
+$L_T$, switch response fields $\psi_j$, and diagonal raw-cut deposit
+$D_\beta$, the exact mixed half-Hessian is
+\begin{equation}
+ \mathcal Q_T(v,\beta)=\langle v,M_Tv\rangle+\beta^TD_\beta\beta-
+ \left\|L_Tv+\sum_j\beta_j\psi_j\right\|_{L^2(p)}^2.
+ \label{eq:mixed-moving-switch-form}
+\end{equation}
+Writing the Fisher Gram in smooth/switch blocks, positivity is equivalent to
+\begin{equation}
+ H_{ss}=M_s-F_{ss}\succeq0,\qquad
+ S_\beta=D_\beta-F_{\beta\beta}-
+ F_{\beta s}H_{ss}^{-1}F_{s\beta}\succeq0,
+ \label{eq:mixed-switch-schur}
+\end{equation}
+with the usual range interpretation when $H_{ss}$ is semidefinite.  A
+per-switch diagonal estimate is therefore insufficient: the anchor must
+control the smooth inverse and all mixed rows.
+
+For that inverse, let
+$\mathcal B_0$ be the normalized whole-line smooth response restricted to a
+closed Bellman-orthogonal phase hyperplane, and let
+$\Theta_0=\|\mathcal B_0\|_{HS}^2$.
+
+\begin{theorem}[Galerkin--trace whole-line inverse --- \proved]
+\label{thm:galerkin-trace-inverse-master}
+For every finite-rank orthogonal projection $P$ in the phase-pinned space,
+put $C_P=(\mathcal B_0P)^*(\mathcal B_0P)$ and
+\begin{equation}
+ \Xi_P=\lambda_{\max}(C_P)+\Theta_0-\operatorname{tr}C_P.
+ \label{eq:galerkin-Xi-master}
+\end{equation}
+Whenever $\Theta_0<\infty$,
+\begin{equation}
+ \boxed{\lambda_{\max}(C_P)\le\|\mathcal B_0\|^2\le\Xi_P.}
+ \label{eq:galerkin-squeeze-master}
+\end{equation}
+Thus $\Xi_P<1$ proves
+$I-\mathcal B_0^*\mathcal B_0\succeq(1-\Xi_P)I$ on the entire phase-pinned
+smooth space.  For nested $P_m\to I$ strongly,
+$\Xi_{P_m}\to\|\mathcal B_0\|^2$.  Under Hessian nonnegativity, some section
+has $\Xi_{P_m}<1$ exactly when no smooth unit Jacobi mode exists.
+
+In a nonorthonormal basis with Bellman and Fisher matrices $M_P,F_P$,
+\begin{equation}
+ \boxed{\Xi_P=\lambda_{\max}(F_P,M_P)+\Theta_0-
+              \operatorname{tr}(M_P^{-1}F_P).}
+ \label{eq:galerkin-matrix-master}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The unresolved trace is
+$\tau_P=\|\mathcal B_0(I-P)\|_{HS}^2=
+\Theta_0-\operatorname{tr}C_P$.  For $z=Pz+(I-P)z$,
+\[
+ \|\mathcal B_0z\|\le
+ \sqrt{\lambda_{\max}(C_P)}\|Pz\|+
+ \sqrt{\tau_P}\|(I-P)z\|.
+\]
+Two-dimensional Cauchy--Schwarz gives the upper bound; restriction to
+$P\mathcal H$ gives the lower bound.  Hilbert--Schmidt convergence gives the
+limit.  Compactness makes norm one equivalent to an attained unit singular
+mode when the norm is at most one.  The matrix formula is the same statement
+in generalized coordinates.
+\end{proof}
+
+This scalar does not assume the desired gap.  In the sharp rank-one model
+$a_n=\sqrt3\,2^{-n}$, a projection onto the first $N$ coordinates gives
+$\lambda_{\max}(C_{P_N})=1-4^{-N}$ and unresolved trace $4^{-N}$, so
+$\Xi_{P_N}=1$ for every $N$.
+
+The earlier far-tail calculation does not remove this obligation.  Its
+$q_*$ recurrence is valid only after assuming a consecutive critically owned
+gap chain with relative-$C^1$ posterior control; the attempted promotion from
+unrestricted globality uses an unproved attained joint-rate theorem.  Even
+under the conditional recurrence, the asymptotic family
+\[
+ C_n^\Lambda=\Lambda q_*^n-
+ \frac{s}{q_*-1}\sqrt{2\log(\Lambda q_*^n)},\qquad \Lambda>0,
+\]
+has the same ratio and corrected recurrence for every phase $\Lambda$.
+Thus those scalar asymptotics neither select a branch nor supply a computable
+tail onset.
+
+\section{The exact remaining theorem}
+\label{sec:remaining}
+
+The results above separate three notions that must not be conflated:
+\begin{enumerate}
+ \item the \emph{classical exact optimizer}, already supplied by the
+ finite-injury limit $T^\Delta$;
+ \item an \emph{ordinary computable exact optimizer}, which has a certified
+ fast Cauchy name;
+ \item a \emph{classification theorem}, which additionally identifies every
+ optimizer and settles uniqueness or multiplicity.
+\end{enumerate}
+Only the first is complete.  The traditional computable/analytical target is
+the following precise statement.
+
+\medskip
+\noindent\fcolorbox{opengold}{softgold}{%
+\begin{minipage}{0.955\textwidth}
+\textbf{Remaining exact-optimizer theorem (unproved).}
+Construct a centered monotone whole-line branch $T_*$ with an ordinary
+computable $L^2(\gamma_5)$ name such that:
+\begin{enumerate}
+ \item $h_*(y)=\E[T_*(X)\mid T_*(X)+Z=y]$ with directed whole-line tail
+ bounds;
+ \item $T_*(x)\in\Argmin_t\{K(x-t)^2+R_{h_*}(t)\}$ almost everywhere,
+ including every Maxwell cut and the coupled infinite tail;
+ \item either $\Gamma_{T_*}(f_j)\le0$ for every test in
+ Theorem~\ref{thm:alltest}, with a computable transfer modulus, or a finite
+ terminating actual-preimage cover excludes every residual-zero policy in
+ the near-below slab outside validated locally nonlower anchors.
+\end{enumerate}
+Equivalently, produce a directed branch packet
+\eqref{eq:branch-cauchy-packet}--\eqref{eq:branch-value-packet}, or a
+computable shrinking good-cell path as in
+Theorem~\ref{thm:effective-one-branch-equivalence}.
+\end{minipage}}
+\medskip
+
+The equivalence is exact.  A branch packet or good-cell path gives a Type--2
+global optimizer by Theorem~\ref{thm:one-branch-promotion}.  Conversely, a
+Type--2 global optimizer can be approximated on a geometric schedule by
+rational monotone staircases; computability of $\mathcal J$, $J^*$, and the
+finite-source brackets supplies the directed value gaps.  For an independently
+specified matched branch, Theorem~\ref{thm:alltest} or
+Theorem~\ref{thm:preimage-hierarchy-complete-master} supplies globality.
+
+The remaining theorem cannot be replaced by any of the following already
+settled facts:
+\begin{itemize}
+ \item stationarity, posterior self-consistency, or Maxwell matching, because
+ these omit the finite-amplitude all-test comparison;
+ \item a fixed-contact local Hessian gap, because moving cuts are quartic in
+ policy $L^2$ and infinitely many switches obstruct a Fredholm $L^2$ atlas;
+ \item computability of $J^*$ or of $\varepsilon$-optimal policies, because a
+ computable compact argmin set need not contain a computable point;
+ \item private or public randomization, because exact randomization computes a
+ deterministic support optimizer;
+ \item finite numerical continuation, unless its tail, residual transfer, and
+ global near-below slab are all enclosed outward with directed error.
+\end{itemize}
+
+There are therefore two viable proof architectures:
+\begin{enumerate}
+ \item \emph{Stratified anchor route.}  Validate one whole-line raw-cut/tail
+ branch, prove strict Galerkin--trace and switch Schur bounds on every
+ relevant stratum, cover every residual-zero point in the near-below slab by
+ finitely many locally nonlower anchors, and run the actual-preimage cover.
+ \item \emph{Directed branch route.}  Construct a single coherent rational
+ continuation with summable $L^2$ increments and directed upper costs meeting
+ the finite-source lower packets.  This proves globality directly and does
+ not require uniqueness or an atlas of all stationary branches.
+\end{enumerate}
+The second route is logically weaker and should be attempted first: it asks
+for one globally certified branch rather than a classification of every
+stationary branch.  Uniqueness is a separate theorem, exactly equivalent to
+$\operatorname{diam}(\cM)=0$, or by
+Theorem~\ref{thm:optimizer-recovery}, to
+$\operatorname{diam}(\mathcal A_{2^n})\to0$.
+
+\section{Conclusion}
+
+The canonical Witsenhausen problem now has an exact controlled-law
+formulation, an exact global all-test characterization, a computable value,
+complete finite recovery of the optimizer set, and a deterministic
+finite-injury sequence converging to one unrestricted global policy.  These
+are complete classical statements.  The stronger traditional result remains
+one concrete object: a computably Cauchy whole-line branch with directed
+globality, equivalently a terminating actual-preimage slab certificate.  The
+analytic-atlas obstruction explains why local smooth continuation alone has
+not produced that object; the actual-preimage hierarchy and branch-packet
+equivalence identify exactly what a successful completion must deliver.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+
+\bibitem{Witsenhausen1968}
+H. S. Witsenhausen,
+``A counterexample in stochastic optimum control,''
+\emph{SIAM Journal on Control}, vol. 6, no. 1, pp. 131--147, 1968.
+\href{https://doi.org/10.1137/0306011}{doi:10.1137/0306011}.
+
+\bibitem{WuVerdu2011}
+Y. Wu and S. Verd\'u,
+``Witsenhausen's counterexample: A view from optimal transport theory,''
+in \emph{Proceedings of the 50th IEEE CDC--ECC}, pp. 5732--5737, 2011.
+\href{https://doi.org/10.1109/CDC.2011.6160829}{doi:10.1109/CDC.2011.6160829}.
+
+\bibitem{Saldi2019}
+N. Sald{\i},
+``A topology for team policies and existence of optimal team policies in
+stochastic team theory,''
+\emph{Operations Research Letters}, vol. 47, no. 5, pp. 419--424, 2019.
+\href{https://arxiv.org/abs/1711.00639}{arXiv:1711.00639}.
+
+\end{thebibliography}
+
+\end{document}

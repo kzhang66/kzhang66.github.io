@@ -1,0 +1,42 @@
+\newpage
+\head{7. A new complete-policy upper certificate}
+The same explicitly specified rational polynomial encoder supplies an
+original-problem upper bound, without needing stationarity. Compute its
+complete second moment and control cost by certified source quadrature,
+including exact Gaussian first and second moments on its infinite constant
+tails. For its complete Bayes decoder $h$ and observation density $p$,
+\[
+\operatorname{mmse}(U\mid U+Z)=\E U^2-\int_{\R}p(y)h(y)^2\,dy.
+\]
+The inherited zero-free posterior strip of half-width $0.15$ applies to
+this candidate after its exact group masses and supports are checked.
+There $|h|<58$ and
+$|p(t+iv)|\le e^{v^2/2}p(t)$, so each contour has integrand $L^1$ norm
+below 4000. The infinite trapezoid error at step $0.01$ is at most
+\[
+\frac{8000}{e^{30\pi}-1}<9.372\cdot10^{-38}.
+\]
+Omitted samples outside $[-60,60]$ are bounded using $|U|<47$ and Gaussian
+tails. The calculation conservatively charges a total observation debt
+of $10^{-32}$. It encloses the complete cost by
+\[
+J(T,h)\in[0.1669223100955409009182248909800479
+                  \ \pm\ 1.01\cdot10^{-32}],
+\]
+and therefore proves
+\[
+\boxed{J^*\le U_{81}:=\frac{166922310095540901}{10^{18}}
+                 =0.166922310095540901.}
+\]
+The exact improvement over the retained fraction is
+\[
+U_{80}-U_{81}=
+\frac{376236919099577336301}
+ {5368709120000000000000000000000000}
+ \approx7.007958723224278\cdot10^{-14}.
+\]
+This is a small verified improvement, not a substantial closing of the
+remaining lower--upper gap. The new upper certificate is for this complete
+degree-nine policy and its specified exterior; the old R66/R76 policy is
+not silently reused as its provenance. The lower endpoint remains the
+inherited $L_{80}$, and neither original exact goal follows.

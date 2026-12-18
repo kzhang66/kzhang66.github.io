@@ -1,0 +1,620 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,
+            urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\W}{W_2}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Argmin}{\operatorname*{Argmin}}
+
+\definecolor{deepblue}{HTML}{193B68}
+\definecolor{softblue}{HTML}{EDF4FB}
+\definecolor{proofgreen}{HTML}{1F6B45}
+
+\title{\textbf{Exact Mechanisms for Global Nonuniqueness in the\\
+Canonical Witsenhausen Counterexample}\\[3pt]
+\large Symmetry rigidity, response cusps, parameter coexistence, and a pairwise chord taxonomy}
+\author{Research note}
+\date{4 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note asks whether disproving uniqueness could replace a uniqueness proof
+in the canonical scalar Witsenhausen problem.  The answer is precise.  A
+genuine proof of two global controlled-state laws would be a major structural
+result, but nonuniqueness by itself would not identify the value, construct
+the optimizers, or characterize the full optimizer set.  We prove that there
+is no policy-level degeneracy hidden behind a single controlled-state law and
+that, among the natural Euclidean automorphisms of the unit-Gaussian channel,
+the centered problem has only one nontrivial symmetry: reflection.  Thus an
+asymmetric global law immediately gives a reflected pair, but translation,
+scaling, source relabeling, and tail-cell reindexing do not generate a second
+optimizer.
+
+We then give exact analytical certificates for multiplicity.  The one-sided
+derivatives at zero of a bounded observable-biased value are the minimum and
+maximum of that observable over the original global optimizer set.  Hence one
+strict response cusp proves nonuniqueness, a countable family of such cusps is
+necessary and sufficient, and odd observables characterize reflection
+symmetry breaking.  Likewise, the left and right derivatives of the optimal
+value with respect to the first-stage weight are the largest and smallest
+transport energies among global laws.  Coexistence of branches with different
+transport energies is therefore exactly a parameter kink and can occur at at
+most countably many weights; no invariance pins such a kink at $K=1/25$.
+Combining these facts with the cross-contact chord identities yields a
+complete pairwise support dichotomy for any hypothetical global pair,
+together with complementary symmetry and parameter-response
+classifications.  These classifications do not assert that optimizer
+components are isolated or disconnected.  Every case still requires an
+unrestricted global certificate.  No constructive canonical global pair is
+obtained, so the note does not claim that uniqueness is false.
+\end{abstract}
+
+\noindent
+\fcolorbox{deepblue}{softblue}{%
+\begin{minipage}{0.955\textwidth}
+\textbf{Status.}
+All statements below concern the canonical parameters $X\sim N(0,25)$,
+$Z\sim N(0,1)$, and $K=1/25$, except where $K>0$ is varied explicitly.
+The response and symmetry theorems are proved here.  The cross-contact
+identities used in the final taxonomy are recalled with their exact
+hypotheses from the accompanying analytical synthesis.  This is a rigorous
+nonuniqueness criterion and no-go result, not a proof that two canonical
+global optimizers exist.
+\end{minipage}}
+
+\section{Law reduction and the meaning of multiplicity}
+
+Let $\gamma_5=N(0,25)$ and let $\varphi$ be the $N(0,1)$ density.  For a
+controlled-state law $\mu\in\mathcal P_2(\R)$, put
+\begin{equation}
+ A(\mu)=\W^2(\gamma_5,\mu),\qquad
+ B(\mu)=\mmse(S\mid S+Z)=1-I(\varphi*\mu),
+ \qquad \cF_K(\mu)=KA(\mu)+B(\mu).
+ \label{eq:law-functional}
+\end{equation}
+Here $S\sim\mu$, independently of $Z$.  Write
+\[
+ v(K)=\min_{\mu\in\mathcal P_2(\R)}\cF_K(\mu),
+ \qquad \cM_K=\Argmin\cF_K.
+\]
+Existence and minimizing-sequence compactness are understood in the usual
+$\mathcal P_2$ topology.  For the canonical problem write $\cM=\cM_{1/25}$.
+
+For a law $\mu$, its canonical first controller is the monotone transport
+$T_\mu=Q_\mu\circ\Phi_5$.  Its canonical second controller is the posterior
+mean
+\[
+ h_\mu(y)=\E[S\mid S+Z=y]
+ =y+(\log(\varphi*\mu))'(y).
+\]
+
+\begin{theorem}[A distinct global policy means a distinct global law]
+\label{thm:injectivity}
+Modulo source-null and observation-null changes, the map
+\[
+ \mu\in\cM_K\longmapsto (T_\mu,h_\mu)
+\]
+is a bijection from global controlled-state laws to global deterministic
+team policies.  In particular, two inequivalent global policies cannot be
+obtained from the same law.
+\end{theorem}
+
+\begin{proof}
+Fixing the first controller, orthogonal projection in $L^2$ makes the
+posterior mean the unique second-controller minimizer up to the observation
+law.  The Gaussian convolution density is strictly positive, so its analytic
+posterior-mean representative is fixed Lebesgue almost everywhere.  Fixing
+the controlled-state law, the second-stage MMSE is unchanged and the first
+stage is a quadratic transport problem from the atomless law $\gamma_5$.
+The one-dimensional monotone coupling is its unique optimal coupling; hence
+the first controller is $T_\mu$ almost surely.  Conversely, each minimizing
+law with these two canonical controllers attains $v(K)$.
+\end{proof}
+
+Thus person-by-person multiplicity, multiple numerical stationary points, or
+two descriptions of one output law do not disprove global uniqueness.  The
+required statement is exactly $|\cM|>1$.
+
+\section{The only natural centered symmetry is reflection}
+
+For $\epsilon\in\{-1,1\}$ and $b\in\R$, let
+$\tau_{\epsilon,b}(s)=\epsilon s+b$ and
+$\mu^{\epsilon,b}=(\tau_{\epsilon,b})_\#\mu$.  These are the Euclidean
+automorphisms of the scalar squared-error state space that also preserve the
+unit-Gaussian location experiment up to the corresponding observation
+isometry.
+
+\begin{theorem}[Rigidity of the Gaussian location experiment]
+\label{thm:channel-automorphism}
+Suppose $q:\R\to\R$ is a Borel isomorphism and $\tau:\R\to\R$ satisfies
+\begin{equation}
+ q_\#N(s,1)=N(\tau(s),1)\qquad\text{for every }s\in\R.
+ \label{eq:channel-automorphism}
+\end{equation}
+Then, up to Lebesgue-null changes, there are
+$\epsilon\in\{-1,1\}$ and $b\in\R$ such that
+\[
+ q(y)=\epsilon y+b,\qquad \tau(s)=\epsilon s+b.
+\]
+Thus there is no nonlinear deterministic automorphism of the full
+unit-Gaussian location channel that could move one controlled-state law to a
+second one while preserving the statistical experiment.
+\end{theorem}
+
+\begin{proof}
+For $s\ne t$, likelihood ratios are preserved under a Borel isomorphism.
+Consequently, for Lebesgue-almost every $y$,
+\[
+ (s-t)y-\frac{s^2-t^2}{2}
+ =\{\tau(s)-\tau(t)\}q(y)
+  -\frac{\tau(s)^2-\tau(t)^2}{2}.
+\]
+The two target Gaussian laws are distinct, so $\tau(s)\ne\tau(t)$, and this
+identity makes $q(y)=ay+b$ almost everywhere.  Applying
+\eqref{eq:channel-automorphism} to one input $t$ shows from the output
+variance that $a^2=1$ and from the output mean that
+$\tau(t)=at+b$.  Repeating the mean identity for every input gives
+$\tau(s)=as+b$ for all $s$.
+\end{proof}
+
+\begin{proposition}[Exact affine-isometry formulas]
+\label{prop:isometry}
+If $m_\mu=\int s\,\mu(ds)$, then
+\begin{align}
+ B(\mu^{\epsilon,b})&=B(\mu),
+ \label{eq:mmse-isometry}\\
+ A(\mu^{\epsilon,b})&=A(\mu)+2\epsilon b\,m_\mu+b^2.
+ \label{eq:transport-isometry}
+\end{align}
+Every global law is centered.  On the centered optimizer set, an isometry
+preserves the objective only when $b=0$; the resulting group is
+\[
+ \mu\mapsto\mu,\qquad \mu\mapsto\mu^{\mathrm R}:=(-\mathrm{id})_\#\mu.
+\]
+Consequently, an asymmetric global law gives a distinct reflected global
+law, whereas no translation degeneracy survives centering.
+\end{proposition}
+
+\begin{proof}
+For \eqref{eq:mmse-isometry}, translate the observation by $-b$ and, when
+$\epsilon=-1$, reflect it.  The transformed noise is again $N(0,1)$ and
+squared estimation error is unchanged.  If $q=Q_\mu$, then the quantile of
+$\mu^{1,b}$ is $q+b$, while that of $\mu^{-1,b}$ is
+$b-q(1-\cdot)$.  Using $Q_{\gamma_5}(1-s)=-Q_{\gamma_5}(s)$ and integrating
+the squared quantile differences gives \eqref{eq:transport-isometry}.
+
+Taking $\epsilon=1$ and $b=-m_\mu$ lowers $A$ by $m_\mu^2$ while leaving
+$B$ fixed.  Hence a global law has $m_\mu=0$.  For such a law,
+\eqref{eq:transport-isometry} becomes $A(\mu^{\epsilon,b})=A(\mu)+b^2$.
+This leaves precisely $b=0$ and the two signs.
+\end{proof}
+
+Reflection acts on controllers by
+\[
+ T^{\mathrm R}(x)=-T(-x),\qquad h^{\mathrm R}(y)=-h(-y).
+\]
+It is an exact symmetry for every $K>0$.  By contrast, a scaling with
+$|a|\ne1$ changes the noise-to-signal geometry; a tail-index shift merely
+renames an asymptotic sequence; and a Gaussian-measure-preserving relabeling
+of the source cannot create a second optimum with the same target law because
+of the uniqueness in Theorem~\ref{thm:injectivity}.
+
+\begin{corollary}[The direct symmetry-breaking route]
+Let
+\[
+ v_{\rm sym}=\min\{\cF_{1/25}(\mu):\mu=\mu^{\mathrm R}\}.
+\]
+If a rigorous feasible upper bound $U$ and a rigorous symmetric-class lower
+bound $L_{\rm sym}$ satisfy $U<L_{\rm sym}\le v_{\rm sym}$, then every
+global law is asymmetric and $\cM$ contains at least one reflected pair.
+\end{corollary}
+
+The current certified policy with cost below
+$0.166923580975706$ is itself odd and has a symmetric controlled-state law.
+It therefore gives $v_{\rm sym}<0.166923580975706$ and closes, rather than
+supports, any attempted symmetry-breaking argument based on a larger
+asymmetric incumbent.
+
+\section{A necessary-and-sufficient response-cusp certificate}
+
+Let $\psi\in C_c^\infty(\R)$ and perturb the team objective by a bounded
+controlled-state observable:
+\begin{equation}
+ v_\psi(\lambda)=\min_{\mu\in\mathcal P_2(\R)}
+ \left\{\cF_{1/25}(\mu)+\lambda L_\psi(\mu)\right\},
+ \qquad L_\psi(\mu)=\int\psi\,d\mu.
+ \label{eq:biased-value}
+\end{equation}
+The function $v_\psi$ is concave because it is an infimum of affine functions
+of $\lambda$.
+
+\begin{theorem}[Envelope cusp equals optimizer width]
+\label{thm:cusp}
+The one-sided derivatives at the unperturbed problem exist and obey
+\begin{equation}
+ \boxed{
+ v_{\psi,+}'(0)=\min_{\mu\in\cM}L_\psi(\mu),\qquad
+ v_{\psi,-}'(0)=\max_{\mu\in\cM}L_\psi(\mu).}
+ \label{eq:cusp-derivatives}
+\end{equation}
+Hence
+\begin{equation}
+ v_{\psi,-}'(0)-v_{\psi,+}'(0)
+ =\max_{\mu\in\cM}\int\psi\,d\mu
+  -\min_{\mu\in\cM}\int\psi\,d\mu.
+ \label{eq:response-width}
+\end{equation}
+A strict cusp for one observable is therefore an exact proof of global
+nonuniqueness.
+\end{theorem}
+
+\begin{proof}
+Because $L_\psi$ is bounded, adding $\lambda L_\psi$ preserves the
+coercivity and lower-semicontinuity used for the unperturbed existence
+theorem; hence the perturbed minimum is attained.  Moreover, comparison with
+a member of $\cM$ and boundedness of $L_\psi$ show that every choice of
+perturbed minimizer $\mu_\lambda$ satisfies
+$\cF_{1/25}(\mu_\lambda)\to v_\psi(0)$ as $\lambda\to0$.
+
+For $\lambda>0$, comparison with any $\mu\in\cM$ gives
+\[
+ \frac{v_\psi(\lambda)-v_\psi(0)}{\lambda}
+ \le L_\psi(\mu).
+\]
+Choose a minimizer $\mu_\lambda$ of the perturbed problem.  Since
+$\cF_{1/25}(\mu_\lambda)\ge v_\psi(0)$,
+\[
+ \frac{v_\psi(\lambda)-v_\psi(0)}{\lambda}
+ \ge L_\psi(\mu_\lambda).
+\]
+Minimizing-sequence compactness implies that every sequence
+$\lambda_n\downarrow0$ has a subsequence for which $\mu_{\lambda_n}$
+converges to some member of $\cM$.  Continuity of $L_\psi$ proves the
+right-derivative formula.  The same argument with $\lambda<0$ reverses the
+extremum and proves the left-derivative formula.
+\end{proof}
+
+Choose once and for all a countable subset
+$\{\psi_j\}_{j\ge1}\subset C_c^\infty(\R)$ that separates probability
+measures.  For example, take a countable subset of $C_c^\infty(\R)$ that is
+dense in $C_0(\R)$ in the uniform norm.
+
+\begin{corollary}[Countable exact test for uniqueness]
+\label{cor:countable-cusp}
+\begin{equation}
+ \boxed{
+ \cM\text{ is a singleton}
+ \quad\Longleftrightarrow\quad
+ v_{\psi_j}\text{ is differentiable at }0\quad\text{for every }j.}
+ \label{eq:countable-cusp}
+\end{equation}
+If $\cM$ contains two different laws, one member of the fixed countable
+family separates them and exhibits a strict cusp.
+\end{corollary}
+
+This converts nonuniqueness into a scalar response singularity.  It does not
+make the global quantifier disappear: proving either one-sided derivative
+still requires globally controlling the corresponding biased problem.
+
+\begin{corollary}[Odd-field cusp characterizes broken reflection symmetry]
+\label{cor:odd-cusp}
+If $\psi$ is odd, then $v_\psi(\lambda)=v_\psi(-\lambda)$ and
+\begin{equation}
+ v_{\psi,-}'(0)=-v_{\psi,+}'(0)
+ =\max_{\mu\in\cM}\int\psi\,d\mu.
+ \label{eq:odd-cusp}
+\end{equation}
+The set $\cM$ contains an asymmetric law if and only if at least one odd
+$\psi\in C_c^\infty(\R)$ produces a strict cusp at zero.  A fixed countable
+family dense in the odd subspace of $C_0(\R)$ suffices to detect this
+asymmetry; odd tests are not claimed to separate arbitrary symmetric laws.
+\end{corollary}
+
+\begin{proof}
+Reflection preserves $\cF$ and changes the sign of $L_\psi$, proving
+evenness and the derivative identity.  If $\mu\ne\mu^{\mathrm R}$, smooth
+compactly supported functions separate these two Radon measures; replacing a
+separating function $f$ by $\{f(x)-f(-x)\}/2$ gives an odd separator.
+The converse follows because every odd observable integrates to zero against
+a symmetric law.
+\end{proof}
+
+\section{What the recovered finite hierarchy can certify}
+
+The response-cusp criterion has an exact counterpart in the recovered
+finite-policy hierarchy.  Write
+\[
+ \cM^q=\{Q_\mu:\mu\in\cM\}\subset L^2(0,1)
+\]
+for the optimizer set in controlled-state quantile coordinates, and let
+$\mathcal H_n=\widehat{\mathcal A}_{2^n}^0$ be the centered dyadic
+near-minimizer sets from the accompanying synthesis.  Their proved recovery
+property is
+\begin{equation}
+ h_n:=d_H(\mathcal H_n,\cM^q)\longrightarrow0.
+ \label{eq:hierarchy-Hausdorff}
+\end{equation}
+
+\begin{proposition}[Exact hierarchy criterion and a conditional one-level certificate]
+\label{prop:hierarchy-nonunique}
+For every $n$,
+\begin{equation}
+ \left|\operatorname{diam}\mathcal H_n-
+ \operatorname{diam}\cM^q\right|\le2h_n.
+ \label{eq:diameter-Hausdorff}
+\end{equation}
+Consequently, unrestricted global nonuniqueness is equivalent to
+\begin{equation}
+ \lim_{n\to\infty}\operatorname{diam}\mathcal H_n>0.
+ \label{eq:hierarchy-nonunique}
+\end{equation}
+If, at one finite level, a certified \emph{two-sided} Hausdorff bound
+$h_n\le\eta_n$ is available and two verified members $u,v\in\mathcal H_n$
+satisfy $\|u-v\|_2>2\eta_n$, then
+\[
+ \operatorname{diam}\cM^q\ge\|u-v\|_2-2\eta_n>0.
+\]
+\end{proposition}
+
+\begin{proof}
+For any two nonempty compact subsets $A,B$ of a metric space,
+$|\operatorname{diam}A-\operatorname{diam}B|\le2d_H(A,B)$: replace the two
+points in either set by Hausdorff-nearest points in the other set and use the
+triangle inequality.  Apply this observation to
+\eqref{eq:hierarchy-Hausdorff}.
+\end{proof}
+
+There is a reflection-specific version.  On quantile functions put
+$(\mathcal Rq)(s)=-q(1-s)$ and
+\[
+ \operatorname{asym}(q)=\frac12\|q-\mathcal Rq\|_2.
+\]
+This functional is one-Lipschitz.  Therefore
+\begin{equation}
+ \left|
+ \max_{u\in\mathcal H_n}\operatorname{asym}(u)
+ -\max_{q\in\cM^q}\operatorname{asym}(q)
+ \right|\le h_n.
+ \label{eq:asymmetry-Hausdorff}
+\end{equation}
+In particular, a verified $u\in\mathcal H_n$ with
+$\operatorname{asym}(u)>\eta_n\ge h_n$ proves that some global law is
+asymmetric and hence proves a distinct reflected pair.
+
+\begin{remark}[The present explicit recovery radius is one-sided]
+The available number $2\widehat e_m$ proves that every unrestricted optimizer
+has a nearby member of $\widehat{\mathcal A}_m^0$.  It does \emph{not} bound
+the reverse distance from every finite near-minimizer to $\cM^q$, and hence
+is not a valid substitute for $\eta_n$ in
+Proposition~\ref{prop:hierarchy-nonunique}.  The reverse direction is known
+asymptotically from strong stability but currently has no explicit finite
+modulus.  Thus a uniform positive separation along arbitrarily fine levels
+is a proof; one large diameter at a fixed coarse level is not.
+\end{remark}
+
+\section{Parameter bifurcation is exactly a value kink}
+
+The canonical coefficient $K=1/25$ might conceivably be a coexistence point
+of two globally optimal branches.  The next result says exactly what that
+would mean and why it is not forced by the parametrization.
+
+\begin{theorem}[First-stage response formula]
+\label{thm:K-cusp}
+For every $K_0>0$,
+\begin{equation}
+ \boxed{
+ v_+'(K_0)=\min_{\mu\in\cM_{K_0}}A(\mu),\qquad
+ v_-'(K_0)=\max_{\mu\in\cM_{K_0}}A(\mu).}
+ \label{eq:K-derivatives}
+\end{equation}
+Thus $v$ has a kink at $K_0$ if and only if global laws at $K_0$ have
+different first-stage transport energies.  Such parameter values form an at
+most countable subset of $(0,\infty)$.
+\end{theorem}
+
+\begin{proof}
+The function $v(K)$ is the infimum of the affine functions
+$K\mapsto KA(\mu)+B(\mu)$, hence is concave.  Repeating the proof of
+Theorem~\ref{thm:cusp} is legitimate uniformly on a compact interval
+$K\in[K_-,K_+]\Subset(0,\infty)$.  Indeed, $B\ge0$ and comparison with one
+fixed feasible law give a uniform bound on $A(\mu_K)$ for perturbed
+minimizers.  If $K\to K_0$, this bound and
+\[
+ \cF_{K_0}(\mu_K)=\cF_K(\mu_K)+(K_0-K)A(\mu_K)
+\]
+show that $\mu_K$ is a minimizing sequence for $\cF_{K_0}$, to which the
+established minimizing-sequence compactness applies.  This proves
+\eqref{eq:K-derivatives}.  The left and right derivatives of a finite concave
+function disagree only at jumps of its monotone derivative, and there are at
+most countably many such jumps.
+\end{proof}
+
+If two fixed laws have $A(\mu_0)\ne A(\mu_1)$, their objective lines can be
+equal at only one value of $K$.  If their transport energies agree and they
+coexist at one $K$, their two objective lines are identical for every $K$,
+although other laws may dominate them away from the coexistence point.
+Reflection-related laws always have the same $A$ and are invisible to the
+$K$-cusp test.
+
+At $K=1/25$ there is an exact equal-value double well among affine
+person-by-person fixed points:
+\[
+ a_\pm=\frac{5\pm\sqrt{21}}{10},\qquad
+ \cF_{\rm aff}(a_\pm)=\frac{24}{25}.
+\]
+Both are strictly suboptimal because a certified nonlinear feasible cost is
+below $0.167$.  This exact example proves that an algebraic branch crossing
+or a local/PbP bifurcation at the canonical parameter does not establish a
+global value kink.
+
+\section{Support, phase, and chord taxonomy for a hypothetical pair}
+
+Let $\mu_0,\mu_1\in\cM$ and put
+$\mu_t=(1-t)\mu_0+t\mu_1$ and
+\[
+ f(t)=\cF_{1/25}(\mu_t)-v(1/25)\ge0.
+\]
+For endpoint $i$, let $R_i$ be its matched fixed-decoder risk,
+$A_i(u)=Ku^2+R_i(u)$, $C_i=A_i^{**}$, and $D_i=A_i-C_i\ge0$.  Define the
+directed cross-gap mass
+\[
+ \mathsf G_{i\leftarrow j}=\int D_i(u)\,\mu_j(du).
+\]
+The exact cross-contact identities from the global free-boundary system give
+\begin{equation}
+ f_+'(0)=\mathsf G_{0\leftarrow1},\qquad
+ -f_-'(1)=\mathsf G_{1\leftarrow0},
+ \qquad
+ \mathsf G_{i\leftarrow j}=0
+ \Longleftrightarrow
+ \supp\mu_j\subseteq\supp\mu_i.
+ \label{eq:cross-gap}
+\end{equation}
+
+\begin{theorem}[Exhaustive chord alternatives]
+\label{thm:taxonomy}
+Every distinct global pair falls into exactly one of the following support
+alternatives.
+\begin{enumerate}
+\item \emph{Different support.}  At least one cross-gap mass in
+\eqref{eq:cross-gap} is positive.  The ordinary law chord is not flat.  If
+neither support contains the other, $f$ rises strictly from both endpoints.
+Genuinely different physical cofinal gap sets, including a genuine phase
+shift rather than a mere index relabeling, belong to this case.
+\item \emph{Equal support.}  Both endpoint slopes vanish.  Either
+$f\equiv0$, in which case the entire uncountable chord consists of global
+laws, or $f$ is positive somewhere in the interior.  If
+$f\in C^2(0,1)\cap C^1([0,1])$
+with the stated endpoint derivatives and
+$\mathsf h=-f''/2$, the nonflat case has ordered points
+$0<t_1<t_2<t_3<1$ such that
+\[
+ \mathsf h(t_1)<0,\qquad \mathsf h(t_2)>0,\qquad
+ \mathsf h(t_3)<0.
+\]
+This is the negative--positive--negative three-lobe obstruction.
+\end{enumerate}
+These alternatives are independent of the reflection and $K$-energy
+classifications above and together cover different central connectors,
+different physical tail-gap sets, and common-support relative-weight modes.
+They do not assert that either endpoint is isolated or that optimizer
+components are disconnected.
+\end{theorem}
+
+\begin{proof}
+If the supports differ, at least one inclusion in \eqref{eq:cross-gap} fails,
+so the corresponding endpoint derivative is strict and $f$ cannot vanish
+identically.  If the supports agree, both derivatives vanish.  Flatness gives
+the first subcase.  Otherwise $f\ge0$, has zero endpoint values and slopes,
+and is positive at some interior point.  Its derivative must be positive at
+some point, later negative at some point, and return to zero at the right
+endpoint.  Three applications of the mean-value theorem yield, in order, a
+point with $f''>0$, one with $f''<0$, and another with $f''>0$, proving the
+displayed signs.
+\end{proof}
+
+The universal geometric tail ratio, even if imported in full, does not
+create a second law.  A genuinely different physical tail-gap set changes
+the support and therefore pays the positive cross-gap budget above.  A common
+leading phase fixes only asymptotic locations, not the finite central
+connector or the relative tail-cell weights.  Tail-cell reindexing leaves the
+physical support unchanged and is not a group action on policies.
+Consequently neither a free phase in an asymptotic recurrence nor a common
+skeleton proves multiplicity.
+
+For equal supports, a compact-central finite-order flat chord has already
+been excluded by the likelihood/CDF boundary singularity mismatch.  What
+has not been excluded includes the three-lobe chord and possible
+beyond-all-orders tail-attained flat directions.  Existing relative-weight
+examples showing that leading support and phase do not control this direction
+are not Bellman matched and are not global pairs.
+
+\section{What a valid disproof would and would not solve}
+
+The exact logical levels are:
+\begin{enumerate}
+\item A strict response cusp, a strict symmetric-class gap, or any proof that
+$\operatorname{diam}\cM>0$ would settle the \emph{uniqueness question} in the
+negative.  It need not identify $v(1/25)$ or either optimizer.
+\item Two explicit distinct matched policies that each pass the unrestricted
+all-test criterion would be much stronger.  It would prove both are global
+and would identify the exact value through their common exact cost.  It would
+still not show that these are the only optimizers.
+\item A complete solution in the nonunique case must describe the entire set
+$\cM$ (for example, exactly one reflected orbit, a finite list of orbits, or
+a flat continuum), provide the common value, and prove global exclusion of
+all other laws.
+\end{enumerate}
+
+The four-way law/potential/ground-state/free-boundary correspondence also
+implies that two distinct global laws require two distinct maximizing
+potentials and two distinct positive ground states.  A single sharp dual
+certificate cannot have equality at both endpoints: Gaussian convolution is
+injective and the normalized positive zero mode of a fixed potential is
+unique.  Thus even a nonuniqueness campaign cannot avoid separate global
+equality certificates or an equivalent biased-value cusp argument.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.23\textwidth}
+                >{\raggedright\arraybackslash}p{0.31\textwidth}
+                >{\raggedright\arraybackslash}p{0.34\textwidth}}
+\toprule
+Proposed mechanism & Exact consequence & Missing global step\\
+\midrule
+Asymmetric optimizer & Reflection gives a distinct pair; equivalently some
+odd-field value has a cusp. & Prove a symmetric-class gap or an odd-field
+cusp.  No current bound does so.\\
+Different transport energies & A kink of $v(K)$; possible only at countably
+many $K$. & Prove the kink occurs exactly at $K=1/25$.\\
+Different gap support or tail phase & Positive directed cross-gap mass and a
+nonflat chord barrier. & Certify both endpoint laws globally.\\
+Common support, different weights & Flat global continuum or a three-lobe
+interior barrier. & Solve the Jacobi--Maxwell/tail-weight equations together
+with all global tests.\\
+Same law, different policy & Impossible modulo null sets. & None; quadratic
+transport and posterior projection are unique.\\
+Translation, scaling, tail reindexing & Not a centered canonical symmetry. &
+Cannot generate multiplicity.\\
+\bottomrule
+\end{tabular}
+\caption{All plausible exact multiplicity mechanisms and their unresolved
+global requirement.}
+\end{table}
+
+\section{Conclusion}
+
+Disproving uniqueness is a legitimate and potentially important route, but
+there is currently no rigorous evidence that the canonical optimizer set is
+non-singleton.  The only automatic multiplicity mechanism is reflection
+\emph{after} one proves the existence of an asymmetric global law.  All other
+mechanisms are coexistence scenarios in a nonconvex objective, not
+invariances.  The most direct analytical disproof targets are now exact:
+prove one strict observable-response cusp, or prove a lower bound for the
+symmetric class strictly above an asymmetric feasible value.  The present
+certified odd upper bound rules out the previously proposed version of the
+second route.  Without one of these strict global statements, declaring
+nonuniqueness would merely replace an unproved uniqueness assertion by an
+unproved multiplicity assertion.
+
+\end{document}

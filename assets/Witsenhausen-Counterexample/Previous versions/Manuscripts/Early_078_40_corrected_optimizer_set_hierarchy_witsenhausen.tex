@@ -1,0 +1,644 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\mmse}{\mathsf{mmse}}
+\newcommand{\FI}{\mathsf{FI}}
+
+\title{A Corrected Constructive Hierarchy for the Complete Optimizer Set\\
+\large Monotone finite-source recovery, Hausdorff isolation, and the exact remaining obstruction}
+\author{Canonical scalar Witsenhausen problem}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a constructive characterization of the complete unrestricted
+optimizer set for the scalar Witsenhausen problem.  The shifted finite-source
+programs remain a directed lower hierarchy.  In the opposite direction,
+centroid finite-source programs are exactly the restriction of the original
+problem to monotone equal-quantile step encoders and form a decreasing upper
+hierarchy.  For every resolution $m$ we define a finite-dimensional
+near-minimizer set $\mathcal A_m$.  An explicit Gaussian-tail radius $e_m$
+and a covariance argument based only on concavity of MMSE prove that
+$\mathcal A_m$ converges in $L^2$ Hausdorff distance to the entire global
+optimizer set $\mathcal M$.  In particular,
+\[
+ \mathcal M\text{ is a singleton}
+ \quad\Longleftrightarrow\quad
+ \operatorname{diam}(\mathcal A_{2^n})\longrightarrow0.
+\]
+The diameter is itself a compact finite-dimensional global program, and
+$2e_m+\operatorname{diam}(\mathcal A_m)$ is a rigorous all-optimizer isolation radius.
+
+We also record a necessary correction.  A relative-Fisher/Wasserstein
+contraction used in an earlier law-space lower certificate is false; a
+128-bit Arb counterexample already present in the project certifies the
+failure.  The source-concavity hierarchy and optimizer-recovery theorem do
+not use that assertion and remain valid.  The corrected results identify
+the precise unresolved object: not the limiting value, but the diameter of
+the finite near-minimizer sets.  Analytic-germ rigidity does not determine
+that diameter because it requires exact agreement on an open interval,
+whereas finite-source convergence supplies only metric approximation.
+\end{abstract}
+
+\section{Quantile formulation}
+
+Let $P=\mathcal N(0,\sigma^2)$, let $Q(s)=\sigma\Phi^{-1}(s)$, and put
+$K=k^2>0$.  Write $\mathcal C$ for the closed cone of nondecreasing
+functions in $L^2(0,1)$.  A function $q\in\mathcal C$ is the controlled
+state written in source-quantile coordinates.  Its action law is
+$\mu_q=q_\#\operatorname{Leb}_{(0,1)}$, and the reduced team objective is
+\begin{equation}
+ \mathcal J(q)
+ =K\int_0^1|Q(s)-q(s)|^2\,ds+\mmse(\mu_q),
+ \qquad
+ J^*=\inf_{q\in\mathcal C}\mathcal J(q).
+ \label{eq:J}
+\end{equation}
+Let
+\begin{equation}
+ \mathcal M=\{q\in\mathcal C:\mathcal J(q)=J^*\}
+ \label{eq:M}
+\end{equation}
+be the complete optimizer set.  It is nonempty.  Elements of $\mathcal M$
+are in one-to-one correspondence, modulo null sets, with the monotone
+representatives of globally optimal first controllers.  The second
+controller is then the posterior mean.
+
+For later use, fix any certified feasible value $\overline J\ge J^*$.
+The established Bellman comparison envelope gives, for every $q\in\mathcal
+M$,
+\begin{equation}
+ |q(s)|\le 2|Q(s)|+C,
+ \qquad
+ C=\sqrt2\left(\sigma+\sqrt{\overline J/K}\right)
+     +\sqrt{2\overline J/K}.
+ \label{eq:envelope}
+\end{equation}
+
+\section{Audit: the relative-Fisher contraction is false}
+
+For densities $p,r$, write
+\[
+ \FI(p\Vert r)=\int p\left|\partial_y\log(p/r)\right|^2dy.
+\]
+The assertion
+\begin{equation}
+ \FI(\varphi*\mu\Vert\varphi*\nu)
+ \le W_2^2(\mu,\nu)
+ \label{eq:false}
+\end{equation}
+is false, as is the stronger claim with the cost of an arbitrary prescribed
+coupling on the right.  Relative Fisher information does not have the
+joint-convexity/data-processing property needed for that deduction.
+
+\begin{proposition}[Certified binary counterexample]
+Let
+\[
+ \nu=\tfrac12(\delta_{-a}+\delta_a),\qquad
+ \mu=\tfrac12(\delta_{-b}+\delta_b),
+ \qquad
+ a=1.395,\quad b=1.42625.
+\]
+Then
+\begin{equation}
+ \FI(\varphi*\mu\Vert\varphi*\nu)
+ >0.00102782895091844
+ >0.0009765625=(b-a)^2=W_2^2(\mu,\nu).
+ \label{eq:binary-counterexample}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The output score of the symmetric binary input at amplitude $c$ is
+$-y+c\tanh(cy)$.  Therefore the left side of
+\eqref{eq:binary-counterexample} is
+\[
+ \E_{Z\sim\mathcal N(0,1)}
+ \left[b\tanh\{b(b+Z)\}-a\tanh\{a(b+Z)\}\right]^2.
+\]
+The frozen script
+\texttt{output/certificates/certify\_fisher\_w2\_counterexample\_arb.py}
+partitions $[-10,10]$ into $20{,}000$ rational cells, lower-encloses the
+nonnegative integral on those cells with 128-bit Arb arithmetic, and drops
+the nonnegative exterior tails.  Its certified lower endpoint is
+$0.0010278289509184415480\ldots$.  The script SHA-256 is
+\begin{center}
+\footnotesize
+\texttt{a5fa22afbf30786005d4b3bb95f8a}\allowbreak
+\texttt{cdc4e5875b4a46c8d0c840ad1c5eccb6e3f}.
+\end{center}
+The transport value is the exact rational $(1/32)^2$.
+\end{proof}
+
+Consequently, the earlier MMSE lower minorant obtained by subtracting
+$W_2^2$ from a Fisher tangent, and every unrestricted lower bracket built
+on that minorant, must be withdrawn.  The exact Fisher tangent identity
+itself remains valid.  More importantly here, the shifted-source
+concavity hierarchy, its explicit value gap, and optimizer recovery use no
+relative-Fisher contraction and are unaffected.
+
+\section{A monotone centroid upper hierarchy}
+
+Let $I_{m,\ell}=[\ell/m,(\ell+1)/m)$ and let $\Pi_m$ be conditional
+expectation on these cells.  Set
+\begin{equation}
+ x_{m,\ell}=m\int_{I_{m,\ell}}Q(s)\,ds,
+ \qquad
+ d_m=\|Q-\Pi_mQ\|_2.
+ \label{eq:centroids}
+\end{equation}
+For the Gaussian source, if $z_\ell=\Phi^{-1}(\ell/m)$ and
+$\phi(z_0)=\phi(z_m)=0$, then
+\begin{align}
+ x_{m,\ell}&=m\sigma\{\phi(z_\ell)-\phi(z_{\ell+1})\},
+ \label{eq:gaussian-centroid}\\
+ d_m^2&=\sigma^2-\frac1m\sum_{\ell=0}^{m-1}x_{m,\ell}^2.
+ \label{eq:gaussian-dm}
+\end{align}
+
+Let $\mathcal C_m\subset\mathcal C$ be the monotone functions constant on
+the $m$ cells, and put
+\begin{equation}
+ U_m=\min_{q\in\mathcal C_m}\mathcal J(q).
+ \label{eq:Um}
+\end{equation}
+Writing the cell values as $u_0\le\cdots\le u_{m-1}$ gives the exact finite
+program
+\begin{equation}
+ U_m=K d_m^2+\min_{u_0\le\cdots\le u_{m-1}}
+ \left\{
+  \frac K m\sum_{\ell=0}^{m-1}(x_{m,\ell}-u_\ell)^2
+  +\mmse\left(\frac1m\sum_{\ell=0}^{m-1}\delta_{u_\ell}\right)
+ \right\}.
+ \label{eq:finite-upper}
+\end{equation}
+Thus this is a deterministic finite-source problem, plus the known source
+within-cell variance $Kd_m^2$; it is not a randomized relaxation.
+
+\begin{theorem}[Monotone upper hierarchy]
+Along divisibility refinements,
+\begin{equation}
+ J^*\le U_{qm}\le U_m,
+ \qquad
+ \lim_{n\to\infty}U_{2^n}=J^*.
+ \label{eq:upper-hierarchy}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first two assertions follow from
+$\mathcal C_m\subset\mathcal C_{qm}\subset\mathcal C$.  For every
+$q\in\mathcal C$, the conditional expectations $\Pi_{2^n}q$ are monotone
+and converge to $q$ in $L^2$.  Their action laws converge in $W_2$, and
+Gaussian-channel MMSE is continuous under this convergence.  Hence
+$\mathcal J(\Pi_{2^n}q)\to\mathcal J(q)$.  Apply this to a global optimizer.
+\end{proof}
+
+Together with the already proved shifted-source lower hierarchy $L_m$,
+this supplies a genuine monotone squeeze
+\[
+ L_{2^n}\uparrow J^*,\qquad U_{2^n}\downarrow J^*.
+\]
+The next sections show that the upper problems also recover the complete
+optimizer set rather than only the value.
+
+\section{Uniform approximation of every global branch}
+
+For $m\ge3$, put
+\begin{align}
+ a_m^{\rm G}&=\Phi^{-1}(1-1/m),
+ &L_m^{\rm G}&=\sigma a_m^{\rm G},
+ &M_m^{\rm G}&=2L_m^{\rm G}+C,
+ \label{eq:tail-defs}\\
+ \tau_m^2
+ &=8\sigma^2\left\{a_m^{\rm G}\phi(a_m^{\rm G})+\frac1m\right\}
+   +8C\sigma\phi(a_m^{\rm G})+\frac{2C^2}{m},
+ \label{eq:tau}\\
+ e_m^2&=\frac{4(M_m^{\rm G})^2}{m}+\tau_m^2.
+ \label{eq:em}
+\end{align}
+Both $d_m$ and $e_m$ tend to zero.
+
+\begin{lemma}[Uniform cell-variation bound]
+Every global optimizer $q\in\mathcal M$ satisfies
+\begin{equation}
+ \|q-\Pi_mq\|_2\le e_m.
+ \label{eq:uniform-projection}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the central cells contained in $[1/m,1-1/m]$, the envelope
+\eqref{eq:envelope} gives $|q|\le M_m^{\rm G}$.  If $\omega_\ell$ is the
+oscillation of a nondecreasing $q$ on such a cell, its contribution to the
+conditional-mean error is at most $m^{-1}\omega_\ell^2$.  The central
+oscillations have total sum at most $2M_m^{\rm G}$, so their squared sum is
+at most $4(M_m^{\rm G})^2$.  On the two tail cells, conditional expectation
+only decreases the second moment, while
+$q(s)^2\le(2|Q(s)|+C)^2$.  Direct Gaussian tail integration gives exactly
+\eqref{eq:tau}.  Adding the bounds proves \eqref{eq:uniform-projection}.
+\end{proof}
+
+For $q\in\mathcal C$ and $r\in(0,1)$ define the sampled step encoder
+\begin{equation}
+ (S_{m,r}q)(s)=q\left(\frac{\ell+r}{m}\right),
+ \qquad s\in I_{m,\ell}.
+ \label{eq:sampled-step}
+\end{equation}
+Values at the countably many discontinuities may be assigned arbitrarily.
+
+\begin{lemma}[Exact sampling averages]
+Let $e(q)=\|q-\Pi_mq\|_2$.  Then
+\begin{align}
+ \int_0^1\mathcal J(S_{m,r}q)\,dr
+ &\le \mathcal J(q)+2K d_m e(q),
+ \label{eq:average-cost}\\
+ \int_0^1\|S_{m,r}q-q\|_2^2\,dr
+ &=2e(q)^2.
+ \label{eq:average-distance}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The action laws obey the barycenter identity
+\begin{equation}
+ \mu_q=\int_0^1\mu_{S_{m,r}q}\,dr.
+ \label{eq:action-barycenter}
+\end{equation}
+Gaussian-channel MMSE is concave in the input law: for every fixed decoder
+its risk is linear in the input law, and MMSE is the infimum of those linear
+risks.  Therefore
+\[
+ \int_0^1\mmse(\mu_{S_{m,r}q})\,dr\le\mmse(\mu_q).
+\]
+
+Within a cell, let $S,T$ be independent uniform points.  The difference
+between the independent-pair transport average
+$\E|Q(S)-q(T)|^2$ and the matched average
+$\E|Q(S)-q(S)|^2$ is $2\operatorname{Cov}(Q(S),q(S))$.  Summing cells and
+using Cauchy--Schwarz bounds the excess by $2d_me(q)$.  This proves
+\eqref{eq:average-cost}.  Similarly,
+$\E|q(S)-q(T)|^2=2\operatorname{Var}(q(S))$ on each cell, which proves
+\eqref{eq:average-distance}.
+\end{proof}
+
+Define the completely explicit value tolerance
+\begin{equation}
+ \alpha_m=2K d_m e_m.
+ \label{eq:alpha}
+\end{equation}
+
+\begin{corollary}[Explicit upper value gap]
+For every $m\ge3$,
+\begin{equation}
+ 0\le U_m-J^*\le\alpha_m.
+ \label{eq:upper-gap}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{eq:average-cost} to any $q\in\mathcal M$ and use
+$e(q)\le e_m$.  At least one sampled step encoder has cost no larger than
+the average, while $U_m$ is the minimum over all step encoders.
+\end{proof}
+
+\section{Hausdorff recovery of the complete optimizer set}
+
+Define the finite-dimensional near-minimizer set
+\begin{equation}
+ \mathcal A_m=
+ \{q\in\mathcal C_m:\mathcal J(q)\le U_m+2\alpha_m\}.
+ \label{eq:Am}
+\end{equation}
+It is nonempty and compact.
+
+\begin{lemma}[Strong stability of minimizing sequences]
+If $q_n\in\mathcal C$ and $\mathcal J(q_n)\to J^*$, then
+\begin{equation}
+ \operatorname{dist}_{L^2}(q_n,\mathcal M)\longrightarrow0.
+ \label{eq:stability}
+\end{equation}
+Moreover, every sequence in $\mathcal M$ has an $L^2$-convergent
+subsequence whose limit lies in $\mathcal M$.
+\end{lemma}
+
+\begin{proof}
+The transport term bounds $\|Q-q_n\|_2$, hence $\|q_n\|_2$.  The
+corresponding action laws are tight.  Along a subsequence their quantile
+functions converge almost everywhere and weakly in $L^2$ to a monotone
+$q$.  Gaussian-channel MMSE is weakly continuous at every finite-second-
+moment limit, without requiring convergence of the approximating second
+moments.  Weak lower semicontinuity of the transport term therefore gives
+$\mathcal J(q)\le J^*$, so $q\in\mathcal M$.  MMSE continuity and
+$\mathcal J(q_n)\to\mathcal J(q)$ then imply
+\[
+ \|Q-q_n\|_2^2\longrightarrow\|Q-q\|_2^2.
+\]
+Weak convergence plus convergence of these Hilbert norms gives
+$q_n\to q$ strongly in $L^2$.  A contradiction argument proves the uniform
+distance assertion.  The same proof applied to a sequence already in
+$\mathcal M$ proves compactness.
+\end{proof}
+
+\begin{theorem}[Optimizer-set Hausdorff recovery and isolation]
+\label{thm:hausdorff}
+Let $d_H$ denote Hausdorff distance in $L^2(0,1)$.  Then
+\begin{equation}
+ d_H(\mathcal A_m,\mathcal M)\longrightarrow0.
+ \label{eq:Hausdorff}
+\end{equation}
+More precisely:
+\begin{enumerate}
+\item for every $q\in\mathcal M$ there is
+      $q_m\in\mathcal A_m$ with
+      $\|q-q_m\|_2\le2e_m$;
+\item every $r\in\mathcal A_m$ satisfies
+      $\mathcal J(r)\le J^*+3\alpha_m$;
+\item the exact optimizer class is
+\begin{equation}
+ \boxed{
+ \mathcal M=
+ \bigcap_{N\ge1}\overline{
+   \bigcup_{n\ge N}\mathcal A_{2^n}}^{\,L^2}.}
+ \label{eq:exact-class}
+\end{equation}
+\item uniqueness is equivalent to a finite-dimensional diameter limit:
+\begin{equation}
+ \boxed{
+ \mathcal M\text{ is a singleton}
+ \quad\Longleftrightarrow\quad
+ \operatorname{diam}_{L^2}(\mathcal A_{2^n})\longrightarrow0.}
+ \label{eq:diameter-criterion}
+\end{equation}
+\item for every selected $r_m\in\mathcal A_m$,
+\begin{equation}
+ \boxed{
+ \mathcal M\subset
+ B_{L^2}\left(r_m,\,2e_m+\operatorname{diam}_{L^2}(\mathcal A_m)\right).}
+ \label{eq:isolation-ball}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $q\in\mathcal M$.  The nonnegative random variables
+\[
+ C_r=\mathcal J(S_{m,r}q)-J^*,
+ \qquad D_r=\|S_{m,r}q-q\|_2^2
+\]
+satisfy $\int C_rdr\le\alpha_m$ and
+$\int D_rdr\le2e_m^2$.  Hence some $r$ obeys
+\[
+ C_r/\alpha_m+D_r/(2e_m^2)\le2,
+\]
+with the zero-denominator cases interpreted by continuity.  For this $r$,
+$C_r\le2\alpha_m$ and $D_r\le4e_m^2$.  Since $U_m\ge J^*$,
+$S_{m,r}q\in\mathcal A_m$.  This proves item 1.
+
+For $r\in\mathcal A_m$, the upper gap \eqref{eq:upper-gap} gives
+\[
+ \mathcal J(r)\le U_m+2\alpha_m\le J^*+3\alpha_m,
+\]
+which proves item 2.  Since $\alpha_m\to0$, the strong-stability lemma
+shows that the maximal distance from $\mathcal A_m$ to $\mathcal M$ tends
+to zero.  Item 1 supplies the reverse Hausdorff direction because
+$e_m\to0$.  This proves \eqref{eq:Hausdorff} and the Kuratowski identity
+\eqref{eq:exact-class}.
+
+If $\mathcal M$ is a singleton, Hausdorff convergence forces
+$\operatorname{diam}(\mathcal A_{2^n})\to0$.  Conversely, for $q_1,q_2\in\mathcal M$,
+item 1 supplies $r_{1,m},r_{2,m}\in\mathcal A_m$ and hence
+\[
+ \|q_1-q_2\|_2
+ \le4e_m+\operatorname{diam}(\mathcal A_m).
+\]
+The right side tends to zero under the diameter hypothesis, proving
+uniqueness.  Finally, for arbitrary $q\in\mathcal M$, use item 1 and the
+triangle inequality from its approximant in $\mathcal A_m$ to the selected
+$r_m$.  This proves \eqref{eq:isolation-ball}.
+\end{proof}
+
+The diameter in \eqref{eq:diameter-criterion} is itself the compact
+$2m$-variable program
+\begin{equation}
+ \operatorname{diam}(\mathcal A_m)^2
+ =\max_{u,v\in\mathcal A_m}
+   \frac1m\sum_{\ell=0}^{m-1}(u_\ell-v_\ell)^2,
+ \label{eq:diameter-program}
+\end{equation}
+where membership in $\mathcal A_m$ is imposed using the same finite
+Gaussian-mixture MMSE objective as in \eqref{eq:finite-upper}.  The
+transport sublevel gives an explicit compact action box.  Gaussian-mixture
+integrals and their noise tails can be outward-enclosed, so interval
+branch-and-bound computes upper and lower enclosures of
+\eqref{eq:diameter-program} to every prescribed positive tolerance.
+Thus \eqref{eq:isolation-ball} is a genuine computable all-optimizer radius,
+not merely a compactness statement.
+
+Under uniqueness, the entire finite near-minimizer set collapses to the
+unique action quantile.  The monotone first controllers converge strongly
+in $L^2$ under the common source-quantile coupling; their posterior-mean
+second controllers then converge strongly in $L^2$ under the natural
+Gaussian-noise coupling.
+
+\section{A full-sequence regularized selector}
+
+The optimizer-set theorem can be pushed one step further without assuming
+that $\mathcal M$ is a singleton.  The result below selects one optimizer by
+an external metric convention.  It is useful to separate this genuine
+full-sequence convergence statement from a proof of intrinsic uniqueness.
+
+For $r\in L^2(0,1)$, let
+\begin{equation}
+ P_{\mathcal M}(r)
+ =\arg\min_{q\in\mathcal M}\|q-r\|_2
+ \label{eq:metric-projection}
+\end{equation}
+be the metric projection set.  It is nonempty because $\mathcal M$ is
+strongly compact.
+
+\begin{lemma}[Unique metric references are dense]
+For every $r_0\in L^2(0,1)$, every $q_0\in P_{\mathcal M}(r_0)$, and every
+$t\in(0,1)$, put $r_t=(1-t)r_0+tq_0$.  Then
+\begin{equation}
+ P_{\mathcal M}(r_t)=\{q_0\},
+ \label{eq:unique-projection}
+\end{equation}
+and, for every $q\in\mathcal M$,
+\begin{equation}
+ \|r_t-q\|_2^2-\|r_t-q_0\|_2^2
+ \ge t\|q-q_0\|_2^2.
+ \label{eq:projection-growth}
+\end{equation}
+In particular, references having a unique nearest global optimizer are
+dense in $L^2(0,1)$.
+\end{lemma}
+
+\begin{proof}
+Direct expansion gives
+\begin{align*}
+ \|r_t-q\|_2^2-\|r_t-q_0\|_2^2
+ ={}&(1-t)\{\|r_0-q\|_2^2-\|r_0-q_0\|_2^2\}
+     +t\|q-q_0\|_2^2.
+\end{align*}
+The first term is nonnegative by the definition of $q_0$.  This proves
+\eqref{eq:projection-growth}, strictness for $q\ne q_0$, and density as
+$t\downarrow0$.
+\end{proof}
+
+Fix now a reference $r$ for which
+$P_{\mathcal M}(r)=\{q^\dagger\}$.  Let $m_n=2^n$ and choose positive
+regularization weights $\varepsilon_n$ such that
+\begin{equation}
+ \varepsilon_n\downarrow0,
+ \qquad
+ \frac{\alpha_{m_n}}{\varepsilon_n}\longrightarrow0.
+ \label{eq:epsilon-scale}
+\end{equation}
+For example, after omitting any zero terms, one may take
+$\varepsilon_n=\sqrt{\alpha_{m_n}}$.  Define $q_n$ by the entirely
+finite-dimensional program
+\begin{equation}
+ q_n\in\arg\min_{q\in\mathcal C_{m_n}}
+ \left\{\mathcal J(q)+\varepsilon_n\|q-r\|_2^2\right\}.
+ \label{eq:regularized-finite}
+\end{equation}
+
+\begin{theorem}[Full-sequence selection of one global optimizer]
+Every choice of exact minimizer in \eqref{eq:regularized-finite} satisfies
+\begin{equation}
+ \boxed{\quad q_n\longrightarrow q^\dagger
+        \quad\text{strongly in }L^2(0,1).\quad}
+ \label{eq:selector-convergence}
+\end{equation}
+Thus nonuniqueness of the finite regularized programs causes no ambiguity in
+the limit.  The associated posterior-mean second controllers converge
+strongly in $L^2$ under the common source-quantile/Gaussian-noise coupling.
+\end{theorem}
+
+\begin{proof}
+For $q^\dagger\in\mathcal M$, the proof of
+Theorem~\ref{thm:hausdorff} supplies a sampled step encoder
+$s_n\in\mathcal C_{m_n}$ such that
+\begin{equation}
+ \mathcal J(s_n)\le J^*+2\alpha_{m_n},
+ \qquad
+ \|s_n-q^\dagger\|_2\le2e_{m_n}.
+ \label{eq:selector-recovery}
+\end{equation}
+Optimality of $q_n$ gives
+\begin{align}
+ \mathcal J(q_n)+\varepsilon_n\|q_n-r\|_2^2
+ &\le J^*+2\alpha_{m_n}
+      +\varepsilon_n\|s_n-r\|_2^2.
+ \label{eq:selector-optimality}
+\end{align}
+Since $\mathcal J(q_n)\ge J^*$, this first implies
+\begin{equation}
+ \mathcal J(q_n)-J^*
+ \le2\alpha_{m_n}+\varepsilon_n\|s_n-r\|_2^2
+ \longrightarrow0.
+ \label{eq:selector-minseq}
+\end{equation}
+The strong-stability lemma makes $\{q_n\}$ strongly precompact and places
+all of its cluster points in $\mathcal M$.  Dividing
+\eqref{eq:selector-optimality} by $\varepsilon_n$ and again using
+$\mathcal J(q_n)\ge J^*$ yields
+\begin{equation}
+ \|q_n-r\|_2^2
+ \le\frac{2\alpha_{m_n}}{\varepsilon_n}+\|s_n-r\|_2^2.
+ \label{eq:selector-distance}
+\end{equation}
+Equations \eqref{eq:epsilon-scale} and \eqref{eq:selector-recovery} show
+that the right side converges to $\|q^\dagger-r\|_2^2$.  Hence every
+cluster point is a nearest point in $\mathcal M$ to $r$, and the assumed
+uniqueness of that nearest point forces every cluster point to equal
+$q^\dagger$.  Strong precompactness then upgrades subsequential convergence
+to the full convergence \eqref{eq:selector-convergence}.  Convergence of
+the posterior decoders follows from Gaussian-MMSE continuity and the
+orthogonal-projection norm identity, exactly as in optimizer recovery.
+\end{proof}
+
+This theorem is not circular if the reference $r$ is fixed independently
+and the uniqueness of its metric projection is established independently.
+It is also not an intrinsic uniqueness theorem.  If $\mathcal M$ has two
+members, different generic references can select different members.  The
+density lemma proves that a suitable reference always exists, but its proof
+chooses a nearest optimizer $q_0$ first; using that construction as an
+``identification algorithm'' would be tautological.  Thus
+\eqref{eq:regularized-finite} gives a rigorous convention-dependent selector
+and a full convergent finite hierarchy, not a solution of the question
+whether the canonical team problem itself has only one optimizer.
+
+A deterministic lexicographic selector can likewise be defined abstractly.
+Choose a dense sequence $\{g_j\}$ in $L^2$, successively minimize
+$\langle q,g_j\rangle$ over the compact survivor set from the preceding
+coordinates, and intersect the resulting nested compact sets.  The
+intersection is one point because the coordinates separate $L^2$.
+However, realizing all lexicographic levels by one predetermined sequence
+of finite regularization weights requires convergence moduli for the
+preceding levels.  Arbitrarily flat objectives admit no universal
+separation of those scales.  Without such a modulus, the lexicographic
+construction is an iterated-limit tie-break, whereas
+Theorem~\ref{eq:selector-convergence} is a genuine full-sequence result once
+a unique metric reference is supplied.
+
+\section{Why this does not yet identify one canonical branch}
+
+The theorem reduces exact branch identification to one quantity:
+\[\operatorname{diam}(\mathcal A_{2^n}).\]
+The value squeeze $L_{2^n}\uparrow J^*\downarrow U_{2^n}$ says nothing by
+itself about this diameter.  This is not a technical omission in the
+$\Gamma$-convergence argument.  Exact minimizers of converging functionals
+can select only one of several limiting minimizers; for example, arbitrarily
+small tilted perturbations of $(x^2-1)^2$ select one endpoint although the
+limit has two global minimizers.  The enlarged sets $\mathcal A_m$ repair
+that loss by retaining approximants to every limiting branch, but their
+diameter must still be controlled.
+
+The occupied-germ rigidity theorem also does not close the gap.  It says
+that two matched Bellman policies which agree \emph{exactly} on one open
+occupied interval are identical.  Hausdorff or $\Gamma$ convergence gives
+only $L^2$ approximation, never exact equality of a germ.  Analytic
+continuation has no uniform inverse modulus of this kind.  In the canonical
+tail, bounded central changes affect remote posterior jets only at relative
+scale
+\[
+ \exp\{-(0.4813956\ldots-o(1))C_n^2\},
+\]
+and no finite continuous collection of posterior or Maxwell observables
+identifies the central law.  The neutral tail phase and stable tail-shape
+mode give a second reason that finitely many asymptotic boundary numbers do
+not select a central connector.
+
+Consequently there are two mathematically sufficient ways to complete the
+canonical problem:
+\begin{enumerate}
+\item prove, by a structural estimate or an inductive interval cone, an
+      explicit sequence $\delta_n\downarrow0$ satisfying
+      $\operatorname{diam}(\mathcal A_{2^n})\le\delta_n$; or
+\item globally confine $\mathcal M$ to one branch tube and prove a validated
+      infinite-dimensional contraction/strict all-test inequality in that
+      tube, including the neutral tail phase and all Maxwell switches.
+\end{enumerate}
+Neither statement follows from value convergence, analytic-germ rigidity,
+or the current finite computations.  Thus \eqref{eq:exact-class} is an exact
+constructive characterization of the global optimal policy class, while
+\eqref{eq:diameter-criterion} is the precise unresolved uniqueness and
+branch-identification certificate.
+
+\end{document}

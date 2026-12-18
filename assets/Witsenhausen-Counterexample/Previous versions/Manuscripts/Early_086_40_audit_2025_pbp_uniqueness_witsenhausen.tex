@@ -1,0 +1,366 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,
+  citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{
+  pdftitle={An Exact Audit of the 2025 Person-by-Person Fixed-Point Uniqueness Claim},
+  pdfauthor={Analytical research note}
+}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\BR}{\operatorname{BR}}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An Exact Audit of the 2025 Person-by-Person\\
+Fixed-Point Uniqueness Claim for Witsenhausen's Counterexample}
+\author{Analytical research note}
+\date{August 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Telsang, Djouadi, and Charalambous state that their two coupled
+person-by-person integral equations for Witsenhausen's counterexample have a
+unique fixed point in $L^2\times L^2$.  At the canonical parameters
+$k=0.2$, $\sigma_x=5$, and unit observation-noise variance, the equations
+instead have three explicit affine solutions.  Each solution is a pair of
+mutual \emph{global} best responses, not merely a stationary pair.  We give
+the exact factorization producing the three branches and audit the two
+proposed uniqueness arguments.  The conclusion is deliberately limited:
+the coupled equations remain useful necessary person-by-person conditions,
+but their claimed uniqueness cannot be used to select, identify, or prove
+uniqueness of the unrestricted team-global Witsenhausen optimizer.
+\end{abstract}
+
+\section{Scope and source record}
+
+The audited source is arXiv:2509.11013v1, submitted September 13, 2025
+\cite{TDC2025}.  Its equations (1)--(5) give the coupled encoder/decoder
+conditions.  Theorem III.4(ii), on page 10 of the source PDF, states that
+there is a unique fixed-point solution in $L^2\times L^2$.  The contraction
+argument continues on page 11, using equations (94)--(106); an alternative
+inverse-function argument follows in equation (107) on the same page.
+Table~\ref{tab:source-map} records the precise parts under review.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.25\linewidth}p{0.38\linewidth}@{}}
+\toprule
+Item & Source location & Role in this note \\
+\midrule
+Coupled PbP equations & Eqs. (1)--(5), pp. 1--2
+  & Rewritten as \eqref{eq:encoder}--\eqref{eq:decoder}. \\
+Fixed-point claim & Thm. III.4(ii), p. 10
+  & Directly contradicted by Theorem~\ref{thm:three}. \\
+Contraction proof & Eqs. (94)--(106), pp. 10--11
+  & Audited in \S\ref{sec:proof-audit}. \\
+Inverse-function proof & Eq. (107), p. 11
+  & Audited in \S\ref{subsec:ift}. \\
+\bottomrule
+\end{tabular}
+\caption{Source map for arXiv:2509.11013v1 \cite{TDC2025}.}
+\label{tab:source-map}
+\end{table}
+
+This note audits only the fixed-point uniqueness claim.  It does not dispute
+the elementary conditional-mean decoder identity, nor does it claim a
+closed-form solution of the unrestricted team problem.
+
+\section{The exact canonical equations}
+
+Let
+\[
+ X\sim\N(0,25),\qquad Z\sim\N(0,1),\qquad K=k^2=\frac1{25},
+\]
+with $X$ and $Z$ independent.  Write the controlled state as
+$T(x)=x+\gamma_1(x)$, the observation as $Y=T(X)+Z$, and the second
+controller as $h(Y)$.  The team cost is
+\begin{equation}
+ J(T,h)=\E\!\left[K\{T(X)-X\}^2+\{T(X)-h(T(X)+Z)\}^2\right].
+ \label{eq:cost}
+\end{equation}
+The canonical specialization of the source's equations (1)--(5) is
+\begin{align}
+ T(x)
+ &=x-\frac1K\E_Z\!\left[T(x)-h(T(x)+Z)\right]
+   -\frac1{2K}\E_Z\!\left[
+       Z\{T(x)-h(T(x)+Z)\}^2\right],
+ \label{eq:encoder}\\
+ h(y)
+ &=\E[T(X)\mid T(X)+Z=y] \notag\\
+ &=\frac{\displaystyle\int_{\R}T(\xi)
+       e^{-\{y-T(\xi)\}^2/2}\,P_X(\dd\xi)}
+       {\displaystyle\int_{\R}
+       e^{-\{y-T(\xi)\}^2/2}\,P_X(\dd\xi)}.
+ \label{eq:decoder}
+\end{align}
+The factor $1/2$ in \eqref{eq:encoder} becomes $1/(2\tau^2)$ before the
+outer factor $1/K$ when $Z\sim\N(0,\tau^2)$.  Equation
+\eqref{eq:encoder} is the integrated-by-parts first-controller stationarity
+condition used by the source.  Equation \eqref{eq:decoder} is the unique
+$L^2$ decoder best response for fixed $T$.
+
+\section{Three exact affine best-response fixed points}
+
+\begin{theorem}[Exact multiplicity at the canonical parameters]
+\label{thm:three}
+Equations \eqref{eq:encoder}--\eqref{eq:decoder} have at least three
+distinct affine solutions
+\[
+ T_a(x)=ax,\qquad h_a(y)=b_a y,
+ \qquad b_a=\frac{25a^2}{1+25a^2}.
+\]
+The three controlled-state gains are
+\begin{equation}
+ a_- =\frac{5-\sqrt{21}}{10},\qquad
+ a_0,\qquad
+ a_+ =\frac{5+\sqrt{21}}{10},
+ \label{eq:roots}
+\end{equation}
+where $a_0$ is the unique real root of $25a^3+a-1=0$.  Explicitly, with
+real cube roots,
+\[
+ a_0=
+ \sqrt[3]{\frac{45+\sqrt{2037}}{2250}}+
+ \sqrt[3]{\frac{45-\sqrt{2037}}{2250}}.
+\]
+Moreover,
+\[
+ b_{a_-}=a_-,\qquad b_{a_0}=1-a_0,
+ \qquad b_{a_+}=a_+.
+\]
+Every pair $(T_a,h_a)$ is a pair of mutual global best responses.
+\end{theorem}
+
+\begin{proof}
+Fix $T_a(x)=ax$.  Since $(aX,aX+Z)$ is jointly Gaussian, conditional
+expectation gives the unique decoder best response
+\begin{equation}
+ h_a(y)=\frac{\Var(aX)}{\Var(aX)+\Var(Z)}y
+       =\frac{25a^2}{1+25a^2}y=b_a y.
+ \label{eq:decoder-br}
+\end{equation}
+
+Conversely, fix $h(y)=by$.  Conditional on $X=x$, choosing the controlled
+state $t$ incurs
+\begin{align}
+ C_x(t)
+ &=K(t-x)^2+\E_Z\{t-b(t+Z)\}^2 \notag\\
+ &=K(t-x)^2+(1-b)^2t^2+b^2.
+ \label{eq:point-cost}
+\end{align}
+This is strictly convex because $K+(1-b)^2>0$.  Hence its unique global
+minimizer is
+\begin{equation}
+ \BR_1(b)(x)=\frac{K}{K+(1-b)^2}x.
+ \label{eq:encoder-br}
+\end{equation}
+The same identity follows directly from \eqref{eq:encoder}, since for
+$t=T(x)$,
+\[
+ \E_Z[t-b(t+Z)]=(1-b)t,
+ \qquad
+ \frac12\E_Z\!\left[Z\{t-b(t+Z)\}^2\right]
+   =-b(1-b)t.
+\]
+
+Combining \eqref{eq:decoder-br} and \eqref{eq:encoder-br} with $K=1/25$
+gives
+\begin{equation}
+ a=\frac{(1+25a^2)^2}{(1+25a^2)^2+25}.
+ \label{eq:self-consistency}
+\end{equation}
+After clearing the positive denominator, \eqref{eq:self-consistency}
+factorizes exactly as
+\begin{equation}
+ (25a^2-25a+1)(25a^3+a-1)=0.
+ \label{eq:factorization}
+\end{equation}
+The quadratic gives $a_-$ and $a_+$.  The cubic is strictly increasing
+because its derivative is $75a^2+1$, so it has exactly one real root,
+$a_0$.  The identities for $b_a$ follow from the corresponding factors.
+Strict convexity in \eqref{eq:point-cost} and conditional-mean optimality in
+\eqref{eq:decoder-br} prove mutual global best-response optimality.
+\end{proof}
+
+For orientation only,
+\[
+ (a_-,a_0,a_+)\approx
+ (0.0417424305,\ 0.3031960455,\ 0.9582575695).
+\]
+These functions belong simultaneously to the natural reference-space class
+$L^2(P_X)\times L^2(P_Z)$ used by a change-of-measure formulation; they also
+have finite second moment under every induced Gaussian observation law in
+this affine family.  Thus all three lie in any probability-weighted $L^2$
+interpretation that includes the paper's affine strategies.
+
+\begin{remark}[Why the superscript ``optimal'' does not remove the roots]
+The source denotes a fixed point by a superscript $o$, but equations
+\eqref{eq:encoder}--\eqref{eq:decoder} contain no team-global comparison.
+Renaming a solution cannot exclude the other two algebraic solutions.  If
+Theorem III.4(ii) were instead read as uniqueness only among strategies
+already known to be team-global, its fixed-point proof would not establish
+that restricted assertion.
+\end{remark}
+
+\section{Audit of the proposed uniqueness proofs}
+\label{sec:proof-audit}
+
+The exact multiplicity theorem already disproves unrestricted fixed-point
+uniqueness under the natural $L^2$ interpretation.  The following defects
+locate why the two source arguments do not evade that contradiction.
+
+\subsection{The function space is not specified}
+
+An $L^2$ space is defined only after specifying its underlying measure.
+Theorem III.4 writes $L^2\times L^2$ without specifying the two measures,
+even though its components have different variables and its equation (97)
+mixes Lebesgue integration in one block with $P_X$ integration in the other.
+Under the natural probability-weighted interpretation, all three affine
+solutions above are included.  Under unweighted Lebesgue
+$L^2(\R,\dd x)$, affine strategies and the inhomogeneous function
+$x\mapsto x$ are excluded, so that interpretation would not cover either
+the canonical admissible class or the affine policies discussed in the
+source.
+
+\subsection{The contraction argument does not produce a contraction}
+
+For any scalar $c>0$, rescaling a norm by
+$\|u\|_c=c\|u\|$ leaves every Lipschitz quotient unchanged:
+\begin{equation}
+ \frac{\|F(u)-F(v)\|_c}{\|u-v\|_c}
+ =\frac{\|F(u)-F(v)\|}{\|u-v\|}.
+ \label{eq:norm-scaling}
+\end{equation}
+Consequently, dividing both sides of an $L^2\times L^2$ norm by
+$\ell+1$, as proposed after the source's equation (106), cannot turn a map
+with Lipschitz constant $\ell$ into a contraction.
+
+Continuous Frechet differentiability gives local derivative bounds, not a
+single global constant below one on the whole Banach space.  Banach's
+contraction theorem requires a specified complete set $S$, invariance
+$F(S)\subseteq S$, and a uniform constant $q<1$ on $S$
+\cite[Ch.~1]{Zeidler1986}.  The source supplies none of these.  Its displayed
+supremum is at most a pair-dependent bound along a line segment, and no
+estimate makes it uniformly smaller than one.  Increasing $k^2$ is neither
+an assumption of Theorem III.4 nor a bound on the posterior-mean block,
+which does not contain $k^2$.
+
+\subsection{Pointwise differentiation is not Frechet differentiation in
+\texorpdfstring{$L^2$}{L2}}
+
+The passage from the pointwise mean-value limit in the source's equation
+(100) to the norm limit in its equation (98) requires a dominating
+integrable bound uniform in the perturbation.  No such bound is supplied.
+For example, the decoder block contains the denominator
+\[
+ D_T(y)=\int_{\R}e^{-\{y-T(\xi)\}^2/2}\,P_X(\dd\xi).
+\]
+Although $D_T(y)>0$ pointwise, it can approach zero in the tails.  The
+derivative formula therefore contains inverse powers of a quantity with no
+positive uniform lower bound.  Pointwise differentiability of the
+integrand alone proves neither that the nonlinear operator is an
+$L^2\times L^2$ self-map nor that its proposed derivative is bounded.
+Those mapping, domination, and remainder estimates would have to be proved
+in explicitly weighted spaces.
+
+\subsection{The inverse-function argument is local and lacks an invertible
+derivative}
+\label{subsec:ift}
+
+Write the left side of the source's equation (107) abstractly as
+\[
+ G(u)=u+A(u),\qquad DG(0)=I+DA(0).
+\]
+The homogeneous equation $z+DA(0)z=0$ tests whether $-1$, not $+1$, is an
+eigenvalue of $DA(0)$.  More importantly, absence of a nonzero homogeneous
+solution establishes only injectivity of $I+DA(0)$.  In an
+infinite-dimensional Banach space, injectivity does not imply surjectivity
+or the existence of a bounded inverse.  Those are explicit hypotheses of
+the Banach-space inverse function theorem
+\cite[\S15]{Deimling1985}.
+
+Even if the derivative were a bounded isomorphism and all smoothness
+hypotheses held, the theorem would give a unique solution only in a
+neighborhood of the base point for right-hand sides in a corresponding
+neighborhood.  It cannot give uniqueness among all $L^2\times L^2$
+solutions.  In addition, ``$x_0$ sufficiently small'' is not a
+function-space hypothesis for the Gaussian strategy problem: the right-hand
+side is the function $x\mapsto x$, and a Gaussian source is unbounded.
+
+\section{What survives, and what does not}
+
+The audit yields the following exact logical separation.
+\begin{enumerate}[leftmargin=2em,label=\textup{(\roman*)}]
+\item The conditional-mean identity \eqref{eq:decoder} survives as the
+  unique decoder best response for any fixed square-integrable $T$.
+\item Subject to the regularity needed for differentiation and Gaussian
+  integration by parts, \eqref{eq:encoder} survives as a necessary
+  first-controller stationarity condition.
+\item The claim that the coupled equations have a unique fixed point on the
+  natural $L^2$ admissible class is false at the canonical parameters:
+  Theorem~\ref{thm:three} supplies three exact mutual-best-response pairs.
+\item Person-by-person equilibrium is strictly weaker than team-global
+  optimality.  The multiplicity result neither identifies a globally
+  optimal affine branch nor asserts that an affine branch is globally
+  optimal.  Witsenhausen's original counterexample already separates the
+  canonical nonlinear team problem from optimization over linear laws
+  \cite{Witsenhausen1968}.
+\end{enumerate}
+
+\medskip
+\noindent
+\fbox{\parbox{0.94\linewidth}{
+\textbf{Status.}  This note gives an exact analytical refutation of one
+proposed person-by-person uniqueness route.  It does \emph{not} solve the
+unrestricted global Witsenhausen problem.  No global-policy-class or
+team-optimal uniqueness theorem may be inferred from the audited fixed-point
+claim.
+}}
+
+\begin{thebibliography}{9}
+
+\bibitem{TDC2025}
+B. Telsang, S. Djouadi, and C. D. Charalambous,
+``General decentralized stochastic optimal control via change of measure:
+Applications to the Witsenhausen counterexample,''
+\emph{arXiv preprint} arXiv:2509.11013v1, September 13, 2025.
+\url{https://arxiv.org/abs/2509.11013}.
+
+\bibitem{Witsenhausen1968}
+H. S. Witsenhausen,
+``A counterexample in stochastic optimum control,''
+\emph{SIAM Journal on Control}, vol. 6, no. 1, pp. 131--147, 1968.
+\url{https://doi.org/10.1137/0306011}.
+
+\bibitem{Zeidler1986}
+E. Zeidler,
+\emph{Nonlinear Functional Analysis and Its Applications, Vol. I:
+Fixed-Point Theorems}.
+Springer, 1986.
+
+\bibitem{Deimling1985}
+K. Deimling,
+\emph{Nonlinear Functional Analysis}.
+Springer, 1985.
+
+\end{thebibliography}
+
+\end{document}

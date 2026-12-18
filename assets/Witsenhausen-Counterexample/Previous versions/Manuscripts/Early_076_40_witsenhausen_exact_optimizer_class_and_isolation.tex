@@ -1,0 +1,1097 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\allowdisplaybreaks
+
+\title{\textbf{The Exact Unrestricted Optimizer Class for the\\
+Scalar Gaussian Witsenhausen Problem}\\[3pt]
+\large Free-boundary closure, finite switching, and the isolation obstruction}
+\author{}
+\date{August 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give an exact, unrestricted characterization of the optimizer set for
+the scalar Gaussian Witsenhausen problem.  Global controlled-state laws,
+maximizing Schr\"odinger potentials, positive minimizers of a one-function
+functional, and matched monotone Bellman policies satisfying one fixed
+countable family of global obstacle tests are placed in canonical
+bijection.  We derive the corresponding free-boundary system, an exact
+inverse-slope Bregman bound, Picone saturation and order obstructions, and
+a finite source-switching identity expressed as a binary-posterior
+Dirichlet-energy drop.  At second order, all switching-cut inequalities are
+shown to be redundant consequences of translation invariance and Hessian
+positivity.  More strongly, an analytic pair of distinct centered monotone
+Gaussian-channel encoders satisfies the complete finite-switching family,
+including its exact recentering gain, for the canonical value $K=1/25$.
+A mixed smooth/free-boundary spectral gap is isolated as a verifiable
+sufficient condition for local isolation.  Three affine stationary points
+prove genuine nonconvexity in the canonical instance.
+The results identify the complete policy class and the exact remaining
+branch-selection assertion, but they do \emph{not} identify a unique
+canonical nonlinear optimizer or claim a closed-form solution of that
+still-open step.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+\section{The complete unrestricted optimizer class}
+
+Let $K=k^2>0$, let $X\sim\gamma_\sigma=N(0,\sigma^2)$, and let
+$\varphi$ denote the $N(0,1)$ density.  For $\mu\in\mathcal P_2(\mathbb R)$
+write
+\[
+ p_\mu=\varphi*\mu,
+ \qquad \rho_\mu=(\log p_\mu)',
+ \qquad I(p)=\int_{\mathbb R}p\,| (\log p)'|^2,
+ \qquad
+ \mathcal F(\mu)=K W_2^2(\gamma_\sigma,\mu)+1-I(p_\mu).
+\]
+Define the ground-state potential domain
+\[
+ \begin{split}
+ \mathfrak Q_G=\biggl\{q\in L^1_{\rm loc}(\mathbb R):\;&q\le2
+ \ \text{a.e.},\quad
+ 4\int |v'|^2-\int qv^2\ge0\quad(v\in C_c^\infty),\\[-2pt]
+ &\varphi*(2-q)(t)<\infty\quad(t\in\mathbb R)\biggr\}.
+ \end{split}
+\]
+where potentials which agree almost everywhere are identified, and put
+\[
+ c_q(t)=2-\varphi*(2-q)(t),
+ \qquad
+ \mathcal B(q)=\int\gamma_\sigma(dx)\,
+ \sup_{t\in\mathbb R}\{c_q(t)-K(x-t)^2\}.
+\]
+Here and below the form inequality is meant distributionally.  The last
+condition makes $c_q$ finite and real analytic: after writing
+$r=2-q\ge0$, the identity
+\[
+ (\varphi*r)(t)=\varphi(t)\int e^{ty-y^2/2}r(y)\,dy
+\]
+shows that its bilateral Laplace transform is finite for every real $t$.
+In particular the inner action supremum defining $\mathcal B(q)$ is
+attained for every $x$, and a
+maximizing selector can be chosen Borel.  Indeed $c_q\le2$, while comparison
+with $t=0$ at a maximizer gives
+\[
+ |t-x|^2\le x^2+\frac{2-c_q(0)}K,
+\]
+so every such selector has at most linear growth.
+
+To avoid an unspecified ``lower-semicontinuous closure,'' use the exact
+normalized ground-state domain
+\[
+ \mathcal U_G=\left\{u\in C^2(\mathbb R)\cap H^1(\mathbb R):
+ u>0,\ \|u\|_2=1,\ q_u:=-4u''/u\in\mathfrak Q_G\right\}.
+\]
+For $u\in\mathcal U_G$ all convolutions below are finite.  This domain
+contains $u=\sqrt{\varphi*\mu}$ for every $\mu\in\mathcal P_2$: if
+$\rho=(\log(\varphi*\mu))'$ and
+$V(y)=\operatorname{Var}(U\mid U+Z=y)$, then
+\[
+ q_u=-2\rho'-\rho^2=2-2V-\rho^2\le2,
+\]
+the ground-state transform verifies the form inequality, and Gaussian
+integration by parts gives
+$\varphi*(2-q_u)(t)=1+\mathbb E[t-h(t+Z)]^2<\infty$.
+
+\begin{theorem}[Exact four-way classification of all global policies]
+\label{thm:four-way-class}
+The following objects are in canonical bijection:
+\begin{enumerate}
+\item minimizing controlled-state laws
+\[
+ \mu\in\operatorname*{Argmin}_{\nu\in\mathcal P_2}
+ \mathcal F(\nu);
+\]
+\item maximizing Schr\"odinger potentials
+\[
+ q\in\operatorname*{Argmax}_{\widetilde q\in\mathfrak Q_G}
+ \mathcal B(\widetilde q);
+\]
+\item normalized positive minimizers of the one-function functional
+\[
+ \mathscr E(u)=1+\mathbb E_X\inf_{t\in\mathbb R}
+ \left\{K(X-t)^2+4\,\varphi*\frac{u''}{u}(t)\right\},
+ \qquad u\in\mathcal U_G;
+\]
+\item monotone encoders $T$, modulo $\gamma_\sigma$-null sets, which are
+matched Bellman policies and pass the exact all-test obstacle below.
+\end{enumerate}
+The maps in the bijection are
+\[
+ p=\varphi*\mu,\qquad u=\sqrt p,\qquad
+ q=-4\frac{u''}{u},\qquad
+ T=Q_\mu\circ\Phi_\sigma.
+\]
+In particular,
+\[
+ \boxed{\quad
+ J^*=\min_\mu\mathcal F(\mu)
+     =1-\max_{q\in\mathfrak Q_G}\mathcal B(q)
+     =\min_{u\in\mathcal U_G}\mathscr E(u).\quad}
+\]
+
+More explicitly, for a matched Bellman policy choose its Borel selector
+representative (altering a source-null set if necessary) and put
+\[
+ p=p_T,\quad \rho=(\log p)',\quad h(y)=y+\rho(y),\quad
+ R(t)=\mathbb E_Z[t-h(t+Z)]^2,
+\]
+\[
+ \delta_x(t)=K(x-t)^2+R(t)
+ -\{K(x-T(x))^2+R(T(x))\}\ge0,
+\]
+and, for $f\in C_c^\infty(\mathbb R)$,
+\[
+ \mathcal B_f(t)=\mathbb E_Z
+ [-2f'(t+Z)-2\rho(t+Z)f(t+Z)-f(t+Z)^2],
+\]
+\[
+ \Gamma_T(f)=\mathbb E_X\sup_t\{\mathcal B_f(t)-\delta_X(t)\}.
+\]
+There is one fixed, candidate-independent countable family
+$\mathcal D=\{f_j:j\ge1\}\subset C_c^\infty(\mathbb R)$, containing zero,
+such that
+\[
+ \boxed{\qquad
+ J(T)-J^*=\sup_{j\ge1}\Gamma_T(f_j),
+ \qquad
+ T\text{ is global}\iff \Gamma_T(f_j)\le0\quad\forall j.
+ \qquad}
+\]
+Thus the final condition is necessary and sufficient, not a
+person-by-person or first-order condition.
+\end{theorem}
+
+\begin{proof}
+For $p=\varphi*\mu$, Brown's identity and monotone rearrangement give
+\[
+ J^*=\min_\mu\{KW_2^2(\gamma_\sigma,\mu)+1-I(p)\}.
+\]
+The scalar Gaussian existence theorem ensures that the displayed minimum
+is attained.  If $q\in\mathfrak Q_G$, its nonnegative quadratic form,
+tested on cutoffs of $\sqrt p$, gives
+\[
+ \int pq\le I(p).
+\]
+The canonical potential
+$q_p=-4(\sqrt p)''/\sqrt p$ belongs to $\mathfrak Q_G$ and attains equality.
+Conversely, equality for a given $p$ makes every compactly supported first
+variation of the nonnegative form vanish, so
+$(-4d^2/dy^2-q)\sqrt p=0$ distributionally and hence $q=q_p$ almost
+everywhere.  Therefore
+\[
+ I(p)=\max_{q\in\mathfrak Q_G}\int pq
+\]
+and, with no minimax interchange,
+\[
+ 1-J^*
+ =\max_{\mu,q}\left\{\int p_\mu q
+                 -KW_2^2(\gamma_\sigma,\mu)\right\}
+ =\max_{q\in\mathfrak Q_G}\mathcal B(q).
+\]
+Indeed, for every fixed $q$, monotone rearrangement and Fubini give
+\[
+ \mathcal B(q)=\sup_{\mu\in\mathcal P_2}
+ \left\{\int p_\mu q-KW_2^2(\gamma_\sigma,\mu)\right\};
+\]
+the right side can be optimized action-by-action.  The Borel
+linear-growth selector noted above has finite energy.  If $q$ maximizes
+$\mathcal B$ and $\mu$ is the law of such a selector, then
+\[
+ \mathcal B(q)=\int p_\mu q-KW_2^2
+ \le I(p_\mu)-KW_2^2\le1-J^*.
+\]
+Equality throughout forces $\mu$ to be global and $q=q_{p_\mu}$.
+Conversely every global $\mu$ and $q_{p_\mu}$ attain the joint maximum.
+The positive normalized $L^2$ zero mode of a nonnegative one-dimensional
+Schr\"odinger form is unique (by the ground-state transform), Gaussian
+convolution is injective, and one-dimensional monotone transport from the
+atomless source is unique.  This proves the law--potential bijection.
+
+For $u\in\mathcal U_G$, the definitions give the exact identity
+\[
+ \mathscr E(u)
+ =1-\mathcal B(q_u),
+ \qquad q_u=-4u''/u.
+\]
+Thus $u$ minimizes $\mathscr E$ exactly when $q_u$ maximizes
+$\mathcal B$.  The preceding zero-mode uniqueness then gives
+$u=\sqrt{p_\mu}$ and proves the third bijection without any unspecified
+closure operation.  Finally, rearranging any encoder monotonically keeps
+its controlled-state law and decoder cost fixed and can only lower its
+quadratic transport cost.  Equality at a global policy, together with
+uniqueness of the one-dimensional optimal transport map, makes that policy
+$Q_\mu\circ\Phi_\sigma$ almost surely.  Globality also gives the matched
+Bellman selector property, and the converse follows from the test below.
+
+For that test, the relative-Fisher variational formula gives, for every
+finite-energy measurable competitor $S$,
+\[
+ \operatorname{FI}(p_S\Vert p)=
+ \sup_{f\in C_c^\infty}\mathbb E\mathcal B_f(S(X)).
+\]
+The exact fixed-decoder comparison is
+\[
+ J(S)-J(T)
+ =\mathbb E\delta_X(S(X))-\operatorname{FI}(p_S\Vert p).
+\]
+For fixed compactly supported $f$, the function
+$\mathcal B_f(t)-\delta_x(t)$ is continuous in $t$, tends to $-\infty$
+quadratically, and is Borel in $x$.  The measurable maximum theorem
+therefore supplies a Borel maximizing selector; comparison with $t=0$
+again gives at most linear growth.  Consequently
+\[
+ \Gamma_T(f)=\sup_S\mathbb E
+ \{\mathcal B_f(S(X))-\delta_X(S(X))\},
+\]
+where the supremum is over finite-energy measurable $S$.  Supremums over
+the product set commute, and the preceding two displays give
+\[
+ \sup_{f\in C_c^\infty}\Gamma_T(f)=J(T)-J^*.
+\]
+For each integer $m$, now choose once and for all a countable subset of
+$C_c^\infty((-m,m))$ dense in the $C^1$ norm, and take the union over $m$
+together with zero.  This family does not depend on $T$.  On a fixed
+support, positivity and analyticity of $p$ make $\rho$ bounded, and
+\[
+ |\Gamma_T(f)-\Gamma_T(g)|
+ \le\|\mathcal B_f-\mathcal B_g\|_\infty
+ \le C_{T,m,R}\|f-g\|_{C^1}
+\]
+when $\|f\|_{C^1},\|g\|_{C^1}\le R$.  Hence its countable supremum is the
+full one.  Since zero belongs to the family and $\Gamma_T(0)=0$, the
+all-test equivalence follows.
+\end{proof}
+
+\begin{corollary}[Exact single-function free-boundary system]
+\label{cor:free-boundary-system}
+The class in Theorem~\ref{thm:four-way-class} is equivalently the set of
+solutions of
+\[
+ A(t)=Kt^2-c(t),\qquad
+ C=A^{**},\qquad H(t)=\frac{C'(t)}{2K},\qquad
+ \mu=d(\Phi_\sigma\circ H),
+\]
+\[
+ p=\varphi*\mu,\qquad
+ q=-4\frac{(\sqrt p)''}{\sqrt p},\qquad
+ c=\varphi*q,
+\]
+together with the countable global inequalities
+$\Gamma_T(f_j)\le0$ and $T=H^{-1}_{\rm gen}$.  Here $A^{**}$ is the
+greatest lower-semicontinuous convex minorant, $H$ is continuous, and
+$d(\Phi_\sigma\circ H)$ denotes the Lebesgue--Stieltjes measure with that
+continuous CDF.  On every (necessarily bounded) component
+$(\alpha,\beta)$ of $\{A>C\}$, $H$ is constant and the endpoints satisfy
+the Maxwell conditions
+\[
+ A'(\alpha)=A'(\beta)
+ =\frac{A(\beta)-A(\alpha)}{\beta-\alpha}.
+\]
+Every compact action interval meets only finitely many nondegenerate
+noncontact components.
+\end{corollary}
+
+\begin{proof}
+The first two displays are the convex-envelope form of the Bellman selector
+and posterior matching.  Since $q\le2$, one has
+$A(t)\ge Kt^2-2$; hence $C$ is finite and superlinear.  At a contact point,
+every subgradient of $C$ is the derivative $A'$ of the smooth obstacle.  On
+a noncontact component $C$ is its endpoint chord, and the chord slope
+matches $A'$ at both endpoints.  No such component can be unbounded because
+$C\ge Kt^2-2$.  These facts show that $C\in C^1(\mathbb R)$ and give the
+Maxwell identities.
+
+The Bellman relation gives $H(T(x))=x$ almost surely.  Since $H$ is
+continuous and nondecreasing, the generalized-inverse identities yield
+\[
+ F_\mu(t)=\Phi_\sigma(H(t)),
+\]
+including the boundary values by continuity.  This proves the displayed
+Lebesgue--Stieltjes formula.  Conversely that formula, Gaussian smoothing,
+and the ground-state equation are exactly posterior matching.  The all-test
+inequalities are precisely the remaining global condition by
+Theorem~\ref{thm:four-way-class}.
+
+It remains to justify local finiteness rather than assume it.  For a matched
+solution, Gaussian integration by parts gives $c=1-R$, where $R$ is real
+analytic; thus $A$ is real analytic.  Its $A''$ is not identically zero,
+since otherwise $A$ would be affine despite $A\ge Kt^2-2$.  Every
+noncontact component contains a point where $A''<0$ (subtract its endpoint
+chord), while the supporting-line test gives $A''\ge0$ at every contact
+point.  Distinct noncontact components therefore contain distinct connected
+components of $\{A''<0\}$.  The zeros of the nonzero real-analytic function
+$A''$ are locally finite, so there are only finitely many such negative-sign
+components in a compact interval.  Given a compact interval $I$, all but at
+most two noncontact components meeting $I$ are contained in a fixed slightly
+larger compact interval; applying the preceding count there proves the
+claim.
+\end{proof}
+
+\section{The exact inverse-slope lower bound}
+
+\begin{theorem}[Cross slack as a convex-envelope Bregman cost]
+\label{thm:cross-bregman}
+For a matched Bellman policy $T_i$, put
+\[
+ A_i(t)=Kt^2+R_i(t),\qquad
+ \Psi_i(t)=\frac{A_i^{**}(t)}{2K},\qquad
+ H_i=\Psi_i'.
+\]
+At the active action $a_i=T_i(x)$ one has $H_i(a_i)=x$.  For every action
+$b$,
+\[
+ \boxed{\quad
+ \delta_x^{\,i}(b)\ge
+ 2K D_{\Psi_i}(b,a_i)
+ :=2K\{\Psi_i(b)-\Psi_i(a_i)-x(b-a_i)\}.\quad}
+\]
+For $b>a_i$ this Bregman divergence has the exact inverse-slope forms
+\[
+ D_{\Psi_i}(b,a_i)
+ =\int_{a_i}^{b}\{H_i(t)-H_i(a_i)\}\,dt
+ =\int_{(a_i,b)}(b-s)\,dH_i(s),
+\]
+with the reversed formula when $b<a_i$.  Consequently, for two global
+policies, $D=T_j-T_i$, and
+\[
+ m_{ij}(x)=
+ \begin{cases}
+ \displaystyle
+ \frac{2D_{\Psi_i}(T_j(x),T_i(x))}{D(x)^2},&D(x)\ne0,\\[2mm]
+ 0,&D(x)=0,
+ \end{cases}
+\]
+one has
+\[
+ \boxed{\quad
+ \operatorname{FI}(p_j\Vert p_i)
+ =\mathbb E\delta_X^{\,i}(T_j(X))
+ \ge K\mathbb E\{m_{ij}(X)D(X)^2\}.\quad}
+\]
+\end{theorem}
+
+\begin{proof}
+Apart from the irrelevant constant $Kx^2$, the Bellman objective is
+$A_i(t)-2Kxt$.  At a selected action, $A_i=A_i^{**}$ and
+$2Kx\in\partial A_i^{**}$.  Since $A_i\ge A_i^{**}$ everywhere,
+\[
+ A_i(b)-A_i(a_i)-2Kx(b-a_i)
+ \ge A_i^{**}(b)-A_i^{**}(a_i)-2Kx(b-a_i),
+\]
+which is the first claim.  The integral formulas are the fundamental
+theorem for convex functions and Fubini for the Stieltjes measure $dH_i$.
+The final display follows from cross-global Fisher--Bellman saturation.
+\end{proof}
+
+\begin{corollary}[The precise missing weighted contraction]
+If some $\theta<1$ satisfied, for every hypothetical distinct global pair,
+\[
+ \operatorname{FI}(p_j\Vert p_i)
+ \le 2K\theta\,\mathbb E
+ D_{\Psi_i}(T_j(X),T_i(X)),
+\]
+then the global policy would be unique.  No currently proved posterior or
+tail estimate supplies this inequality.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:cross-bregman} puts the right side without $\theta$ below
+$\mathbb E\delta_X^{\,i}(T_j)=\operatorname{FI}(p_j\Vert p_i)$.  A factor
+$\theta<1$ would therefore force the relative Fisher information to vanish.
+\end{proof}
+
+The local version fixes the curvature issue exactly.  Where the active
+inverse is differentiable, put
+\[
+ G_i(t)=t+\frac{R_i'(t)}{2K}.
+\]
+For a bounded perturbation $T_i+\varepsilon v$,
+\[
+ \mathbb E\delta_X^{\,i}(T_i+\varepsilon v)
+ =K\varepsilon^2\mathbb E[G_i'(T_i(X))v(X)^2]+o(\varepsilon^2),
+\]
+whereas
+\[
+ \operatorname{FI}(p_{T_i+\varepsilon v}\Vert p_i)
+ =\varepsilon^2\|{\cal A}_{T_i}v\|_{L^2(p_i)}^2+o(\varepsilon^2),
+\]
+\[
+ {\cal A}_{T_i}v
+ =\partial_y\mathbb E[v(X)(Y-T_i(X))\mid Y=y].
+\]
+Globality gives only the non-strict operator inequality
+\[
+ \|{\cal A}_{T_i}v\|_{L^2(p_i)}^2
+ \le K\mathbb E[G_i'(T_i(X))v(X)^2].
+\]
+A uniform strict factor is an additional isolation theorem, not a
+consequence of Bellman stationarity.
+
+There is a strong but only \emph{unweighted} average identity.  For every
+matched policy,
+\[
+ \frac12\mathbb E R''(T(X))
+ =\mathbb E_p(1-h'(Y))^2
+ =\mathbb E_p\{(\log p)''(Y)\}^2.
+\]
+Indeed, differentiating $R(t)=\mathbb E[t-h(t+Z)]^2$ twice gives
+\[
+ \frac12R''(t)=\mathbb E_Z\{(1-h')^2-(t-h)h''\}(t+Z);
+\]
+after averaging over $T(X)$, the second term vanishes conditionally on
+$Y$.  Therefore
+\[
+ \boxed{\quad
+ \mathbb E G'(T(X))
+ =1+\frac1K\mathbb E_p(1-h')^2
+ \ge1+\frac{(1-\operatorname{mmse})^2}{K}.\quad}
+\]
+At the canonical parameters, the certified upper bound
+$J^*<0.166924432579042$ implies
+\[
+ \mathbb E G'(T(X))>18.35037,\qquad
+ K\mathbb E G'(T(X))>0.734014.
+\]
+This does not control $\mathbb E[G'(T)D^2]$: a competing branch difference
+may concentrate on switching sets where the convex-envelope slope is small,
+and there is no proved upper bound on $G'$ from which to deduce
+anti-concentration.
+
+Indeed,
+\[
+ G_i'(t)=1+\frac{R_i''(t)}{2K},\qquad
+ R_i''(t)=2\mathbb E\{(1-h_i')^2-(t-h_i)h_i''\}(t+Z).
+\]
+There is no sign for the second term; $h_i'(y)=\operatorname{Var}(U_i\mid
+Y_i=y)$ can be much larger than one for a separated multimodal prior.
+Bellman contact yields only $G_i'\ge0$ at a twice differentiable active
+point.  It gives no positive uniform modulus, and $H_i$ is constant on every
+range gap.  Thus a proof which silently uses $h_i'\le1$, $R_i''\ge0$, or a
+global lower bound on $H_i'$ is invalid.
+
+\section{Switching cuts, Hessian kernels, and an exact isolation criterion}
+
+There is an exact finite form of the switching restriction.  For positive
+densities \(a,b\), set \(\Sigma=a+b\), \(r=a/\Sigma\), and define the binary
+posterior Dirichlet energy
+\[
+ {\mathfrak D}_{\Sigma}(r)
+ :=\int_{\mathbb R}\Sigma(y)
+       \frac{|r'(y)|^2}{r(y)\{1-r(y)\}}\,dy.
+\]
+The elementary score decomposition
+\[
+ I(a)+I(b)=I(\Sigma)+{\mathfrak D}_{\Sigma}(r)
+\]
+follows by expanding
+\((\log a)'=(\log\Sigma)'+r'/r\) and its \(b\)-analogue.
+
+\begin{theorem}[Finite switching equals a binary Dirichlet drop]
+\label{thm:finite-switch-dirichlet}
+Let \(T_0,T_1\) be globally optimal encoders, with output densities
+\(p_0,p_1\).  For a measurable source set \(E\), form the complementary
+hybrids
+\[
+ S_E=\mathbf1_E T_1+\mathbf1_{E^c}T_0,\qquad
+ S_{E^c}=\mathbf1_E T_0+\mathbf1_{E^c}T_1,
+\]
+and let their output densities be \(p_E,p_{E^c}\).  Put
+\[
+ \Sigma=p_0+p_1=p_E+p_{E^c},\quad
+ r_0=p_0/\Sigma,\quad r_E=p_E/\Sigma,\quad
+ m_E=\mathbb E[\mathbf1_E(T_1-T_0)].
+\]
+Let \(\widehat S_E=S_E-m_E\) and
+\(\widehat S_{E^c}=S_{E^c}+m_E\).  Then
+\[
+ \boxed{\quad
+ {\mathfrak D}_{\Sigma}(r_0)
+ -{\mathfrak D}_{\Sigma}(r_E)
+ -2K m_E^2
+ =\{J(\widehat S_E)-J^*\}
+  +\{J(\widehat S_{E^c})-J^*\}\ge0.
+ \quad}
+\]
+Equality holds if and only if both recentered hybrids are themselves global
+optimizers.
+In particular, for \(E=\{T_1\ge T_0\}\), the hybrids are the pointwise
+maximum and minimum and
+\[
+ {\mathfrak D}_{\Sigma}(r_0)
+ -{\mathfrak D}_{\Sigma}(r_{\max})
+ \ge\frac K2\{\mathbb E|T_1-T_0|\}^2.
+\]
+\end{theorem}
+
+\begin{proof}
+Every global controlled law is centered, so the two hybrid means are
+\(m_E\) and \(-m_E\).  Translating each hybrid to mean zero leaves its MMSE
+unchanged and lowers its transport cost by \(Km_E^2\).  Comparing both
+recentered hybrids with the global value, and observing that the two
+transport costs add to those of \(T_0,T_1\), gives the exact identity
+\[
+\begin{split}
+ &I(p_0)+I(p_1)-I(p_E)-I(p_{E^c})-2Km_E^2\\
+ &\qquad
+ =\{J(\widehat S_E)-J^*\}
+  +\{J(\widehat S_{E^c})-J^*\}.
+\end{split}
+\]
+The right side is nonnegative by globality.  Apply the score decomposition
+to the two pairs, which have the same sum \(\Sigma\).  For the sign set,
+centering gives
+\(m_E=\mathbb E(T_1-T_0)_+=\frac12\mathbb E|T_1-T_0|\).
+\end{proof}
+
+This identity isolates the genuinely nonlinear information left in
+switching: the assignment of a fixed total output density between two
+binary labels must lose a definite weighted Dirichlet energy.  Its
+infinitesimal limit, however, turns out not to add coercivity.  The next
+result shows that even the \emph{finite}, fully recentered inequality does
+not select a branch under Gaussian smoothing, centering, symmetry, and
+monotonicity alone.
+
+\begin{theorem}[The complete finite-switching family has a canonical
+Gaussian-channel counterexample]
+\label{thm:full-switching-counterexample}
+Fix the canonical first-stage weight $K=1/25$, and let the source have any
+continuous symmetric law, in particular $N(0,25)$.  Define
+\[
+ T_0(x)=\operatorname{sgn}(x),\qquad
+ T_\varepsilon(x)=(1+\varepsilon)\operatorname{sgn}(x).
+\]
+There is an $\varepsilon_0>0$ such that, for every
+$0<|\varepsilon|<\varepsilon_0$ and every measurable source set $E$, the
+two complementary hybrids have output densities $p_E,p_{E^c}$.  If
+\[
+ \Sigma=p_0+p_\varepsilon=p_E+p_{E^c},\qquad
+ r_0=p_0/\Sigma,\qquad r_E=p_E/\Sigma,
+ \qquad m_E=\mathbb E[\mathbf1_E(T_\varepsilon-T_0)],
+\]
+then they obey
+\[
+ \boxed{\quad
+ {\mathfrak D}_{\Sigma}(r_0)
+ -{\mathfrak D}_{\Sigma}(r_E)
+ \ge 2K m_E^2.
+ \quad}
+\]
+Thus every exact inequality in Theorem~\ref{thm:finite-switch-dirichlet}
+can hold simultaneously for two distinct odd, centered, monotone encoders
+with genuine unit-Gaussian output channels.
+\end{theorem}
+
+\begin{proof}
+Write $\varphi_a(y)=\varphi(y-a)$ and
+\[
+ p=\tfrac12(\varphi_{-1}+\varphi_1),\qquad
+ q_\varepsilon=\tfrac12
+ (\varphi_{-(1+\varepsilon)}+\varphi_{1+\varepsilon}).
+\]
+For a measurable $E$, put
+\[
+ \alpha=2\Pr(E\cap\{X<0\}),\qquad
+ \beta =2\Pr(E\cap\{X>0\}).
+\]
+These two numbers range independently over $[0,1]$.  With
+\[
+ d_-^\varepsilon=\tfrac12
+ (\varphi_{-(1+\varepsilon)}-\varphi_{-1}),\qquad
+ d_+^\varepsilon=\tfrac12
+ (\varphi_{1+\varepsilon}-\varphi_1),
+\]
+the complementary output densities are
+\[
+ r_{\alpha,\beta}^\varepsilon
+ =p+\alpha d_-^\varepsilon+\beta d_+^\varepsilon,
+ \qquad
+ s_{\alpha,\beta}^\varepsilon
+ =p+(1-\alpha)d_-^\varepsilon+(1-\beta)d_+^\varepsilon.
+\]
+They have the same sum as $p,q_\varepsilon$.  Moreover
+\[
+ m_E=\frac{\varepsilon}{2}(\beta-\alpha).
+\]
+
+For mass-zero perturbations $a,b$, let
+\[
+ B_p(a,b)=\int p\left(\frac ap\right)'
+                    \left(\frac bp\right)'.
+\]
+Differentiating the two Gaussian increments at $\varepsilon=0$ gives
+\[
+ g_-=-\tfrac12(y+1)\varphi_{-1}(y),\qquad
+ g_+= \tfrac12(y-1)\varphi_1(y).
+\]
+Set
+\[
+ d=B_p(g_-,g_-)=B_p(g_+,g_+)>0,
+ \qquad c=B_p(g_-,g_+).
+\]
+The relative-Fisher expansion, uniformly on $[0,1]^2$, and the common-sum
+score decomposition yield
+\begin{align}
+ &\frac{I(p)+I(q_\varepsilon)
+       -I(r_{\alpha,\beta}^\varepsilon)
+       -I(s_{\alpha,\beta}^\varepsilon)}{2\varepsilon^2}
+ \longrightarrow dA+cB,                                      \label{eq:AB-limit}\\
+ A&=\alpha(1-\alpha)+\beta(1-\beta),\notag\\
+ B&=\alpha(1-\beta)+\beta(1-\alpha).\notag
+\end{align}
+It remains important here not merely to note that $c>0$, but to retain
+enough of it to pay the full centering term.  Put $t=\tanh y$.  Direct
+calculation gives
+\[
+ 4c=\int p(y)(1-t^2)
+ \{t^2+2yt+y^2(1-t^2)\}\,dy.
+\]
+On $|y|\le1$ one has
+\[
+ p(y)\ge\frac{e^{-1}}{\sqrt{2\pi}},\qquad
+ |t|\ge\frac{|y|}{2},\qquad |t|<\frac45,
+\]
+and therefore $1-t^2>9/25$ while the expression in braces is at least
+$5y^2/4$.  Consequently
+\[
+ 4c>\frac{3}{10e\sqrt{2\pi}}
+ >\frac9{220},
+ \qquad
+ c>\frac9{880}>\frac1{100}=\frac K4.
+\]
+For the last elementary comparison one may use
+$e<11/4$ and $\sqrt{2\pi}<8/3$.
+
+Since
+\[
+ B-(\beta-\alpha)^2
+ =\alpha(1-\alpha)+\beta(1-\beta)=A,
+\]
+subtracting the exact centering gain from \eqref{eq:AB-limit} gives
+\begin{align*}
+ &\frac{I(p)+I(q_\varepsilon)
+       -I(r_{\alpha,\beta}^\varepsilon)
+       -I(s_{\alpha,\beta}^\varepsilon)-2Km_E^2}
+       {2\varepsilon^2}\\
+ &\qquad\longrightarrow
+ dA+cB-\frac K4(\beta-\alpha)^2
+ \ge dA+\left(c-\frac K4\right)B.
+\end{align*}
+The limiting expression is strictly positive on the square except at
+$(0,0)$ and $(1,1)$, where the finite defect vanishes identically.  All
+densities above form a real-analytic finite Gaussian-mixture family.  Near
+$(0,0)$ the two inward partial derivatives of the defect divided by
+$\varepsilon^2$ converge to $2(d+c)>0$; the centering square has zero
+first derivative there.  Hence both inward partial derivatives remain
+positive in a fixed corner neighborhood for all sufficiently small
+nonzero $\varepsilon$.  Complement symmetry gives the same conclusion
+near $(1,1)$, while uniform convergence handles the compact remainder of
+the square.  The fully centered defect is therefore nonnegative everywhere.
+Finally, the common-sum score decomposition converts its Fisher rectangle
+into the displayed binary Dirichlet drop.
+\end{proof}
+
+The encoders in Theorem~\ref{thm:full-switching-counterexample} have literal
+plateaus and are deliberately not claimed to satisfy the matched Bellman
+obstacle equation.  The theorem therefore does not disprove uniqueness of
+the canonical global optimizer.  It does prove that a uniqueness argument
+must use the fixed-point/contact geometry (or the unrestricted all-test
+condition) in a way that quantitatively excludes this positive
+cross-Fisher configuration.  Adding the exact $2Km_E^2$ term, arbitrary
+measurable cuts, oddness, or Gaussian total positivity is still
+insufficient.
+
+The all-source-set switching inequality can be combined with the full
+second variation without discarding the centering gain.  At a smooth matched
+policy \(T\), write
+\[
+ {\cal I}_T(v,w)
+ =2\langle{\cal A}_Tv,{\cal A}_Tw\rangle_{L^2(p)}
+   +\mathbb E[v(X)w(X)q''(Y)]
+\]
+for the Fisher-information Hessian and
+\[
+ {\cal H}_T(v,w)
+ =2K\mathbb E[vw]-{\cal I}_T(v,w)
+ =2K\mathbb E[G'(T)vw]
+   -2\langle{\cal A}_Tv,{\cal A}_Tw\rangle_{L^2(p)}
+\]
+for the full team-cost Hessian.  Global optimality implies
+\({\cal H}_T\succeq0\).
+
+\begin{theorem}[Every continuum tangent obeys all switching-cut inequalities]
+\label{thm:switching-cut-tangent}
+Let \(s\mapsto T_s\) be a differentiable path of globally optimal matched
+policies, let \(T_0=T\), and let \(v=\dot T_0\) belong to the form domain of
+the preceding Hessians.  Then
+\[
+ \mathbb Ev=0,\qquad {\cal H}_T(v,w)=0
+ \quad\hbox{for every form-domain direction }w.
+\]
+For every measurable source set \(E\), with
+\(v_E=\mathbf1_Ev\) and \(v_{E^c}=\mathbf1_{E^c}v\),
+\[
+ \boxed{\quad
+ {\cal I}_T(v_E,v_{E^c})\ge
+ 2K\bigl(\mathbb Ev_E\bigr)^2,\qquad
+ {\cal H}_T(v_E,v_E)\ge
+ 2K\bigl(\mathbb Ev_E\bigr)^2.
+ \quad}
+\]
+\end{theorem}
+
+\begin{proof}
+All global controlled laws are centered, so differentiating their means
+gives \(\mathbb Ev=0\).  Since \(J(T_s)\equiv J^*\), stationarity gives
+\({\cal H}_T(v,v)=0\).  Positivity of the quadratic form then gives the
+kernel-row identity \({\cal H}_T(v,w)=0\) by Cauchy--Schwarz for positive
+semidefinite forms.
+
+Apply the exact source-set switching inequality to \(T_0,T_s\), once on
+\(E\) and once on \(E^c\).  The first switched encoder has tangent \(v_E\);
+the second has tangent \(v_{E^c}\).  The first-order and acceleration terms
+cancel in the sum.  Polarizing the Fisher expansion leaves
+\[
+ -s^2{\cal I}_T(v_E,v_{E^c})+o(s^2),
+\]
+whereas the exact improvement obtained by re-centering the switched laws is
+\[
+ -2Ks^2\bigl(\mathbb Ev_E\bigr)^2+o(s^2).
+\]
+Divide by \(s^2\) and pass to zero.  Finally the supports of \(v_E\) and
+\(v_{E^c}\) are disjoint, hence
+\({\cal H}_T(v_E,v_{E^c})=-{\cal I}_T(v_E,v_{E^c})\).  Combining this with
+\[
+ 0={\cal H}_T(v_E,v)
+  ={\cal H}_T(v_E,v_E)+{\cal H}_T(v_E,v_{E^c})
+\]
+proves the second inequality.
+\end{proof}
+
+In fact, the cut lower bound is infinitesimally redundant once translation
+invariance and Hessian positivity are known.  Fisher information is
+unchanged by \(T\mapsto T+a\); differentiating this invariance gives
+\[
+ {\cal I}_T(\mathbf1,w)=0,\qquad
+ {\cal H}_T(\mathbf1,w)=2K\mathbb Ew.
+\]
+Consequently, for every form-domain \(w\), with
+\(\bar w=\mathbb Ew\),
+\[
+ \boxed{\quad
+ {\cal H}_T(w,w)
+ =2K\bar w^{\,2}
+  +{\cal H}_T(w-\bar w,w-\bar w)
+ \ge2K\bar w^{\,2}.
+ \quad}
+\]
+Taking \(w=v_E\) reproduces the switching-cut conclusion without using the
+switching inequality.  Thus the latter supplies no additional
+\emph{second-order} coercivity beyond global Hessian positivity; any useful
+strengthening must retain a finite switching displacement, a uniform
+higher-order term, or global obstacle separation.
+
+These conditions are therefore sharp at the level of quadratic-form
+algebra and cannot, by themselves, prove isolation.  On a two-cell source
+space with weights \(1/2,1/2\), take \(v=(1,-1)\) and
+\[
+ {\cal H}=\frac K2
+ \begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+Then \({\cal H}\succeq0\), \({\cal H}v=0\), and each singleton cut saturates
+\({\cal H}(v_E,v_E)=2K(\mathbb Ev_E)^2=K/2\).  If the transport Hessian is
+\(K I_2\), the corresponding Fisher Hessian is
+\[
+ {\cal I}=K I_2-{\cal H}
+ =\frac K2\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\succeq0.
+\]
+Thus Hessian positivity plus every switching-cut inequality is algebraically
+compatible with a nonzero centered kernel.
+
+What \emph{would} close the local problem is an operator gap that includes
+both within-branch variations and moving free boundaries.  Suppose a
+matched obstacle solution has switching sources \(A_j\), with active actions
+\(t_j^-<t_j^+\).  Define
+\[
+ s_j(y)=\gamma_\sigma(A_j)
+ \{\varphi(y-t_j^-)-\varphi(y-t_j^+)\},\qquad
+ d_j=K(t_j^+-t_j^-)\gamma_\sigma(A_j).
+\]
+Here \(\beta_j\) denotes the first-order displacement of the \(j\)-th
+switching source, and \(v\) a within-branch action perturbation.
+
+\begin{theorem}[Verifiable mixed-mode isolation criterion]
+\label{thm:mixed-mode-isolation}
+Assume the following four properties at a matched policy \(T\).
+\begin{enumerate}
+\item Uniform branch and switching transversality provide a local chart
+      \((v,\beta)\) containing every sufficiently near matched obstacle
+      solution of the same switching topology.
+\item For some \(c>0\), the exact half-Hessian has the mixed spectral gap
+\[
+ K\mathbb E[G'(T)v^2]+\sum_jd_j\beta_j^2
+ -\left\|{\cal A}_Tv+\sum_j\beta_js_j\right\|_{L^2(p)}^2
+ \ge c\left(\|v\|_{\cal X}^2+\sum_jd_j\beta_j^2\right).
+\]
+\item Uniformly in that chart, the nonlinear cost remainder is
+      \(o(\|v\|_{\cal X}^2+\sum_jd_j\beta_j^2)\).
+\item Every nearby topology-changing perturbation---creation of a new
+      action, merger of a range gap, or remote source reassignment---has a
+      strictly positive obstacle margin, uniform outside the chart.
+\end{enumerate}
+Then \(T\) is an isolated strict local optimizer.  In particular, no
+nonconstant differentiable path of globally optimal matched policies passes
+through \(T\).  If an independent global optimizer-set enclosure lies
+inside this isolation neighborhood, \(T\) is the unique global optimizer in
+that enclosure; if the enclosure contains every global optimizer, it is
+globally unique.
+\end{theorem}
+
+\begin{proof}
+For fixed topology, the exact second-order expansion in the chart equals
+the displayed half-Hessian plus a uniform lower-order remainder.  The gap
+therefore makes the cost strictly larger for every sufficiently small
+nonzero \((v,\beta)\).  The fourth hypothesis treats all perturbations not
+represented in the fixed-topology chart.  These two cases exhaust a
+neighborhood.  The path and enclosure conclusions follow immediately.
+\end{proof}
+
+All four hypotheses are genuinely substantive.  The exact global branch is
+not yet known; Bellman contact gives no uniform positive lower bound on
+\(G'\); posterior slope can exceed one near separated modes; range gaps
+introduce the finite boundary Gram matrix above; and remote or
+topology-changing modes are invisible to a compact smooth Hessian.  Tail
+asymptotics presently provide neither a directed onset nor the required
+uniform nonlinear remainder.  Moreover a positive local Hessian is not a
+global certificate: the smallest canonical affine person-by-person
+stationary point has a positive Hessian gap but is globally suboptimal.
+Even isolation of one nonlinear branch would not exclude a second isolated
+global branch elsewhere.
+
+\section{What Picone and Sturm comparison do---and do not---give}
+
+\begin{theorem}[Exact Picone saturation and order obstruction]
+\label{thm:picone-obstruction}
+Let $T_i$ be two global encoders, let $p_i=u_i^2$ be their normalized output
+densities, and put
+\[
+ q_i=-4u_i''/u_i,\qquad
+ r_{ji}=u_j/u_i.
+\]
+Then
+\begin{align*}
+ 4\int u_i^2 |r_{ji}'|^2
+ &=\operatorname{FI}(p_j\Vert p_i)
+  =\int p_j(q_j-q_i)\\
+ &=\mathbb E\,\delta_X^{\,i}(T_j(X)).
+\end{align*}
+If the two policies are distinct, all three quantities are strictly
+positive.  Consequently
+\[
+ \int p_i(q_i-q_j)>0,
+ \qquad
+ \int p_j(q_i-q_j)<0,
+\]
+so $q_i-q_j$ changes sign.  Moreover every global law is centered; hence
+$T_i-T_j$ also changes sign unless it vanishes almost everywhere.  The
+normalizations $\int u_i^2=\int u_j^2=1$ likewise preclude a strict
+pointwise order between $u_i$ and $u_j$.
+
+Therefore classical ordered-potential Sturm comparison, pointwise ordering
+of positive ground states, and pointwise ordering of monotone encoders cannot
+prove nonlinear uniqueness.  Picone energy is not forced to vanish: for two
+global policies it is exactly paid by the positive cross-Bellman slack.
+
+The same conclusion holds at the Bellman-landscape level.  If
+$R_i(t)=\mathbb E[t-h_i(t+Z)]^2$ and either $R_1\le R_2$ everywhere or
+$R_2\le R_1$ everywhere, then $T_1=T_2$ almost everywhere.  Thus the two
+entire risk landscapes of any distinct global pair must cross as well.
+\end{theorem}
+
+\begin{proof}
+Since $p_j=r_{ji}^2p_i$,
+\[
+ \operatorname{FI}(p_j\Vert p_i)
+ =\int p_j\left|2r_{ji}'/r_{ji}\right|^2
+ =4\int p_i|r_{ji}'|^2.
+\]
+The ground-state transform gives
+\[
+ I(p_j)-\int p_jq_i=\operatorname{FI}(p_j\Vert p_i),
+ \qquad \int p_j q_j=I(p_j),
+\]
+which proves the second equality.  Cross-comparison of two global policies
+in the Fisher--Bellman identity gives the third.  Relative Fisher information
+vanishes exactly when the normalized densities coincide; Gaussian
+deconvolution and monotone transport then make the policies equal.  Applying
+the identity in both directions proves the two opposite weighted signs and
+hence sign change.  Translation of a controlled law leaves its MMSE fixed
+and decreases its transport cost by the square of its mean, so every global
+law has mean zero.  The remaining order assertions follow by integration.
+
+For the final assertion suppose, without loss, that $R_1\le R_2$, and put
+\[
+ v_i(x)=\min_t\{K(x-t)^2+R_i(t)\}.
+\]
+Then $v_1\le v_2$ pointwise and
+$\int v_1\,d\gamma_\sigma=\int v_2\,d\gamma_\sigma=J^*$, so
+$v_1=v_2$ almost everywhere.  Evaluating the first landscape at the second
+selector gives
+\[
+ v_1(x)\le K(x-T_2(x))^2+R_1(T_2(x))
+\le K(x-T_2(x))^2+R_2(T_2(x))=v_2(x).
+\]
+Every inequality is therefore equality almost everywhere, and
+$R_1(T_2(x))=R_2(T_2(x))$ almost everywhere.  The selector is strictly
+increasing, so these equality points have a finite accumulation point in
+the active range.  Both risks are entire; hence $R_1=R_2$ identically.
+Gaussian convolution injectivity, ground-state simplicity, and monotone
+transport then give $T_1=T_2$.
+\end{proof}
+
+\begin{proposition}[The one-function objective is genuinely nonconvex]
+For the canonical parameters $(K,\sigma)=(1/25,5)$, let
+\[
+ P(a)=(1-a)(1+25a^2)^2-25a.
+\]
+This polynomial has roots in each of
+\[
+ (0.0417,0.0418),\qquad(0.3031,0.3033),\qquad(0.9582,0.9583).
+\]
+For every such root put
+\[
+ R_a=1+25a^2,\qquad
+ f_a(y)=-y/R_a,\qquad
+ u_a(y)=(2\pi R_a)^{-1/4}e^{-y^2/(4R_a)}.
+\]
+Then $f_a$ is a differentiable stationary point of $\mathscr W$, equivalently
+$u_a$ is a stationary point of $\mathscr E$ modulo normalization.  The
+first root has objective below $0.961$, whereas the middle root has objective
+above $1.18$.  Hence neither $\mathscr W$ nor $\mathscr E$ is convex on a
+natural convex chart containing these Gaussian points; in particular no
+strict-convexity uniqueness theorem is available.
+\end{proposition}
+
+\begin{proof}
+For an affine controlled state $T(x)=ax$, the matched output is
+$N(0,R_a)$ and its score is $f_a$.  The fixed-decoder Bellman response is
+unique and has gain
+\[
+ a_{\rm BR}=\frac{K}{K+R_a^{-2}}.
+\]
+Thus $P(a)=0$ is exactly $a=a_{\rm BR}$, and the envelope derivative
+\[
+ D\mathscr W(f)[\eta]
+ =2\int p_f\{f-(\log p_f)'\}\eta
+\]
+vanishes.  Rational sign evaluations at the six displayed endpoints prove
+the three roots.  Their values are
+\[
+ (1-a)^2+\frac{25a^2}{1+25a^2},
+\]
+and elementary interval evaluation gives the two separated bounds.  A
+differentiable convex functional cannot possess stationary points with
+different objective values.
+\end{proof}
+
+\section{Structural consequences and the scope of the imported tail theorem}
+
+We separate what follows directly from the free-boundary classification
+from what is imported from the independent tail-rigidity analysis.  The
+translation argument, Corollary~\ref{cor:free-boundary-system}, and Gaussian
+smoothing show that every member of the canonical optimizer class is
+centered, strictly increasing and unbounded, and has an atomless
+controlled-state law.  Its $p$ is positive real analytic, its canonical
+$q$ is real analytic, and
+\[
+ G(t)=t-\frac{(\varphi*q)'(t)}{2K},\qquad G(T(x))=x
+\]
+for $\gamma_\sigma$-almost every $x$.
+
+The following two inputs are not consequences of the countable all-test
+identity and are not reproved in this manuscript: the independently proved
+analytic-rigidity theorem says that a nonlinear global encoder cannot agree
+with an affine function on a positive-measure source set, and the
+independently proved linear-envelope/tail-gain theorem says that every
+global encoder has candidate-independent linear growth and that existence
+of either finite one-sided limit
+\[
+ \lim_{x\to+\infty}\frac{T(x)}x
+ \quad\hbox{or}\quad
+ \lim_{x\to-\infty}\frac{T(x)}x
+\]
+forces the entire global encoder to be affine.  The complete affine-phase
+criterion places $(K,\sigma)=(1/25,5)$ strictly outside the affine-global
+phase.  Invoking those two proved inputs therefore shows that a canonical
+optimizer has no affine source region of positive measure and that neither
+one-sided ratio exists.  In particular it cannot lie in any fixed
+o-minimal, finite-spline, or standard finite-network class whose linear
+growth forces settled tail ratios.  This statement does not exclude
+approximation by those classes.  Reflection
+$T(x)\mapsto-T(-x)$ preserves the exact class; uniqueness, if proved by an
+additional global argument, would therefore imply oddness.
+
+These statements give the whole optimizer class exactly, but they do not
+evaluate its member.  The missing assertion is not another Euler equation:
+it is the vanishing of the exact globality gap
+\[
+ \sup_j\Gamma_T(f_j)=0
+\]
+for one completed branch, together with exclusion of every other branch.
+
+\section{The precise unresolved branch-selection assertion}
+
+Let \(\mathscr C_{\rm FB}\) be the class of centered monotone solutions of
+the matched free-boundary system in Corollary~\ref{cor:free-boundary-system},
+before imposing the countable all-test inequalities.  Because the fixed
+family \(\mathcal D=\{f_j\}\) contains zero, every \(T\in\mathscr C_{\rm FB}\)
+satisfies
+\[
+ \sup_j\Gamma_T(f_j)\ge0.
+\]
+Theorem~\ref{thm:four-way-class} therefore identifies the unrestricted
+optimizer set without approximation:
+\[
+ \operatorname{Argmin}J
+ =\left\{T\in\mathscr C_{\rm FB}:
+          \sup_j\Gamma_T(f_j)=0\right\}.
+\]
+Consequently the still-missing complete selection theorem is exactly the
+following intrinsic assertion:
+\[
+\boxed{
+\begin{gathered}
+ \text{construct one }T_\star\in\mathscr C_{\rm FB}
+ \text{ such that }\Gamma_{T_\star}(f_j)\le0\quad\forall j,\\
+ \text{and prove that for every }
+ T\in\mathscr C_{\rm FB}\setminus\{T_\star\}
+ \text{ there is a }j\text{ with }\Gamma_T(f_j)>0.
+\end{gathered}}
+\]
+The first line proves unrestricted globality of the constructed branch; the
+second excludes every competing branch and proves uniqueness.  The mixed
+spectral-gap theorem above would prove only local isolation after its four
+hypotheses were verified.  The finite switching theorem constrains any two
+hypothetical global branches, but its quadratic limit is redundant and
+Theorem~\ref{thm:full-switching-counterexample} shows that even its complete
+finite form does not select among centered monotone Gaussian-channel
+encoders without quantitatively using the matched obstacle geometry.  It
+therefore does not presently establish the second line.  Neither a numerical
+policy, a person-by-person fixed point, nor a finite tail expansion proves
+this boxed assertion.  This is the exact point at which the closed-form
+canonical solution remains open.
+
+\end{document}

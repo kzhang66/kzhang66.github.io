@@ -1,0 +1,177 @@
+% Proof-ready memo: effective selector audit for the canonical Witsenhausen problem.
+
+\subsection*{Exact selection versus ordinary computability}
+
+Let \(\mathscr E\subset L^2(0,1)\) be the established effectively compact
+centered monotone envelope, let \(\mathcal J:\mathscr E\to\mathbb R\) be the
+computable reduced objective, let \(J^*\) be the computable optimum value, and
+put
+\[
+  \mathcal M=\{g\in\mathscr E:\mathcal J(g)=J^*\}.
+\]
+Thus \(\mathcal M\) is a nonempty effectively closed compact set.  The
+following statement isolates exactly what remains after the finite-injury
+construction.
+
+\begin{theorem}[Effective one-branch equivalence]
+The following are equivalent.
+\begin{enumerate}
+\item \(\mathcal M\) contains an ordinary Type--2 computable point.
+\item There are computable centered monotone rational staircases \(q_n\),
+      rational numbers \(b_n,\beta_n\downarrow0\), and a computable cofinal
+      finite-source schedule \(m_n\), such that
+      \[
+      \|q_{n+1}-q_n\|_2\le b_n,
+      \qquad \sum_{k\ge n}b_k\le\beta_n,
+      \]
+      and directed enclosures satisfy
+      \[
+      \underline U_{m_n}\le U_{m_n},\qquad
+      \mathcal J(q_n)\le\overline J_n,qquad
+      \overline J_n-(\underline U_{m_n}-\alpha_{m_n})\longrightarrow0
+      \]
+      with a computable modulus.
+\item For one fixed computable shrinking cover tree of \(\mathscr E\), there
+      is a computable nested sequence of cells \(D_{\sigma_n}\), of diameter
+      at most \(2^{-n}\), such that
+      \(D_{\sigma_n}\cap\mathcal M\ne\varnothing\) for every \(n\).
+\end{enumerate}
+No uniqueness assertion is present in any of the three clauses.
+\end{theorem}
+
+\begin{proof}
+Clause 2 gives a computably Cauchy limit \(q_\infty\).  Continuity of
+\(\mathcal J\), together with
+\[
+ 0\le \mathcal J(q_n)-J^*
+ \le \overline J_n-(\underline U_{m_n}-\alpha_{m_n}),
+\]
+shows that \(q_\infty\in\mathcal M\), proving 2\(\Rightarrow\)1.  The centers
+of the cells in clause 3 form a fast Cauchy name, and closedness gives a
+limit in \(\mathcal M\), proving 3\(\Rightarrow\)1.
+
+Conversely, let \(g\in\mathcal M\) be computable.  Compute rational monotone
+staircases within \(2^{-n-4}\) of \(g\); after passing to a harmless
+subschedule their successive distances have a geometric summable majorant.
+Computability of \(\mathcal J\), the effective rate \(\alpha_m\to0\), and
+directed global solution of the finite programs provide the upper and lower
+enclosures in clause 2.  At each cover level, approximation of \(g\) finds an
+open cover ball containing it; adjoining such choices coherently gives the
+cells in clause 3.  Hence 1 implies both 2 and 3.
+\end{proof}
+
+This equivalence is useful negatively as well as positively: the effective
+compactness and computable-value theorems do not omit a routine postprocessing
+step.  Producing the missing summable packet or computable good-cell path is
+exactly the problem of producing a computable optimizer.
+
+\subsection*{What is already solved exactly}
+
+The coherent-tree finite-injury controller is an ordinary algorithm and
+selects a uniquely specified limit \(g^\Delta\in\mathcal M\).  Choosing the
+right-continuous monotone representative and writing
+\[
+ T^\Delta(x)=g^\Delta(\Phi(x/5)),\qquad
+ h^\Delta(y)=
+ \frac{\int_0^1 g^\Delta(s)\varphi(y-g^\Delta(s))\,ds}
+      {\int_0^1 \varphi(y-g^\Delta(s))\,ds}
+\]
+gives an unrestricted team-global policy.  The established global regularity
+and no-affine-germ theorem imply that \(T^\Delta\) is strictly increasing,
+unbounded, and non-affine on every nonempty open source interval.  It obeys
+the whole-line Bellman/Maxwell equations and every countable score test:
+\[
+  \Gamma_{T^\Delta}(f_j)\le0\qquad(j\ge1).
+\]
+Thus it is no longer correct to say that no exact non-affine whole-line global
+branch has been obtained.  What is absent is a computable bound on the last
+injury of each precision register.  The branch is \(\Delta^0_2\), not known
+to be Type--2 computable.
+
+The cover convention can be made canonical rather than left as external
+data: use the probabilists' Hermite basis, dyadic coefficient boxes, rational
+centered-monotone staircase centers, and a fixed explicit Hermite--dyadic
+total-boundedness algorithm at every radius.  The same proof then gives a deterministic
+\emph{Hermite-coded leftmost-survivor} optimizer.  This removes an unspecified
+enumeration from the statement, but it does not remove the stabilization
+oracle.
+
+\subsection*{Why Hermite lexicographic selection does not supply the missing
+fast name}
+
+Define the classical Hermite-lexicographic point \(g^{\rm H}\) by minimizing
+the Hermite coordinates successively over \(\mathcal M\).  Nested compactness
+and completeness of the Hermite basis prove that this selects exactly one
+global optimizer.  This is a valid set-theoretic exact specification.
+However, the first nonconstant selected value
+\[
+ a_1=\min_{g\in\mathcal M}\langle g,e_1\rangle
+\]
+is, from the current effective data, only lower semicomputable: strict lower
+bounds are certified by covering \(\mathcal M\) with the open half-space
+\(\{\langle g,e_1\rangle>q\}\), whereas intersection with the opposite open
+half-space has no positive semidecision.  Every subsequent face uses equality
+to the preceding selected values.  Consequently the present proof gives no
+ordinary fast name for \(g^{\rm H}\).
+
+More importantly, no theorem identifies \(g^{\rm H}\) with the
+finite-injury limit \(g^\Delta\).  Writing ``Hermite-lex branch plus the
+\(\Delta^0_2\) approximation'' as if the latter approximated the former is
+therefore invalid unless uniqueness, an effective face-isolation theorem, or
+a selector-specific convergence proof is added.
+
+\subsection*{Instance-specific failure of the proposed automatic upgrades}
+
+The same transport--Gaussian-channel objective at the canonical gain, not
+merely a generic closed-choice example, blocks the most natural upgrades.
+\begin{enumerate}
+\item Centering destroys a least/greatest order selector: if centered
+      functions satisfy \(g\le h\) almost everywhere, then
+      \(\int(h-g)=0\) forces \(g=h\).
+\item The exact two-cell calculations at \(K=1/25\) show that the
+      transport--MMSE objective is neither submodular nor supermodular under
+      pointwise minimum and maximum.  Hence minimizers do not acquire a
+      lattice selector.
+\item The same two-source Gaussian program has an exact coexistence point
+      with two distinct global amplitudes and a first-order branch switch
+      under an arbitrarily small source perturbation.  Therefore finite-source
+      global solvability, Gaussian analyticity, monotonicity, and the explicit
+      Wasserstein value modulus do not yield a uniform branch-continuation
+      modulus.
+\item Proximal or vanishing-penalty minimization supplies only convergence to
+      a secondary minimizing face.  Without a quantitative error bound for
+      approach to that face it gives no computable Cauchy modulus.  Convex
+      Fejer arguments are unavailable because the exact objective and its
+      near-global sublevels are not known to be convex.
+\item Taking convex hulls, barycenters, or Choquet averages does not repair
+      the issue: the optimizer set is not known to be convex, and an average
+      of optimal controlled laws need not remain optimal because the Fisher
+      term has the opposite curvature from the transport term.
+\end{enumerate}
+
+These facts do not prove that every canonical optimizer is noncomputable.
+They prove the sharper conclusion justified by the present record: none of
+the special structures listed above converts the proved data into clause 1
+of the effective one-branch equivalence.  A Witsenhausen-specific shrinking
+good-cell packet, a computable isolating face, a strong-stability modulus, or
+an independently computable all-test branch is still necessary for an
+ordinary computable optimizer.
+
+\subsection*{Strongest legitimate completion claim}
+
+The unrestricted canonical problem is completely solved in the following
+precise, weaker effectiveness class:
+\begin{quote}
+There is a fully explicit ordinary finite-stage algorithm whose rational
+policies converge strongly to one exact, non-affine, whole-line team-global
+policy; its cost is the computable real \(J^*\); every Bellman, Maxwell, and
+all-test globality condition holds at the limit; and one halting-oracle jump
+turns its eventual precision registers into a certified fast Cauchy name.
+\end{quote}
+This is a genuine \(\Delta^0_2\) solution and is stronger than an existence
+proof.  It is not an ordinary computable/numerically stoppable solution.  The
+Hermite-lex selector independently gives a classical intrinsic exact branch,
+but its globality is inherited from minimization over \(\mathcal M\), so it
+must not be advertised as an independent all-test certificate.  The two
+selectors may be merged in one exposition, but not identified mathematically
+without an additional theorem.

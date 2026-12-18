@@ -1,0 +1,129 @@
+\newpage
+\head{5. A stronger additive-Gaussian posterior inequality}
+Let $Y=U+Z$ with $Z\sim N(0,1)$ independent of $U$, and let
+\[
+m(Y)=\E[Z\mid Y],\quad V(Y)=\operatorname{Var}(Z\mid Y),
+\quad M(Y)=\E[Z^2\mid Y]=m^2+V,\quad R=\E V,\ S=\E V^2.
+\]
+The Gaussian score gives $m=-p'/p$ and $m'=1-V$. Integration by parts
+therefore yields
+\[
+\E m^4+3\E(m^2V)=3(1-R).
+\tag{1}
+\]
+This holds on the complete observation line. To justify it, insert smooth
+cutoffs $\chi_N$ into $(\chi_Nm^3p)'$. Conditional Jensen gives
+$\E m^4\le3$, $\E M^2\le3$, and $\E|m|^3<\infty$; dominated convergence
+removes the cutoff and its derivative term. No bounded action support is
+required.
+
+For every $\beta>1/2$ and $q\ge0$, the following consequence is valid:
+\[
+\boxed{S\le\beta(q+3)R+
+ \frac{\beta^2}{4(2\beta-1)}\E[(Z^2-q)_+^2].}
+\tag{2}
+\]
+For a short proof, put $t=m^2$, $v=V$, and
+$G=t^2+3tv-3t$. Equation (1) says $\E G=0$. With $M=t+v$,
+\begin{align*}
+v^2+\beta G-\beta(q+3)v
+&=(1-2\beta)v^2+\beta(M-q)v+\beta(M^2-3M)\\
+&\le F(M):=\beta(M^2-3M)
+ +\frac{\beta^2}{4(2\beta-1)}(M-q)_+^2.
+\end{align*}
+The first bound maximizes a concave quadratic over $v\ge0$.
+The function $F$ is convex, so
+$\E F(M)\le\E F(Z^2)$ by conditional Jensen. Its quadratic contribution
+has expectation zero. Averaging proves (2).
+
+This inequality uses the additive observation structure. It strengthens
+the earlier same-round bound obtained from a Gaussian marginal and an
+arbitrary sigma-field. Neither sharpness nor publication priority is
+claimed. The standard MMSE derivative identity identifies $S$ with the
+negative MMSE slope at unit signal-to-noise ratio; that identity alone
+does not supply (2).
+
+\head{Consequence for every original optimizer}
+The retained Round 79 density and scaling identities give, at an original
+optimizer with $J<167/1000$,
+\[
+\Gamma=\int\frac{f(u)^2}{\rho_5(\Phi_5^{-1}(F(u)))}\,du
+ =26-50R+25S,
+\]
+\[
+\Gamma\le26+25J-50R+25\sqrt{J-R}.
+\]
+Here $f,F$ are the action density and CDF; these identities are retained
+inputs, not rederived numerical claims. In (2), choose $\beta=3/5$ and
+$q=121/25$. Exact Gaussian bounds prove
+$\E[(Z^2-q)_+^2]<178441/10^6$. Splitting at $R=1617/20000$ and using
+the two displayed bounds proves
+\[
+\boxed{\Gamma<\frac{1339}{40}=33.475,
+\qquad \int f^2<\frac{2671}{1000}=2.671.}
+\]
+The preceding self-contained caps were $40.4$ and $3.25$ in Round 79.
+At the retained atomic spacing $\delta=1/40$, the optimizer-containing
+rounded-mass constraint improves to
+\[
+\sum_j\nu_j^2<0.066775001
+\]
+from $0.081250001$, with the same original clipping and rounding debts.
+These are tighter necessary constraints on every optimum. They do not
+select an optimizer or improve the lower cost endpoint by themselves.
+
+\newpage
+\head{6. Certified conditional core profile}
+The numerical calculation uses the retained nine core source intervals
+inside $[-31.97,31.97]$, with an odd exterior explicitly supplied by the
+positive R73 tail pieces and their reflection. Each core branch is now an
+exact degree-nine polynomial with rational Legendre coefficients; source
+cuts are rational as well. The complete encoder, including its constant
+outer tails, is specified in the archive. Its Bayes decoder uses that
+complete action law.
+
+An Arb calculation with 180-bit balls, certified 384-point Gauss rules,
+and 12,001 observation samples of spacing $1/100$ gives
+\[
+\left\|2K(T-x)+r'_{h_T}(T)\right\|_{L^2(N(0,25);\,|x|\le31.97)}
+ \in [2.88631355544353499\cdot10^{-14}\ \pm\ 5.5\cdot10^{-32}].
+\]
+Source quadrature, observation quadrature, and complete posterior debts
+are charged analytically. The exterior contributes to the posterior;
+its own gradient norm is \emph{not} part of this displayed norm.
+Independent audit specifically corrected that scope. Indeed a separate
+tail argument gives a whole-line gradient lower bound above
+$4.72\cdot10^{-10}$ for this constant-tail encoder, for any fixed decoder.
+
+The retained contraction and strong-convexity gates on the fixed-exterior,
+fixed-mean core fiber convert the core residual to a conditional profile
+distance below $2.783\cdot10^{-14}$ in Gaussian $L^2$. Endpoint computations
+give a candidate Maxwell mismatch below $1.703\cdot10^{-14}$. These are
+executed continuous estimates, beyond the earlier first-response check.
+
+The certified multiplier and decoder-change bounds further give
+$\|T_*-T\|_\infty<10^{-8}$, proving the true conditional profile is
+strictly interior in every prescribed action band. Its four positive
+mean multipliers have magnitude below $7\cdot10^{-9}$, and its Maxwell
+differences are below $11\cdot10^{-9}$. Thus the true finite residual at
+the candidate-defined mean/cut coordinates satisfies
+$\|F(\theta)\|_\infty<2\cdot10^{-8}$.
+
+\textbf{What is still missing.} The eight-parameter odd stationary system
+has a well-conditioned numerical inverse and consistent collocation
+solutions at two resolutions. An exact rational preconditioner has
+infinity norm below 31. A sufficient gate has been proved: residual
+infinity norm at most $2\cdot10^{-8}$ and a uniform true Jacobian error at
+most $0.01$ would validate a root in a radius-$10^{-5}$ box. The residual
+bound is now executed; uniform branch interiority, differentiability, and
+the Jacobian bound throughout that box are not. Only center interiority
+has been proved. The retained
+contraction controls first shape response, and the frozen risk derivative
+bound controls variation in action with decoder fixed. They do not bound
+the derivative of the posterior response operator as the input law
+changes, which is needed for a uniform finite Jacobian gate. Therefore no
+exact stationary root, no
+stationary exterior, and no all-competitor global conclusion are claimed.
+The explicit error budgets do not themselves certify the missing bounds.
+
+\input{round81/report/upper_result.tex}

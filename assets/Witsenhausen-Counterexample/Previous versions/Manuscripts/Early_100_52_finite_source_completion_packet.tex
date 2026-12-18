@@ -1,0 +1,623 @@
+% Proof-ready insert for the Witsenhausen master manuscript.
+% Canonical specialization: K=1/25, sigma=5.
+
+\section{The shifted finite-source hierarchy: exact audit and completion packet}
+
+Let \(P\in\mathcal P_2(\mathbb R)\), let \(Z\sim N(0,1)\), and write
+\[
+ V(P)=\inf_{T,h}\mathbb E_P\!\left[
+ K\{X-T(X)\}^2+\{T(X)-h(T(X)+Z)\}^2\right].
+\]
+Equivalently,
+\begin{equation}
+ V(P)=\inf_{\mu\in\mathcal P_2(\mathbb R)}
+ \{K W_2^2(P,\mu)+\mathsf{mmse}(\mu)\}.
+ \label{eq:fsa-lawspace}
+\end{equation}
+
+\begin{lemma}[Atomic-source relaxation is exact]
+\label{lem:fsa-atomic-relaxation}
+Formula \eqref{eq:fsa-lawspace} is valid for arbitrary, possibly atomic,
+\(P\in\mathcal P_2(\mathbb R)\), with deterministic first controllers.
+For an equal-weight \(m\)-atom source it reduces to the ordered
+\(m\)-action program.
+\end{lemma}
+
+\begin{proof}
+Let \(\pi(dx,du)\) be any transport coupling with first marginal \(P\) and
+finite quadratic cost.  By the randomization lemma there is a jointly
+measurable map \(F(x,\theta)\), with
+\(\theta\sim\mathrm{Unif}(0,1)\), whose conditional law given \(x\) is the
+kernel of \(\pi\).  Put \(T_\theta(x)=F(x,\theta)\) and
+\(\mu_\theta=(T_\theta)_\#P\).  Then
+\[
+ \pi_U=\int_0^1\mu_\theta\,d\theta,\qquad
+ \int|x-u|^2d\pi
+ =\int_0^1\int|x-T_\theta(x)|^2dP(x)\,d\theta.
+\]
+For every decoder \(h\), its risk is linear in the input law; taking the
+infimum over \(h\) shows that Gaussian-channel MMSE is concave.  Hence
+\[
+ \mathsf{mmse}(\pi_U)
+ \ge\int_0^1\mathsf{mmse}(\mu_\theta)\,d\theta.
+\]
+The relaxed cost of \(\pi\) is therefore at least the average deterministic
+team cost of the maps \(T_\theta\), and hence at least the deterministic
+value.  The reverse inequality is immediate because deterministic
+couplings are admissible in the relaxation.  Finally, minimizing the
+transport term at a fixed second marginal gives \(W_2^2(P,\mu)\), proving
+\eqref{eq:fsa-lawspace}.  For an equal-weight atomic \(P\), a deterministic
+map produces equal source weights (with possible collisions), and sorting
+the actions reduces transport without changing their law or MMSE.
+\end{proof}
+
+\subsection{Square-root source stability}
+
+\begin{theorem}[Square-root Wasserstein stability]
+\label{thm:fsa-sqrt-lipschitz}
+For all \(P,Q\in\mathcal P_2(\mathbb R)\),
+\begin{equation}
+ \left|\sqrt{V(P)}-\sqrt{V(Q)}\right|
+ \le \sqrt K\,W_2(P,Q).
+ \label{eq:fsa-sqrt-lipschitz}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For a fixed action law \(\mu\), put
+\(a_R=\sqrt K W_2(R,\mu)\) and
+\(b=\sqrt{\mathsf{mmse}(\mu)}\).  The transport triangle inequality and
+Minkowski's inequality in \(\mathbb R^2\) give
+\[
+ \sqrt{a_P^2+b^2}
+ \le \sqrt{\{a_Q+\sqrt K W_2(P,Q)\}^2+b^2}
+ \le \sqrt{a_Q^2+b^2}+\sqrt K W_2(P,Q).
+\]
+Take the infimum over \(\mu\), and then interchange \(P,Q\).
+\end{proof}
+
+Let \(P\) be atomless with quantile \(Q\), and define
+\[
+ P_{m,r}=\frac1m\sum_{i=0}^{m-1}
+ \delta_{Q((i+r)/m)},\qquad
+ V_m(r)=V(P_{m,r}),\qquad
+ L_m=\int_0^1V_m(r)\,dr.
+\]
+Let \(\Pi_m\) be conditional expectation on the equal cells
+\(I_{m,i}=[i/m,(i+1)/m)\), and set
+\begin{equation}
+ d_m=\|Q-\Pi_mQ\|_{L^2(0,1)}.
+ \label{eq:fsa-dm}
+\end{equation}
+
+\begin{theorem}[Dyadic genie hierarchy with a sharp continuity guard]
+\label{thm:fsa-genie}
+For every \(m,q\ge1\),
+\begin{align}
+ L_m&\le V(P), & L_{qm}&\ge L_m,\label{eq:fsa-monotone}\\
+ \int_0^1W_2^2(P,P_{m,r})\,dr&=2d_m^2,\label{eq:fsa-average-W2}\\
+ 0\le V(P)-L_m
+ &\le 2\sqrt{2K V(P)}\,d_m.
+ \label{eq:fsa-sharp-gap}
+\end{align}
+Consequently \(L_{2^n}\uparrow V(P)\).  In a directed computation,
+the unknown \(V(P)\) on the right of \eqref{eq:fsa-sharp-gap} may be
+replaced by any certified feasible upper value \(\overline J\).
+\end{theorem}
+
+\begin{proof}
+The exact source barycenter \(P=\int_0^1P_{m,r}\,dr\), or direct
+integration of the cost of a fixed policy, gives \(L_m\le V(P)\).
+For \(n=qm\),
+\[
+ P_{qm,r}=\frac1q\sum_{a=0}^{q-1}P_{m,(a+r)/q}.
+\]
+Concavity of the source-law value and integration in \(r\) prove
+\(L_{qm}\ge L_m\).
+
+The monotone quantile coupling and an independent-pair identity on every
+cell give
+\[
+ \int_0^1W_2^2(P,P_{m,r})\,dr
+ =\sum_i m\!\iint_{I_{m,i}^2}|Q(s)-Q(t)|^2\,ds\,dt
+ =2\|Q-\Pi_mQ\|_2^2.
+\]
+By Theorem~\ref{thm:fsa-sqrt-lipschitz}, if \(V_m(r)<V(P)\), then
+\[
+ V(P)-V_m(r)
+ \le 2\sqrt{K V(P)}\,W_2(P,P_{m,r});
+\]
+if \(V_m(r)\ge V(P)\), the same upper inequality is trivial.  Integrate
+and apply Cauchy--Schwarz together with \eqref{eq:fsa-average-W2}.
+Finally \(d_m\to0\) by martingale projection in \(L^2\).
+\end{proof}
+
+There is an exact common-information interpretation.  For
+\(S\sim\mathrm{Unif}(0,1)\), put
+\(I_m=\lfloor mS\rfloor\) and \(R_m=\{mS\}\).  Conditional on
+\(R_m=r\), \(I_m\) is uniform and the source law is \(P_{m,r}\).
+Thus \(L_m\) is the value when the second controller is given the common
+genie signal \(R_m\) (the first controller can already compute it from
+\(X=Q(S)\)).  Along dyadics,
+\[
+ R_{2m}=\{2R_m\},\qquad
+ \sigma(R_{2m})\subset\sigma(R_m).
+\]
+In binary coordinates these are the decreasing tail sigma-fields, whose
+intersection is trivial modulo null sets.  This explains the direction of
+\eqref{eq:fsa-monotone}.  Tail triviality alone does not justify exchanging
+an infimum with the limit; the quantitative guard
+\eqref{eq:fsa-sharp-gap} supplies that missing step.
+
+The points at \(r=0,1\) include an infinite Gaussian quantile and are not
+part of the definition.  This causes no endpoint defect: \(V_m\) is
+continuous on \((0,1)\), Borel measurable, and
+\[
+ 0\le V_m(r)\le \frac K m\sum_iQ((i+r)/m)^2,
+\]
+whose improper integral is \(K\int_0^1Q(s)^2ds<\infty\).  The endpoint
+values may therefore be assigned arbitrarily.
+
+For \(P=N(0,\sigma^2)\), let
+\(z_i=\Phi^{-1}(i/m)\), with \(\phi(z_0)=\phi(z_m)=0\).  Then
+\begin{equation}
+ d_m^2=\sigma^2\left[1-m\sum_{i=0}^{m-1}
+ \{\phi(z_i)-\phi(z_{i+1})\}^2\right].
+ \label{eq:fsa-gaussian-dm}
+\end{equation}
+The following elementary bound makes the rate explicit.
+
+\begin{lemma}[Explicit Gaussian quantile rate]
+\label{lem:fsa-gaussian-rate}
+For \(m\ge3\), put \(a_m=\Phi^{-1}(1-1/m)>0\).  Then
+\begin{equation}
+ d_m^2\le
+ \frac{4\sigma^2(1+\pi^{-2})}{m a_m^2},
+ \qquad
+ V(P)-L_m\le
+ \frac{4\sigma\sqrt{2K\overline J(1+\pi^{-2})}}
+ {a_m\sqrt m}.
+ \label{eq:fsa-rate}
+\end{equation}
+In particular the displayed value error is
+\(O((m\log m)^{-1/2})\).
+\end{lemma}
+
+\begin{proof}
+On every central quantile cell, Wirtinger's inequality gives
+\[
+ \int_I|Q-Q_I|^2\le\frac{1}{m^2\pi^2}\int_I|Q'|^2.
+\]
+Since \(Q'(s)=\sigma/\phi(\Phi^{-1}s)\), summing the central cells yields
+\[
+ \frac{\sigma^2}{m^2\pi^2}
+ \int_{-a_m}^{a_m}\frac{dz}{\phi(z)}
+ \le\frac{4\sigma^2}{\pi^2m a_m^2}.
+\]
+Indeed,
+\(\int_{-a}^a\phi(z)^{-1}dz\le4/(a\phi(a))\), while the elementary
+Mills inequality \(\phi(a)>a\Phi(-a)=a/m\) completes the estimate.
+
+For the right tail write \(Z=a_m+R\) conditional on \(Z>a_m\).  The
+Gaussian hazard satisfies \(\phi(x)/\Phi(-x)>x\), so
+\(\Pr(R>t\mid Z>a_m)\le e^{-a_mt}\).  Hence
+\(\operatorname{Var}(R)\le\mathbb ER^2\le2/a_m^2\).  The two tail cells
+therefore contribute at most \(4\sigma^2/(ma_m^2)\).  Add the central and
+tail estimates and insert the result into
+\eqref{eq:fsa-sharp-gap}.
+\end{proof}
+
+\subsection{A one-program centroid value packet}
+
+Let
+\[
+ c_{m,i}=m\int_{I_{m,i}}Q(s)\,ds,
+ \qquad P_m^c=\frac1m\sum_i\delta_{c_{m,i}},
+ \qquad v_m=V(P_m^c).
+\]
+Let \(U_m\) be the unrestricted Gaussian objective minimized over monotone
+encoders constant on the \(m\) equal-quantile cells.
+
+\begin{theorem}[Exact centroid bracket]
+\label{thm:fsa-centroid-packet}
+One has
+\begin{equation}
+ U_m=v_m+Kd_m^2,
+ \label{eq:fsa-centroid-orthogonal}
+\end{equation}
+and the entirely finite directed bracket
+\begin{equation}
+ \boxed{
+ \max\left\{L_m,
+   \bigl(\sqrt{v_m}-\sqrt K\,d_m\bigr)_+^2\right\}
+ \le V(P)\le U_m.}
+ \label{eq:fsa-centroid-bracket}
+\end{equation}
+Moreover,
+\begin{equation}
+ U_m-\bigl(\sqrt{v_m}-\sqrt Kd_m\bigr)_+^2
+ \le2\sqrt{K U_m}\,d_m.
+ \label{eq:fsa-centroid-width}
+\end{equation}
+If \(v_m\ge Kd_m^2\), the left side of
+\eqref{eq:fsa-centroid-width} is exactly \(2\sqrt{Kv_m}\,d_m\).
+Thus one globally solved centroid finite-source program, with no phase
+integration, already gives a convergent two-sided value packet.
+\end{theorem}
+
+\begin{proof}
+For cell value \(u_i\), orthogonality to the cell centroid gives
+\[
+ \int_{I_{m,i}}|Q(s)-u_i|^2ds
+ =\int_{I_{m,i}}|Q(s)-c_{m,i}|^2ds
+  +\frac1m|c_{m,i}-u_i|^2.
+\]
+The action law and its MMSE are unchanged, proving
+\eqref{eq:fsa-centroid-orthogonal}.  Also
+\(W_2(P,P_m^c)=d_m\).  The lower endpoint in
+\eqref{eq:fsa-centroid-bracket} follows from
+Theorem~\ref{thm:fsa-sqrt-lipschitz}, and the upper endpoint is the feasible
+centroid-cell encoder.  The width is elementary algebra.
+\end{proof}
+
+If interval branch-and-bound returns
+\(\underline v_m\le v_m\le\overline v_m\), the computable directed form is
+\[
+ \bigl(\sqrt{\underline v_m}-\sqrt Kd_m\bigr)_+^2
+ \le V(P)\le \overline v_m+Kd_m^2.
+\]
+A feasible local action vector supplies only the right-hand direction; it
+cannot be inserted for \(\underline v_m\).
+
+Along dyadics \(U_{2m}\le U_m\) because the step-encoder spaces are
+nested.  The centroid lower endpoints in
+\eqref{eq:fsa-centroid-bracket} need not themselves be monotone; taking
+their running maximum makes them directed.  Likewise, the shifted lower
+hierarchy is monotone only along divisibility: no theorem orders \(L_{16}\)
+and \(L_{24}\), although \(L_{32}\ge L_{16}\) and \(L_{48}\ge L_{24}\).
+
+\subsection{A terminating directed global solver}
+
+For equal source weights and ordered actions \(u_0\le\cdots\le u_{m-1}\),
+put
+\[
+ p_u(y)=\frac1m\sum_i\phi(y-u_i).
+\]
+The Gaussian-mixture channel term has the cancellation-free identity
+\begin{equation}
+ \mathsf{mmse}(u)=\frac1{m^2}\sum_{i<j}(u_i-u_j)^2
+ \int_{\mathbb R}\frac{\phi(y-u_i)\phi(y-u_j)}{p_u(y)}\,dy.
+ \label{eq:fsa-pair-exact}
+\end{equation}
+It is real analytic in the finite action vector, including at collisions.
+
+For a compact action box \(|u_i|\le A\), truncate the \(y\)-integral at
+\([-Y,Y]\).  The omitted posterior-variance mass is bounded uniformly by
+\begin{equation}
+ \int_{|y|>Y}\operatorname{Var}(U\mid Y=y)p_u(y)\,dy
+ \le 2A^2\Phi(-(Y-A)),\qquad Y>A.
+ \label{eq:fsa-output-tail}
+\end{equation}
+Thus adaptive outward-rounded quadrature of the nonnegative integrand in
+\eqref{eq:fsa-pair-exact}, preferably with log-sum-exp evaluation, supplies
+convergent lower and upper MMSE enclosures.  Interval automatic
+differentiation supplies gradients and Hessians for interval Newton tests.
+
+For a phase interval \(R=[r_-,r_+]\Subset(0,1)\), source quantiles have
+finite interval enclosures.  The zero-action policy gives
+\(C_R\ge K m^{-1}\sum_i x_i(r)^2\), and every minimizer with value no
+larger than \(C_R\) obeys
+\begin{equation}
+ |u_i-x_i(r)|\le\sqrt{mC_R/K}.
+ \label{eq:fsa-action-box}
+\end{equation}
+Hence the phase/action search is computably compact.  Branch on \(r\), the
+ordered action coordinates, and the adjacent gaps; prune only with directed
+objective lower bounds.  The pointwise divisibility bound
+\[
+ V_{qm}(r)\ge\frac1q\sum_{a=0}^{q-1}V_m((a+r)/q)
+\]
+and Gaussian reflection \(V_m(r)=V_m(1-r)\) are safe accelerations.
+For a phase partition, multiply each certified lower bound on
+\(\inf_{r\in R,u}F_m(r,u)\) by \(|R|\).  Refinement converges to
+\(\int V_m(r)\,dr\), because \(V_m\) is uniformly continuous on every
+truncated phase interval.
+
+Collision faces have an exact lower-dimensional reduction.  If a
+contiguous block \(B_j\) shares action \(c_j\), set
+\(w_j=|B_j|/m\) and
+\(\bar x_j=|B_j|^{-1}\sum_{i\in B_j}x_i\).  Then
+\begin{equation}
+ \frac K m\sum_{i\in B_j}(x_i-c_j)^2
+ =\frac K m\sum_{i\in B_j}(x_i-\bar x_j)^2
+   +Kw_j(\bar x_j-c_j)^2,
+ \label{eq:fsa-cluster-face}
+\end{equation}
+and the channel input is the weighted mixture
+\(\sum_jw_j\delta_{c_j}\).  This recursively exhausts every boundary
+topology.  On strict-gap faces, interval Newton/Krawczyk tests can isolate
+all stationary boxes, but a positive Hessian is used only for local
+isolation; globality still comes from the objective cover.
+
+The phase endpoints are handled by discarding
+\((0,\delta)\cup(1-\delta,1)\) for a lower integral.  For a matching upper
+guard, the omitted contribution is at most the explicit quantity
+\begin{equation}
+ T_{m,\delta}=K\sum_i\left[
+ \int_{i/m}^{(i+\delta)/m}Q(s)^2ds+
+ \int_{(i+1-\delta)/m}^{(i+1)/m}Q(s)^2ds\right],
+ \label{eq:fsa-phase-tail}
+\end{equation}
+which tends to zero and reduces to Gaussian CDFs and truncated second
+moments.  Equations \eqref{eq:fsa-output-tail}--\eqref{eq:fsa-phase-tail}
+prove termination to every prescribed positive tolerance.  Combining the
+result with \eqref{eq:fsa-sharp-gap}, or using the one-program bracket
+\eqref{eq:fsa-centroid-bracket}, is an ordinary algorithm for the exact
+real number \(V(P)\).
+
+An assumed finite list of seven Bellman basins is not an exhaustive global
+solver unless an interval root-count theorem proves that list uniformly on
+every surviving box.  Basin allocations and person-by-person equations are
+valid pruning devices only.  The collision partition
+\eqref{eq:fsa-cluster-face} plus the direct objective cover is exhaustive
+without such an assumption.
+
+\subsection{What the hierarchy selects, and what it does not}
+
+Let \(q_m\) be any exact minimizer of the dyadic centroid program, lifted
+to its equal-cell staircase.  Since
+\(\mathcal J(q_m)=U_m\to V(P)\), every strong cluster point is a global
+whole-line optimizer; compactness and Gaussian-MMSE continuity guarantee
+that at least one such subsequence exists.  If the unrestricted optimizer
+is unique, the whole sequence converges strongly.
+
+Without uniqueness or an independently certified isolating cell, neither
+the centroid minimizers nor the shifted-genie minimizers are forced to be
+Cauchy.  Nested genie information does not make the argmin sets nested.
+Uniformly convergent nonconvex objectives can have exact minimizers that
+alternate between two limiting wells.  A nearest-previous-branch rule may
+make successive distances tend to zero, but supplies neither a summable
+tail nor a computable Cauchy modulus.
+
+Directed global solving therefore yields the following exact division.
+\begin{enumerate}
+ \item The value \(V(P)\) is an ordinary computable real, with the explicit
+       degree-zero packets above.
+ \item The complete optimizer set is a nonempty effectively closed subset
+       of an effectively compact policy space, and finite near-minimizer
+       sets recover it in the Hausdorff/Kuratowski sense.
+ \item Selecting one path through those nested survivor sets is a closed
+       choice.  A halting-oracle jump can choose a fast Cauchy branch, and a
+       finite-injury rule can give a limit-computable branch without a
+       computable modulus.  The finite-source hierarchy alone does not
+       promote either one to an ordinary computable optimizer.
+\end{enumerate}
+An ordinary whole-line branch follows as soon as a directed computation
+adds either (i) a summable inter-level step packet and value gaps converging
+to zero, or (ii) one independently specified cell whose intersection with
+the global optimizer set is a singleton.  This is exactly the remaining
+selection certificate; it is not supplied by the floating finite-source
+values.
+
+Finally, the current prototype values are not directed lower bounds for
+four independent reasons.  The program uses non-rigorous Gaussian-channel
+quadrature, its Gauss--Legendre phase rule is not directed, it returns local
+SLSQP minima (upper estimates of each finite minimum), and, with its default
+flag, it solves an incumbent graph-restricted program rather than
+\(V_m(r)\) itself.  A globally solved graph-restricted program can define a
+valid and convergent lower hierarchy when the graph tube is proved from a
+Gaussian incumbent, but a feasible local point still has the wrong
+inequality direction.
+
+\section{Deterministic tie-breaks: a conditional fast theorem and a
+two-cell Gaussian obstruction}
+
+The finite hierarchy computes the value with an ordinary modulus.  It does
+not thereby compute a point of the optimizer set.  The exact additional
+data needed for a fast deterministic selector can be stated without
+assuming that the original optimizer is unique.
+
+Let \(\mathcal M=\{q:\mathcal J(q)=J^*\}\) inside a fixed compact sublevel,
+and let \(G\) be a computable \(L_G\)-Lipschitz secondary functional.
+Suppose \(q^\dagger\) is the unique minimizer of \(G\) on \(\mathcal M\).
+Two quantitative moduli are required:
+\begin{align}
+ \mathcal J(q)-J^*\le t
+ &\Longrightarrow
+ \operatorname{dist}(q,\mathcal M)\le s(t),
+ &s(t)&\downarrow0,
+ \label{eq:fsa-stability-modulus}\\
+ p\in\mathcal M,\quad \|p-q^\dagger\|_2\ge\varepsilon
+ &\Longrightarrow
+ G(p)-G(q^\dagger)\ge\tau(\varepsilon),
+ &\tau(\varepsilon)&>0.
+ \label{eq:fsa-tie-modulus}
+\end{align}
+
+\begin{proposition}[Fast secondary selector, conditional form]
+\label{prop:fsa-fast-secondary}
+Assume \eqref{eq:fsa-stability-modulus}--\eqref{eq:fsa-tie-modulus} are
+computable.  If finite policies \(q_n\) have directed bounds
+\[
+ \mathcal J(q_n)-J^*\le t_n,\qquad
+ G(q_n)-G(q^\dagger)\le z_n,\qquad t_n,z_n\longrightarrow0,
+\]
+then
+\begin{equation}
+ \|q_n-q^\dagger\|_2
+ \le s(t_n)+
+ \inf\{\varepsilon>0:
+       \tau(\varepsilon)>z_n+L_Gs(t_n)\}.
+ \label{eq:fsa-fast-secondary-bound}
+\end{equation}
+In particular, this is an ordinary computable Cauchy modulus.
+\end{proposition}
+
+\begin{proof}
+Choose \(p_n\in\mathcal M\) with
+\(\|q_n-p_n\|_2\le s(t_n)\), with an arbitrarily small harmless enlargement
+if the distance is not attained.  Lipschitz continuity gives
+\[
+ G(p_n)-G(q^\dagger)\le z_n+L_Gs(t_n).
+\]
+The contrapositive of \eqref{eq:fsa-tie-modulus}, followed by the triangle
+inequality, proves \eqref{eq:fsa-fast-secondary-bound}.
+\end{proof}
+
+For a vanishing regularization
+\(\mathcal J(q)+\lambda_nG(q)\), the usual finite comparison with an
+approximant \(s_n\to q^\dagger\) gives
+\[
+ G(q_n)-G(q^\dagger)
+ \le G(s_n)-G(q^\dagger)+
+ \frac{\mathcal J(s_n)-J^*}{\lambda_n}.
+\]
+Thus one chooses
+\(\mathcal J(s_n)-J^*=o(\lambda_n)\).  This proves a fast selector once
+the two moduli above are supplied.  Qualitative compactness proves that
+some \(s\) and \(\tau\) exist when the relevant minimizers are unique, but
+does not compute either modulus.  The present Witsenhausen hierarchy has no
+directed version of \eqref{eq:fsa-stability-modulus}, and no fixed canonical
+secondary functional has been proved to satisfy
+\eqref{eq:fsa-tie-modulus}.
+
+The failure is not merely an artifact of an arbitrary compact metric
+space.  It is already visible in the two-cell monotone Gaussian channel.
+Let
+\[
+ \beta(d)=\mathsf{mmse}\!\left(
+ \tfrac12\delta_{-d/2}+\tfrac12\delta_{d/2}\right).
+\]
+The exact pair identity and the hard-decision decoder give
+\begin{equation}
+ \frac{d^2}{4\sqrt2}e^{-d^2/4}
+ \le\beta(d)\le d^2\Phi(-d/2).
+ \label{eq:fsa-binary-bounds}
+\end{equation}
+
+\begin{proposition}[Failure of both monotone lattice inequalities]
+\label{prop:fsa-lattice-failure}
+Let \(q_1,q_2\) be increasing two-cell staircases and take their pointwise
+minimum and maximum.  Gaussian-channel MMSE satisfies neither a universal
+submodular nor a universal supermodular inequality under these operations.
+Consequently the Witsenhausen objective has no min/max lattice structure
+from which a least or greatest optimizer could be selected.
+\end{proposition}
+
+\begin{proof}
+First take
+\[
+ q_1=(-3,3),\qquad q_2=(0,0).
+\]
+The minimum and maximum both have action gap \(3\), whereas the original
+gaps are \(6\) and \(0\).  From \eqref{eq:fsa-binary-bounds} and the
+elementary directed estimates
+\[
+ e^{-9/4}>1/10,\qquad \sqrt2<3/2,\qquad \Phi(-3)<1/500,
+\]
+one gets
+\[
+ 2\beta(3)>3/10>36/500>\beta(6)+\beta(0).
+\]
+Thus submodularity fails.
+
+For the opposite sign take
+\[
+ q_1=(-6,6),\qquad q_2=(-1,1).
+\]
+The minimum and maximum both have gap \(7\), whereas the original gaps are
+\(12\) and \(2\).  Mills' bound gives
+\(\Phi(-7/2)<1/1000\), while
+\(\beta(2)\ge e^{-1}/\sqrt2>2/9\).  Hence
+\[
+ 2\beta(7)<98/1000<2/9<\beta(12)+\beta(2).
+\]
+Thus supermodularity fails.  For every source quantile \(Q\), the quadratic
+transport terms obey the exact modular identity
+\[
+ \|Q-q_1\wedge q_2\|_2^2+\|Q-q_1\vee q_2\|_2^2
+ =\|Q-q_1\|_2^2+\|Q-q_2\|_2^2.
+\]
+The two MMSE counterexamples therefore transfer unchanged to the full
+transport--MMSE objective.
+\end{proof}
+
+There is also an exact separated-well obstruction within the globally
+solved two-atom Witsenhausen family at the canonical \(K=1/25\).  For the
+symmetric source
+\[
+ P_x=\tfrac12(\delta_{-x}+\delta_x),
+\]
+write the ordered actions as \(c-a,c+a\), \(a\ge0\).  Translation
+invariance of MMSE gives the exact objective
+\[
+ Kc^2+F_x(a),\qquad
+ F_x(a)=K(x-a)^2+\beta(2a).
+\]
+Thus every global optimum has \(c=0\).  Put
+\[
+ H(a)=Ka^2+\beta(2a),\qquad
+ F_x(a)=Kx^2+H(a)-2Kxa.
+\]
+
+\begin{theorem}[Exact binary coexistence]
+\label{thm:fsa-binary-coexistence}
+For \(K=1/25\), there are \(x_0>0\) and
+\(0\le a_-<a_+\) such that both
+\((-a_-,a_-)\) and \((-a_+,a_+)\) are global minimizers of the full
+two-atom Witsenhausen program with source \(P_{x_0}\).
+\end{theorem}
+
+\begin{proof}
+The function \(H\) is continuous and coercive.  It is not convex.  Indeed,
+using \eqref{eq:fsa-binary-bounds} and the same rational exponential and
+Gaussian-tail enclosures as above,
+\begin{align*}
+ H(3/2)
+ &=\frac9{100}+\beta(3)>\frac{24}{100},\\
+ \frac{H(0)+H(3)}2
+ &=\frac9{50}+\frac{\beta(6)}2
+ <\frac9{50}+\frac{18}{500}
+ =\frac{216}{1000}.
+\end{align*}
+Hence \(H(3/2)>\{H(0)+H(3)\}/2\).
+
+Let \(H^{**}\) be the greatest convex minorant of \(H\) on
+\([0,\infty)\).  On some nonempty component where \(H^{**}<H\), the
+one-dimensional convex envelope is an affine chord with distinct contact
+endpoints \(a_-<a_+\).  If its slope is \(p\), its affine extension is a
+supporting line to \(H^{**}\), so \(a_-\) and \(a_+\) both globally minimize
+\(H(a)-pa\).  Since \(H(0)=0\), \(H(a)>0\) for \(a>0\), and the zero
+function is a convex minorant, \(p>0\).  Taking \(x_0=p/(2K)\) proves the
+claim.
+\end{proof}
+
+At the coexistence point, changing \(x_0\) to \(x_0+\eta\) changes the
+cost difference of the two contact actions by exactly
+\[
+ F_{x_0+\eta}(a_+)-F_{x_0+\eta}(a_-)
+ =-2K\eta(a_+-a_-).
+\]
+At the same time
+\(W_2(P_{x_0+\eta},P_{x_0})=|\eta|\).  Hence the two policies stay
+\(a_+-a_-\) apart in the equal-weight action-vector norm while
+their source distance and relative value tilt both tend to zero.
+The argmin correspondence is monotone in the tilt: if \(p_1<p_2\),
+\(a_i\in\arg\min_a\{H(a)-p_i a\}\), then adding the two optimality
+inequalities gives
+\((p_2-p_1)(a_1-a_2)\le0\), hence \(a_1\le a_2\).  Across the maximal
+affine face containing the chord, every single-valued global selector
+therefore has a jump between its left and right contact sets.
+Thus arbitrarily small source perturbations tilt two finitely separated
+global wells in opposite directions.  This proves that no selector modulus
+depending only on Wasserstein source error, value error, monotonicity, and
+Gaussian analyticity can be valid uniformly even for the finite programs
+used by the hierarchy.
+
+This theorem does not prove that the fixed canonical Gaussian optimizer is
+noncomputable.  It proves the sharper logical point needed for the audit:
+the hierarchy and the special monotone Gaussian-channel structure alone do
+not furnish an ordinary selector.  A canonical Gaussian branch can still be
+computed if an instance-specific stability modulus and secondary isolation
+modulus are certified; those are precisely the missing inequalities in
+\eqref{eq:fsa-stability-modulus}--\eqref{eq:fsa-tie-modulus}.

@@ -1,0 +1,551 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\definecolor{navy}{HTML}{17365D}
+\definecolor{muted}{HTML}{5B6573}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy}
+\hypersetup{
+  pdftitle={Reflection symmetry in the scalar Gaussian Witsenhausen problem},
+  pdfauthor={Proof-audited research note},
+  pdfsubject={Exact symmetry frontier and no-go results}
+}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Witsenhausen symmetry frontier}
+\rhead{11 August 2026}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlist{nosep,leftmargin=1.55em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\W}{W_2}
+
+\title{\vspace{-2em}\textcolor{navy}{\bfseries Reflection symmetry in the scalar Gaussian Witsenhausen problem}\\[0.35em]
+\large An exact frontier theorem, rigorous no-go results, and a parity-resolved affine bifurcation}
+\author{Proof-audited research note}
+\date{11 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the scalar Gaussian Witsenhausen problem, uniqueness of the global
+controlled-state law would imply reflection symmetry, hence oddness of the
+monotone encoder and Bayes decoder.  Whether symmetry can be proved without
+uniqueness remains open.  This note gives an exact reduction of that question,
+proves several optimizer-specific necessary conditions, and rigorously rules out
+the standard proposed shortcuts: reflection mixing, displacement midpoint
+oddization, Bellman-potential averaging, spectral ground-state averaging,
+lattice envelopes, and branch splicing.  In fact, the MMSE cost of quantile
+oddization admits no finite universal quadratic bound.  The note also derives the complete
+parity-resolved Hermite spectrum at every stationary affine policy.  Genuine
+odd-only local instabilities exist, but a sharp symmetric rare-tail construction
+shows that they occur only after the affine policy is already suboptimal among
+symmetric laws.  Thus local symmetry breaking cannot decide the global
+conjecture.  The surviving missing statement is a precise global
+selector-recovery equality, displayed in Theorem~\ref{thm:frontier}.  No proof or
+counterexample to that final equality is claimed here.
+\end{abstract}
+
+\section{Problem and exact law reduction}
+
+Let $X\sim N(0,\sigma^2)$ and $Z\sim N(0,1)$ be independent.  Controller 1
+chooses $U=T(X)$, controller 2 observes $Y=U+Z$, and
+\[
+ J(T,h)=k^2\E(X-T(X))^2+\E(T(X)-h(Y))^2.
+\]
+For a controlled-state law $\mu$ and the standard Gaussian density $\varphi$,
+write $p=\varphi*\mu$.  Monotone optimal transport gives the exact reduction
+\begin{equation}
+ J^*_{k,\sigma}
+ =\inf_{\mu\in\mathcal P_2(\R)}
+ \left\{k^2\W^2(\gamma_\sigma,\mu)+\mmse(\mu)\right\},
+ \qquad
+ \mmse(\mu)=1-I(p),                                      \tag{1}
+\end{equation}
+where $I(p)=\int (p'/p)^2p$.  Every global law is centered.  Reflection is
+$\mu^-=(-\mathrm{Id})_\#\mu$, with $p^-(y)=p(-y)$.
+
+The Bayes decoder and its reflection are
+\[
+ h(y)=y+(\log p)'(y),\qquad h^-(y)=-h(-y).
+\]
+The exact Schrodinger potential attached to $p$ is
+\[
+ q=-4\frac{(\sqrt p)''}{\sqrt p}.
+\]
+For form-admissible $q\leq2$, set
+\[
+ c_q(t)=(\varphi*q)(t),\qquad
+ \cB(q)=\int\gamma_\sigma(dx)
+ \sup_t\{c_q(t)-k^2(x-t)^2\}.
+\]
+The exact duality is $1-J^*=\max_q\cB(q)$, and its maximizers are in
+bijection with global policies.
+
+\begin{proposition}[Primal-dual symmetry equivalence]\label{prop:equiv}
+There exists an odd global encoder if and only if there exists an even
+Bellman-maximizing potential.  Every global encoder is odd if and only if every
+maximizing potential is even.
+\end{proposition}
+
+\begin{proof}
+An odd monotone transport has a symmetric controlled law, hence even $p$,
+$\sqrt p$, and $q$.  Conversely, if $q$ is even, then $c_q$ is even and the
+Bellman argmax correspondence satisfies $K(-x)=-K(x)$.  Its scalar quadratic
+crossing inequality orders all selectors.  Choosing a selector on $(0,\infty)$
+and reflecting it produces an odd global selector.  The statement for every
+optimizer follows from the optimizer-potential correspondence.
+\end{proof}
+
+\section{The exact symmetry frontier}
+
+Let $Q$ be the quantile of a global law $\mu$, and let
+\[
+ Q_t(u)=(1-t)Q(u)-tQ(1-u),\qquad 0\leq t\leq1,
+\]
+be the displacement segment from $\mu$ to $\mu^-$.  Odd/even orthogonality in
+$L^2(0,1)$ gives
+\begin{equation}
+ \W^2(\gamma_\sigma,\mu_t)
+ =\W^2(\gamma_\sigma,\mu)
+ -t(1-t)\W^2(\mu,\mu^-).                                  \tag{2}
+\end{equation}
+Therefore any asymmetric global law must pay the exact MMSE barrier
+\begin{equation}
+ \mmse(\mu_t)-\mmse(\mu)
+ \geq k^2t(1-t)\W^2(\mu,\mu^-).                            \tag{3}
+\end{equation}
+
+Define the odd averaged decoder $h_o=(h+h^-)/2$ and
+\begin{equation}
+ D_{\rm ref}=\FI(p\|p^-)
+ =\int p(y)\,[h(y)-h^-(y)]^2\,dy.                           \tag{4}
+\end{equation}
+Let
+\[
+ R_o=J(T,h_o)-\inf_S J(S,h_o)
+\]
+be the amount recovered by reoptimizing controller 1 against $h_o$.
+
+\begin{theorem}[Exact selector-recovery frontier]\label{thm:frontier}
+For every global policy $(T,h)$,
+\begin{align}
+ J(T,h_o)&=J^*+\frac14D_{\rm ref},                           \tag{5}\\
+ 0\leq R_o&\leq\frac14D_{\rm ref}.                          \tag{6}
+\end{align}
+The averaged-decoder construction produces an odd global policy if and only if
+\begin{equation}
+ \boxed{R_o=\frac14D_{\rm ref}.}                             \tag{7}
+\end{equation}
+Equivalently, with $u=\sqrt p$, $v(y)=u(-y)$, and
+$u_s=u^{1-s}v^s$,
+\begin{align}
+ q_s&=-4\frac{u_s''}{u_s}
+ =(1-s)q+sq^-+s(1-s)(h-h^-)^2,                              \tag{8}\\
+ \cB(q_{1/2})&=\cB^*-\frac14D_{\rm ref}+R_o.                \tag{9}
+\end{align}
+Thus the even spectral midpoint is globally maximizing exactly when it recovers
+the full relative-Fisher deficit.
+\end{theorem}
+
+\begin{proof}
+Bayes orthogonality gives
+$J(T,g)=J(T,h)+\E[g(Y)-h(Y)]^2$ for every decoder $g$.
+Using reflection invariance in the cross term yields (5).  The lower bound in
+(6) is the definition of $R_o$; the upper bound follows because no joint policy
+can improve on $J^*$.  The fixed-decoder objective for odd $h_o$ is reflection
+invariant and has an odd measurable Bellman selector.  It reaches $J^*$ exactly
+when (7) holds.  Direct logarithmic differentiation of $u_s$ gives (8), while
+the fixed-decoder Bellman identity gives (9).
+\end{proof}
+
+Equation (7), rather than an informal appeal to reflection, is the exact missing
+lemma.  It is not a consequence of convexity: the Bellman functional is convex
+in $q$, so ordinary averaging points in the opposite direction.
+
+\section{Rigorous obstructions to standard symmetrization}
+
+\subsection{Reflection averaging and odd quantiles}
+
+MMSE is concave in the input law.  Consequently the arithmetic reflection
+mixture generally \emph{increases} MMSE.  Displacement oddization also has no
+fixed MMSE sign.  A concrete canonical-parameter example is
+\[
+ \mu=\tfrac15\delta_{-24/5}+\tfrac45\delta_{6/5},\qquad
+ \nu=\tfrac15\delta_{-3}+\tfrac35\delta_0+\tfrac15\delta_3.
+\]
+Here $\nu$ is the reflection displacement midpoint.  At $(k,\sigma)=(0.2,5)$,
+elementary Gaussian MAP bounds give
+\[
+ \mmse(\mu)<0.038006,
+ \qquad \mmse(\nu)>0.265751,
+\]
+whereas the transport saving is $54/25$.  Hence
+\begin{equation}
+ \cJ(\nu)-\cJ(\mu)>0.1413.                                  \tag{10}
+\end{equation}
+The strict failure survives convolution with a sufficiently narrow Gaussian,
+so it also occurs for positive analytic atomless laws with strictly increasing
+Gaussian transports.
+
+The failure is not controlled by any universal multiple of the squared even
+part.  For a monotone encoder write
+\[
+ T_o(x)=\frac{T(x)-T(-x)}2,\qquad
+ T_e(x)=\frac{T(x)+T(-x)}2.
+\]
+Orthogonality gives the exact first-stage saving
+$\E(T-X)^2-\E(T_o-X)^2=\E T_e^2$.
+
+\begin{theorem}[No finite oddization modulus]\label{thm:no-modulus}
+For every finite $C>0$, there is a centered, real-analytic, strictly increasing,
+unbounded encoder $T$ of a Gaussian source such that
+\begin{equation}
+ \mmse(T_o(X))-\mmse(T(X))>C\,\E T_e(X)^2.                    \tag{10a}
+\end{equation}
+Consequently no parameter-independent quadratic MMSE estimate can make
+oddization a descent argument.
+\end{theorem}
+
+\begin{proof}
+It is enough first to construct a monotone quantile step map and then regularize
+it.  Put $\nu_L=(\delta_{-L}+\delta_L)/2$ and let the odd part $A$ have law
+\[
+ w\delta_0+(1-w)\nu_L.
+\]
+On the central quantile cell set $E=-(1-w)d$, and on both tail cells set
+$E=wd$.  Then $\E E=\E(AE)=0$, the map $T=A+E$ is centered and monotone for
+$|d|<L$, and
+\[
+ \E E^2=w(1-w)d^2.
+\]
+By translation invariance, its MMSE is
+$M_{w,L}(d)=\mmse((1-w)\nu_L+w\delta_d)$, up to replacing $d$ by $-d$.
+The base Bayes decoder is $m_L(y)=L\tanh(Ly)$.  The envelope theorem for Bayes
+risk gives, as $w\downarrow0$,
+\[
+ M_{w,L}(b)=M_{0,L}+wG_L(b)+o(w),
+ \quad
+ G_L(b)=\E[b-m_L(b+Z)]^2-M_{0,L}.
+\]
+Writing
+\[
+ A_L=\E\,\operatorname{sech}^2(LZ),\qquad
+ B_L=\E\,\operatorname{sech}^4(LZ),
+\]
+direct differentiation yields
+\begin{equation}
+ -\frac12G_L''(0)
+ =-1+2L^2A_L+2L^4A_L-3L^4B_L=:R_L.                           \tag{10b}
+\end{equation}
+After the change of variable $u=LZ$, the identities
+\[
+ \int\!\operatorname{sech}^2u\,du=2,
+ \quad \int\!\operatorname{sech}^4u\,du=\frac43,
+\]
+\[
+ \int\!u^2\operatorname{sech}^2u\,du=\frac{\pi^2}{6},
+ \quad
+ \int\!u^2\operatorname{sech}^4u\,du=\frac{\pi^2-6}{9}
+\]
+give
+\[
+ R_L=\frac{3L}{\sqrt{2\pi}}-1+O(L^{-1})\longrightarrow\infty.
+\]
+Choose $L$ with $R_L>C$, then choose $d$ and $w$ successively small.  The risk
+expansion and (10b) give (10a) for the step map.  Gaussian-mollifying the map,
+adding an arbitrarily small positive linear slope, and recentering produces a
+real-analytic map with derivative everywhere positive and unbounded range.
+$L^2$ continuity of Gaussian-channel MMSE and of the odd/even decomposition
+preserves the strict inequality.
+\end{proof}
+
+\begin{corollary}[Exact reflection segments can break symmetry]
+For every finite $k>0$ and $\sigma>0$, there is a centered real-analytic,
+strictly increasing, onto encoder $T$ such that the complete reflection segment
+\[
+ T_s=T_o+sT_e,\qquad -1\leq s\leq1,
+\]
+attains its minimum Witsenhausen cost at a nonzero reflected pair
+$\{T_{s_*},T_{-s_*}\}$, not at the odd midpoint $T_0$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:no-modulus} with $C>k^2$.  Parity gives
+$\E(X-T_s)^2=\E(X-T_o)^2+s^2\E T_e^2$, so $J(T_1)<J(T_0)$.
+The function $s\mapsto J(T_s)$ is continuous and even, hence has a nonzero
+minimizing reflected pair on $[-1,1]$.  Each $T_s$ is a convex combination of
+$T$ and its reflection, so it retains the stated regularity.
+\end{proof}
+
+\subsection{Bellman averaging, lattice operations, and the spectral midpoint}
+
+The potential class is convex and reflection invariant, but $\cB$ is convex and
+order preserving.  Thus
+\[
+ \cB\!\left(\frac{q+q^-}{2}\right)\leq\cB(q).
+\]
+Pointwise minimum remains form-admissible but strictly lowers $\cB$ for distinct
+critical potentials.  Pointwise maximum is not form-admissible: testing it on
+either positive zero mode gives a negative quadratic form.
+
+Even the nonlinear spectral interpolation in (8) can strictly lose Bellman
+value.  Take
+\[
+ k=\frac14,\qquad \sigma=2\sqrt3,\qquad
+ q_0(y)=\frac12-\frac{y^2}{16},
+\]
+and
+\[
+ u_\varepsilon(y)=e^{-y^2/16+\varepsilon\sin(3y/2)},\qquad
+ q_\varepsilon=-4u_\varepsilon''/u_\varepsilon.
+\]
+For small $|\varepsilon|$, these are admissible,
+$q_{-\varepsilon}=q_\varepsilon^-$, and their even spectral midpoint is exactly
+$q_0$.  Exact Gaussian differentiation gives
+\begin{equation}
+ \left.\frac{d^2}{d\varepsilon^2}\cB(q_\varepsilon)\right|_0
+ =\frac9{32}e^{-9/4}\left(1069+421e^{-27/2}\right)
+ -9\left(1+e^{-18}\right)>0.                                \tag{11}
+\end{equation}
+Therefore $\cB(q_\varepsilon)>\cB(q_0)$ for all sufficiently small nonzero
+$\varepsilon$.  This is an analytic counterexample to spectral midpoint
+monotonicity.  It is not a counterexample to global oddness.
+
+\subsection{Symmetric decreasing rearrangement and moving planes}
+
+Rearranging the potential itself can destroy spectral feasibility.  For large
+$a$, the double-well potential
+\[
+ q_a(y)=\frac32-(|y|-a)^2
+\]
+belongs to the admissible class: splitting at the origin reduces its form bound
+to the Neumann harmonic oscillator on $[-a,\infty)$, whose bottom tends to $2$,
+strictly above $3/2$.  Its symmetric decreasing rearrangement is
+\[
+ q_a^*(y)=
+ \begin{cases}
+  \frac32-\frac{y^2}{4},&|y|\leq2a,\\
+  \frac32-(|y|-a)^2,&|y|\geq2a.
+ \end{cases}
+\]
+Testing its form on a cutoff of $e^{-y^2/8}$ gives limiting energy
+$1-3/2=-1/2$.  Hence $q_a^*$ is not spectrally admissible.
+
+Rearranging the positive ground state repairs spectral feasibility but still
+need not improve the objective.  At the affine parameters used below in the
+odd cubic instability example, choose an odd compactly supported smooth cubic
+Hermite cutoff $g$ with positive Bellman second variation.  Let
+\[
+ v(y)=\frac{2R g(y)}{y},\qquad
+ \Phi_\varepsilon(y)=y+\varepsilon v(y),\qquad
+ u_\varepsilon(\Phi_\varepsilon(y))=u_0(y).
+\]
+Here $v$ is even.  Every superlevel interval of the even Gaussian $u_0$ keeps
+exactly the same length, so $u_\varepsilon^*=u_0$.  Nevertheless the logarithmic
+tangent is $g$, and therefore
+\begin{equation}
+ \cB(q_{u_\varepsilon})>\cB(q_{u_0})
+ =\cB(q_{u_\varepsilon^*})                                  \tag{11a}
+\end{equation}
+for all sufficiently small nonzero $\varepsilon$.  Compact support and
+$\sup q_0<2$ keep both sides fully admissible.  Thus potential rearrangement can
+lose feasibility, while ground-state rearrangement can retain feasibility and
+lose Bellman value.  Standard polarization and moving-plane schemes have
+neither of the two monotonicity properties they would require.
+
+\subsection{Lower/upper branch splicing}
+
+For encoders $T,S$, set $L=T\wedge S$ and $U=T\vee S$.  Their first-stage costs
+are pointwise modular.  A hoped-for Fisher supermodularity inequality would then
+settle symmetry, but it is false even for a centered reflected pair.
+
+Partition a Gaussian source into tertiles and define the nondecreasing quantile
+values
+\[
+ T=(-2,-2,4),\quad S=(-4,2,2)=T^-,\quad
+ L=(-4,-2,2),\quad U=(-2,2,4).
+\]
+With $Q(a)=\Pr\{Z>a\}$, a midpoint hard decoder gives
+$\mmse(T)\leq36Q(3)$.  Giving the decoder of $L$ a binary genie yields
+$\mmse(L)\geq\tfrac43Q(1)$.  Mills bounds and $e^{5/2}>9$ imply
+\[
+ \frac43Q(1)>36Q(3).
+\]
+Reflection and Brown's identity therefore give the strict reverse inequality
+\begin{equation}
+ I(p_L)+I(p_U)<I(p_T)+I(p_S).                                 \tag{12}
+\end{equation}
+Again, centered analytic strictly increasing unbounded regularizations preserve
+the strict inequality.  One crossing is already present, so a single-crossing
+argument is insufficient.
+
+\section{What globality does force}
+
+The preceding counterexamples are universal no-go results; they do not say that
+their inputs are global.  Globality adds the following genuine restrictions.
+
+\begin{proposition}[Order criterion]\label{prop:order}
+Let $T$ be a global fixed-decoder best response to its Bayes decoder $h$, and set
+\[
+ D_h(t)=\E_Z(t-h(t+Z))^2,\qquad A_h(t)=D_h(t)-D_h(-t).
+\]
+Then, for $s(x)=-T(-x)$,
+\begin{equation}
+ A_h(T(x))\leq A_h(s(x)).                                    \tag{13}
+\end{equation}
+If $A_h$ is strictly monotone on the paired ranges, then centering forces
+$T=s$, so $T$ is odd.  Pointwise ordering of $T$ and $s$ likewise forces
+equality.
+\end{proposition}
+
+\begin{proof}
+Compare $T(x)$ with $s(x)$ in the fixed-decoder Bellman problem at $x$, and
+compare $T(-x)=-s(x)$ with $-T(x)$ at $-x$.  Adding the two best-response
+inequalities cancels the quadratic control terms and gives (13).  Strict
+monotonicity orders $T-s$ with one sign.  Since both transports are centered,
+its integral vanishes, hence it is zero almost everywhere.
+\end{proof}
+
+Thus a hypothetical asymmetric global optimizer must have crossing reflected
+branches and reversals of the fixed-decoder order.  Complementary branch swaps
+also imply the exact centered barrier
+\begin{equation}
+ \mmse(L)+\mmse(U)-\mmse(T)-\mmse(T^-)
+ \geq2k^2\left(\frac{\E|T-T^-|}{2}\right)^2.                 \tag{14}
+\end{equation}
+No known Gaussian comparison supplies the reverse inequality required for a
+contradiction.
+
+\section{Parity-resolved affine bifurcation}
+
+The local symmetry question can be solved completely at a stationary affine
+policy.  Put
+\[
+ T_0(x)=ax,\quad r=a\sigma,\quad R=1+r^2,\quad
+ A=k^2+R^{-2},
+\]
+and assume $k^2(1-a)=a/R^2$.  Define
+\[
+ \theta=\frac r{\sqrt R},\qquad
+ \alpha=\frac{A}{(1-\theta^2)^2}=\frac1{1-a}.
+\]
+Let $u_0\propto e^{-y^2/(4R)}$, vary
+$u_\varepsilon=u_0e^{\varepsilon g}$, and expand
+$g=\sum_{n\ge0}g_n\psi_n^R$ in normalized Hermite polynomials of
+$L^2(N(0,R))$.
+
+\begin{theorem}[Exact Hermite spectrum]\label{thm:spectrum}
+For every regular ground-state direction,
+\begin{equation}
+ \left.\frac{d^2}{d\varepsilon^2}\cB(q_\varepsilon)\right|_0
+ =\frac8R\sum_{n\ge1}n
+ \left(\frac{n^2\theta^{2n-2}}{\alpha}-1\right)|g_n|^2.      \tag{15}
+\end{equation}
+Even $n$ preserve reflection symmetry; odd $n$ break it.  Strict signs in
+(15) are realized by compactly supported parity-preserving smooth cutoffs, so
+they correspond to honest admissible potential paths.
+\end{theorem}
+
+The OU eigenvalue identity and the Gaussian-channel Mehler identity diagonalize
+the two terms in the Bellman second variation and give (15).
+
+There are genuine odd-only instability windows.  For example,
+\[
+ \theta=\frac7{10},\qquad \alpha=2
+\]
+corresponds exactly to
+\[
+ a=\frac12,\qquad \sigma=\frac{14}{\sqrt{51}},\qquad
+ k=\frac{51}{100}.
+\]
+Here the maximum even threshold is $4\theta^2=1.96<2$, while the cubic odd
+threshold is $9\theta^4=2.1609>2$.  Every regular even direction is strictly
+stable, yet the cubic odd direction is unstable.
+
+This does \emph{not} produce a global asymmetric optimizer.  The sharp
+Gaussian-smoothing constant $(1+\theta)^2$ remains sharp after restricting to
+symmetric laws: reflect the one-tail rare-spike construction and move both tails
+to $\pm L$.  Both transport and Fisher contributions double at leading order.
+Moreover, for every $n\ge2$,
+\begin{equation}
+ (1-\theta^2)^2n^2\theta^{2n-2}<(1+\theta)^2.                 \tag{16}
+\end{equation}
+Hence every odd affine instability occurs only after symmetric laws arbitrarily
+close in $W_2$ have already beaten the affine policy.  An affine pitchfork cannot
+settle global oddness.
+
+\section{Resolved scope and unresolved statement}
+
+The results above establish the following exact boundary.
+\begin{itemize}
+\item In the already identified affine-global phase, the global law is unique
+and Gaussian, so the encoder and decoder are odd.
+\item Outside that phase, reflection invariance alone is insufficient.  Every
+standard averaging, rearrangement-by-reflection, lattice, and branch-splicing
+inequality considered above is either oriented the wrong way or explicitly
+false.  Theorem~\ref{thm:no-modulus} rules out even a universal quadratic repair
+of direct oddization.
+\item An asymmetric global law, if it exists, must satisfy (3), strict
+selector-recovery deficit in (6)--(7), crossing/order reversal in
+Proposition~\ref{prop:order}, and the branch barrier (14).
+\item The remaining unconditional target is to prove that some global policy
+satisfies (7), equivalently that the dual maximizing set contains an even
+potential.  Full uniqueness would imply this, but is stronger than necessary.
+\end{itemize}
+
+Wu and Verdu explicitly list whether the minimizer is ``unique and symmetric''
+as open.  A primary-source audit through 11 August 2026 found no later theorem
+closing this question.  The calculations here therefore constitute a rigorous
+frontier/no-go result, not a claimed resolution of the global conjecture.
+
+\section*{Primary references}
+\enlargethispage{\baselineskip}
+\begingroup
+\scriptsize
+\begin{enumerate}[itemsep=0.15em]
+\item H. S. Witsenhausen, ``A counterexample in stochastic optimum control,''
+\emph{SIAM Journal on Control}, 1968.
+\href{https://doi.org/10.1137/0306011}{doi:10.1137/0306011}.
+\item Y. Wu and S. Verdu, ``Witsenhausen's counterexample: a view from optimal
+transport theory,'' \emph{CDC-ECC}, 2011.
+\href{https://doi.org/10.1109/CDC.2011.6160829}{doi:10.1109/CDC.2011.6160829};
+\href{https://www.stat.yale.edu/~yw562/reprints/wasswitz.cdc11.pdf}{author PDF}.
+\item D. Guo, Y. Wu, S. Shamai, and S. Verdu, ``Estimation in Gaussian noise:
+properties of the minimum mean-square error,'' \emph{IEEE Transactions on
+Information Theory}, 2011.
+\href{https://arxiv.org/pdf/1004.3332}{arXiv:1004.3332}.
+\item Y. Wu and S. Verdu, ``Functional properties of minimum mean-square error
+and mutual information,'' \emph{IEEE Transactions on Information Theory}, 2012.
+\href{https://www.stat.yale.edu/~yw562/reprints/mmse_functional.pdf}{author PDF}.
+\item J. C. Kieffer, ``Uniqueness of locally optimal quantizer for log-concave
+density and convex error weighting function,'' \emph{IEEE Transactions on
+Information Theory}, 1983.
+\href{https://doi.org/10.1109/TIT.1983.1056622}{doi:10.1109/TIT.1983.1056622}.
+\end{enumerate}
+\endgroup
+
+\end{document}

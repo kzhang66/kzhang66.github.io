@@ -1,0 +1,375 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\FI}{\operatorname{FI}}
+\newcommand{\dist}{\operatorname{dist}}
+\numberwithin{equation}{section}
+
+\title{Phase synchronization in the forced \(q_*\) tails:\\
+an exact obstruction theorem}
+\author{Research note}
+\date{3 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the canonical scalar Witsenhausen problem, every unrestricted global
+optimizer has a cofinal positive-tail gap skeleton whose centers satisfy the
+universal corrected recurrence
+\[
+ C_n=q_*C_{n-1}+s_*L_n+o(L_n),
+ \qquad L_n^2=2\log C_n+\ell_*+o(1).
+\]
+Consequently each optimizer has an intrinsic circle-valued phase.  We prove
+that unequal phases would make the two center lattices uniformly separated
+on their natural relative scale.  We then show rigorously why the currently
+available two-optimizer inequalities do not exclude that separation.  The
+two complementary-splice Fisher inequalities become equalities when the
+splice is moved to infinity, and the remote-tail part of the exact
+min-of-endpoint decoder certificate tends to zero at a Gaussian rate.  On
+the geometric skeleton that rate is super-exponential in the cell index.
+Thus neither cross-Fisher saturation, complementary tail splicing, nor the
+endpoint certificate synchronizes the phases from universal tail data
+alone.  This is an obstruction result: it neither constructs two global
+optimizers with different phases nor proves that such a pair exists.
+\end{abstract}
+
+\section{Setup and the intrinsic tail phase}
+
+Let \(X\sim N(0,\sigma^2)\), \(Z\sim N(0,1)\), and let \(T_i\),
+\(i=1,2\), be monotone representatives of two hypothetical global
+optimizers.  Write \(p_i\) and \(h_i\) for their output densities and
+posterior-mean decoders.  The established global estimates give, for each
+fixed pair,
+\begin{equation}
+ |T_i(x)|+|h_i(y)|\le C(1+|x|+|y|)
+ \label{eq:linear}
+\end{equation}
+in the separate variables in which the functions are evaluated.
+
+For either optimizer, the positive-tail theorem gives an exact cofinal
+chain of literal gaps with upper centers \(C_n^{(i)}\) and switching depths
+\(L_n^{(i)}\) such that
+\begin{align}
+ C_n^{(i)}&=q_*C_{n-1}^{(i)}+s_*L_n^{(i)}+o(L_n^{(i)}),
+ \label{eq:recurrence}\\
+ (L_n^{(i)})^2&=2\log C_n^{(i)}+\ell_*+o(1),
+ \label{eq:depth}
+\end{align}
+where
+\[
+ q_*=1.07729338968122\ldots,
+ \qquad s_*=2.00350347797836\ldots.
+\]
+Summation of the stable recurrence yields
+\begin{equation}
+ \Lambda_i:=\lim_{n\to\infty}q_*^{-n}C_n^{(i)}\in(0,\infty),
+ \qquad
+ C_n^{(i)}=\Lambda_iq_*^n-\frac{s_*}{q_*-1}L_n^{(i)}
+             +o(L_n^{(i)}).
+ \label{eq:phase-expansion}
+\end{equation}
+Changing the integer origin multiplies \(\Lambda_i\) by a power of
+\(q_*\).  The index-free phase is therefore
+\begin{equation}
+ \vartheta_i=\log_{q_*}\Lambda_i\pmod 1.
+ \label{eq:phase}
+\end{equation}
+
+\begin{proposition}[Exact meaning of unequal phases]
+\label{prop:separation}
+Put
+\[
+ d=\dist\!\left(\log_{q_*}\frac{\Lambda_1}{\Lambda_2},\mathbb Z\right)
+ \in[0,1/2].
+\]
+For every fixed integer \(k\),
+\begin{equation}
+ \frac{C_n^{(1)}}{C_{n+k}^{(2)}}
+ \longrightarrow \frac{\Lambda_1}{\Lambda_2q_*^k}.
+ \label{eq:ratio}
+\end{equation}
+If \(\vartheta_1\ne\vartheta_2\), then \(d>0\), and the best possible
+integer alignment remains macroscopically separated:
+\begin{equation}
+ \inf_{k\in\mathbb Z}\liminf_{n\to\infty}
+ \frac{|C_n^{(1)}-C_{n+k}^{(2)}|}
+      {C_n^{(1)}+C_{n+k}^{(2)}}
+ =\tanh\!\left(\frac{d\log q_*}{2}\right)>0.
+ \label{eq:separation}
+\end{equation}
+If the phases agree, there is an integer shift for which the ratio in
+\eqref{eq:ratio} tends to one; after that shift,
+\(C_n^{(1)}-C_n^{(2)}=o(L_n)\).
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{eq:ratio} follows directly from
+\eqref{eq:phase-expansion}.  If
+\(r=\log_{q_*}(\Lambda_1/\Lambda_2)-k\), then the limiting normalized
+separation for the shift \(k\) is
+\[
+ \frac{|q_*^r-1|}{q_*^r+1}
+ =\left|\tanh\!\left(\frac{r\log q_*}{2}\right)\right|.
+\]
+Minimizing over \(k\in\mathbb Z\) proves \eqref{eq:separation}.  If the phases
+agree, choose \(k\) so that the leading coefficients in
+\eqref{eq:phase-expansion}
+agree.  Then \eqref{eq:depth} gives
+\(L_n^{(1)}-L_n^{(2)}=o(1/L_n)\), while the two remainders in
+\eqref{eq:phase-expansion} are \(o(L_n)\).  Their difference is therefore
+\(o(L_n)\).
+\end{proof}
+
+Proposition~\ref{prop:separation} says exactly what a synchronization
+theorem would have to prove: it must force \(d=0\).  The forward
+contraction to \(q_*\) does not do this, because it removes ratio errors
+without fixing \(\Lambda_i\).
+
+\section{The min-of-endpoint certificate loses its remote tail}
+
+For \(i=1,2\), let
+\[
+ F_i(x,u)=K(x-u)^2+R_i(u),
+ \qquad A_i(x)=F_i(x,T_i(x)),
+\]
+and define the cross slacks and relative-decoder energy
+\begin{align}
+ \alpha(x)&=F_2(x,T_1(x))-A_2(x)
+            =\delta_x^{\,2}(T_1(x)),
+ \label{eq:alpha}\\
+ \beta(x)&=F_1(x,T_2(x))-A_1(x)
+            =\delta_x^{\,1}(T_2(x)),
+ \label{eq:beta}\\
+ d_\rho(y)&=h_2(y)-h_1(y),
+ \qquad G(u)=\E_Z d_\rho(u+Z)^2,
+ \qquad G_i(x)=G(T_i(x)).
+ \label{eq:G}
+\end{align}
+All four quantities are nonnegative, and cross-globality gives
+\begin{equation}
+ \E\alpha=\E G_1=\FI(p_1\Vert p_2),
+ \qquad
+ \E\beta=\E G_2=\FI(p_2\Vert p_1).
+ \label{eq:cross}
+\end{equation}
+
+For \(t\in(0,1)\), the exact min-of-endpoint upper certificate is
+\begin{equation}
+ \Xi_t=\E\xi_t(X),
+ \quad
+ \xi_t(x)=\min\!\left\{
+ t[\alpha(x)-(1-t)G_1(x)],
+ (1-t)[\beta(x)-tG_2(x)]
+ \right\}.
+ \label{eq:xi}
+\end{equation}
+A nonpositive \(\Xi_t\) at an irrational \(t\) would force the two
+optimizers to agree.  The next result isolates why tail asymptotics do not
+give that sign.
+
+\begin{theorem}[Tail blindness of the endpoint certificate]
+\label{thm:endpoint}
+For every fixed \(t\in(0,1)\),
+\begin{equation}
+ \lim_{R\to\infty}
+ \E\!\left[\mathbf 1_{\{X>R\}}|\xi_t(X)|\right]=0.
+ \label{eq:tailzero}
+\end{equation}
+More quantitatively, for the two fixed optimizers there is a constant
+\(C_t<\infty\) such that
+\begin{equation}
+ \E\!\left[\mathbf 1_{\{X>R\}}|\xi_t(X)|\right]
+ \le C_t\E\!\left[(1+X^2)\mathbf 1_{\{X>R\}}\right]
+ =O\!\left(R e^{-R^2/(2\sigma^2)}\right).
+ \label{eq:tailrate}
+\end{equation}
+Hence
+\begin{equation}
+ \Xi_t=\lim_{R\to\infty}
+ \E\!\left[\mathbf 1_{\{X\le R\}}\xi_t(X)\right].
+ \label{eq:corelimit}
+\end{equation}
+The sign required for uniqueness is a compact-core or center-to-tail
+interaction sign, not a sign forced by the universal remote recurrence.
+\end{theorem}
+
+\begin{proof}
+The elementary inequality \(|\min\{a,b\}|\le |a|+|b|\) gives
+\[
+ |\xi_t|\le \alpha+\beta+G_1+G_2.
+\]
+Equation \eqref{eq:cross} already proves integrability and hence
+\eqref{eq:tailzero}
+by absolute continuity of the integral.  For the quantitative statement,
+the linear bounds on \(T_i\) and \(h_i\) imply
+\[
+ R_i(u)+G(u)\le C(1+u^2).
+\]
+Since every Bellman value \(A_i\) is nonnegative,
+\[
+ 0\le\alpha(x)\le F_2(x,T_1(x))\le C(1+x^2),
+\]
+and the same estimate holds for \(\beta,G_1,G_2\).  This proves the first
+inequality in \eqref{eq:tailrate}; the last estimate is the standard
+Gaussian second-moment tail bound.  Equation \eqref{eq:corelimit} follows
+immediately.
+\end{proof}
+
+Let \(A_n^{(i)}\) be the source threshold associated with
+\(C_n^{(i)}\).  The forced Maxwell geometry gives
+\begin{equation}
+ \frac{A_n^{(i)}}{C_n^{(i)}}\longrightarrow
+ a_*:=\frac{1+\eta/q_*}{1+\eta}>0,
+ \qquad \eta=\frac5{\sqrt{26}}.
+ \label{eq:threshold}
+\end{equation}
+Taking \(R=A_n^{(i)}\) in \eqref{eq:tailrate}, for any fixed
+\(0<\underline a<a_*\), gives
+\begin{equation}
+ O\!\left(C_n^{(i)}
+   e^{-\underline a^2(C_n^{(i)})^2/(2\sigma^2)}\right)
+ =O\!\left(q_*^n
+   e^{-c\Lambda_i^2q_*^{2n}}\right)
+ \label{eq:superexp}
+\end{equation}
+for some \(c>0\).  This is super-exponential in the skeleton index.  A
+phase changes the placement of the remote cells, but their direct
+contribution to \(\Xi_t\) is at precisely this vanishing scale.
+
+\section{Complementary tail splices asymptotically saturate}
+
+For a measurable source set \(E\), define complementary splices
+\begin{align*}
+ S_E(x)&=\mathbf 1_E(x)T_2(x)+\mathbf 1_{E^c}(x)T_1(x),\\
+ \overline S_E(x)&=\mathbf 1_{E^c}(x)T_2(x)+\mathbf 1_E(x)T_1(x),
+\end{align*}
+and denote their output densities by \(p_E\) and \(\overline p_E\).
+Cross-global comparison gives the two exact superadditivity inequalities
+\begin{align}
+ \FI(p_2\Vert p_1)&\ge
+ \FI(p_E\Vert p_1)+\FI(\overline p_E\Vert p_1),
+ \label{eq:splice1}\\
+ \FI(p_1\Vert p_2)&\ge
+ \FI(p_E\Vert p_2)+\FI(\overline p_E\Vert p_2).
+ \label{eq:splice2}
+\end{align}
+
+\begin{theorem}[Asymptotic saturation of both splice directions]
+\label{thm:splice}
+Let \(E_R=\{X>R\}\).  As \(R\to\infty\),
+\begin{align}
+ \FI(p_{E_R}\Vert p_1)&\longrightarrow0,
+ &\FI(\overline p_{E_R}\Vert p_1)
+   &\longrightarrow\FI(p_2\Vert p_1),
+ \label{eq:splice-limits1}\\
+ \FI(p_{E_R}\Vert p_2)&\longrightarrow\FI(p_1\Vert p_2),
+ &\FI(\overline p_{E_R}\Vert p_2)&\longrightarrow0.
+ \label{eq:splice-limits2}
+\end{align}
+Consequently both nonnegative defects in
+\eqref{eq:splice1}--\eqref{eq:splice2} tend
+to zero.  This conclusion holds for every pair of global optimizers,
+independently of their tail phases.
+\end{theorem}
+
+\begin{proof}
+For any finite-cost encoder \(S\), exact comparison with the first global
+optimizer gives
+\begin{equation}
+ J(S)-J^*
+ =\E\delta_X^{\,1}(S(X))-\FI(p_S\Vert p_1).
+ \label{eq:comparison}
+\end{equation}
+For \(S_{E_R}\), the slack term is
+\(\E[\mathbf 1_{E_R}\beta]\), which tends to zero by
+\eqref{eq:cross}.
+Globality makes the left side of \eqref{eq:comparison} nonnegative, so
+\[
+ 0\le\FI(p_{E_R}\Vert p_1)
+ \le\E[\mathbf 1_{E_R}\beta]\longrightarrow0.
+\]
+
+For \(\overline S_{E_R}\), the slack term tends to
+\(\E\beta=\FI(p_2\Vert p_1)\).  Also
+\begin{equation}
+ J(\overline S_{E_R})\longrightarrow J^*.
+ \label{eq:costconv}
+\end{equation}
+Indeed, the lower bound is globality.  For the upper bound, keep the
+decoder \(h_2\) fixed.  The difference between the resulting cost of
+\(\overline S_{E_R}\) and the cost of \((T_2,h_2)\) is supported on
+\(E_R\); its absolute value is bounded by an integrable multiple of
+\(1+X^2\) using \eqref{eq:linear}.  It therefore tends to zero.
+Substitution in \eqref{eq:comparison} proves the second limit in
+\eqref{eq:splice-limits1}.
+
+Repeating the same argument from the second optimizer, with cross slack
+\(\alpha\), proves \eqref{eq:splice-limits2}.  Subtracting the two terms
+on the right of \eqref{eq:splice1} and \eqref{eq:splice2} proves
+asymptotic saturation.
+\end{proof}
+
+\begin{remark}[Exact scope of the no-go]
+Theorem~\ref{thm:splice} does not construct a distinct global pair and does
+not exclude a phase-sensitive sign in a finite-cut defect.  It proves the
+sharper logical statement needed here: passing to a remote cut, or retaining
+only the limiting saturation value, erases the phase information.  Any
+successful use of the splice family must therefore extract a signed
+finite-scale coefficient and control its compact-core interaction; neither
+cross-globality nor the universal tail recurrence supplies that coefficient.
+\end{remark}
+
+Equivalently, relative to \(p_1\), write
+\(a_R=p_{E_R}-p_1\) and
+\(b_R=\overline p_{E_R}-p_1\).  Then
+\(p_2=p_1+a_R+b_R\), and the exact Fisher rectangle defect
+\begin{equation}
+ \mathfrak X_{p_1}(a_R,b_R)
+ =\FI(p_2\Vert p_1)-\FI(p_{E_R}\Vert p_1)
+ -\FI(\overline p_{E_R}\Vert p_1)
+ \label{eq:rectangle}
+\end{equation}
+tends to zero.  Its integral representation contains a mixed
+central-tail derivative product with no fixed sign.  The universal
+\(q_*\) recurrence determines neither that vanishing sign nor the compact
+remainder against which it must be compared.
+
+\section{Conclusion}
+
+The exact conclusions are:
+\begin{enumerate}
+\item Every global optimizer has an intrinsic positive-tail phase
+\(\vartheta\).
+\item Distinct phases would imply the uniform macroscopic lattice
+separation \eqref{eq:separation}; the tail theorem does not itself forbid it.
+\item The remote part of the exact endpoint certificate vanishes by
+Theorem~\ref{thm:endpoint}, super-exponentially in the cell index.
+\item Both directed complementary-splice inequalities asymptotically
+saturate by Theorem~\ref{thm:splice}.
+\end{enumerate}
+Thus phase synchronization is not proved.  The known pairwise inequalities
+are phase-blind in the precise limiting senses above.  A successful
+synchronization argument must control a genuinely nonasymptotic datum: for
+example, the sign of the compact-core endpoint certificate, the full
+central-to-tail analytic return germ, or a Witsenhausen-specific strict
+cross-score inequality.  Equality of the phases, if eventually proved,
+would still be weaker than equality of the exact occupied tail germs.
+
+\end{document}
