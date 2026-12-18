@@ -1,0 +1,35 @@
+Passed rational ordering, bit decoding, value-only scan, Gaussian integration, a toy table,
+12 stages with tied toy minima and 12 parameter plans.
+No full Witsenhausen enumeration was performed.
+Stage 1 target excess cost <= 1/2
+Cutoff 617 row width 38068900 prefix bits 2898482294420000
+Number of trials = 2^2898482294420000
+Value alone = 2^1449241147210000 trials, absolute error <= 1/32
+A size calculation only. No control law was evaluated.
+Sufficient stage 141 for list coverage within 1/256
+Search size = 2^2898503613043200
+The coverage guarantee is for the list. No enumeration was run.
+paired mass at 5.4 lower 0.617702129862726
+Gaussian expectation lower 0.49118416362650286
+trial effort, risk 0.13535023330428336 0.03226948902630902
+uniform trial upper 0.16775387176823192
+conditional lower 0.167936941238993 minimum in bin 131
+All rational checks passed.
+T(4) 6.475243207459209
+u1(4) 2.475243207459209
+u2(6.5) 6.536803812306873
+x, I(x), first action 4.0 6.476038310409722 2.476038310409722
+y, second action 6.5 6.536803808416947
+seconds 3.31184589500117 evaluations 186 residual 1.687761042035163e-12
+cuts [0.0, 3.2946246235182794, 9.963610305449917, 16.87231712080541, 24.168841239031803, 31.9720968907385, 40.371663110923485, 49.44008405355382, 59.24329080728805, 70.5] tail 75.49530703777863
+Fitted cost 0.1669223100955405   A = 0.0946961154
+  400 grid35     J = 0.16697968748914   N^2 (J - fitted cost) = 9.18038
+  positive cell counts = [57, 89, 42, 11, 1]
+  400 aligned    J = 0.16692298121543   N^2 (J - fitted cost) = 0.10738
+  positive cell counts = [60, 91, 39, 9, 1]
+  400 density    J = 0.16692289996436   N^2 (J - fitted cost) = 0.09438
+16000 grid35     J = 0.16692231937233   N^2 (J - fitted cost) = 2.37486
+  positive cell counts = [2281, 3566, 1663, 430, 54, 3, 1, 1, 1]
+16000 aligned    J = 0.16692231051934   N^2 (J - fitted cost) = 0.10849
+  positive cell counts = [2385, 3636, 1574, 361, 39, 2, 1, 1, 1]
+16000 density    J = 0.16692231046571   N^2 (J - fitted cost) = 0.09476

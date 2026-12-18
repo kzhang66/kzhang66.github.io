@@ -1,0 +1,15 @@
+The v13 and v14 PDFs have the same 310 numbered equation, statement and section destinations.
+Source ZIP had identical link destinations and contents on 182 of 182 pages. Identical renderings at 72 dpi on 182 pages.
+Single-file TeX had identical link destinations and contents on 182 of 182 pages. Identical renderings at 72 dpi on 182 pages.
+All three builds completed without unresolved references, duplicate labels or underfull or overfull boxes.
+The v13 source matched the reference in the separate Lean project byte for byte. The added hypothesis matches the correction in that project.
+All 345 labels remain in order.
+theorem 23 environments, 0 changed
+proposition 11 environments, 0 changed
+lemma 18 environments, 1 changed (Lemma E.14)
+corollary 5 environments, 0 changed
+proof 48 environments, 1 changed (Lemma E.14)
+equation 163 environments, 0 changed
+align 55 environments, 0 changed
+gather 1 environments, 0 changed
+Every existing file in the v13 audit, code and figures directories is unchanged.

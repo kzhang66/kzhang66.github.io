@@ -3,6 +3,8 @@
 
 How can we construct a pair of globally optimal control laws when the first controller can use its action to communicate with the second? We study the original scalar Gaussian problem. We also ask how the geometry of an optimal signal determines the cost of implementing it with finitely many signal values, bounded gain or a fixed number of affine pieces.
 
+[Full paper with appendices](main.pdf) · [LaTeX source](main.tex) · [Numerical code](code/) · [Certificate checks](audit/) · [Logs](checks/)
+
 ## Verification and research records
 
 - [Lean 4 sources, theorem index and build instructions](../Lean/) cover the construction, the structure of optimal signals and the cost of implementation. See the [independent rebuild on a second machine](../Lean/reproduction/).
@@ -10,3 +12,26 @@ How can we construct a pair of globally optimal control laws when the first cont
 - [Witsenhausen leaderboard](https://witsenhausen.org/leaderboard.html) reports the performance of submitted numerical controllers.
 
 At the classical parameters, the computer-assisted argument in Section 6 gives a sharper lower bound than the unconditional Lean result. The [formalization guide](../Lean/#what-has-been-proved-in-lean-at-the-classical-parameters) lists the additional hypotheses for the 24-decimal interval and the action estimates.
+
+
+## Compiling the manuscript
+
+Run `latexmk -pdf main.tex` from this directory with pdfLaTeX. Keep the eight PDF files in [figures](figures/). The bibliography is included in the source.
+
+## Reproduction
+
+Run the following from the top level of a clean extracted copy. Keep Python assertions enabled. The first command checks the archive before the other commands create any outputs.
+
+    sha256sum -c SHA256SUMS
+    sh quick.sh
+    python3 -B code/check_identities.py
+    python3 -B code/fit_costs/replay.py --regenerate
+    python3 -B code/fit_costs/replay.py --full --jobs 4
+    python3 -B audit/check_trace.py --entry
+    python3 -B audit/geom99/run.py
+
+The two replay commands regenerate the ten fits and recompute the 52 cost enclosures, respectively. The final two commands check the weights used for Lemma E.14 and repeat the entry and continuation calculations. They require GNU C++17. Run python3 -B audit/check_trace.py without --entry for just the weight check. The calculations of Appendix E.6 and the localization proof in E.8 through E.19 have separate requirements. See [classical computations](code/README.md), [fitted policies](code/fit_costs/README.md) and [interval calculations](audit/README.md). Run the longer checks in a working copy with
+
+    bash audit/reproduce.sh
+
+The checks/ directory includes archived transcripts for the calculations used by the paper. See [verification notes](VERIFICATION.md) for the scope of earlier and current checks. The scripts use some historical filenames for inputs. In particular I94.json is the reference signal denoted by iota. The labels submitted and other in the integration scripts identify the two tables computed from the two initializations in Section 6.

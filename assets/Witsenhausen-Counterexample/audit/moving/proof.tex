@@ -1,0 +1,288 @@
+\section{Moving all unpinned cuts on larger intervals}\label{sec:mov6}
+
+Moving a cut transfers mass between adjacent cells. The receiver can then move appreciably even at observations far from the cut. We first translate each signal branch by a linear function of all the cut displacements. We integrate the resulting first variations in an observation coordinate that moves with the changes in relative likelihood. The comparison below allows the cuts to move independently. The quadrature estimates concern the trial profiles and impose no smoothness requirement on the competitor.
+
+\subsection{The comparison}
+
+Let $f(x)=\ph(x/5)/5$ and $K=.04$. On the finite source interval $D$ use the original weights and refit the receiver on $D$, writing $J_D$ for the resulting cost. Set $d=3.29462462351828166$. The following data specify the three families in the calculation.
+\begin{center}\small
+\begin{tabular}{lllll}
+\toprule
+Cells & $D$ & Phase range & Polynomial file & Phase coordinate\\
+\midrule
+12 & $[-44,44]$ & $0\le s\le d+.060$ & \texttt{arc.txt} & $2s/d-1$\\
+13 & $[-49.4,49.4]$ & $|s-d|\le.12$ & \texttt{wide13.txt} & $(s-d)/.16$\\
+13 & $[-49.4,49.4]$ & $|s-d|\le.002$ & \texttt{extarc.txt} & $(s-d)/.004$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Call the two thirteen-cell families wide and local. Divide the columns by $8\cdot10^{20}$ and evaluate them as Chebyshev series in the specified coordinate, starting at degree zero. With $m$ cells, the first $m+1$ columns give cuts $c_0,\ldots,c_m$. The next $m$ groups of eleven give the Chebyshev coefficients of $P_i$ on cell $i$, starting at $i=0$. We evaluate $P_i$ in its original coordinate $2(x-c_i)/(c_{i+1}-c_i)-1$, even after a cut has moved. Write $P_s$ for the original piecewise signal and $j(s)=J_D(P_s)$.
+
+Fix the two endpoints. The limits on $|v_k|$ for the interior cuts, in source order, are
+\begin{align*}
+ 12:\ & (0,.415,.295,.215,.151,0,.151,.215,.295,.415,0),\\
+ 13:\ & (.45,.35,.16,.10,.08,.065,0,.08,.10,.16,.35,.45).
+\end{align*}
+The pin is $c_6=s$ or $c_7=s$, respectively. In $V^2=\sum_k f(c_k)v_k^2$ and all sums over $k$ use only the free cuts. Write $V_{\rm out}^2$ for the contribution of the two outermost free cuts and $V_{\rm in}^2$ for the rest.
+
+For twelve cells divide $[0,3.355]$ into 32 equal panels. At the midpoint $s_0$ use row $\min(659,\lfloor660s_0/d\rfloor)$ of \texttt{lift12.txt}, numbered from zero. Read it as a $12\times10$ matrix in row order and drop its first and last columns. For the wide and local families use four equal panels and one panel, respectively, and the common $13\times11$ matrix in \texttt{lift13.txt}. Use the binary64 entries of the resulting matrix $Q$ as exact numbers. At a shared endpoint either panel applies. Put $q=Qv$ in free-cut coordinates and define
+\[
+ I_i(t)=[c_i+t v_i,c_{i+1}+t v_{i+1}],\qquad U_t=P_i+tq_i\ \text{on }I_i(t),
+ \qquad \|r\|_t^2=\sum_i\int_{I_i(t)}r_i^2 f\dd x.
+\]
+For a bounded measurable candidate $T$ write $W=\|T-U_1\|_1$.
+
+For the receiver fitted to $U_a$ write $C_x(u)$ for the cost in row $x$ at signal $u$. Let $G_{a,i}(x)$ denote half the derivative of $C_x$ in $u$ at $P_i(x)+a q_i$, with this receiver held fixed. At $c_k+a v_k$ write $\Delta_{a,k}$ for the left row cost minus the right one. Set $A^2=\eta^2+2.3\beta^2 V$, where $\eta,\zeta,\beta$ are nonnegative bounds satisfying
+\[
+ \|G_0\|_0\le\eta,\qquad \sum_k f(c_k)\Delta_{0,k}^2\le\zeta^2,
+ \qquad |G_{0,i}|\le\beta\ \text{on }I_i(t)\setminus I_i(0).
+\]
+
+
+\begin{proposition}\label{prop:mov6}
+Suppose the second derivative of $J_D(U_1+r(T-U_1))$ is at least $.08W^2$ for $0\le r\le1$. Then $\|q\|_t\le2.8V$ for every $t$ and
+\begin{equation}\label{eq:mov6}
+ J_D(T)\ge j(s)+d_iV_{\rm in}^2+d_oV_{\rm out}^2+d_wW^2
+              -5.6 AV-2AW-d_c\zeta V .
+\end{equation}
+One may take $(d_i,d_o,d_w)=(.020,.063,.008)$ on all three families and $(.060,.085,.020)$ on the local family. Use $d_c=1.35$ for twelve cells and $1.50$ for thirteen.
+\end{proposition}
+
+\paragraph{Reduction to two quadratic forms.}
+In the comparison at time $a$, translate the signals, receiver values and observations by subtracting $r_0=s$ for twelve cells and $r_0=s-d$ for thirteen. Write $u_i=P_i+a q_i-r_0$ and let $p,h$ be the translated observation density and posterior mean. At signal $u$ put $z=y-u$, $e=u-h(y)$ and
+\[
+ D_y(u)=(1+ez)\ph(z),\qquad E_y(u)=e\ph(z).
+\]
+Then $G_{a,i}=K(u_i+r_0-x)+\int e(1+ez/2)\ph(z)\dd y$ with $u=u_i(x)$. Use $u_-,u_+$ at the two sides of each moved cut. The differentiated rows use
+\begin{align*}
+ H_i(y)&=\frac{1}{p(y)}
+ \left[\sum_j(q_j-q_i)\int_{I_j(a)}D_y(u_j) f\dd x
+ +\sum_k v_k f(c_k+a v_k)\{E_y(u_-)-E_y(u_+)\}\right],\\
+ g_{a,i}(x)&=Kq_i-\int D_y(u_i(x))H_i(y)\dd y,\\
+ B_i(x)&=K(u_i(x)+r_0-x)q_i-\int E_y(u_i(x))H_i(y)\dd y,\\
+ b_{a,k}&=K(u_+-u_-)v_k+B_{k-1}(x)-B_k(x)\\
+ &\hspace{12mm}+v_k\{G_{a,k-1}(x)P'_{k-1}(x)-G_{a,k}(x)P'_k(x)\},
+ \qquad x=c_k+a v_k .
+\end{align*}
+Differentiating the posterior quotient gives $H_i=\partial_a h+q_i h'-q_i$. Indeed, translating every signal and the observation at speed $q_i$ translates the conditional mean at the same speed. Keeping the noise fixed in the tested row now gives $g_{a,i}=\partial_aG_{a,i}$ at fixed $x$ and $b_{a,k}=\partial_a\Delta_{a,k}/2$ along the cut. These formulas are linear in the velocities at a fixed trial state. The state itself varies over the displacement box. Absolute Gaussian majorants for these differentiations follow from bounded signals and the boundary likelihood estimates below.
+
+Let $\lambda_k$ be the positive panel scale checked against $\sqrt{f(c_k(s_0))}$ and set $w_k=\lambda_k|v_k|$. We verify, for independent $a,t\in[0,1]$, the inequalities
+\begin{align}
+ \mathcal A_{a,t}
+ &:=\sum_i\int_{I_i(t)}q_i g_{a,i} f\dd x+
+      \sum_k f(c_k+tv_k)v_k b_{a,k}\ \ge w^\top B w,\notag\\
+ \|g_a\|_t^2&\le w^\top M w,\qquad
+ w^\top(B-M/\tau)w\ge d_i V_{\rm in}^2+d_o V_{\rm out}^2,
+ \label{eq:mov6gram}
+\end{align}
+where $\tau=.04-d_w$. The matrices include the quadrature allowances specified below.
+
+By conditional orthogonality the terms involving the derivative of the fitted receiver cancel, giving
+\[
+ \frac{\dd}{\dd t}J_D(U_t)=2\sum_i\int_{I_i(t)}q_i G_{t,i}f\dd x+
+       \sum_k v_k f(c_k+t v_k)\Delta_{t,k}.
+\]
+Substitute the integrals of $g$ and $2b$ from $a=0$ to $a=t$. The double integral of $2\mathcal A_{a,t}$ is at least $w^\top B w$. Each added strip occurs on one side of its cut. The density there is at most $e^{.738}$ times the nominal cut density, and $\sum_k f(c_k)|v_k|\le V$ since the free cut densities sum to less than one. Hence, $\|G_0\|_t\le A$. For the initial cut term the integrated density ratio is bounded by $\int_0^1 e^{ct}\dd t<d_c$, with $c=.548$ or $.738$ from the respective cut bounds $33,41$. Finally the fixed-partition comparison adds at least
+\[
+ .04W^2-2(A+\sqrt{w^\top M w})W\ge d_wW^2-2AW-w^\top M w/\tau .
+\]
+Together with the lift bound, these estimates prove the proposition once we verify Eq.~\eqref{eq:mov6gram}.
+
+\subsection{From the continuum to the finite sums}
+
+We first apply the source rule to the outer integrals of the exact differentiated rows. At each resulting real test node we apply an observation rule to the \emph{continuous} posterior. Only on the retained observation mesh do we approximate that posterior by a second use of the source rule. This order avoids any need to control the relative source quadrature error on an unbounded observation interval.
+
+\paragraph{Geometry and source rule.}
+The rational checks in \texttt{scalar.py} give original widths below $12.2$. The lower bounds are $6.5$ for branches incident to a free cut and $3.5$ for fixed terminal branches. The moved widths are below $13.1$. The absolute cut speeds are below $1.34$, the phase derivative of the translated signal at a fixed original cell coordinate has modulus below $.39$, and $|P_i(x)-x|<8$ on each original cell. For the continuation beyond $d$ in twelve cells expand at phase coordinate $1$ and take absolute power sums at $2(.061)/d$. Elsewhere take absolute Chebyshev sums. If $p_j$ are the cell coefficients and $l$ is the original width, the slope on a movable extension is bounded by
+\[
+ (2/l)\sum_{j=1}^{10} j^2 2^{j-1}|p_j|<.036794.
+\]
+This follows from the second-kind polynomial identity on $|z|\le 1+.9/6.5$. The absolute row sums of $Q$ are below $1.10$. Direct sums against the displacement limits give $|q_i|<.22$ in twelve cells except for $i=1,10$, where the bound is $.29$. In thirteen cells the bound is $.28$.
+
+Use the 48 positive weights and nodes in \texttt{rule.txt} divided by $10^{82}$. The weights exceed $.003$, the spacings are below $1/13$, and the extreme nodes lie within $1/800$ of the endpoints. Integer power sums verify moment errors below $10^{-76}$ through degree $95$. An integrand bounded by $C$ on the Bernstein ellipse of parameter $\rho=5.6$ has error at most
+\[
+ C\left(\frac{8.01\rho^{-96}}{1-1/\rho}+4\cdot10^{-76}\right)
+ <3\cdot10^{-71} C .
+\]
+Indeed, its Chebyshev coefficients are bounded by $2C\rho^{-j}$ for $j>0$, and the sum of absolute monomial coefficients in degree $j$ is at most $(1+\sqrt2)^j$. Apply the moment check through degree $95$ and use positivity for the tail.
+
+On that ellipse in a moved cell, $|\Im x|<17.8$ and $\Re x$ extends less than $12.5$ past the cell. The original cell coordinate has modulus below $3.5$, since the ellipse has radius below $2.89$ and the coordinate change is at most $.9(1+2.89)/6.5$. The variation about the translated constant coefficient, including $a q_i$ in that constant, is below $1.81$ on the ellipse by the coefficient sum with weights $7.2^j$. On the real cell it is below $.23$ by the original absolute sums and the slope bound. Real translated signals have modulus below $45.4$. Both terminal branches have translated signal magnitude above $38.6$ with the respective signs.
+
+\paragraph{Observation substitution.}
+For each panel the program selects fixed real centers $b_i$ and linear forms $e_i$ on a unit cube of normalized phase and cut changes. Only the verified bounds
+\[
+ \|e_i\|_1<.431,\qquad \|e_{i+1}-e_i\|_1<.341,\qquad b_{i+1}-b_i>5.99
+\]
+are needed. Use the change of variable
+\[
+ Y(y)=y+e_1+\sum_{i=1}^{m-2}\frac{e_{i+1}-e_i}{1+\exp(-2(y-b_i))}.
+\]
+The real shift is a convex combination of the $e_i$. Its derivative satisfies, on $|\Im y|\le.070$,
+\[
+ |Y'(y)-1|\le \frac{.341}{\cos^2(.070)}
+       \left(\frac12+\frac{4e^{-5.99}}{1-e^{-11.98}}\right)<.18 .
+\]
+For the nearest center bound the sigmoid derivative by $1/(2\cos^2(.070))$. Sum the two remaining geometric tails starting at distance $5.99/2$. Thus, $Y$ maps the real line increasingly onto itself, $|\Im Y|<.083$, and $\dd\Re Y/\dd\Re y>.82$ on every horizontal line in this strip. We apply the change to already differentiated integrals, with Jacobian $Y'$.
+
+\paragraph{The denominator and the outer source products.}
+For $|Y|\le40$ real, the exact and discrete densities exceed $e^{-106}$. Use a source interval of length $.003$ next to $Y+r_0$, or a source node within $13.1/52$ of that point. Both give noise magnitude below $9.4$ by the bound on $P_i-x$, the slope on the added strips, and $|q_i|<.29$. Through $|Y|\le57.45$ the lower bound is $e^{-235}$ by the same-side terminal cell, of length above $3.5$, with noise magnitude at most $18.85$ beyond $40$. At a movable boundary the endpoint density times its likelihood divided by the total observation density is bounded by
+$500e^{.002(|Y|+50)}$. Retain an adjacent source interval of length $.005$ or the nearest node within $.009$ in the cell. The source log density changes by less than $.018$ and the signal by less than $.002$.
+
+On the observation strip the exact denominator has modulus at least $.23$ times the integral of the absolute joint weights. For $|\Re Y|\le40$, the fraction farther than $16$ from $\Re Y$ is at most $2e^{-128+106}$. Beyond either end use the same band about the nearer signed endpoint $40$. All omitted signals are on the inward side, and their fraction decreases by exponential tilting. Rotate by the phase at the band center and use $\cos(16\cdot.083)>.239$. Consequently, $|h|<210$ and $|e|<256$ for real signals.
+
+Divide velocity columns by $\lambda_k$. The scale lower bounds are $8\cdot10^{-6}$ and $1.7\cdot10^{-8}$, respectively. For a real test signal $u$ put $t=|\Re Y-u|$. Each scaled column of $H_i$ is bounded by $C_H e^{.004t}$, with
+\[
+ C_H=\frac{e^{.192}}{.23\lambda_{\min}}
+       \left[2.2(1+256\cdot96)+1000\cdot256\right]<10^{14}.
+\]
+Indeed, $|\Re Y|+50\le96+t$. The boundary ratio uses the same absolute weights as on the real line since the factor $e^{(\Im Y)^2/2}$ cancels. The additional linear coefficient $2.2\cdot256$ is below $.002$ times the bracket.
+
+For the outer source rule let the test signal be complex on the source ellipse, keeping the posterior exact on the real observation line. With $t=|Y-\Re u|$ the bound becomes $2\cdot10^{14}e^{.004t}$ by replacing $96$ by $98$. The testing likelihood gains a factor at most $e^{1.81^2/2}$, and its multiplier in $D_Y$ has modulus below $300(1+t)$. Gaussian integration gives $|g_{a,i}|<10^{19}$ per scaled column. The Jacobian times the source density has modulus below $10^4$. Products of two such columns, or with a scaled lift column, are analytic in this test variable. We apply the source rule to these products before taking absolute values. Its total error per entry is below $13(3\cdot10^{-71})10^4(10^{19})^2<10^{-25}$.
+
+\paragraph{Observation rule.}
+Use step $1/H$ through $|y|=57$ with $H=125$ or $140$. On the strip edges the absolute values of $D_Y,E_Y$ are at most $256(1+t)e^{.004}\ph(t)$. The endpoint gradient integrand also satisfies the resulting product bound with $C_H e^{.004t}$ included. Since $.004t\le.004+.001t^2$, each edge integral is at most
+\[
+ \frac{1.18}{.82}\,256 C_H e^{.008}\,2.01,
+\]
+using $\int(1+|t|)e^{.001t^2}\ph(t)\dd t<2.01$. With the respective upper bounds $C=3\cdot10^{15},3\cdot10^{17}$ this costs at most $2C/(\exp(2\pi H\cdot.070)-1)<10^{-8}$ in the infinite trapezoid. To obtain the formula, periodize the integrand at step $1/H$, shift each nonconstant Fourier integral to the decaying edge and sum the geometric series. The Gaussian envelope justifies both operations. On the omitted real mesh, $t>11.1+(|y|-57)$ and the envelope has logarithmic derivative below $-11$ in $t$. Its two tail sums cost less than $10^{-8}$ by integration.
+
+\paragraph{Replacing the posterior on the retained mesh.}
+For $|Y|\le57.45$, first consider a cell whose shifted constant is within $29$ of $Y$. The modulus of its source integrand for $p$, including the Jacobian, divided by its real cell integral is bounded by
+\[
+ \frac{6.55}{.08}
+ \exp\!\left(25+\frac{17.8^2}{50}+2.04(29)+\frac{.23^2+1.81^2}{2}\right)<e^{100}.
+\]
+In fact the real source density is at least $.8$ of its maximum over a subinterval of length $.1$. Its increase on the complex ellipse costs at most the first two terms in the exponent. Compare the likelihood with its real minimum on the cell for the remaining terms. The total relative density error on these cells is at most $3\cdot10^{-71} e^{100}$. All other cells combined cost at most $52\exp(235-28.77^2/2)$ in relative density since their real distances exceed $28.77$.
+
+Thus, the relative error in $p$ is below $10^{-26}$ and the absolute error in $h$ is below $10^{-23}$, using the additional factor below $50$ in the first moment. For each cell integral of $D_Y$ divided by $p$ the error is below $10^{-20}$, since the extra factor on the ellipse is below $10^4$ and its sensitivity on the real interval is below $104$. The change per scaled $H_i$ column is therefore below
+\[
+ \frac{2.2(13)10^{-20}+1000e^{.216}(10^{-23}+91\cdot10^{-26})}
+      {1.7\cdot10^{-8}}<1.77\cdot10^{-11}.
+\]
+Including step and Jacobian, the mesh sum of $(1+t)e^{.004t}\ph(t)$ is below $6$. Consecutive real observations have spacing at least $.82/H$. On each half-line the envelope increases and then decreases, allowing four extra rectangles of this minimal width in addition to its integral. Thus, the total change per tested column is below $6(92\cdot1.77\cdot10^{-11}+10^{-23}\cdot10^{14})<5\cdot10^{-8}$.
+
+A skipped cell has computed nominal distance at least $27.6$ at node 24, indexed from zero. The error of this nominal signal is below $10^{-6}$ as checked below. Subtracting $.431+.29+.39(.0525)+2(.23)$ leaves distance above $26$ at every actual node, including the endpoints. The fraction of skipped mass is below $2e^{235-26^2/2}<10^{-43}$. Including the omitted endpoint likelihoods changes a scaled $H_i$ column by less than $10^{-27}$. If the tested row itself is omitted its likelihood is below $\ph(26)$. The combined effect costs below $10^{-18}$ per column by \texttt{audit.py}. In particular, the allowance $6\cdot10^{-7}$ at each scaled row, and at each unscaled endpoint gradient, covers all observation and posterior quadrature errors.
+
+\subsection{Uniform enclosures on each panel}
+
+The check in \texttt{repeat.py} uses the kernel specified by \texttt{directed.py}. The finite sums retain each signed coefficient through degree two in the displacements. This matters near an observation where two cells have comparable likelihood. Taking absolute values before integrating the row would discard cancellations between nearby observations.
+
+\paragraph{Independent displacements.}
+Use one variable for each $a v_k$, one for phase, and one for the source location of the tested row, each scaled to $[-1,1]$. If the source rule node is $z$, set $\alpha=(1-z)/2$, $\gamma=(1+z)/2$. The posterior uses displacement $a(\alpha v_i+\gamma v_{i+1})$. The tested row uses $t(\alpha v_i+\gamma v_{i+1})$, enclosed by the extra variable with radius $\alpha r_i+\gamma r_{i+1}$ for cut limits $r_i$. The tested signal retains the shift $a q_i$. At displacement $b$ the original polynomial is evaluated at $z+2b/(c_{i+1}-c_i)$. The weight at time $t$ uses an independent bound valid throughout the displacement box. Taking absolute sums separately at each test node permits a different extra coordinate at each node. The endpoint expression for $b_{a,k}$ uses time $a$ throughout, with the time $t$ density enclosed separately.
+
+\paragraph{Polynomial arithmetic.}
+Represent a real function on this cube by $p=p_0+p_1+p_2$ with an absolute remainder $r_p$, where $p_i$ is homogeneous of degree $i$. Let $w_p,z_p$ bound the sums of absolute stored coefficients of degrees one and two. Write $D_p=w_p+z_p+r_p$, $m_p=|p_0|+D_p$. Arithmetic on bounds uses binary64 rounding toward $+\infty$. To lower bound $a-b$ use $-(b-a)$, evaluated in the indicated order. Contraction, reassociation and reciprocal approximations are disabled. Each panel tests the rounding mode, gradual underflow, and the absence of overflow, invalid operations and division by zero. The real entries of the lift and mesh design may be any binary64 numbers satisfying the tests. In particular, the logarithm used to propose the mesh centers requires no accuracy assumption.
+
+For each elementary rounded operation with exact real result $x$ use
+\[
+ |\mathrm{fl}(x)-x|\le \epsilon |x|+\omega,\qquad
+ \epsilon=2^{-52},\quad \omega=2^{-1074},\quad
+ \gamma_j=j\epsilon/(1-j\epsilon).
+\]
+Set $F=10^{-12}$ and $P=10^{-270}$ for the two arithmetic allowances in this paragraph. The kernel uses their binary64 representations. There are at most 13 linear and 91 quadratic coefficients. Recomputing the norms by upward sums bounds the stored coefficients. For an addition or scalar multiplication, updating a degree norm from its previous bounds enlarges the result by a factor $1+2\cdot10^{-15}$ and adds $P$. This covers rounding of the coefficients since the unrounded absolute sum bounds the new norm up to one relative error and at most $91\omega$ in absolute error.
+
+The input integers for the source rule and both polynomial bases are divided as rational numbers before conversion to hexadecimal binary64 constants. The program checks the conversion error against $2^{-53}$ relatively. For the affine weights, including subtraction from one, the relative error is below $10^{-13}$ by the individual node checks in \texttt{finite.py}. Panel halfwidths and positive cut radii increase by $10^{-10}$ before use. This absorbs the midpoint error below $10^{-12}$ and any shortfall in the extra variable's radius. A zero radius remains zero. The other scalar inputs to the polynomial operations are exact binary64 choices or simple products, quotients and differences with relative errors below $10^{-13}$. In particular the only differences of two lift entries are formed directly from the defining binary64 values. A zero difference is exact. Mesh and exponential factors are treated separately below.
+
+Addition starts with the sum of input remainders. For multiplication, keep the product through degree two and start the remainder at
+\[
+ r_p m_q+(|p_0|+w_p+z_p)r_q+w_p z_q+z_p(w_q+z_q).
+\]
+Every retained coefficient is a sum of at most four products. Summed over all coefficients, the absolute values of the constituent terms are bounded by $m_pm_q$ since each ordered pair of input monomials appears at most once. The local error is therefore at most $\gamma_7m_pm_q+10^3\omega$, with a further $10^{-13}$ times the corresponding magnitude for a newly converted scalar. For addition use $m_p+m_q$ instead of $m_pm_q$. These errors are covered by adding $F$ times the indicated magnitude plus $P$ to the remainder at each operation. A scalar multiplication uses the absolute scalar times the input magnitude. All subsequent additions use the full remainder, including in the sums over observation nodes. This applies at every step of the signed observation sums, including the $15961$ terms of the finest mesh.
+
+For division by a positive model $q$, a lower bound is $q_0-D_q$. For an observation density the kernel also computes the sum of the positive parts of the termwise lower bounds. It accumulates the negative of this sum by upward addition of nonpositive numbers and negates the result. Use the larger lower bound $q_*$ and check
+\[
+ q_*>.001q_0,\qquad q_0>10^{-125},\qquad m_q<10^{50}.
+\]
+To account for cancellation in the quotient, let $h$ be the \emph{stored} degree-two quotient. The computation of each coefficient $h_\nu$ subtracts at most three products $h_\alpha q_{\nu-\alpha}$ of already stored coefficients from $p_\nu$, then divides by $q_0$. Multiplying this last equation back by $q_0$ bounds the sum of absolute residual coefficients through degree two by
+\[
+ \gamma_9\big(m_p+m_hm_q\big)+105(10^{50}+32)\omega .
+\]
+Here $m_h$ uses the stored polynomial alone. The sum bound follows again from counting ordered monomial pairs. Only the final division error is multiplied by $q_0$ when checking the residual. Thus, the absolute term is below $P$. The program bounds the quotient error by the upward evaluation of
+\[
+ \frac{r_p+m_h r_q+w_h z_q+z_h(w_q+z_q)+F(m_p+m_hm_q)+P}{q_*}
+\]
+with additional positive padding. This residual argument applies to the normalized noise mean and then separately to every column of $H_i$.
+
+\paragraph{Exponentials and the mesh.}
+The real exponential routine uses the degree-16 Taylor polynomial at $x/2048$ followed by eleven squarings, on $|x|\le480$. At reduced modulus below $b=.235$ the initial relative error is at most
+\[
+ \delta=\left(\gamma_{49}+b^{17}/17!\right)e^{2b}+200\omega .
+\]
+Indeed, each term of the nested formula experiences fewer than 49 rounding factors, and the reduced absolute sum is at most $e^b$. The squarings stay normal. The final relative error is below $\exp(2048\delta+2047\epsilon)-1<4\cdot10^{-11}$.
+
+For the Gaussian exponential $\ph(0)e^p$ of a model $p$, the program checks $|p_0|<480$ and $D_p<50$. After removing the constant factor it uses
+\[
+ 1+p_1+p_2+p_1^2/2,\qquad
+ r_p+(z_p+r_p)(D_p+w_p)/2+e^{D_p}D_p^3/6
+\]
+as polynomial and remainder. The last exponential receives an extra relative $10^{-9}$. Forming the polynomial costs at most $\gamma_4(50+50^2/2)+10^3\omega<2\cdot10^{-12}$ in coefficient sum. Its constant is one. Adding $10^{-9}$ times the total magnitude before multiplying by $\ph(0)e^{p_0}$ therefore covers the coefficient errors, the error of the constant factor and its effect on the remainder.
+
+The mesh forms are the linear coefficients selected in the program. The centers are averages of the stored nominal observation locations. Their spacing follows from the checked successive distances above $6$. In each sigmoid the real argument before multiplication by two has modulus below $120$. The absolute argument error from mesh rounding and forming the difference is below $10^{-12}$. The sensitivity of $1/(1+x)$ to relative error in $x>0$ is at most $1/4$ to first order, or $|\delta|/[4(1-|\delta|)]$ for finite relative error $\delta$. The map $r\mapsto 2r(1-r)$ on $[0,1]$ is $2$-Lipschitz. Thus, both scalar errors are below $10^{-10}$, including the rounded product with the complement. The shift and its derivative each receive an additional $10^{-9}$ since $11(.341)10^{-10}<10^{-9}$.
+
+At each observation the code subtracts a common linear form from the logarithms of the joint weights. Its binary64 coefficients define the form exactly. This normalization cancels from the two posterior quotients, including the boundary terms. Specifically the bulk prefactor before the Gaussian exponential is the moved width times the source rule weight divided by ten, and the endpoint prefactor is $1/5$. This omits the same normalizing constant in both. The row factors outside the quotients use the ordinary Gaussian density.
+
+\paragraph{The skip decision.}
+Only the nominal signal used in this decision needs a separate center error bound. At the center all displacements and lift shifts vanish. The denominator in the affine conversion is positive and the numerator vanishes exactly. Let $x$ bound the modulus of the exact Chebyshev argument and $d_x$ its absolute error. If $|T_j|\le R^j$, propagate errors from $e_0=0,e_1=d_x$ by
+\begin{align*}
+ e_{j+1}={}&2(x+d_x)e_j+2d_x R^j+e_{j-1}\\
+ &+\gamma_3\{2(x+d_x)(R^j+e_j)+R^{j-1}+e_{j-1}\}+10\omega .
+\end{align*}
+Use $(x,d_x,R)=(1.04,10^{-9},1.33)$ in phase and $(.04,\epsilon,1)$ at node 24 in the cell. The phase error includes midpoint conversion multiplied by at most 250. Applying these bounds to each absolute coefficient and allowing $\gamma_{2n+2}$ on a sum of $n$ terms gives error below $10^{-6}$ in every nominal signal used for skipping. The check in \texttt{finite.py} performs these sums with rational bounds.
+
+\subsection{The matrix tests}
+
+After division of column $k$ by $\lambda_k$, let $g_k$ and $r_k$ be its center and radius at a bulk node. The radius includes the $6\cdot10^{-7}$ row allowance. Let $m,\delta m$ be the center and deviation of the source weight and $a_\ell=Q_{i\ell}/\lambda_\ell$ on cell $i$. The contributions to the signed center matrix $U$, its error matrix $R$, and the nonnegative Gram majorant $M$ are
+\begin{align*}
+ U_{\ell k}&:\quad m g_k a_\ell,\\
+ R_{\ell k}&:\quad |a_\ell|\{m r_k+\delta m(|g_k|+r_k)\},\\
+ M_{\ell k}&:\quad (m+\delta m)(|g_\ell|+r_\ell)(|g_k|+r_k).
+\end{align*}
+The last two sums round upwards, using $|Q_{i\ell}|/\lambda_\ell$ directly. Each signed update of $U$ charges $10^{-12}$ times the sum of the absolute previous value and absolute computed increment, plus $10^{-270}$, to $R$. This covers both the product and its addition by $\gamma_5<10^{-12}$.
+
+For the cut term combine the two signed $B_i$ expressions with the effort difference before taking absolute coefficients. Add $.060$ times the sum of the endpoint gradient bounds, with the appropriate column scaling, to the diagonal radius for the slope terms. The slope estimate gives strict slack here. The remaining factor is the cut density at time $t$ divided by $\lambda_\ell$. Let $c$ be the computed midpoint cut and $b$ its displacement limit plus $1.34$ times the phase halfwidth and $10^{-7}$. The lower and upper factors used are
+\[
+ (1-10^{-8})\lambda_\ell e^{-(|c|+b/2)b/25},\qquad
+ (1+10^{-8})\lambda_\ell e^{|c|b/25}.
+\]
+Exact evaluation of the cut polynomials and rational exponential bounds verify midpoint errors below $10^{-11}$ and relative squared-scale errors below $10^{-9}$. These, the exponential error and the rounding of fewer than twenty scalar operations fit the two $10^{-8}$ allowances. The diagonal polynomial lower endpoint is checked positive and combined with the lower factor by downward rounding. Off-diagonal absolute upper bounds use the upper factor and enter $R$.
+
+Denote symmetrization by a subscript $s$. Form $B_0$ from $U_s$ by replacing off-diagonal entries by their negative absolute values and subtracting $R_s$. Let $M_0$ take the larger of opposite entries of the computed Gram matrix. With $E$ the matrix of ones use $B=B_0-10^{-25}E$, $M=M_0+10^{-25}E$ for the outer source errors. The test matrix $Z=B_0-M_0/\tau-10^{-8}E$ is entrywise no larger than $B-M/\tau$, as needed for the nonnegative vector $w$. The unscaled lift test uses the positive sum of $(m+\delta m)\sum_k a_k^2$ over the nodes, adding $10^{-6}$ before comparison with $2.64^2$. This implies $\|q\|_t\le2.64\|w\|_2\le2.8V$ since $.90\le\lambda_k^2/f(c_k)\le1.12$ by the phase speeds and panel widths.
+
+After the binary64 output round-trip all matrix comparisons are rational. At $\tau=.032$ the program exports a positive vector $v'$ for each panel. The identity
+\[
+ x^\top Zx-\sum_i\frac{(Zv')_i}{v'_i}x_i^2
+ =\sum_{i<j}(-Z_{ij})v'_i v'_j\left(\frac{x_i}{v'_i}-\frac{x_j}{v'_j}\right)^2
+\]
+proves the diagonal lower bound because the off-diagonal entries are nonpositive. The following strict lower bounds on the ratios suffice.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Family & Panels & Inner & Outer\\
+\midrule
+Twelve &32& .0236 & .0728\\
+Thirteen, wide &4& .0408 & .0796\\
+Thirteen, local &1& .0431 & .0911\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the stronger local comparison use $\tau=.020$. On this panel $\lambda_k^2/f(c_k)>.995$. The eleven rational pivots obtained by taking successive leading Schur complements in
+\[
+ .995 Z-\operatorname{diag}(.085,.060,\ldots,.060,.085)
+\]
+all exceed $.001$. This verifies the final inequality in Eq.~\eqref{eq:mov6gram} for the stronger constants as well. To regenerate the matrices run \texttt{repeat.py} in the moving-cut directory. The scalar checks and rational tests are in \texttt{audit.py} and \texttt{local\_matrix.py}.
+
+\paragraph{Residuals in applications.}
+For positive $a,b,c$ set $H=5.6^2/(4a)+1/b$. The three linear terms in Eq.~\eqref{eq:mov6} cost at most
+\[
+ (a+c)V^2+bW^2+H\eta^2+
+       \frac{(2.3H\beta^2+d_c\zeta)^2}{4c}.
+\]
+For example, take $\beta=5\cdot10^{-11}$, $(a,b,c)=(.002,.001,.001)$ and the first three coefficients of the general comparison. For $(\eta,\zeta)=(10^{-12},10^{-11})$ in twelve cells or $(3\cdot10^{-12},3\cdot10^{-12})$ in either family, this gives
+\[
+ J_D(T)\ge j(s)+.017V_{\rm in}^2+.060V_{\rm out}^2+.007W^2-6\cdot10^{-20}.
+\]
+On the local panel take $\eta=\zeta=10^{-14}$ and $(a,b,c)=(.003,.005,.002)$. The stronger estimate in Eq.~\eqref{eq:mov6} then yields
+\[
+ J_D(T)\ge j(s)+.055V_{\rm in}^2+.080V_{\rm out}^2+.015W^2-3.10\cdot10^{-25}.
+\]
+These estimates apply to a full-line optimum once the cut location and continuation bounds put the comparison signal in the stated box and the fixed-partition second variation bound holds.

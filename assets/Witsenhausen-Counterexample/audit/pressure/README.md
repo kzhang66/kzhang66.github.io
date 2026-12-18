@@ -1,0 +1,7 @@
+# Cut positions and entry into the reference family
+
+Run `sh run.sh` from this directory, or invoke `sh path/to/pressure/run.sh` from any directory. The script changes to its own directory, executes the rational checks, compiles the program in a temporary location and runs all 20 propagation passes. Use Python 3 with assertions enabled and GCC on x86-64 Linux with SSE2. A typical run takes about three minutes on a single core. The only coefficient input is `rank/arc.txt`, copied unchanged from the C100 rank calculation. The program builds its tables in memory.
+
+The statement and arithmetic proof are in `proof.tex`. The proof takes as inputs the analytic branch, endpoint-risk, force and terminal inequalities for arbitrary globally optimal transmitters. The certificate establishes the bounds for that whole class entering the later cost comparisons.
+
+The test reports the final hulls after the twentieth pass. The decimal diagnostics are rounded upwards, including the printed lower endpoints, and are for orientation only. All acceptance assertions are applied to the underlying enclosures. In particular the upper bound 8.18 on the indicated two ranges follows from the integer guard on the last surviving nominal gap bin. The small overlap used to propagate records may make a rounded diagnostic look larger. The two phase readouts first use a clipped phase, then the true nearest cut. The second readout supplies the price comparison. Zero entries outside the tested interior cells are unused storage.

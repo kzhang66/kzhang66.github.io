@@ -1,0 +1,6 @@
+paired mass at 5.4 lower 0.617702129862726
+Gaussian expectation lower 0.49118416362650286
+trial effort, risk 0.13535023330428336 0.03226948902630902
+uniform trial upper 0.16775387176823192
+conditional lower 0.167936941238993 minimum in bin 131
+All rational checks passed.

@@ -1,0 +1,10 @@
+adjacent mass lb 0.03416665184076 central mass lb 0.2852670909414 outer ratio ub 0.4010321184637
+adjacent 520 radius ub 0.4445583253002 curvature lb 0.203
+adjacent 460 radius ub 0.310235335586 curvature lb 0.3292266176469
+adjacent 330 radius ub 0.2073467454606 curvature lb 0.7282856589157
+adjacent 220 radius ub 0.1775236851627 curvature lb 0.8878571953719
+adjacent 180 radius ub 0.1712425962974 curvature lb 0.9253610324396
+adjacent 175 radius ub 0.1705771283006 curvature lb 0.9294376609431
+central  200 radius ub 0.1729280445421 curvature lb 0.9199123070749
+central  180 radius ub 0.1702314173352 curvature lb 0.935125470842
+central  175 radius ub 0.1696136936995 curvature lb 0.9386783221402

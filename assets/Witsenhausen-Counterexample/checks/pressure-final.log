@@ -1,0 +1,103 @@
+Horner relative error 1.450087215837e-14 < 1.5e-14
+Exp relative error 3.015231148753e-11 < 3.3e-11
+Series remainder for second centered coefficient 1.223990589453e-15 < 1e-11
+Simpson panel relative error 2.960285952808e-14 < 3.1e-14
+Gaussian tail at 75 relative to tail at 48 9.226298467089e-30 < 1e-28
+Rectangle weight coefficient 1.063772970456e-06 < 3e-6
+Squared risk tail 8.209386342093e-10 < 1e-9
+Two omitted mesh tails 1.907322426508e-28 < 1e-21
+Two shifted quadrature edges 1.031580012509e-14 < 1e-12
+Weight interpolation including log error 0.000328523597412 < .0004
+Log series tail 1.504621342677e-21 < 3e-21
+Translation and arithmetic error 0.002937410338333 < 0.003
+Incoming source displacement bound 13.43115464632 < 14.6
+Outer trace displacement (unconditional) 40.818 < 41
+Positive-strip threshold 1.360714285714 < 1.451
+Square trace debit 5.436309970264e-05 < 5.9e-05
+Two-sided posterior bound 7.412415582796 < 8
+Retained terminal packet variance 0.006413799410466 < 0.007
+Terminal gap expansion including bin overlap 0.06481705306122 < 0.08999
+Far cubic leading constant squared 78.125 < 48841/625
+Far cubic second coefficient squared 45.83666232704 < 49
+Far cubic last coefficient squared 1303.79839508 < 1369
+Reciprocal tail at c=34.5 384939639924 < 1000000000000.0
+Dropped remote tails 4.571094916242e-38 < 1e-23
+Remote negative cutoff 2.275186154351e-81 < 1e-50
+Argument for s <= 3.3486 1.032765721531 < 517/500
+Max cut derivative 1.323053322899 < 1.34
+Max width derivative 1.323053322899 < 1.34
+Max profile derivative 1.37522199915 < 1.39
+Readout cut padding 0.00067144 < 0.00068
+Readout profile padding 0.00069749 < 0.00071
+Cell 1 conditional mean derivative 1.888485943211 < 2
+Cell 1 distance allowance 0.001618571457549 < 0.0022
+Cell 1 mean allowance 0.0009472314575487 < 0.0015
+Cell 10 conditional mean derivative 1.96131867958 < 2
+Cell 10 distance allowance 0.001655060658469 < 0.0022
+Cell 10 mean allowance 0.0009837206584694 < 0.0015
+PASS: exact rational side checks
+pressure and source ready
+Final 20-pass hulls (rounded diagnostics only)
+REGION 0.0-5.0 g=[6.4320000 6.6120001] e=[-0.0314039 0.0699196] dl=[3.1851060 3.3720188] dr=[3.2001004 3.3104648] L=[6.4725604 6.7320154] R=[6.4921721 6.8129769]
+REGION 5.0-10.0 g=[6.5240000 6.7580001] e=[0.0017391 0.1036543] dl=[3.2674735 3.4770794] dr=[3.2066414 3.3387954] L=[6.4721808 6.7644627] R=[6.6136849 7.0217300]
+REGION 10.0-15.0 g=[6.6820000 6.9920001] e=[0.0229500 0.1304975] dl=[3.3691266 3.6186074] dr=[3.2541851 3.4452661] L=[6.5698717 6.9339515] R=[6.7996044 7.3268389]
+REGION 15.0-20.0 g=[6.9140000 7.2880001] e=[0.0310866 0.1498343] dl=[3.4951322 3.7847483] dr=[3.3474766 3.5882455] L=[6.7246885 7.1831001] R=[7.0489224 7.6955008]
+REGION 20.0-25.0 g=[7.2000000 7.6460001] e=[0.0233307 0.2184003] dl=[3.6397084 4.0251151] dr=[3.4733026 3.7618575] L=[6.9403605 7.5466078] R=[5.6196261 9.7718579]
+REGION 25.0-30.0 g=[7.5180000 8.0000001] e=[0.0126531 0.2158056] dl=[3.7931520 4.1886319] dr=[3.5801941 3.9474758] L=[7.1993567 7.8616959] R=[5.6301937 9.9574762]
+REGION 30.0-34.5 g=[7.8660000 8.3420001] e=[-0.0039402 0.2230665] dl=[3.9603600 4.3704505] dr=[3.7634119 4.1305490] L=[7.4842478 8.1961876] R=[5.8134115 10.1405494]
+from 0 mean gaps increase by at least -0.034000 cut spacings by -0.239843
+from 1 mean gaps increase by at least 0.012000 cut spacings by -0.197755
+from 2 mean gaps increase by at least 0.048000 cut spacings by -0.164167
+from 3 mean gaps increase by at least 0.082000 cut spacings by -0.134032
+from 4 mean gaps increase by at least 0.112000 cut spacings by -0.108984
+from 5 mean gaps increase by at least 0.138000 cut spacings by -0.091316
+from 6 mean gaps increase by at least 0.164000 cut spacings by -0.075586
+from 7 mean gaps increase by at least 0.188000 cut spacings by -0.040580
+from 8 mean gaps increase by at least 0.212000 cut spacings by -0.010641
+from 9 mean gaps increase by at least 0.234000 cut spacings by 0.012418
+from 10 mean gaps increase by at least 0.254000 cut spacings by 0.033438
+from 11 mean gaps increase by at least 0.274000 cut spacings by 0.054540
+extra 20.0000 to 25.0000 g=[7.2000000,7.6460001] dr=[3.4733026,3.7618575] L=[6.9403605,7.5480960] R=[5.6196261,9.7718579]
+extra 23.5000 to 34.5000 g=[7.4240000,8.3420001] dr=[3.5681418,4.1305490] L=[7.1219635,8.1961876] R=[5.6196261,10.1405494]
+extra 27.5501 to 32.3600 g=[7.6940000,8.1800001] dr=[3.6774394,4.0442335] L=[7.3479631,8.0374868] R=[5.7274390,10.0542339]
+extra 31.5900 to 32.3600 g=[7.9780000,8.1800001] dr=[3.8196048,4.0442335] L=[7.5858076,8.0374868] R=[5.8696044,10.0542339]
+extra 24.0600 to 24.2801 g=[7.4600000,7.5780001] dr=[3.5852874,3.7341047] L=[7.1495844,7.4528042] R=[7.6031019,8.0125393]
+extra 23.5000 to 32.4700 g=[7.4240000,8.1880001] dr=[3.5681418,4.0487646] L=[7.1219635,8.0457387] R=[5.6196261,10.0587650]
+pinned [31.90,32.04] g=[8.00000000,8.15200001] dr=[3.82899933,4.02822377]
+Checks on closed intervals: d_r>3.47 on [23.5,32.47] and g>7.85 on [31.46,32.56]
+accepted=3347 right_regions=0 |a2|,a10 in [23.906547054,32.352186165]
+conditional 0.29905087 conditional2 0.27751409
+highphase lower 0.4070115 upper 0.4188691 max 32.6460789
+outer side 0 miss 0.4513143 dr 0.1216190 mean 0.3267695
+outer side 1 miss 0.0000000 dr 0.1213800 mean 0.3514691
+nearest cut <= 3.3470005
+index 2 cut 0.3589124 profile 0.3075029 U 0.4211029 diff 0.2207077
+index 3 cut 0.2526102 profile 0.2441902 U 0.3377829 diff 0.1384840
+index 4 cut 0.1887673 profile 0.1906665 U 0.2739437 diff 0.1112727
+index 5 cut 0.1350689 profile 0.1345153 U 0.2161834 diff 0.1349074
+index 6 cut 0.0530558 profile 0.1350948 U 0.2243281 diff 0.1345062
+index 7 cut 0.1340056 profile 0.1913354 U 0.2822996 diff 0.1193620
+index 8 cut 0.1874185 profile 0.2480666 U 0.3520964 diff 0.1637849
+index 9 cut 0.2671360 profile 0.3322152 U 0.4458906 diff 0.2255641
+index 10 cut 0.3807693 profile 0.0000000 U 0.0000000 diff 0.0000000
+accepted=3347 right_regions=0 |a2|,a10 in [23.906547054,32.352186165]
+conditional 0.29905087 conditional2 0.27751409
+highphase lower 0.4070115 upper 0.4208642 max 32.6460789
+outer side 0 miss 0.4513143 dr 0.1216190 mean 0.3267695
+outer side 1 miss 0.0000000 dr 0.1201534 mean 0.3226053
+nearest cut <= 3.3470005
+index 2 cut 0.3589124 profile 0.3075029 U 0.4211029 diff 0.2207077
+index 3 cut 0.2526102 profile 0.2441902 U 0.3377829 diff 0.1384840
+index 4 cut 0.1887673 profile 0.1906665 U 0.2739437 diff 0.1112727
+index 5 cut 0.1350689 profile 0.1345153 U 0.2161834 diff 0.1349074
+index 6 cut 0.0011805 profile 0.1350948 U 0.2161231 diff 0.1345062
+index 7 cut 0.1340056 profile 0.1913354 U 0.2727011 diff 0.1191642
+index 8 cut 0.1874185 profile 0.2465483 U 0.3361496 diff 0.1637849
+index 9 cut 0.2503495 profile 0.3117441 U 0.4173750 diff 0.2249349
+index 10 cut 0.3553705 profile 0.0000000 U 0.0000000 diff 0.0000000
+INWARD=0 maxW=0.3396 minD=5.8672 H 0.431593 0.435610 0.449766 0.480832 0.525416 0.609103
+INWARD=1 maxW=0.4235 minD=5.8672 H 0.447037 0.509875 0.804876 1.625428 3.019890 6.040984
+half integral 0.311748813 0.00875364955 debit 0.018165399
+terminal [31.59,32.36] beyond 39.65 margin 0.329834875
+terminal [31.87,32.08] beyond 39.93 margin 1.21014962
+PASS directed pressure propagation

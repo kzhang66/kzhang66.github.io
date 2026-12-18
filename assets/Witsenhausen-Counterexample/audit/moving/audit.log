@@ -1,0 +1,26 @@
+input archive sha256 835b8f8ba39ee38efe3208c274187972e57f6ae5267c8d339b02071dccdb6c59
+Largest certified signal error of midpoint skip test < 2.2757376557062016e-09
+Affine scalar error < 1e-13, directed exponential relative error < 4e-11
+Complex source tests and observation error budget passed
+12 width min/max, moved slope, real/ellipse variations, shifted size [3.62816882, 12.04886813, 0.03679305, 0.19406125, 1.61581579, 41.76043856]
+12ext width min/max, moved slope, real/ellipse variations, shifted size [3.54774156, 12.10265907, 0.03627926, 0.19540216, 1.62842811, 41.71389519]
+13wide width min/max, moved slope, real/ellipse variations, shifted size [6.58924786, 9.2397172, 0.03630756, 0.15809539, 1.146014, 45.2295022]
+13local width min/max, moved slope, real/ellipse variations, shifted size [6.58924921, 9.0336214, 0.03626293, 0.15377866, 1.11462421, 45.17034724]
+lift max 12/13 0.28995710451430584 0.2780214647794962
+affine coefficient relative error bound 4.177360148075687e-14
+48-point relative ellipse remainder 1.4555396951515012e-71
+near/far density errors, scaled H error 8.064351425448407e-28 1.0955546734699847e-76 1.7620025114993962e-11
+12 H coefficient, strip integral, trapezoid and tail bounds 204185842496.19376 152406735205907.84 7.972329240310813e-09 1.0021634660095557e-13
+13 H coefficient, strip integral, trapezoid and tail bounds 96087455292326.48 7.172081656748605e+16 1.0874199663082903e-09 4.7160633694567326e-11
+debit formula 5.048269095770008e-20
+debit formula 5.517009335720008e-20
+debit formula 6.13311390081025e-25
+weighted per-ray q bounds for |s-d| <= .002 : Q6 < .39422 Q5 < .38578
+weighted per-ray q bounds for |s-d| <= .00026 : Q6 < .39273 Q5 < .38463
+weighted per-ray q bounds for |s-d| <= 3.45e-8 : Q6 < .39251 Q5 < .38446
+twelve 32 rational ratios > 0.023637309 0.072878398 G < 0.012841302 q^2 < 6.655709390
+thirteen 4 rational ratios > 0.040876586 0.079632908 G < 0.015308070 q^2 < 6.918074138
+local 1 rational ratios > 0.043168609 0.091207234 G < 0.014519038 q^2 < 6.802702403
+debit = 9.417446825437604e-26 remaining V_in²,V_out²,W² coefficients 0.02 0.068 0.004
+debit = 6.282472546895944e-28 remaining V_in²,V_out²,W² coefficients 0.0 0.048 0.001
+rational checks passed

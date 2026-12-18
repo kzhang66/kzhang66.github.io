@@ -1,0 +1,9 @@
+12 width min/max, moved slope, real/ellipse variations, shifted size [3.62816882, 12.04886813, 0.03679305, 0.19406125, 1.61581579, 41.76043856]
+12ext width min/max, moved slope, real/ellipse variations, shifted size [3.54774156, 12.10265907, 0.03627926, 0.19540216, 1.62842811, 41.71389519]
+13wide width min/max, moved slope, real/ellipse variations, shifted size [6.58924786, 9.2397172, 0.03630756, 0.15809539, 1.146014, 45.2295022]
+13local width min/max, moved slope, real/ellipse variations, shifted size [6.58924921, 9.0336214, 0.03626293, 0.15377866, 1.11462421, 45.17034724]
+lift max 12/13 0.28995710451430584 0.2780214647794962
+affine coefficient relative error bound 4.177360148075687e-14
+48-point relative ellipse remainder 1.4555396951515012e-71
+certified squared operator bound |s-d| <= .002 |v| <= .45 is below 3.85098135
+certified squared operator bound |s-d| <= 3.45e-8 |v| <= .00189 is below 3.78454925

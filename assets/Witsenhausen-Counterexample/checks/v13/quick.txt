@@ -1,0 +1,79 @@
+arc.txt: 6 identical copies, SHA-256 1c38a7ebe474725df568e79d12b6f84abfcccb739718752cf4e93424b53578e3
+wide13.txt: 4 identical copies, SHA-256 6a4fbc20458fc6107d1f74b66f8419f5a6e3092ccb889aa83f7344ccec57a299
+extarc.txt: 6 identical copies, SHA-256 5cdd895e6e4807d8bbe7d3a6d757a54528810c61b09c34c667767f99d7f8ab86
+lift13.txt: 5 identical copies, SHA-256 fe65b05660cefe84019e9cbfd0f87fc76cb26023e5ea6a5fc1946fd76ad7953c
+I94.json: 4 identical copies, SHA-256 7774a250e31be1fd1e360e4d771c0f2ccc8cbaf1a429ef702d5ef42643399db2
+rule.txt: 5 identical copies, SHA-256 d11fe3b982a0d3cc0ee368df62efd83e4205bf018aa3b1d140c3942361216666
+gridrisk.txt: 2 identical copies, SHA-256 e4711a62dcb37b470bf3f09eb0e050093565efe30c14ef285fe32c8ca411d2d3
+Final arithmetic in Theorem 6.1 passed.
+50 shifted lattice checks against Gaussian cell integrals passed
+612 parameter pairs checked for the finite bounds and the two controller recipes
+100 separated point sets checked against the centered lattice
+28 directional risk integral and stationary spacing checks passed
+90 translation tests passed, including both half-lines and the crossing spacing
+9 curvature identities checked against finite differences
+These are numerical consistency checks. The bounds are proved in Appendix C.3.
+paired mass at 5.4 lower 0.617702129862726
+Gaussian expectation lower 0.49118416362650286
+trial effort, risk 0.13535023330428336 0.03226948902630902
+uniform trial upper 0.16775387176823192
+conditional lower 0.167936941238993 minimum in bin 131
+All rational checks passed.
+Passed rational ordering, bit decoding, value-only scan, Gaussian integration, a toy table,
+12 stages with tied toy minima and 12 parameter plans.
+No full Witsenhausen enumeration was performed.
+Stage 1 target excess cost <= 1/2
+Cutoff 617 row width 38068900 prefix bits 2898482294420000
+Number of trials = 2^2898482294420000
+Value alone = 2^1449241147210000 trials, absolute error <= 1/32
+A size calculation only. No control law was evaluated.
+Sufficient stage 141 for list coverage within 1/256
+Search size = 2^2898503613043200
+The coverage guarantee is for the list. No enumeration was run.
+Common prefix at stage 143 suffices within 1/256
+At most 142 + (2^2898503917595528 - 1) disjoint changes larger than the tolerance.
+The count does not determine the index of the last change.
+prescribed quantiles constant 476 power 2 sufficient m 2182
+free cuts constant 425416048317159479039470454759666482924751148810240 power 4 sufficient m 45415433845371
+Approximation only. Add the global interval width and arithmetic tolerance.
+Affine cost recursion matches exhaustive partitions for three budgets.
+Classical reference, computed fit, affine table, reallocation and mass bounds verified.
+k*10, alternative, receiver substitution loss times 10^6, rounded down
+column 1 uses selected signal, column 2 uses alternative signal, column 3 bounds the worst loss with one receiver
+1 other 8943268 8257652 464605
+2 other 6643763 6075034 585218
+3 other 5083382 4981739 604319
+4 other 3818741 3844270 560819
+5 other 2943271 2889795 496222
+File digests match.
+All ten old intervals match the v9 endpoints.
+1 -5.001733e-6 -5.001733e-6 2.321350e-19 2.590000e-21 6.322406e-18 total 6.557130e-18
+16.54570 16.21860 16.03862 
+2 -4.698488e-7 -4.698488e-7 1.616388e-16 2.384204e-16 6.330017e-18 total 4.063892e-16
+16.65825 16.01022 16.00640 
+extra 0.166922310095540817683694 0.166922310095540817683696 saving 2.36388154E-16 2.36388158E-16
+fit minus optimum 1.3731E-23 1.5831E-23
+original minus optimum 4.06389231731E-16 4.06389233831E-16
+extra minus optimum 1.70001075731E-16 1.70001077831E-16
+3 -1.872085e-8 -1.872086e-8 3.646414e-15 7.440000e-22 8.690200e-18 total 3.655105e-15
+16.49920 16.22070 16.12841 
+4 7.808824e-10 -7.808080e-10 2.119501e-14 6.857716e-14 9.525748e-18 total 8.978170e-14
+15.97713 16.06597 15.98893 
+extra 0.477670954731589920882781 0.477670954731589920882783 saving 6.8340469469E-14 6.8340469474E-14
+5 6.220436e-11 -6.222510e-11 8.577138e-14 5.289953e-17 7.366860e-18 total 8.583165e-14
+16.97864 16.73221 16.05114 
+
+Upper first RMS vs I 1.2572730850816074e-07
+Upper second RMS vs I 1.4571052673286046e-05
+Upper vs all optima (v9 Thm 6.2) 0.00013012572730850816 0.00018457105267328605
+
+OK
+Exceptional positive cells 5
+Exceptional probability, RMS, fourth norm on good cells
+upper bound 5.520948767346161e-10
+upper bound 0.00014966686852412403
+upper bound 9.1936121301696e-07
+Using the benchmark localization estimates, RMS < 2.8e-4 and < 8.6e-4.
+Using only the coarse integration, 4.062e-16 < gap < 4.089e-16. For the sharper bound in Table 1 see the S-2-360 enclosure in Appendix E.21.
+Signal 6.476038302199999 first action 2.476038302199999
+Second action 6.536803808851637

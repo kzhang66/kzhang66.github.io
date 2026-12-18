@@ -1,0 +1,4 @@
+Witsenhausen_A_Solution_v14.pdf 23 pages matched the full paper at 72 dpi. Page labels and link targets passed.
+Witsenhausen_Appendices_v14.pdf 159 pages matched the full paper at 72 dpi. Page labels and link targets passed.
+PDF links across both parts 633 within a file, 193 between files, 19 web links.
+Lemma E.14 and Eq. (E.34) appear on printed page 100.

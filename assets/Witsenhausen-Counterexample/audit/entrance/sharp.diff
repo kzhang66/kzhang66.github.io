@@ -1,0 +1,11 @@
+--- a/rank/sharp.hpp
++++ b/rank/sharp.hpp
+@@ -66,6 +66,8 @@
+       for(int i=L+1;i<H;i++)for(int j=0;j<N;j++){int k=(i-L)*N+j;lo[k]=min(lo[k],lo[k-N]);}
+    }
+    Bounds risk(Bounds g,Bounds ratio,Bounds orig) const{
++       // Unknown successor gaps have g.h = 1e30. Skip them before any cast.
++       if(g.l<6.14 || g.h>8.56)return orig;
+        int i=int(g.l*I-.00001),j=int(g.h*I+.00001);
+        if(i<L||j>=H)return orig;
+        int u=std::lower_bound(r.begin(),r.end(),ratio.h*1.000001)-r.begin();

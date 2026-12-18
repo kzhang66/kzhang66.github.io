@@ -1,0 +1,337 @@
+\section{Locating the cuts of every global optimum}\label{sec:rank100}
+
+Write $Q(c)=\Pr(X>c)$, $f$ for the source density and $\tau(c)=\E[X-c\mid X>c]$. Index a cut by its source value $c$. Write $m_-,m_+$ for the conditional means of the transmitted signal on the two complete branches incident to that cut, in increasing order. Introduce
+\[
+ g=m_+-m_-,\qquad e=c-(m_++m_-)/2,\qquad
+ d_l=c-m_-=g/2+e,\qquad d_r=m_+-c=g/2-e .
+\]
+All statements on one ray include their reflections. In particular $e$ changes sign on reflection. These means are defined separately from the risk minima and the one-sided trace signals.
+
+\begin{theorem}\label{th:rank100}
+At every cut of every global solution with $0\le c\le34.5$, the following bounds hold.
+\[
+\begin{array}{ccc}
+\toprule
+ c &g&e\\\midrule
+{[0,5]}&[6.40,6.63]&[-.04,.08]\\
+{[5,10]}&[6.50,6.77]&[-.01,.12]\\
+{[10,15]}&[6.66,7.01]&[.01,.14]\\
+{[15,20]}&[6.89,7.31]&[.01,.16]\\
+{[20,25]}&[7.19,7.67]&[.01,.23]\\
+{[25,30]}&[7.50,8.02]&[0,.23]\\
+{[30,34.5]}&[7.85,8.37]&[-.02,.24]\\
+\bottomrule
+\end{array}
+\]
+The preceding spacing is below $8.35$ throughout $[0,34.5]$. For $23.5\le c\le34.5$ the following spacing exceeds $5.6$ and $d_r<4.15$. The more specific bounds are
+\[
+\begin{array}{c|ccc}
+ c &[20,25]&[27.55,32.36]&[31.59,32.36]\\\hline
+ d_r &[3.47,3.77]&[3.677,4.045]&[3.819,4.045]\\
+ g &[7.19,7.67]&[7.69,8.18]&[7.97,8.18]
+\end{array}
+\] For $24.06\le c\le24.28$, the following spacing is in $[7.60,8.02]$ and $3.585<d_r<3.735$. For $23.5\le c\le32.47$ the following spacing is below $10.06$. In the interval $31.90\le c\le32.04$ one has $7.99\le g<8.153$ and $d_r<4.029$. If $2\le c\le24$ then the gap of conditional means at the next cut exceeds $g+.02$. If $10\le c\le24$ the next gap exceeds $g+.23$ and the spacing to the next cut is larger than the spacing from the preceding cut.
+\end{theorem}
+
+\begin{theorem}\label{th:capture100}
+After reflecting if necessary take a nearest cut to zero to be nonnegative. Denote it by $a_6$, the other cuts by $a_i$ in increasing order, and take $s=a_6$ for the twelve-cell family of C99, extending the polynomials as necessary. The next two tables also hold with $s=\min(d,a_6)$. Then $a_6<3.348$. There are at least ten consecutive complete branches $[a_i,a_{i+1}]$, $1\le i\le10$, with centers of magnitude below $41$. For $c_i(s)$ the C99 cuts,
+\[
+\begin{array}{c|ccccc}
+ |i-6|&0&1&2&3&4\\\hline
+ |a_i-c_i(s)|\ \text{below}&.058&.15&.212&.29&.414
+\end{array}
+\]
+On each of the eight branches between $a_2$ and $a_{10}$, compare profiles at the same normalized affine coordinate $z\in[-1,1]$. Put $v_i=a_i-c_i(s)$. With $U_i$ the constant Chebyshev coefficient on cell $i$ of $P_s$, the uniform bounds are
+\[
+\begin{array}{c|cccc}
+i&5,6&4,7&3,8&2,9\\\hline
+ |T-P_s|&.148&.212&.274&.363\\
+ |T-U_i|&.235&.30&.375&.476\\
+ |v_{i+1}-v_i|&.15&.13&.177&.24
+\end{array}
+\]
+No price threshold around a candidate and no prior closeness of the jumps is assumed.
+\end{theorem}
+
+\subsection{Two expressions for the force across a cut}
+For a cut $c$, write $c_p=c-L$ and $c_n=c+R$ for the neighboring cuts. Attach a subscript $p$ or $n$ to quantities evaluated there in the same orientation. Set
+\[
+ b=Q(c_p)/Q(c)-1,\qquad q=Q(c_n)/Q(c),\qquad j=1-q.
+\]
+Thus $b,j$ are the two branch probabilities in units of $Q(c)$. We use the identity from C98, Section on the first moment across a cut. With $P$ the full observation density, $\mu_-,\mu_+$ the signal subprobabilities on the two entire sides, and $H(x,t)=(x+t)(xt-1)$, it reads
+\begin{equation}\label{eq:force100}
+ F_c=\E[T(X)-X\mid X>c]
+ =\frac1{.08 Q(c)}\iiint
+ \frac{\ph(y-u)\ph(y-v)}{P(y)}
+ H(y-u,v-y)\dd y\,\mu_-(\dd u)\mu_+(\dd v).
+\end{equation}
+For completeness put $P=P_-+P_+$ for the two observation densities and $s_0=P'/P$. The posterior is $y+s_0(y)$, hence $R=1+\ph*(s_0^2+2s_0')$ by Gaussian integration by parts. Integrate stationarity $R'(T(x))=.08(x-T(x))$ over $x>c$. Two integrations by parts give
+\[
+ .08Q(c) F_c=\int P_+'(s_0^2+2s_0')\dd y
+   =\int\frac{P_-''P_+'-P_-'P_+''}{P}\dd y.
+\]
+Expanding the Gaussian derivatives proves Eq.~\eqref{eq:force100}. Polynomial growth of posterior moments follows by retaining a bounded signal interval of positive mass in the denominator and splitting at $|T-y|=2|y|+C$ in the numerator for a sufficiently large $C$. The full optimum has the linear signal envelope of C95. These bounds justify the integrations.
+The same expression on the source side is
+\begin{equation}\label{eq:source100}
+ F_c=d_r-\tau(c)+q\,\E[T(X)-m_+\mid X>c_n].
+\end{equation}
+If the next branch is known, the last expectation equals $g_n+q_n\E[T(X)-m_{+,n}\mid X>c_{nn}]$. This expansion can be repeated. The principal unknown in the observation integral is $g$. The contribution of the more distant branches on the source side carries successively smaller factors. Both properties are useful when the absolute probabilities are very small.
+
+\paragraph{Restriction to two incident branches.}
+Let $F^0$ be the integral in Eq.~\eqref{eq:force100} using only those two branches in the measures and in the denominator, retaining the same normalization. Write $z=y-m_-$, $t=g-z$. The signal offsets in each branch have magnitude below $.5$, by Theorem~\ref{th:outer100}. We bound $F_c-F^0$ on the two sides separately.
+
+For an upper bound include the absolute negative part of the restricted integral. In fact replacing the denominator by the full density can only reduce the positive part. If the actual pair distances from $y$ are $x,t'$ with $x+t'\ge4.2$ and $xt'<1$, the smaller is below $.26$. The larger is at least $g-1.26$, and the polynomial magnitude is bounded by $(g+1)(1+\max(x,t')^2)$. Drop the smaller argument's likelihood together with its mass against the denominator by conditional probability. This gives the following bound on the negative part, with $h=g-1.26$,
+\begin{equation}\label{eq:neg100}
+ (g+1)(b+j)(h+2/h)\ph(h)/.08.
+\end{equation}
+We also use this payment when enclosing $F^0$ over probability ranges. For fixed conditional signal distributions and $g$, the positive and absolute negative integrals are both increasing in $b$ and $j$ since the weight is proportional to $bj/(bA+jB)$ for positive $A,B$. Thus evaluate the signed integral at the corresponding corners, allowing Eq.~\eqref{eq:neg100} at the upper masses. For the overall upper bound this payment is needed only once by directly bounding the positive part at the upper corner.
+
+Consider any pair of ordered populations separated by at least $D\ge8.4$, with masses $p,r$. Its absolute contribution in the full integral is at most
+\begin{equation}\label{eq:far100}
+ 8.84\frac{\sqrt{pr}}{Q(c)}e^{-D^2/8}
+    (B^3+7B^2+24B+37),\qquad B=D+1 .
+\end{equation}
+Indeed the integral of $\sqrt{\ph_u\ph_v}/P$ over the two laws at fixed $y$ is bounded by $\sqrt{pr}/2$ by Cauchy--Schwarz and the arithmetic-geometric mean inequality, with $\ph_u=\ph(y-u)$. Center $y$ in the separating interval. For extra distances $a_1,a_2\ge0$ from its ends, the other factor $\sqrt{\ph_u\ph_v}$ is bounded by
+$\ph(0)\exp(-D^2/8-D(a_1+a_2)/4-y^2/4)$
+by completing the square. Bound the polynomial by $(B+a_1+a_2+2|y|)^3$. The product is largest at $a_1+a_2=0$ for this majorant. Integration gives Eq.~\eqref{eq:far100}. Use three such bounds, for the branch before the left branch against the whole right, everything further left against the whole right, and the left branch against everything past the right branch. Their distances and values of $pr/Q(c)^2$ are bounded respectively below and above by
+\[
+ \begin{array}{c|c}
+ D_l=\max(8.4,g+\max(4.2,g_p-.5)-.5)&b_p(1+b)\\
+ D_l+4.2&1/Q(c)\\
+ D_r=\max(8.4,g+\max(4.2,g_n-.5)-.5)&bq .
+ \end{array}
+\]
+Use zero for an unavailable $g_n$. These comparisons use only the intervening jumps and the ranges about the means.
+
+\paragraph{Lower bound with remote signals.}
+On $z,t\ge w=.5+1.01/(g-1.4)$, all pairs satisfy $x,t'>0$ and $xt'>1$. Indeed $(w-.5)(g-w-.5)>1$. There $H$ increases in each argument. At fixed $y$ the integrand integrated over the labels is the harmonic factor $P_-P_+/(P_-+P_+)$ times the average polynomial under independent conditional draws on the two sides. Adding more distant signals increases both factors. This avoids any estimate on the total mass of the omitted prefix.
+
+On $z<w$ discard the positive restricted contribution. Its cost is at most
+\[
+ j (g+1)\,1.451\,\ph(g-w)\{1+.0441\exp((g-w)/2)\}/.08 .
+\]
+Indeed $x\le w+.5<1.451$. Retain $t'\ph(t')$ on the right and integrate in $y$ to get the density at $g-w$ translated by the right branch offset. For a centered offset $\xi$, $|\xi|\le.5$, $\E\xi^2\le .011$, use
+\[
+ \E e^{t\xi-\xi^2/2}\le 1+.044(e^{|t|/2}-1-|t|/2).
+\]
+Reflect with weight $b$ on $t<w$. The full contribution of the incident pair on either discarded part is bounded below by its negative part in the restricted integral, with the sign retained. For all remote pairs combined a negative term requires the larger argument to be at least $h_1=\min(D_l,D_r)-.131$. If that argument is $a$, use $2a(1+a^2)$ against its own Gaussian density as above. The two sides' original masses sum to one, so the total loss is at most $25(h_1^2+3)\ph(h_1)/Q(c)$.
+
+\subsection{A pressure estimate uniform over all branch shapes}
+
+We detail the relative estimates since a direct bound on the denominator would lose many orders of magnitude. Write $\xi=u-m_-$ on the left and $\xi=m_+-v$ on the right. Use the probabilists' Hermite polynomials $H_k$ and define for either branch
+\[
+ A_j(z)=\frac{\E[H_j(z-\xi)\ph(z-\xi)]}{\ph(z)},\qquad
+ A_j(z)=H_j(z)+V D_j(z),\qquad V=\E\xi^2.
+\]
+Use $B_j(t),W,E_j(t)$ on the right. At variance zero take the limiting coefficient, which is multiplied by zero. The identity
+$H(x,t')=H_2(x)H_1(t')+H_1(x)H_2(t')$
+permits the use of the same variance across all ordinates.
+
+Put $h=\log(b/j)$, $\alpha=e^h\ph(z)/(e^h\ph(z)+\ph(t))$ and
+$\mathcal D=\alpha A_0+(1-\alpha)B_0$. The integrand of $.08 F^0/\sqrt{bj}$ is
+\[
+ \frac{e^{h/2}\ph(z)\ph(t)}{e^h\ph(z)+\ph(t)}
+ \left[P_0+\frac{V S+W T+VW U}{\mathcal D}\right],
+ \qquad P_0=H(z,t),
+\]
+where
+\[
+ S=D_1(z) H_2(t)+D_2(z)H_1(t)-P_0\alpha D_0(z),
+ \qquad U=D_1E_2+D_2E_1 ,
+\]
+and $T$ uses the reflected variables and $1-\alpha$. In particular the denominator change and the numerator change in the linear terms are evaluated together.
+
+\paragraph{Bounds on each integrand.}
+With $w=1/2$, use
+\[
+ D_j(z)\in \tfrac12 H_{j+2}(z)
+ +\sum_{k=3}^5 \frac{I_k}{k!}H_{j+k}(z)
+ +[-1,1]\frac{w^4}{720}\max_{|v|\le w}\frac{|H_{j+6}(z-v)|\ph(z-v)}{\ph(z)},
+\]
+where $I_k=[-w^{k-2},w^{k-2}]$ for odd $k$ and $I_4=[0,w^2]$. Taylor expansion gives this bound directly. Use common $I_k$ in the three terms of $S$ before interval multiplication, similarly for $T$. To bound the last maximum subdivide $[-w,w]$ into 40 equal intervals and use $H_{k+1}(x)=xH_k(x)-kH_{k-1}(x)$. Use $.9945\le \mathcal D$ by Jensen and $e^{-V/2}\ge1-V/2$, and the greater of the two moment bounds in the preceding subsection for its upper bound. Since $VW\le .0055(V+W)$, each coefficient can absorb $.0055$ times an absolute bound on $U$ before division. Enclose each resulting coefficient at $\alpha=0,.25,.5,.75,1$ and interpolate its endpoints linearly. This encloses the coefficient throughout since the expression before interval division is affine and the divisor ranges over the same fixed interval. Changes of $\alpha$ cost at most $|P_0D_0|/.9945$ per unit for the first coefficient, and similarly for the second.
+
+The file \texttt{rank/pressure.hpp} uses $g$ cells of width $.002$ from $4.2$ through $12.1$. The $z$ grid has step $.02$. Keep $|z|\le14$ and those $t$ cells lying in $[-14,14]$. Enclose $t$ by its cell for all polynomials. For the leading density factor and $\alpha$ use the $t$ midpoint, allowing an absolute change $a=.001001(\max|t|+.001)+10^{-7}$ in $\log\ph(t)$. The leading factor can change by factors in $[1-a,1+1.02a]$ and $\alpha$ by at most $a/4$. Sum the three coefficients against the first factor separately, then use the two variance intervals. This keeps any cancellations in the signed variance coefficients.
+
+Tabulate at $h=-2,-1.9,\ldots,16$. Linear interpolation has an absolute error at most $.0004$ times the linearly interpolated sums of absolute integrand bounds. Indeed only the prefactor before the original ratio of averaged polynomials and densities depends on $h$ when that ratio is written as
+\[
+ e^{h/2}\ph(z)\ph(t)\frac{A_1 B_2+A_2B_1}
+             {e^h\ph(z)A_0+\ph(t)B_0}.
+\]
+The first logarithmic derivative of the positive weight is bounded by $1/2$ in magnitude and the second derivative of the weight is bounded by one quarter the weight. Hence $.1^2 e^{.05}/32<.0004$ suffices. Here and in the program $b,j$ are bounded separately before selecting the two corners. The ratio lies between $.14$ and $7\cdot10^6$ as checked at every query.
+
+\paragraph{Quadrature error.}
+Apply the infinite trapezoid rule to the exact two-branch integrand on $|\Im z|\le .2$. All contributing signals lie on an interval of length at most $13.1$, so the complex denominator has modulus at least $\cos(1.31)>.25$ times the sum of absolute weights, after rotating about the midpoint. For the unnormalized integral $F^0$, the integrals of absolute values on the two edges are each below $10^{13}$. To see this keep the right prior of mass $j\le1$, cancel the left likelihood sum, and bound the polynomial by $(16+2|t'|)^3$ in the real right noise $t'$. Allow $4e^{.02}/.08$ as multiplier. Fourier summation, by shifting to the two edges as in C99, gives a debit below $2\cdot10^{13}/(e^{20\pi}-1)$. For the omitted ordinates, on the side with large argument retain its own Gaussian and allow mass $7\cdot10^6$ and the same polynomial. Integrating this tail starting at $13.46$ covers the mesh as well and costs below $10^{-21}$. Thus quadrature error is below $10^{-11}$.
+
+\subsection{Interval iteration in physical source position}
+We give the details of \texttt{rank/pressure.cpp}. A basic interval consists of bounds on $(g,e,d_l,d_r,L,R)$ attached to one source interval. Use ray intervals of width $1/80$ on $[0,34.5]$, including endpoints. Reflect the records to the other ray. Unions of possible records are taken by interval hulls, so membership of the actual optimum requires no regularity as a function of its phase.
+
+\paragraph{Initialization.}
+At a cut in this range the two incident centers are within $[-41,41]$. On the positive ray this follows from the incoming trace $c+D$ of C99, with $D<5.85$ and displacement to its center below $.46$, except for the already covered central branches. The preceding branch is also complete. The widths lie in $[4.2,11.86]$ by the C99 length bounds. Use
+\[
+  2.05\le d_l\le 6.01,\quad 1.9\le d_r\le 6.32,
+  \quad |e|\le2.2,\quad 4.2\le g\le12.1 .
+\]
+Indeed the outgoing length of the left branch at an exterior cut lies in $[2.30,5.75]$, the displacement of its mean from the center costs at most $.042\cdot6.1$, and for the lower bound use only its outward displacement, at most $.042\cdot5.75$. For the right mean,
+$d_r\le 5.85+.042\tau(c)\le 5.85+.042\cdot4$,
+giving the stated gap limit. For $0\le c\le6.45$ the cut is among the central and first exterior branches, since a first exterior center exceeds $4$ and its outgoing length exceeds $2.45$. Use $g\in[5.843,7.572]$, $|e|\le.535$, $d_l,d_r\in[2.52,4.325]$ and $L,R\in[5.15,8.30]$. These follow from the center bounds of C99, its center midpoint error at most $.36$, its $.175$ radii and the first exterior incoming length above $2.7$. For an explicit midpoint estimate write $l$ for the distance of the two centers and $E$ for the displacement of the tie from their midpoint. By C98, $6.193<l<7.222$ and both center risks are below $.16$. Integration of $m'$ on both sides with slopes between $.021$ and $.042$ gives
+\[
+ .958(l/2+|E|)^2-.979(l/2-|E|)^2\le .16/.04=4 .
+\]
+The left side exceeds $4.11$ at $|E|=.36$ and is increasing in $|E|$ up to $l/2$. Thus each incident length is above $2.7$. At the central cut for two central centers use C98's midpoint error $.16$. On the remaining ray intervals one uses the larger initial bounds also for any contacts still involving a central center.
+
+\paragraph{Source computations.}
+For fixed length, $Q(c-L)/Q(c)$ increases with $c$ and $Q(c+R)/Q(c)$ decreases by the increasing normal hazard. Use the adverse endpoints of the widths as well. The conditional variance on $[c-L,c]$ increases with $L$ and, for fixed $L$, decreases with $|c-L/2|$. For the first assertion differentiate in the added endpoint. The sign is that of its squared distance from the mean less the variance. For a nonnegative random variable with log concave density, its survival function $S$ satisfies $S(x+y)\le S(x)S(y)$ on the positive quadrant by the increasing hazard, giving variance at most mean squared by integration. Apply this to distance from the endpoint. For the second assertion use two independent copies. At fixed absolute difference $h$, the midpoint relative to the interval center ranges over $\pm(L-h)/2$. Its integrated weight, up to common factors, is
+\[
+   \int_0^{(L-h)/2} e^{-u^2/25}\cosh(2u(c-L/2)/25)\dd u .
+\]
+As the absolute center increases, the ratio to the earlier integral decreases in $h$ by monotonicity of the ratio of hyperbolic cosines. The independent copy formula proves the variance assertion. Use the exact normal moment formulas with unit mass $p=Q(l)-Q(r)$ on an interval after normalization,
+\[
+  \mu=25(f(l)-f(r))/p,\quad
+  \Var X=25+25(lf(l)-rf(r))/p-\mu^2.
+\]
+The minimum and maximum over a source grid use the farther endpoint and the endpoint closest to centering, respectively. When exact centering falls between two grid points, the variance padding $.003$ covers the missing half step. Indeed the absolute derivative of the variance on translation is the magnitude of the third central moment divided by $25$, at most $11.87^3/300$ here. Apply the same comparisons in reflected coordinates for the right branch. The independent copy formula and the two slopes $.021,.042$ in Theorems~\ref{th:outer100} and~\ref{th:lower100} yield bounds on its signal variance by multiplying the source bounds by the squared slopes. Cap by $.011$.
+
+\paragraph{One iteration.}
+Use the old records for all reads while generating the new records. Read the adjacent records at $c-L,c+R$ as intervals, intersect $L,R$ with $d_l+d_{r,p},d_r+d_{l,n}$, respectively, then read again. For a right neighbor possibly beyond $34.5$ use the initial bound on its $d_l$ since that quantity uses just the known branch to its left. For $c\le21$ the next cut is at most $32.86$, so $g_n,q_n$ are available. Use the original orientation of $c$ to evaluate probabilities also at negative adjacent cuts. In particular $q_p=1/(1+b)$ and $b_n=1/q-1$.
+
+In Eq.~\eqref{eq:source100}, stop at the first term $\E[T(X)-m\mid X>t]$ with $t=c_{nn}$ for $c\le21$, and $t=c_n$ otherwise, where $m$ is the mean on the branch just before $t$. Bound it by
+\[
+ t-m+[1.9,14.6].
+\]
+Indeed the cut $t$ is outward from an exterior branch with center below $41$. Also $t\ge8.4$. Apply Lemma~\ref{lem:terminal100}, using $\tau(t)\le25/t$ and $\tau(t+D)\le25/(t+D)$. In later passes with $c\le10$, expand once more to $t=c_{nnn}$, using $[3.9,21]$ on the entire remaining expectation. The next-to-next cut is at most $33.72$, and the branch just before this terminal $t$ is therefore still complete.
+
+For each $g$ cell intersect the $e$ interval with $g/2$ plus the source terms after $d_r$ in Eq.~\eqref{eq:source100} less the interval for $F_c$ from Eq.~\eqref{eq:force100}. Intersect also with the relations for $d_l,d_r$ and the equal-price interval of Section~\ref{sec:tie100}. Use the refined risk test there from pass 11 on wherever available. Recompute $d_l,d_r,L,R$ by intersection. In passes 13 through 17, split the remaining $e$ interval into equal pieces of length at most $.005$, recalculate the resulting widths and probabilities, and retain a piece only when the two force intervals still intersect. Use the additional source expansion just described in this last comparison. Take the hull of all surviving records. Every operation keeps the data of every global optimizer. After 17 passes the hulls over intervals of length five give the table in Theorem~\ref{th:rank100}; comparing with the record at $c+R$ gives the increment bounds there. For later use, for $23.5\le c\le34.5$ the bounds include
+\[
+ L\le8.35,\qquad R\ge5.6,\qquad d_r\le4.15,
+ \qquad g\ge7.19,
+ \qquad g\ge7.85,\quad R>5.80\quad(c\ge30).
+\]
+
+\subsection{From local spacings to a common phase}
+The file \texttt{rank/capture.hpp} checks Theorem~\ref{th:capture100}. The bounds there apply with either $s=a_6$ or $s=\min(a_6,d)$. In the first convention extend the C99 polynomials through $d+.054$ using the same coefficients. The real arguments $2s/d-1$ remain inside the ellipse of parameter $1.35$ used in C99. Hence the derivative bounds on $c_i$, $c_{i+1}-c_i$ and $P_s$ at fixed $z$ there are $1.34,1.34,1.39$. In this first convention the sharper bounds are
+\[
+\begin{array}{c|ccccccccc}
+ i&2&3&4&5&6&7&8&9&10\\\hline
+ |a_i-c_i(s)|\text{ at most}&.365&.258&.194&.139&0&.139&.194&.256&.359
+\end{array}
+\]
+and $|T-U_i|<.426$ on all eight complete cells.
+
+Here are additional estimates in the first convention. Write $M_i$ for the mean of the true signal on $[a_i,a_{i+1}]$ and $M_i^*$ for the conditional mean of $P_s$ on the corresponding reference cell. At each of $a_2,a_{10}$ use coordinates directed outward and denote the outward distance to the next signal mean by $d_r$, and its counterpart on the reference by $d_r^*$. Then
+\begin{align}
+ |a_1|&\ge\min(34.5,|c_1(s)|-.46),& a_{11}&\ge34.5,\notag\\
+ |d_r-d_r^*|&<.123,& |M_i-M_i^*|&<.331\qquad(i=1,10).\label{eq:outcap100}
+\end{align}
+For $|s-d|\le.12$ one has $|a_1-c_1(s)|<.43$. For $|s-d|\le.023$, an error at most $.09$ at $a_3$ implies an error below $.303$ at $a_2$, and the same implication holds from $a_9$ to $a_{10}$. In that same phase range, $|a_2-c_2(s)|\le .07$ implies $|a_1-c_1(s)|<.280$.
+
+\paragraph{Computation.}
+There is a cut within $4.15$ of zero since the central branch containing zero has length at most $8.3$, including either case when zero itself is a cut. Reflect to put a nearest cut on the positive side. In each interval for $a_6$ of length $.001$ use $2a_6\le L(a_6)$ and $a_5\le-a_6$. Advance in both directions by the width bounds. At cut $a_i$, intersect using
+\[
+ M_{i-1}=a_i-d_l,\qquad M_i=a_i+d_r,\qquad M_i=M_{i-1}+g .
+\]
+Use four sweeps over indices 3 through 9 and then nine over indices 2 through 10, retaining the nearest-cut restriction in every sweep. These are interval intersections using the record hull at the current cut and the identities for its two neighboring cuts. The first advancement gives $a_3>-25$ and $a_9<26$. For the two next cuts $a_2,a_{10}$ the crude $d_l$ bounds in outward orientation suffice initially, since only the inner incident means are involved. After the four sweeps both cuts are within $[-34.5,34.5]$ as checked before applying the full records there. This proves the branch count by C99. To constrain the further cut in outward coordinates use every original grid cell through $34.5$ meeting the proposed range and intersect with the previous cut plus $L$ and the inner mean plus $d_l$ on that cell. Bound larger cuts separately by $34.5$ from below. When $s\ge d-.12$ the crude upper bound from the inner mean plus $6.01$ puts the further negative cut below $34.5$ in magnitude. For the conditional estimate, first restrict the previous cut to its error interval and then add the spacing from that cut, intersecting again using $d_r$ there and $d_l$ at the next cut. For the implication to $a_1$ also retain the existing bound on the intervening mean $M_1$ when adding these two distances.
+
+Evaluate the Chebyshev coefficients from \texttt{rank/arc.txt} at the midpoint of the surviving initial phase interval before the sweeps, clipping when indicated. The phase radius is at most $.000501$. Use $.00068$ on the cut positions and lengths and $.00071$ on the signals. For Eq.~\eqref{eq:outcap100} use the degree-one part of the signal and its Gaussian mean on the reference interval, paying the sum of absolute coefficients of higher terms. Its full conditional mean has phase derivative bounded by $1.39+.39\cdot 2.74$ as in C99 using the logarithmic derivative of the unnormalized source weight. These bounds continue to hold on the short real extension for cells 1 and 10, or one may use diameter $.5$ and logarithmic derivative $3$ there with the phase allowances enlarged to $.0015$ for the mean and $.0022$ for the distance. To see the extension bounds use the derivative $|\partial_s(P_s-s)|\le.39$, the original diameter $.39$ and $L>6$ at $d$.
+
+On an actual cell $[a,b]$ let $\mu$ be its conditional source mean. For $a\le x\le b$,
+\[
+ |T(x)-M_i-.0315(x-\mu)|\le .0105\max(\mu-a,b-\mu).
+\]
+Indeed the left side is bounded by $.0105$ times the conditional mean distance to $x$, a convex function of $x$. Compare this affine expression with the constant and linear Chebyshev terms of $P_s$, paying again the sum of absolute coefficients of higher terms. For the constant-coefficient comparison use
+$M_i-.042(\mu-a)\le T(x)\le M_i+.042(b-\mu)$,
+also substituting $a=M_i-d_r$ or $b=M_i+d_l$ in the resulting expressions to intersect bounds. Distances from either endpoint to the conditional source mean are bounded by the adverse endpoints of the width and translated interval as in Section~\ref{sec:tie100}. This proves the stated uniform bounds including the one-sided limits.
+
+\subsection{A further cut beyond the range of the full-branch estimates}
+\begin{theorem}\label{th:terminal100}
+If $p$ is a cut and $c$ the next cut on the same positive ray, then
+\[
+  31.59\le p\le32.36\ \Longrightarrow\ c>39.65,
+  \qquad 31.87\le p\le32.08\ \Longrightarrow\ c>39.93 .
+\]
+\end{theorem}
+\begin{proof}
+We cannot assume that the whole branch after $c$ satisfies Theorem~\ref{th:outer100}. Instead use a portion of that branch and a separate estimate for the remaining suffix. The preceding table gives $c>37.3$ in both tests. Write $u=T(c+)=c+D$ and $V_*=R(u)$, using $R$ here for the risk. The C99 induction at the complete branch ending at $c$ gives $2.5\le D<5.85$, $V_*<.24$ since the successor center exceeds $25$. Denote this new center by $a$. Up to $a$ the incoming slope bound is $.074$. From $a$ to $a+1.2$ the displacement from $a$ is at most $.2(x-a)$. Indeed the C99 near-choice argument through $1.2$ uses only the risk at the center, below $.22$ here. The row price is at most $.22+.04(1.2)^2<.35$ and below the two other-component lower bounds $.036(4-1.2)^2$ and $.16+.033(3.55-1.2)^2$ of C99. The same component displacement is below $.972$, so the near-choice estimate applies. This part of the argument has no upper restriction on $a$.
+
+Keep the right portion up to $c+W$, with $W=\min(4.7,D+1.2)$. Write $q=Q(c+W)/Q(c)$ in this proof. On this portion,
+\[
+ 0\le T(c+x)-u\le .074 x+.126(x-D)_+\le .499 .
+\]
+The signal variance is below $.011$ since $x$ conditional on this portion is stochastically bounded by an exponential with rate $37.3/25$. Integrating the squared upper bound against this exponential with $D=2.5$ gives less than $.007$. Let $d=u-m_-$, where $m_-$ is the mean on $[p,c]$, and $b=Q(p)/Q(c)-1$. The mean gap $g$ using the retained right portion and the source force satisfy
+\begin{align*}
+ d\le g\le d+\delta,\qquad
+ &\delta=.074 A+.20 A Q(c+D)/Q(c),\qquad A=25/c,\\
+ F_c&\le D-\tau(c)+\delta+q(2 A+2.4+2.45).
+\end{align*}
+Indeed for later rows the trial at $u$ gives $T(c+x)-u\le2(x-D)_++\sqrt6$, and all the conditional source residual means are bounded by $A$.
+
+Use the exact row price at the cut, $V_*+.04D^2$. For its lower and upper bounds on the left use Section~\ref{sec:tie100} with the actual length $c-p$, inserting the sharpened inward risk estimate at the previous gap and the unstructured outward estimate with ratio $1/b$. For a lower bound on $V_*$ take the observation $u-z$ with $z>0$. The likelihood of the previous complete branch divided by $Q(c)\ph(z)$ is at least
+$B=.99449 b\exp(dz-d^2/2)$ by Jensen. Set $H=(d-.5)B/(1+B)$. Whenever $zH\ge1$, one has $u-h_T(u-z)\ge H$. Indeed each earlier signal is below $u-(d-.5)$, and for every displacement $w\ge0$ on the suffix,
+$(w+H)\exp(-zw-w^2/2)\le H$.
+Integrate $H^2$ on the allowed observations against $\ph(z)$.
+
+The program \texttt{rank/terminal.hpp} subdivides $p,c,d$ at step $.01$. It tests all proposed $c$ through the respective endpoint, with the previous table's $d_r(p)$ and $R(p)$ for the width constraints. Intersect $D=d-d_l(c)$ with the trace limits and with the interval obtained from the two row bounds and $0\le V_*\le.24$. For the trace test use lower rectangles on $z\in[1,4.5]$ at step $.01$, rounding $\log b$ down to step $.04$. For $B$ take the lesser exponential at the two ends of the $d$ cell, for $d-.5$ its lower end, and for the indicator require $zH>1.00001$. Subtract $10^{-6}$ from the sum.
+
+For each remaining cell use every gap cell touching $[d,d+\delta]$ and repeat the lower bound on the observation force. On the middle region the order argument works without any additional separation of the omitted suffix. For its negative contribution paired with the preceding complete branch take separation $D_*\ge\max(4.2,g-.5)$, use $h_1=D_*-.261$ and multiply the negative tail bound $25.01(h_1^2+3)\ph(h_1)$ by $b+q$. For everything earlier paired with the whole right use $h_1=g+g_p-1-.14$ and multiplier $1/Q(c)$. The other payments are as before, using the least gap in each range, with $g+.09$ as upper gap in the polynomial factors. The computed lower force exceeds the upper source force by more than $.0001$ in each surviving cell. This excludes the proposed cuts.
+\end{proof}
+
+\subsection{Convex recovery on ten full branches}
+\begin{theorem}\label{th:fixed100}
+Given $a_1,\ldots,a_{11}$ and the two exterior parts of any global optimum, all ten intervening profiles are determined by a single strongly convex minimization. In physical source coordinates, on the convex domain below the cost with the receiver refitted obeys
+\[
+ \tfrac12 J''\ge .020\int \dot T(x)^2 f(x)\dd x
+\]
+on every affine profile segment.
+\end{theorem}
+\begin{proof}
+On each of the ten branches take nondecreasing profiles with slope at most $.042$ in the Lipschitz sense and values in $[-42,42]$. At the nine internal cuts require the mean gaps to lie in the computed records for the corresponding physical cut positions, using the intersection if on a grid boundary. At both exterior boundaries require separation by at least $4.2$ in the correct order. All are convex conditions and contain the actual optimum.
+
+Use the argument of C99, theorem on a convexity region for separated groups. We specify the changed bounds. At each internal cut take coordinates with the cut nonnegative, using $L,R$ for the lengths and $g$ for the mean gap. Set $D=g-.042(L+R)$. All nine cuts have magnitude below $33$ by the capture calculation. In the checks of \texttt{rank/fixed.hpp} use both orientations of inquiry, from the left packet with $M=j/b$ or the right with $M=b/j$, and $B=1/(Q(c)b)$ or $1/(Q(c)j)$ respectively. In each case $D>5.83$ and all ten diameters are below $.43$. For an origin in the querying signal interval, upper bound the posterior mean at offset $z\ge0$ toward the other branch, measured from that origin, by
+\[
+ .43+(D+.43)M e^{((z+.43)^2-(D-z)^2)/2}
+ +(D+4.63)B e^{((z+.43)^2-(D+4.2-z)^2)/2}.
+\]
+The second term covers the adjacent branch. The last term uses the entire remaining mass since another jump of at least $4.2$ intervenes. The likelihood comparison in C99 applies. The resulting bounds at $1.4,1.6,1.8,1.95$ are $.46,.54,.89,1.92$, also used on the preceding intervals as an increasing step bound $H$. For the direct exterior side of either end branch only the first two terms are needed, with $D=4.2$ and $M<.003$. Indeed the inner end of that branch has magnitude above $23.5$ by the capture bounds, and its width exceeds $5.6$, so the Gaussian tail ratio after the width is at most $e^{-5.6(47+5.6)/50}$.
+
+For completeness let $w=\ph(y-u)\ph(y-v)/P(y)$ and $P_0=A^2-3A-(2y-u-v)^2$, $A=(y-u)(v-y)$. In a single branch use midpoint offset $x$. Put $t=.215^2$. Then $P_0\ge p(x)=(x^2-t)^2-3t-x^2$. Normalize $w(1.1)=1$ and put $F(x)=x^2/2+\int_0^x H$. The logarithmic derivative bound on $w$ implies that $e^{F(1.1)-F(x)}$ bounds it above before $1.1$ and below after it through $1.95$. Using the negative part of $p$ with its sign up to $1.1$ and $p$ thereafter gives integral above $.1$. The remaining tail is positive. Reflect to handle the other half.
+
+For distinct groups let $l=v-u\ge4.2$ and $x=y-u$. On the half-line through $l/2$ use the C99 lower bound for $P_0/l^2$ on $[0,1.95]$,
+\[
+ x^2(1-x/4.2)^2-1+\one_{\{x\ge .8\}}(x/4.2)(1-x/4.2).
+\]
+This is positive from $1.28$ on and positivity continues through $l/2$. Normalize $w(1.4)=1$. The logarithmic derivative is at least $3.7$ on $x\le0$, $2.25$ through $1.4$, then positive through $1.95$. Debit $1.02 e^{-1.4(2.25)}/3.7$ for the negative half-line. Up to $1.4$ use the signed negative part with weight $e^{2.25(x-1.4)}$, then the polynomial lower bound with weight one. The result exceeds $.008$. Both integrations use rectangles of width $.0001$ with lower endpoints on positive powers and upper on subtracted powers, or the monotone expression as written.
+
+For an exterior partner the other half may have negative contributions only at $x\ge l-1.28$. As in C99, summing against its posterior probability costs per unit of the squared profile velocity on this side at most
+\[
+  \tfrac12\ph(b)\bigl(b+2.56+(1.28^2+1.25)/b\bigr),
+  \qquad b=D-1.28 .
+\]
+This is below $.019$ for $D=4.2$ and below $.00001$ for $D\ge8.4$. At most one side of a branch can have the smaller distance. The C99 pair formula, dropping its nonnegative determinant square, now gives the claim after adding $.04$ from effort. Compactness of the constrained Lipschitz profiles and continuity of the cost give existence, and the curvature implies uniqueness.
+\end{proof}
+
+\subsection{Numerical checks for the pressure and registration estimates}
+The executable is built from \texttt{rank/pressure.cpp} using C++17, binary64 arithmetic, \texttt{-O3 -ffp-contract=off}, and no fast math. Run it from the root of this note. It reads only \texttt{rank/arc.txt}. Besides the enclosing tables, the diagnostics include the extreme gap and distance bounds at $31.90$ through $32.04$, the largest phase and the terminal comparison margins. The two terminal margins exceed $.34$ and $1.23$. Here are details of error allowances additional to those of Section~\ref{sec:tie100}.
+
+The exponential uses C99's degree 16 after division by $2048$, then eleven squarings, for arguments of magnitude below $230$. The Taylor remainder before squaring is at most $1.12(.113)^{17}/17!$. Summing absolute Horner errors gives relative error below $10^{-14}$ before squaring, including the rounding of the scaled arguments, and below $4\cdot10^{-11}$ in the resulting values used in the density tables. For the logarithm use the binary exponent and mantissa $m\in[.5,1)$ and the series of $2\operatorname{arctanh}((m-1)/(m+1))$ through degree 39. The omitted tail is below $3\cdot10^{-21}$ and the total error below $10^{-12}$ including the rounded multiple of $\log 2$.
+
+For $Q$ use Simpson panels of length $.001$ from zero through $75$, accumulating inward, and reflect when appropriate. Through $75$ the fourth derivative of $f$ is bounded in magnitude by $85f$ and the density ratio within a panel is below $1.004$. The Simpson error is below $10^{-12}$ relatively, and the omitted tail at $75$ is below $10^{-26}$ of $Q(48)$. With fewer than $75001$ panels the total relative error is below $10^{-10}$. Compute interval masses by subtracting on the smaller-tail side, reflected where necessary. For lengths at least $4.19$ the relative error is below $10^{-9}$ by the increasing hazard, or directly by the mass floor for an interval straddling zero. Negative arguments in the auxiliary ratios $b_p$ are no smaller than $-11.87$, where differences of reflected tails are also stable. The code pads probability ratios by $10^{-7}$ relatively, and the source residual mean by $10^{-6}$. Each use of the source grid rounds outward with an additional $10^{-6}$ in grid units. The formula for a truncated mean has absolute arithmetic error below $10^{-6}$ and the variance formula below $.00015$, since the two terms in the mean numerator after division are each below $60$ and the mean itself is bounded by $48$. These estimates cover the arithmetic even when the variance is computed as a small difference. Additional interval additions and subtractions use $10^{-7}$ absolute padding. Arithmetic in intersecting and subdividing these intervals costs below $10^{-10}$ at each step, covered by the overlapping endpoint paddings.
+
+For the normalized pressure quadrature a signed coefficient may be small. The following majorant gives absolute error control. For $u$ bounding $|z|,|t|$, put $B_0=1$, $B_1=u$, $B_{k+1}=uB_k+k B_{k-1}$ and
+\[
+ Z_j=.5 B_{j+2}+.084 B_{j+3}+.011 B_{j+4}+.0011 B_{j+5}
+      +.00009e^{u/2} B_{j+6}(u+.5).
+\]
+These bound the absolute operations in the Hermite and divided-difference expressions, using the corresponding $u$ for each ordinate. In particular they can be used even at a zero of a Hermite polynomial. Write
+\[
+ B=2uB_2,\qquad
+ Z=1+B+.0223(Z_1 B_2+Z_2 B_1+B Z_0+.011 Z_1 Z_2).
+\]
+With the exponentials treated as inputs, products and sums along each path of the coefficient evaluation have fewer than $300$ rounding factors. Interval extrema do not magnify the largest endpoint error. The Hermite recurrence uses the positive recurrence defining $B_k$ for its absolute errors, and the only divisions before weighting have denominators at least $.9945$. The error from the density weights in normalized ratios and in $\alpha$ is below $10^{-9}$ relatively, since these use positive sums of products of at most five density factors. In moving $\alpha$ through the linear interpolation use the Lipschitz bound given above. Thus a bound on absolute error before the leading density factor, also allowing perturbations of this factor relatively, is $10^{-8} Z$. This includes the summation of at most $1401$ weighted terms by charging their absolute values, and the two final interpolations. Equivalently one can use the $10^{-7}$ padding on the logarithmic change of the leading factor and the $10^{-6}$ padding on the two interpolation coefficients for the weight and recurrence errors. The smallest retained Gaussian exceeds $10^{-44}$, so none of these positive products or quotients approach underflow.
+
+For the integrated error estimate, the leading normalized factor is bounded by $\sqrt{\ph(z)\ph(t)}/2$. Group by $u=\max(|z|,|t|)$ in intervals of length $.02$. Each such half-open interval contains at most four grid ordinates, counting both arguments and signs. Rounding $u$ up in the polynomial majorant and down in the density gives
+\[
+ \frac{.02}{.08}\sum_{k=1}^{710}2(.399)
+    e^{-(.02(k-1))^2/4} Z(.02 k)<400 .
+\]
+This last positive sum uses the displayed recurrences and can allow $10^{-5}$ for arithmetic. The small density movement from using the midpoint is below a factor $1.02$. Thus the normalized integrated error is below $5\cdot10^{-6}$. The program allows $10^{-5}(1+\sqrt{bj})$ using the upper masses, and $10^{-7}$ times the additional positive charges. For the terminal test it uses $2\cdot10^{-5}(1+\sqrt{bj})$ and $10^{-5}$ relatively for the charges. The far upper bound can be replaced by $10^{-23}$ at distances above $30$ using $Q(34.5)>10^{-12}$. The negative debit with $h_1\ge22$ is below $10^{-50}$. In the trace risk tables the factors $ .99449$ and $1.00001$ include the exponential and grid errors, with $10^{-6}$ more than sufficient for the sums of fewer than $400$ terms.
+
+In the phase readout the Chebyshev argument has magnitude below $1.034$, and all coefficient input magnitudes are below $45$. Clenshaw evaluation through degree 20 propagates local errors by second-kind recurrence values of magnitude below $5000$, by the hyperbolic formula. The actual partial sums are bounded by $500$ by the weighted coefficient bounds of C99 and the identity $U_k(\cosh t)=\sinh((k+1)t)/\sinh t$ for the second-kind polynomial (or direct evaluation of the coefficient majorant). The total absolute readout error per polynomial is below $10^{-7}$ and is included in the phase paddings. The half-integral and posterior checks use the same exponential and at most $19500$ terms in a sum, of absolute total below $100$, giving errors below $10^{-7}$.

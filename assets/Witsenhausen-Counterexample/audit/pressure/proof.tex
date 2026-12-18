@@ -1,0 +1,128 @@
+\section{Certified propagation from an arbitrary optimizer to the phase interval}
+\label{sec:press6}
+
+We give the finite verification of the cut estimates. We use the complete-branch bounds, the row-price comparison and the two force inequalities proved above. Coordinates on each ray point outwards. At a nonnegative cut \(c\), let \(m_-,m_+\) be the two conditional signal means in increasing order and write
+\[
+ g=m_+-m_-,\qquad e=c-(m_++m_-)/2,\qquad
+ d_l=c-m_-,\qquad d_r=m_+-c.
+\]
+Let \(L,R_c\) be the spacings from the preceding cut and to the next cut. For the source survival function \(Q\), put \(b=Q(c-L)/Q(c)-1\), \(q=Q(c+R_c)/Q(c)\), and \(j=1-q\).
+
+\begin{proposition}\label{prop:press6}
+Under the preceding estimates, the following enclosures hold at every cut of every global optimizer on the indicated closed intervals.
+\[
+\begin{array}{ccc}
+\toprule
+ c & g & e\\\midrule
+ {[0,5]}&[6.40,6.63]&[-.04,.08]\\
+ {[5,10]}&[6.50,6.77]&[-.01,.12]\\
+ {[10,15]}&[6.66,7.01]&[.01,.14]\\
+ {[15,20]}&[6.89,7.31]&[.01,.16]\\
+ {[20,25]}&[7.19,7.67]&[.01,.23]\\
+ {[25,30]}&[7.50,8.02]&[0,.23]\\
+ {[30,34.5]}&[7.85,8.37]&[-.02,.24]\\
+\bottomrule
+\end{array}
+\]
+The preceding spacing is below \(8.35\) throughout. On \([23.5,34.5]\) we have \(3.47<d_r<4.15\) and \(R_c>5.6\), with \(R_c>5.8\) on \([30,34.5]\) and \(R_c<10.06\) on \([23.5,32.47]\). In particular, \(g>7.85\) on \([31.46,32.56]\). We also have
+\[
+\begin{array}{cccc}
+\toprule
+c &g&d_r&R_c\\\midrule
+{[20,25]}&[7.19,7.67]&[3.47,3.77]&\\
+{[24.06,24.28]}&&[3.585,3.735]&[7.60,8.02]\\
+{[27.55,32.36]}&[7.69,8.18]&[3.677,4.045]&\\
+{[31.59,32.36]}&[7.97,8.18]&[3.819,4.045]&\\
+\bottomrule
+\end{array}
+\]
+For \(31.90\le c\le32.04\), we have \(7.99<g<8.153\) and \(d_r<4.029\).
+A cut in \([31.59,32.36]\) has its next cut beyond \(39.65\). For a cut in \([31.87,32.08]\) the next cut is beyond \(39.93\).
+
+For \(2\le c\le24\) the gap at the next cut exceeds \(g+.02\). For \(10\le c\le24\) it exceeds \(g+.23\) and \(R_c>L\).
+
+After reflection choose a nearest cut \(a_6=s\ge0\), and number the others in increasing order. For the twelve-cell reference at this phase let \(c_i(s)\) be the cuts and \(A_i(s)\) the constant profile coefficients. Then \(s<3.348\), both \(|a_2|,a_{10}\) belong to \((23.90,32.36)\), \(a_{11}>34.5\), and
+\begin{align*}
+ (|a_i-c_i(s)|)_{i=2}^{10}
+ &\le (.365,.258,.194,.139,0,.139,.194,.256,.359),\\
+ \sup_{a_i<x<a_{i+1}}|T(x)-A_i(s)|&<.426\qquad(2\le i\le9).
+\end{align*}
+At the two outer cells \(i=1,10\), errors in the mean and in its outward distance from the inner cut are below \(.331\) and \(.123\), respectively. We have
+\[
+ |a_1|\ge\min(34.5,|c_1(s)|-.46),\qquad
+ |a_1-c_1(s)|<.43\quad\text{if }|s-d|\le.12,
+\]
+where \(d=3.29462462351828166\). For \(|s-d|\le.023\), a cut error at most \(.09\) at index 3 or 9 implies an error below \(.303\) at index 2 or 10, respectively. An error at most \(.07\) at index 2 implies an error below \(.280\) at index 1.
+\end{proposition}
+
+\begin{proof}
+The files under \texttt{pressure/src} implement the comparisons below. The only input to the compiled program is the integer coefficient array \texttt{rank/arc.txt}. The script \texttt{sidechecks.py} verifies the scalar error estimates and polynomial bounds with rational arithmetic. The comparisons in \texttt{run.sh} use the unrounded enclosures. Printed decimals serve only as diagnostics.
+
+\paragraph{Interval operations.}
+In \texttt{directed.hpp}, the upper endpoints of sums, products, quotients and square roots use binary64 SSE2 instructions rounded towards positive infinity. Negation gives the lower bounds for the first three operations, for example \(\lfloor xy\rfloor_{\rm fp}=-\lceil(-x)y\rceil_{\rm fp}\). For a general interval product take the extrema over all four corners. The routine \texttt{posp} takes a nonnegative second interval and selects the two adverse corners using the signs of the first interval's endpoints. All interval divisors are checked positive. The calculation checks the rounding mode, requires gradual underflow and rejects builds with assertions disabled. The compilation forbids reassociation and contraction.
+
+For \(|x|<256\) use the degree-16 exponential polynomial at \(x/2048\) and eleven squarings. Let \(u=2^{-52}\), valid also for directed rounding. A path in the Horner evaluation contains at most 48 rounding factors. The absolute polynomial majorant and the inverse of the exact exponential at the scaled point are each at most \(8/7\). The relative error before squaring is at most
+\[
+ (8/7)^2\left(50u+8^{-17}/17!\right)<1.5\cdot10^{-14}.
+\]
+The scaled argument is exact. The nonzero quantities in this computation stay in the normal range for the tabulated arguments. After squaring the error is below \(3.3\cdot10^{-11}\), using 2048 copies of the first error and 2047 rounding factors. Enclose the result by multiplication by \(1\pm10^{-10}\) with directed endpoints. Machin's arctangent identity verifies the two bounds for \((2\pi)^{-1/2}\). The source survival table uses Simpson panels of length \(.001\) through 75. The fourth derivative magnitude is at most 85 times the density, whose ratio on a panel is below \(1.004\). The relative quadrature error is below \(3.1\cdot10^{-14}\). The omitted tail relative to \(Q(48)\) is below \(10^{-28}\) by the two Mills bounds. A relative allowance \(10^{-11}\) covers both in addition to the interval evaluation.
+
+\paragraph{Risk at the packet means.}
+The basic table in \texttt{tie100.hpp} covers gap bins of length \(.01\) starting at \(4.2\), with observation spacing \(.005\) through 8. The refined table in \texttt{sharp.hpp} covers \([6.15,8.55]\) with spacing \(.004\) through 7 in observation. For either table take the stored binary mass knots as exact positive numbers in increasing order. An enclosing knot is selected separately on each side. Thus their closeness to a geometrically spaced mesh is immaterial. The posterior odds map \(v\mapsto v/(1+v)\) is increasing. For a lower bound use the lower input in both places and round its denominator up. Reverse the directions for an upper bound. The centered corrections use the adverse signs of both coefficients. The functions \(\psi_j(t)=\sum_{i\ge0} t^i/(i+j)!\) for \(j=1,2\) are enclosed through \(i+j=38\) by interval Horner evaluation. For \(|t|<6\) the tail is at most \(e^6 6^{37}/39!<10^{-11}\). The displacement subcells have width \(1/64\). Rounding each gap midpoint to the nearest \(.004\) changes it by exactly \(.001\), checked by an integer identity. A radius of \(.00601\) covers the full gap bin. Unknown or out-of-range successor gaps return the basic bound before any integer conversion. For an unknown successor the entire remaining mass ratio is \(q/(1-q)\).
+
+For a noise cell of width \(h\le .005\) with midpoint \(z\ge0\), its mass divided by \(h\ph(z)\) lies between \(1-h^2/24\) and \(1+e^{zh/2}z^2h^2/24\). The first inequality follows from Jensen's inequality and the second from integrating the even part of the likelihood ratio. The tables use the looser factors \(1-.00000301\) and \(1+.00000301(z+h/2)^2\). The opposite-sign risk charge is below \(.000059\) and the omitted positive half-line costs at most \(\int_7^\infty(2z+11)^2\ph(z)\dd z<10^{-9}\). Both are covered by the smallest upper allowance \(.000064\). The common risk cap is used only after taking valid bounds for each half-line. Subtraction of the row-price equations uses the signed order
+\[
+ .08ge=R(m_+)-R(m_-)+B_-(c)-B_+(c),
+\]
+where the last two terms denote the endpoint debits, distinct from the cut spacing \(L\).
+
+\paragraph{Force table.}
+Use nominal gap bins \([(2100+i)/500,(2101+i)/500]\), \(0\le i<3950\). At the quadrature ordinate \(z=n/50\) the variable \(t=g-z\) has midpoint \((2k+1)/1000\), \(k=i+2100-10n\). The code takes the whole interval for each Hermite recurrence, with an extra \(10^{-8}\) in the half-width for \(t\). It evaluates the two density factors at the nominal midpoints by interval arithmetic.
+
+In the centered expansion, the coefficient of order two is \(1/2\), those of orders three through five have respective ranges \([-1/12,1/12]\), \([0,1/96]\), \([-1/960,1/960]\), and the sixth-order remainder uses the maximum over 40 subintervals divided by 11520. The subtraction for the denominator correction is taken before multiplying each common coefficient interval. For packet variances \(V,W\le .011\), absorb the mixed term using \(VW\le .0055(V+W)\). The divisor has lower bound \(.9945\) and the upper bound supplied by the moment estimate. For the mixing fraction \(\alpha\), interpolate the coefficient bounds at \(0,1/4,1/2,3/4,1\). With the divisor free to range over its fixed interval, the lower envelope of affine functions is concave and the upper envelope is convex. Thus the interpolation encloses both. For the midpoint fraction interval \([l,r]\), evaluate at \(l\) and allow a change of \(r-l+a/4\) times the coefficient Lipschitz bound, where
+\[
+ a=.001001(\max |t|+.001)+10^{-7}.
+\]
+Indeed \(|\Delta\log\ph(t)|\le a\), so the leading weight changes by a factor in \([1-a,1+1.02a]\). Every signed coefficient sum and a separate sum of absolute bounds are accumulated with directed endpoints.
+
+The last interpolation is in \(h=\log(b/j)\) at spacing \(.1\). The logarithm routine uses a binary mantissa \(m\in[1/2,1)\) and the odd series for \(2\operatorname{arctanh}((m-1)/(m+1))\) through degree 39. The tail is below \(3\cdot10^{-21}\). The argument has relative error below \(4u\) when nonzero, and the absolute series majorant is below one. Each monomial uses at most 39 copies of this argument and fewer than 100 further rounding factors. Including the rounded initial ratio, the multiple of \(\log 2\) with binary exponent of magnitude at most 23, and the grid conversion, the represented interpolation point differs from \(h\) by less than \(10^{-9}\). This estimate remains valid across a grid boundary. For each exact signed integrand the weight depending on \(h\) has logarithmic derivative bounded by \(1/2\) in magnitude and second derivative bounded by one quarter of the weight. Linear interpolation and the point displacement therefore cost at most
+\[
+ e^{.050001}(1/3200+10^{-9})<.0004
+\]
+times the interpolated absolute sum. The square root of \(bj\) is enclosed using a relative margin of \(10^{-11}\) after its product and square root.
+
+The trapezoid error for spacing \(.02\) on the strip of half-width \(.2\) is below \(2\cdot10^{13}/(e^{20\pi}-1)<10^{-12}\), using the edge bound from the two-packet integral. An omitted ordinate has one real noise argument of magnitude at least \(14-.002-.5\). The two tails cost at most
+\[
+ \frac{2(7.1\cdot10^6)}{.08}\int_{13.46}^\infty(16+2v)^3\ph(v)\dd v<10^{-21}.
+\]
+The signed pressure uses the lower and upper mass corners separately. The incident negative part is paid once on each side. The loss on the discarded positive strips and the negative contribution of remote pairs are charged separately. All decay estimates use lower distances and upper prefactors. The allowance \(4\cdot10^{-5}(1+\sqrt{bj})\) at the upper masses covers the quadrature errors.
+
+\paragraph{Coverage in physical position.}
+Each record encloses \((g,e,d_l,d_r,L,R)\) on a closed source cell of length \(1/80\) through 34.5. Both incident branches are complete. In particular the incoming bound at the right endpoint puts its center below \(34.5+1.08(5.85)=40.818\). Reads at negative positions reflect the record and negate \(e\), while probabilities retain the original orientation. At a right cut outside the mesh only \(d_l\) from the known preceding branch is used. Source moment computations subtract tails on the smaller-tail side. A half grid step in centering a window of length \(H\) costs at most \(.0005H^3/300\) in variance, since the translation derivative is a third central moment divided by 25 and \(\operatorname{Var}(X)\le H^2/12\) in the window. The allowance \(.003\) suffices through \(H=11.87\).
+
+Let \(p=c-L\) and \(n=c+R_c\). The spacing identities are
+\[
+ L=d_l(c)+d_r(p),\qquad R_c=d_r(c)+d_l(n).
+\]
+A read at an uncertain position takes the hull over every intersected cell. In particular, neither the spacing identities nor the pressure test assumes that the location is a grid point. For the preceding and following mass ratios use \(q_p=1/(1+b)\) and \(b_n=1/q-1\). Express the source force as
+\[
+ F_c=g/2-e-\tau(c)+qG(n,m_+),\qquad
+ G(t,m)=\E[T(X)-m\mid X>t].
+\]
+If \(m\) is the mean immediately before \(t\), one can terminate at \(G(t,m)\in t-m+[1.9,14.6]\). At \(c\le21\), expand once more, using \(G(n,m_+)=g_n+q_nG(n+R_n,m_{+,n})\). From pass 13, the additional comparison at \(c\le10\) expands one more time, using \([3.90,21]\) for the final expectation. The last cut whose two incident means are necessary is at most \(32.86\) or \(33.72\), respectively. Thus these additional comparisons use only available records.
+
+For each nominal source and gap cell containing a true cut, the old records enclose both adjacent records. Intersect the source force with the interval for the observation force, impose the tie equation, and intersect with \(d_l=g/2+e\), \(d_r=g/2-e\) and the two spacing identities. From pass 13 the remaining offset is subdivided and the force comparison repeated. Each subdivision covers both endpoints. In pass 20 split each source cell into five, always reading from the previous pass and taking the hull of the retained children. Induction preserves the true cut throughout. Position and gap indices are rounded outwards with at least \(10^{-6}\) extra in gap grid units and \(4\cdot10^{-7}\) in source grid units. The scaled magnitudes are below \(10^5\) and fewer than ten arithmetic operations are used per grid conversion, giving error below \(10^{-9}\) in grid units. Where a claimed bound coincides with a gap knot, the integer index is checked directly. For instance every surviving nominal index over \([27.55,32.36]\) is at most 1989, giving the exact upper endpoint \(8.18\). For the increment in the mean gap, subtract the current upper endpoint from the lower endpoint at the full interval of possible next cuts \(n\). The spacing increment uses the lower endpoint for \(R_c\) and the upper endpoint for \(L\).
+
+\paragraph{Phase and final cut.}
+For a nearest cut, use \(2a_6\le L\) and \(a_5\le-a_6\). Intersect the cut and mean identities in both directions, starting with source bins of length \(.001\). With \(M_i\) the mean between \(a_i,a_{i+1}\), each sweep intersects the relations
+\[
+ M_{i-1}=a_i-d_l(a_i),\qquad M_i=a_i+d_r(a_i),\qquad M_i-M_{i-1}=g(a_i).
+\]
+After four sweeps over indices 3 through 9, the outer cuts \(a_2,a_{10}\) are within the mesh. Use nine further sweeps over indices 2 through 10. For the first and last cuts beyond this range, a proposed cut through magnitude 34.5 must belong to a physical cell consistent both with the previous spacing and with the previous mean. The right comparison has no such surviving cell. On the left, the upper bound from the previous mean plus 6.01 is below 34.5 when \(|s-d|\le .12\). For conditional bounds, intersect with the specified cut error first, enlarged by the phase uncertainty. This procedure leaves 3347 candidate phase bins before the conditional tests.
+
+The phase radius is at most \(.000501\). Integer polynomial coefficients are accumulated digit by digit and divided by \(8\cdot10^{20}\) in interval arithmetic. The Clenshaw argument is widened by \(10^{-12}\), covering its three rounded operations and the stored value of \(d\). For \(X=1.034\), absolute bounds for the basis and its derivative on \([-X,X]\) are \(T_n(X)\) and \(nU_{n-1}(X)\), respectively. Summing with the exact coefficients bounds the cut and width derivatives by \(1.34\) and the profile derivative by \(1.39\). The outer reference means have phase derivative below 2 by adding the profile diameter times the maximum absolute logarithmic derivative of the Gaussian weight. The affine Jacobian cancels in the normalized mean. To enclose each such mean, retain the constant and linear coefficients and bound the remaining terms by the sum of their absolute coefficients. On the eight interior cells the endpoint bounds from the conditional means give the comparison to \(A_i\). These estimates justify allowances \(.00068,.00071,.0015,.0022\) for cuts and widths, profiles, means and outward distances, respectively.
+
+The auxiliary fixed-partition check in \texttt{fixed.hpp} uses both orientations at the internal cuts. It propagates the lower bound \(g-.042(L+R_c)>5.83\) and the upper diameter \(.43\). At positive observation offsets \(1.4,1.6,1.8,1.95\) the two posterior envelopes are bounded above by \(.46,.54,.89,1.92\), respectively. The two half-line lower sums are above \(.10\) and \(.008\), and the exterior debit is below \(.019\). In these sums each rectangle has width \(10^{-4}\). For the signed weights the code uses the adverse endpoint separately for each sign, with directed evaluation of both the polynomial and the exponential.
+
+Finally, \texttt{terminal.hpp} uses a lower rectangle estimate at the incoming trace with the largest stored mass knot below the allowed ratio. It tests every surviving trace-distance bin of length \(.01\) and every gap bin meeting its expansion by the retained mean displacement. Here the lower bound for the right mass uses only the retained suffix, and the charges for the discarded suffix are explicit. The lower observation force exceeds the upper source force by more than \(.329\) and \(1.210\) in the two respective tests. This excludes both proposed terminal cut ranges and completes the verification.
+\end{proof}

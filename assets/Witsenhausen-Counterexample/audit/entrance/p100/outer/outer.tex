@@ -1,0 +1,203 @@
+\section{A uniform slope on all complete exterior branches}\label{sec:outer100}
+
+Let $K=.04$, $X\sim N(0,25)$ and $R(v)=\E_Z(v-h_T(v+Z))^2$, with $h_T$ the posterior mean of $T(X)$ and $Z$ standard normal. Use the C99 continuation on either side, by reflection. A full branch here includes its own one-sided traces. Write $a$ for a center and $[a-L,a+q]$ for its source interval.
+
+\begin{theorem}\label{th:outer100}
+On every branch from the second exterior center through the last center of magnitude at most $41$,
+\[
+ R''(T(x))/2>.92068,\qquad 0<T'(x)<.04164,\qquad
+ \Var(T(X)\mid a-L<X<a+q)<.009.
+\]
+Thus all branches centered in $[-41,41]$ have slopes below $.042$ and diameter below $.498$ in signal. The second exterior branch on either side has diameter below $.443$.
+\end{theorem}
+
+The mass of a branch near the end of this interval can be very small compared to the mass on its inward side. Two estimates avoid paying that ratio. The first averages the conditional variance of a single branch under a displaced Gaussian by comparing with its prior. The second bounds the whole inward population using one observation at the preceding switch.
+
+\paragraph{Inputs.}
+Work to the right. C99 gives $10.134<a\le41$ for the branches in the first assertion, $1.9\le L\le6.1$, $2.30<q<5.75$, and $L\le4.78$ for $a<20$. The second center has $a<19.70$. Write $u=T((a-L)+)$ and $w_*=a-u$. We have $R(u)<.24$, $w_*<.46$, and the outer displacement is below $.90$. The incoming slope is below $.093$, improved to $.074$ for $a\ge20$, and $T(a+x)-a\le .20 x$ for $0\le x\le q$. Both jumps exceed $4.2$. In the three ranges below $g$ is a lower bound on the incoming jump and $P$ a lower bound on the mass fraction of the branch among $X>a-L$:
+\[
+\begin{array}{c|ccc}
+ a &[10,13)&[13,20)&[20,41]\\\hline
+ g&5&4.2&4.2\\
+ P&.865&.914&.971
+\end{array}
+\]
+The first range can only contain a second exterior center. For $P$ use the increasing Gaussian hazard with the left endpoint of the range, $L=1.9$, $q=2.30$.
+
+\paragraph{Displaced prior estimate.}
+In the next two paragraphs take the prior conditional on the branch, put $v=T(X)-a$, $\mu=\E v$, and let $V$ bound $\Var v$. Write $H_0(y)=\E[v\mid v+Z=y]$ and $V_0(y)=H_0'(y)$. For any constant $c$ and any signal displacement $x$,
+\begin{equation}\label{eq:displaced100}
+ \E_Z V_0(x+Z)\ \le\ e^{V/2}\E[(v-c)^2 e^{(v-\mu)(x-\mu)}].
+\end{equation}
+In fact replace the posterior variance by the posterior second moment about $c$, lower bound the observation density by $e^{-V/2}\ph(y-\mu)$ by Jensen, and integrate the ratio $\ph(y-v)/\ph(y-\mu)$ under $N(x,1)$. For $-w\le v\le W$ and $-w\le x\le W$, differentiating the branch-only squared risk twice gives half curvature
+\[
+ \E_Z[(1-V_0)^2+(H_0-x)H_0'']
+ \ \ge\ 1-\big[2+(w+W)\max(W-x,w+x)\big]\E_Z V_0(x+Z),
+\]
+as $H_0''$ is the posterior third central moment.
+
+Here is the computation of the prior bounds. Use an incoming slope bound $s$ and outward displacement bound $t\xi$ at source displacement $\xi\ge0$. Put
+\[
+ Y(\xi)=s\min(\xi,0)+\min(W,t\xi_+),\qquad \xi=X-a.
+\]
+For any $0\le d\le s L$ take $c=T(a-d/s)-a$ using the branch trace if necessary. Then $|v-c|\le |Y(\xi)+d|$ by the incoming slope bound and the definition of $t$. Use two laws of $\xi$, denoted by $-$ and $+$, with respectively the highest and lowest $a,L$ in the current cells, and $q=2.30,5.75$, respectively. By the Gaussian likelihood ratio and truncation they bound the true law below and above in stochastic order. Thus
+\[
+ -m_1\le\mu\le m_2,\quad m_1=\min(w,\E_-(-Y)_+),\quad m_2=\min(W,\E_+Y_+).
+\]
+For $-l\le x\le b$ set
+\[
+ E_0=\max\{m_1(b+m_1),(w+m_2)(l+m_2)\},\qquad E(Y)=\max\{E_0,(m_1+Y)(b+m_1)\}.
+\]
+Then $(v-\mu)(x-\mu)\le E(Y)$, with $E(Y)=E_0$ when $Y\le0$. Using the two monotone parts of the square gives the bounds
+\begin{align*}
+ V&=\min_d\big\{\E_-(-Y-d)_+^2+\E_+(Y+d)_+^2\big\},\\
+ F&=e^{V/2}\min_d\big\{e^{E_0}\E_-(-Y-d)_+^2+\E_+ e^{E(Y)}(Y+d)_+^2\big\}
+       \ \ge\ \E_Z V_0(x+Z).
+\end{align*}
+Here and in the test $d$ need only range over the grid $.01$ up to $s$ times the least $L$.
+
+\paragraph{Bounding the inward population.}
+At observation $u+y$ let $U(y)$ be the inward first moment of the distance from $u$ in likelihood units of $\ph(y)\Pr(X>a-L)$. Explicitly, integrate $j e^{-jy-j^2/2}$ with $j=u-T(X)$ over $X<a-L$ and divide by $\Pr(X>a-L)$. Since $j\ge4.2$, the C99 trace-risk inequality gives
+\[
+ U(-1.90)<2.3,\qquad U(y)\le 2.3e^{-4.2(y+1.90)}\quad(y\ge-1.90).
+\]
+Indeed if the first bound fails, put $p=(2.3/4.2) e^{-4.2(y+1.90)}$, $A=4.2p/(1+p)$. The lower bound on $R(u)$ from C99 is
+\[
+ \int_{-5}^{-1.90}\ph(y)\left(A-\frac{(1+yA)_+^2}{.734(-y)}\right)_+^2\dd y>.242,
+\]
+a contradiction.
+
+\paragraph{Restoring both sides.}
+Put $B=w+W$, $\tau=x_+$, and let $D$ be a lower bound on the distance from $a+x$ to signals beyond the outward jump. Always $D\ge 4.2$ with our choices. At observation $a+x+z$ let $\delta_+,\delta_-$ denote the posterior expected distances from $a+H_0(x+z)$ on the two exterior sides, each including its indicator. The full posterior correction is $\delta=\delta_+-\delta_-$. The following are upper bounds on $\delta_-$ at offset $-z$ and $\delta_+$ at offset $z$, respectively, with $z$ signed:
+\begin{align*}
+ A_-(z)&=\frac{2.3(1+B/4.2)}{P}
+   e^{-4.2(1.90+\tau-z)+(w+m_2)(z+B/2-\tau)_+}
+   &&(z\le1.90+\tau),\\
+ A_+(z)&=\frac{1-P}{P}(\max(D,z+1)+B)
+   e^{((|z|+v_0)^2+V-(D-z)_+^2)/2},
+   &&v_0=\max(|x+m_1|,|x-m_2|).
+\end{align*}
+Also cap either by $2|z|+14$, using this alone when the first formula is unavailable. Indeed the mass of the branch exceeds $e^{-40}$ by integrating on $[a-1,a]$. The conditional root second moment of distance to the observation is at most $\sqrt{(|z|+B)^2+80}$ by Gaussian tilting and Jensen as in C99. For $A_-$ use $w_*+x\ge\tau$ and the preceding $U$ estimate. In the same likelihood units the branch density is at least
+$P\exp[-(w+m_2)(z+B/2-\tau)_+]$ by Jensen since $0\le v+w_*\le B$ on the branch. The factor $1+B/4.2$ changes the reference from $u$ to the branch posterior mean. For $A_+$ use the density floor in Eq.~\eqref{eq:displaced100} and maximize $(j+B)\ph(z-j)$ over $j\ge D$ by splitting at $z+1$.
+
+For completeness put $C=(z^2-1)/2$. The change in half curvature is
+\[
+ \int \ph(z)\{C[\delta^2+2(H_0-x)\delta]-2z\delta\}\dd z.
+\]
+The conditional second moment about the branch posterior mean, in the full distribution, equals $V_0+\delta'+\delta^2$. For side $\sigma=\pm1$ use $D_+=D$, $D_-=g+\tau$, $g_+=4.2$, $g_-=g$. Every exterior signal there is at least $D_\sigma-\sigma(H_0-x)$ from that mean and at least $g_\sigma$ away. Thus
+\[
+ \delta^2\ge\sum_{\sigma=\pm1}(D_\sigma-\sigma(H_0-x)-B^2/(4g_\sigma))\delta_\sigma-\delta'.
+\]
+Insert this on $|z|\ge1$ and integrate $-C\delta'$ by parts. The opposite side has positive coefficient. On the facing side $\sigma$ at observation offset $\sigma z$, $z\ge1$, bound $\sigma(H_0-x)$ below by $-e_\sigma$ with
+\[
+                  e_+=w+x,\qquad e_-=m_2-x .
+\]
+For the latter, $x-z\le-.55<-w$ in every test, so the likelihood decreases over the entire branch and $H_0(x-z)\le\mu$. The total debit per side integrated against $\ph(z)$ on the positive ray is consequently bounded by
+\[
+\begin{cases}
+ (2z+2|C|B)(A_\sigma(z)+A_\sigma(-z))
+       +|C|(A_\sigma(z)^2+A_\sigma(-z)^2),&0\le z<1,\\
+ [z-C(D_\sigma-e_\sigma-B^2/(4g_\sigma)-z)]_+ A_\sigma(z),&z\ge1.
+\end{cases}
+\]
+
+\paragraph{Iteration and numerical details.}
+First suppose the outer trace reaches displacement $.45$. Use $w=.46$, $W=.90$, $s=.093$, $t=.20$, $l=0$, $b=.45$, $D=4.2+.45-x$. The half curvature averaged over $x\in[0,.45]$ exceeds $.4934$. This contradicts $R'(a)=0$ and $R'(a+.45)\le .08(5.75-.45)$, since every signal to this displacement is taken on the branch. Hence $W=.45$ suffices. For all remaining passes take $l=w$, $b=W$ and $D=4.2$. The row derivative gives $T'=.04/(.04+R''/2)$. Each new slope bounds both displacements by multiplication by the corresponding source length. Retain the better original incoming slope when applicable.
+\[
+\begin{array}{cccc|cc}
+ w&W&s&t&\text{half curvature above}&\text{slope below}\\\hline
+ .46&.45&.093&.20&.4830&.080\\
+ .46&.45&.080&.080&.6157&.062\\
+ .38&.36&.062&.062&.8090&.050\\
+ .305&.29&.050&.050&.8916&.045\\
+ .275&.26&.045&.045&.9139&.043\\
+ .265&.25&.043&.043&.92068&.04164
+\end{array}
+\]
+The last $V$ is below $.008992$. For the diameter conclusions combine $L+q\le11.85$, or $L+q\le10.53$ at the second center, with the C99 result for the preceding branches.
+
+Run \texttt{python outer/width.py}. The tests for $P$ sum rectangles of width $.01$ through $65$ in source units, allowing $10^{-30}$ in the unscaled numerator sum for the omitted tail by Mills' inequality. The trace test uses $.001$ cells with the lower density and right endpoints in the positive part. Prior bounds use cells of width $1$ in $a$, $.20$ in $L$ starting at $1.9$, and $.01$ in $\xi$. Use the decreasing weight $e^{-\xi(2a+\xi)/50}$ with the left endpoint in numerators and the right endpoint in denominators. Evaluate $Y$ at the left endpoint for decreasing functions and the right for increasing ones. Take separate maxima of $m_1,m_2,V,F$ over each of the three center ranges.
+
+Use signal cells of width $.005$ and observation cells of width $.002$ to $10$. Use upper density, upper positive terms and lower subtracted terms in the exponents, and bound the product with $C$ using both endpoints and the lower bound on its other factor for $z\ge1$. An increase in $D$ only decreases the adverse bounds since $D\ge4.2$ and the prefactor in $A_+$ can increase only when $D\ge z+1$. At the cutoff in $A_-$ use only the linear bound within $10^{-8}$ from the allowed side. The positive tail beyond $10$ costs less than $10^{-14}$ by the linear cap and the cubic bound $10(1+z)^3$ on the penalty. The code adds $.00001$ to the total debit. The exponential enclosure is the C99 degree-16 series after division by $2048$ and eleven squarings, with relative slack $10^{-8}$ for arguments of magnitude at most $215$. In binary64 each sum of fewer than $7000$ nonnegative terms has relative summation error below $10^{-12}$. In the prior tests all polynomial factors have magnitude below $100$, the unnormalized mass sums exceed one, and the code adds $10^{-6}$ to each moment, covering arithmetic after exponential enclosure. In the debit tests the active bounds on the expectations are below $35$, exponent arguments have absolute errors below $10^{-11}$, and the remaining polynomial operations number below $100$ per cell with magnitudes below $10^5$. Their integrated absolute error is below $10^{-7}$. Printed comparisons use outward margins beyond these allowances.
+
+\begin{lemma}\label{lem:variance100}
+For any complete branch with center in $[-41,41]$, the conditional variance of the signal on the branch is below $.0102$, the source variance is below $5.75$, and $R$ is below $.283$ throughout its signal interval. On any source subinterval of length $H$ of that branch the signal variance is at most $.042^2H^2/12$.
+\end{lemma}
+\begin{proof}
+By the independent copy formula for variance it suffices for the second assertion to bound the variance of the truncated source by $H^2/12$. Match its mean by a density proportional to $e^{tx}$ on the same interval. Such $t$ exists by continuity and the endpoint limits. The original density exceeds the new one on an interval by log concavity of their ratio. If its endpoints are $c,d$, integrate the difference against $(x-c)(x-d)$ to see that the original variance is smaller. The tilted uniform variance is $H^2/12$ at $t=0$, and otherwise is $H^2(1/z^2-1/\sinh^2 z)/4$ with $z=tH/2$. This is at most $H^2/12$ since $(1-z^2/3)\sinh^2 z\le z^2$ by the series for $(\cosh(2z)-1)/2$. The C99 central and first exterior branches have $H\le8.30$. On the others use the first theorem of this section for the signal. For the source reflect if necessary and write $s=a-L\ge6.45$. Under truncation to $[s,s+H]$ the excess $X-s$ has survival function $F$ with $F(x+y)\le F(x)F(y)$ for positive $x,y$. Indeed shifting the lower conditioning endpoint upward tilts the excess density by a decreasing exponential and shortens its upper limit, decreasing it in stochastic order. Integrating over both variables gives $\E (X-s)^2/2\le(\E(X-s))^2$ under this truncation. Hence the variance is at most the mean excess squared, bounded by $e(6.45)^2<2.39^2$ by the same ordering and the source rectangles in \texttt{outer/upper.py}. Here $e$ denotes the untruncated mean excess defined below. Finally every signal on a branch is a trace or an ordinary value, and integrating $R'(T(x))=.08(x-T(x))$ with $T'<.042$ gives $R(T(x))\le R(a)+.04(.042)(x-a)^2<.22+.04(.042)6.1^2<.283$.
+\end{proof}
+
+\begin{lemma}\label{lem:terminal100}
+Write $Q(t)=\Pr(X>t)$ and $e(t)=\E[X-t\mid X>t]$. Let $t$ be an outward cut from an exterior center of magnitude at most $41$ on the positive ray. For any reference $m$, write $T(t+)=t+D$. Then $1.9\le D<5.85$ and
+\[
+ 0\le \E[T(X)-m\mid X>t]-(t-m+D)
+ \le \sigma e(t)+\frac{Q(t+D+j)}{Q(t)}
+            [2 e(t+D+j)+2j+\sqrt{6}].
+\]
+One can always take $(\sigma,j)=(.093,0)$. If the successor center is at most $41$ one can take $(.042,2.30)$.
+\end{lemma}
+\begin{proof}
+C99 gives the bounds on $D$, $R(t+D)<.24$, and the incoming slope through the successor center, which lies beyond $t+D$. In the second case Theorem~\ref{th:outer100} and $q>2.30$ at the successor give the slope on the longer piece. Thus $0\le T(t+x)-t-D\le\sigma x$ through $x=D+j$. Beyond it, use $t+D$ as a trial for row $t+x$ to bound the displacement above by $x-D+\sqrt{(x-D)^2+6}\le2(x-D)+\sqrt6$. Integrating proves the formula.
+\end{proof}
+
+\subsection{Upper curvature from the two trace identities}
+
+\begin{theorem}\label{th:lower100}
+On every complete branch centered in $[-41,41]$ the slope exceeds $.021$. It exceeds $.0234$ on the central branches and $.0229$ on the first exterior ones. Every jump leaving an exterior center of magnitude at most $41$ has size greater than $4.60$.
+\end{theorem}
+\begin{proof}
+The jump leaving the first exterior center is covered by C99. For a subsequent jump in a cell $[G,G+.05]$ between $4.2$ and $4.6$, apply the C99 trace test at its right trace. On offsets $-4.2\le z\le-.60$ the preceding branch contributes at least
+\[
+ p=(.865/.135)e^{-d(z+d/2)},\qquad d=G+.05+.498,
+\]
+in likelihood units of the suffix mass times $\ph(z)$. Indeed its mass ratio is at least $.865/.135$, and every signal on it is at a distance between $4.2$ and $d$ from that trace. In the trace test above use $A=Gp/(1+p)$ on this observation interval. The resulting lower bound exceeds $.225$ for all eight cells, contradicting C99's risk below $.22$.
+
+Measure signals from the incoming trace $u$ and set $D=u-(a-L)$, $v=T(X)-u\in[0,B]$ on the branch. For a central branch reflect if needed to take $u$ to be the closer trace in signal, so $0\le t\le B/2$ for the signal $u+t$ being tested. Otherwise $0\le t\le B$. Write $H_0(z)$ for the branch posterior mean of $v$ and $\delta=h_T(u+z)-u-H_0(z)$. Suppose $R(u)\le V$. For $\eta,\lambda\ge0$ we have
+\begin{align*}
+ R''(u+t)/2&\le 1+.08\eta D+\lambda V
+       +\int\ph(z)[A\delta^2+(2AH_0-J)\delta]\dd z,\\
+ E&=e^{tz-t^2/2},\qquad C_t=((z-t)^2-1)/2,\\
+ A&=EC_t+\eta z-\lambda,\qquad J=2E(z-t+tC_t)+2\eta.
+\end{align*}
+Indeed add $\eta R'(u)-\lambda R(u)$ and subtract the corresponding branch-only expression, with $R'(u)=-.08D$. The branch-only half curvature is at most one since its integrand is at most $(1-V_0)^2+B^2 V_0$ and $V_0\le B^2/4$, $B\le.5$. Its first derivative at zero is $-2\E[H_0(1-V_0)]\le0$. Thus the whole branch-only expression is at most one.
+
+If the exterior mass on the right relative to the branch is at most $M$ and its distance from $u$ is at least $G_+$, then $\delta\le c$ follows from
+\begin{equation}\label{eq:sup100}
+ M\sup_{j\ge G_+}(j-c)_+e^{jz-j^2/2}\le c\exp(\min(0,B(z-B/2))).
+\end{equation}
+Use the minimum branch likelihood and $H_0\ge0$ after multiplying by the observation density. The same test bounds $-\delta$ with the left mass ratio, gap $G_-$, $-z$ in the supremum, and $j+B-c$ in the positive part, leaving the right side unchanged. For central branches take $M=2.6$ on both sides, $G_\pm=5.84$, $B=.35$, $V=.190$. For the first exterior branch take $B=.35$, $G_-=5.84$, $G_+=5.075$, left ratio $30$, right ratio $.405$, $V=.211$. Indeed integration of $R'(T(x))=.08(x-T(x))$ with $T'<.042$ gives $R(u)\le R(a)+.04(.042)L^2$. Use $(R(a),L)\le(.16,4.15)$ or $(.16,4.0)$, respectively.
+
+On all later branches use $G_+=4.6$, $M=m/(1-m)$, with $m$ from the table. The following data use the lower $L$ endpoint and the least $a$ in each range to bound $Q(a+2.30)/Q(a-L)$ by $m$. In the last two rows the split is by $D$, using $L\ge D$ and $L\ge1.9$. The upper bounds $B$ follow from Theorem~\ref{th:outer100} using $.04164(L+5.75)$.
+\[
+\begin{array}{c|c|ccccc}
+ a&\text{condition}&D\le & B&m&V&H\\\hline
+ {[10,20)}&L\le2.8&2.8&.36&.135&.24&.11\\
+ &2.8\le L\le3.5&3.5&.39&.098&.24&.11\\
+ &3.5\le L\le4&4&.41&.075&.24&.11\\
+ &4\le L&4.78&.443&.065&.24&.11\\
+ {[20,41]}&D\le4.8&4.8&.498&.029&.22&.075\\
+ &D\ge4.8&5.85&.498&.004&.22&.075
+\end{array}
+\]
+Here $H$ bounds $H_0(z)$ for $z\le0$. In fact the likelihood is then decreasing, and the branch mean is at most $.042e(a-L)$ by the slope bound and truncation. Use $a-L\ge6.45$ and $13.9$, respectively, and decreasing Gaussian mean excess. In place of the left mass ratio, for $z\ge-1.90$ use
+\[
+ -\delta\le 2.3(1+B/4.2)(1+M)
+        \exp[-4.2(z+1.90)+H(B/2-z)_+]
+\]
+by the inward estimate with origin at $u$. Everywhere use $-\delta\le (B-z)_++\sqrt{(|z|+B)^2+C}$ by Gaussian tilting with $C=22,80$ on the respective ranges, since the branch mass exceeds $e^{-C/2}$ by integrating on $[a-1,a]$.
+
+The program \texttt{outer/upper.py} gives the following upper bounds. In the table $t_0$ denotes the left endpoint of a signal cell.
+\[
+\begin{array}{l|ccc}
+ &\eta&\lambda&\text{half curvature below}\\\hline
+ \text{Central}&0&2.8-2t_0&1.667\\
+ \text{First exterior}&0&2.2-2.4t_0&1.703\\
+ \text{Later, }a<20&.6&1.5-3t_0&1.855\\
+ \text{Later, }a\ge20&\max(.52,1.3-2t_0)&0&1.793
+\end{array}
+\]
+This proves the slope bounds. For the checks, the trace grid and source rectangles are as above, with $e(r)=25f(r)/Q(r)-r$ for the source density $f$. Use $.002$ cells in $t$ (clipping the final cell) and in $z$ through $[-10,10]$. In Eq.~\eqref{eq:sup100} use the largest signed observation in the supremum and the smallest observation on the right. For $(j+b-c)_+e^{jy-j^2/2}$ use the maximum at the larger of the gap and
+$(y+c-b+\sqrt{(y-c+b)^2+4})/2$. Verify the final chosen $c$ with slack $10^{-7}$, clipping the exponent upwards at $-200$ if needed. For $A,J$ use interval products, enclosing the argument in $E$ by separate products. Use $0\le H_0\le B$, improved to $H$ on the indicated cells. Maximize the upper quadratic on each sign of $\delta$ by clipping its vertex for a quadratic coefficient below $-10^{-10}$, or taking endpoints otherwise. Multiply by the upper density since zero is feasible.
+
+The exponential enclosures are as above. For the supremum, the exact maximizing positive factor exceeds $.02$ by the root formula ($0\le c\le30$, $|y|\le10$), so errors below $10^{-12}$ in the maximizer and $10^{-10}$ in the exponent are covered by the relative padding. In the quadratic, coefficient slack $10^{-8}$ covers polynomial rounding for $|t|\le.5$, $E<150$, $|C_t|<56$. The near-zero quadratic case loses at most $30^2\cdot10^{-10}$, covered by $10^{-7}$ per maximization. The other arithmetic in these clipped evaluations and positive sums costs below $10^{-6}$ in the integral using $|\delta|\le30$ on the mesh and fewer than $100$ operations per evaluation. On the omitted tails $|\delta|\le2|z|+14$ and the absolute integrand before density is below $10^5(1+|z|)^4(1+E)$, giving error below $10^{-10}$ by Gaussian translation. The program adds $.00001$ to the integrated bound.
+\end{proof}

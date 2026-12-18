@@ -1,0 +1,965 @@
+\section{What a switch implies about the two neighboring branches}\label{tie6:section}
+
+At a switch, two signals give the same cost to the first controller.
+A second equation follows by averaging the first-order condition over
+all source states to the right of the switch. We express both equations
+in terms of the conditional mean signals on the two incident branches.
+The cost equation mainly constrains the position of the switch relative
+to these means. The averaged equation constrains their separation.
+Using the means allows us to bound the effect of the unknown profiles
+by their variances.
+
+We work at $K=.04$ with $X\sim N(0,25)$ and independent $Z\sim N(0,1)$.
+Write $f,Q$ for the density and upper tail of $X$, and $\ph$ for the
+density of $Z$. Fix any globally optimal signal $T$ and its posterior
+mean receiver $h$. As before,
+\[
+ R(u)=\E(u-h(u+Z))^2,\quad C_x(u)=K(x-u)^2+R(u),\quad
+ m(x)=\min_u C_x(u).
+\]
+A complete branch includes its two one-sided traces. We work on the
+positive ray and use reflection for the other ray. The comparisons
+below require no symmetry of $T$.
+
+\subsection{Slope and variance on complete branches}
+
+\begin{proposition}\label{tie6:slopes}
+On every branch with center $a\in[-41,41]$,
+\[
+ .021<T'<.042,\qquad \operatorname{diam} T<.498,\qquad
+ R(T(x))<.283 .
+\]
+Conditionally on that branch, the variances of $T(X)$ and $X$ are
+below $.0102$ and $5.75$, respectively. From the second exterior
+center onwards the upper slope bound improves to $.04164$.
+Every jump leaving an exterior center in this range has size
+greater than $4.60$.
+\end{proposition}
+
+We give the proof in several steps. The interval checks in
+\texttt{slopes.cpp} use only the bounds stated below as input.
+In particular they allow a central risk of $.16$ and a first
+exterior incoming length of $4$.
+
+\paragraph{Starting estimates.}
+We use Theorem~\ref{geo6:main}, Lemma~\ref{cont6:packets} and
+Theorem~\ref{cont6:advance}. The central and first exterior branches
+have slope below $.042$ and signal radius below $.175$ about their
+centers. The risks of these centers are below $.16$ by
+Lemma~\ref{geo6:marks}. The distance between two consecutive centers
+in this list lies in $(6.193,7.222)$. Their common switch lies at
+source distances in $(2.7,4)$ from them. The first exterior branch
+ends at an outward source distance in $(2.45,4.15)$, with a jump
+exceeding $5.075$.
+
+For a second or later exterior center $10.134<a\le41$, denote the
+source interval by $[a-L,a+q]$, the incoming trace by $u=T((a-L)+)$,
+and the inward signal displacement by $w_*=a-u$. We have
+\[
+ 1.9\le L\le6.1,\quad 2.30<q<5.75,\quad 0<w_*<.46,\quad
+ R(a)<.22,\quad R(u)<.24 .
+\]
+For $a<20$ we have $L\le4.78$. The incoming slope is below $.093$,
+improved to $.074$ for $a\ge20$. On the outward part,
+$T(a+\xi)-a\le.20\xi$ and $T(a+\xi)-a<.90$.
+The outgoing jump exceeds $4.2$. In the table, $g_-$ is a lower
+bound on the incoming jump and $P$ a lower bound on the fraction
+of $X>a-L$ in this branch.
+\[
+\begin{array}{c|ccc}
+ a &[10,13)&[13,20)&[20,41]\\\hline
+ g_-&5&4.2&4.2\\
+ P&.865&.914&.971
+\end{array}
+\]
+Only a second exterior center can lie in the first range, since
+subsequent centers advance by more than $4.2$. For the last row
+use $1-Q(a+q)/Q(a-L)$ at the least $a,L,q$ in each range. The
+Gaussian hazard is increasing, as follows by integrating the
+decreasing density ratio $f(x+s)/f(x)$ over $s>0$.
+
+\paragraph{A bound from one trace.}
+At observation $u+y$ write $p$ for the likelihood of $X<a-L$
+in units of $Q(a-L)\ph(y)$ and $U(y)$ for its first moment of
+$j=u-T(X)$ in the same units. Thus,
+\[
+ U(y)=\frac1{Q(a-L)}\int_{x<a-L}j e^{-jy-j^2/2} f(x)\dd x,\qquad
+ A=\frac{U(y)}{1+p}.
+\]
+For $r=-y>0$ define
+\[
+ B(A,r)=\left(A-\frac{(1-rA)_+^2}{.734r}\right)_+ .
+\]
+Then $(u-h(u-r))_+\ge B(A,r)$. Indeed, a positive lower bound $b$
+holds if $\sup_{v\ge0}(v+b)e^{-rv-v^2/2}\le U-pb$. When $rA\ge1$
+take $b=A$. Otherwise for $0<b\le A$ the supremum is at most
+$e^{rb-1}/r$. Taylor expansion at $1$ and the derivative bound
+$e^{x-1}>.367$ on $[0,1]$ give the upper bound
+$A+(1-rA)^2/(2r)-.367(A-b)$. This suffices for the stated choice.
+
+Since $j\ge4.2$, $A\ge4.2U/(4.2+U)$. If $U(-1.90)\ge2.3$, then
+$U(-r)\ge2.3e^{4.2(r-1.90)}=:U_r$ for $r\ge1.90$. This would imply
+\[
+ R(u)\ge\int_{1.90}^{5}\ph(r)B\left(\frac{4.2U_r}{4.2+U_r},r\right)^2\dd r
+ >.242 .
+\]
+Consequently,
+\begin{equation}\label{tie6:trace}
+ U(y)\le2.3e^{-4.2(y+1.90)}\qquad (y\ge-1.90).
+\end{equation}
+This estimate controls the preceding population even when it has
+much greater mass than the current branch.
+
+\paragraph{The contribution of the branch itself.}
+Condition on the branch, write $\xi=X-a$, $v=T(X)-a$, $\mu=\E v$,
+and let $V$ bound $\Var v$. Put $H_0(y)=\E[v\mid v+Z=y]$ and
+$V_0(y)=H_0'(y)$. For any constant $c$ and signal displacement $x$,
+\begin{equation}\label{tie6:prior}
+ \E_Z V_0(x+Z)\le e^{V/2}\E[(v-c)^2 e^{(v-\mu)(x-\mu)}].
+\end{equation}
+Indeed, bound the posterior variance by its second moment about $c$.
+Jensen's inequality bounds the branch density below by
+$e^{-V/2}\ph(y-\mu)$. Integrate the ratio
+$\ph(y-v)/\ph(y-\mu)$ against $\ph(y-x)$ to obtain \eqref{tie6:prior}.
+If $-w\le v,x\le W$ and $B=w+W$, the risk computed with this
+receiver has half second derivative at $x$ at least
+\begin{equation}\label{tie6:base}
+ 1-\{2+B\max(W-x,w+x)\}\E_Z V_0(x+Z).
+\end{equation}
+To see this, differentiate at fixed noise. The integrand is
+$(1-V_0)^2+(H_0-x)H_0''$, and $H_0''$ is the posterior third
+central moment, bounded in modulus by $B V_0$.
+
+For an incoming slope bound $s$ and an outward displacement bound
+$t\xi$ use $Y=s\min(\xi,0)+\min(W,t\xi_+)$. For $0\le d\le sL$,
+$c=T(a-d/s)-a$ gives $|v-c|\le|Y+d|$. On the incoming part this
+uses the slope between two points. On the outward part it uses
+$-c\le d$ and $v\le Y$. In each cell of $(a,L)$ values let
+$\E_-$ use the largest $a,L$ and $q=2.30$, and $\E_+$ the smallest
+$a,L$ and $q=5.75$. The two laws bound the true law of $\xi$ below
+and above in stochastic order by truncation and the density ratio.
+Hence, $-m_1\le\mu\le m_2$, where
+\[
+ m_1=\min(w,\E_-(-Y)_+),\qquad m_2=\min(W,\E_+Y_+).
+\]
+For $-l\le x\le b$, set
+\[
+ E_0=\max\{m_1(b+m_1),(w+m_2)(l+m_2)\},\qquad
+ E(Y)=\max\{E_0,(m_1+Y)(b+m_1)\}.
+\]
+The product $(v-\mu)(x-\mu)$ is at most $E(Y)$ by considering
+the two signs of its factors. On $Y\le0$ we have $E(Y)=E_0$.
+Separating the two monotone parts of the square in \eqref{tie6:prior}
+therefore gives valid choices
+\begin{align*}
+ V&=\min_d\{\E_-(-Y-d)_+^2+\E_+(Y+d)_+^2\},\\
+ F&=e^{V/2}\min_d\{e^{E_0}\E_-(-Y-d)_+^2+\E_+e^{E(Y)}(Y+d)_+^2\}
+ \ \ge\ \E_Z V_0(x+Z).
+\end{align*}
+Both minima can be taken over any nonempty grid of admissible $d$.
+
+\paragraph{Restoring the other branches.}
+At observation $a+x+z$ let $\delta_\sigma$ be the full posterior
+expectation of the distance from $a+H_0(x+z)$ to the signal,
+multiplied inside the expectation by the indicator of the exterior
+on side $\sigma\in\{-1,1\}$. Then $\delta=\delta_+-\delta_-$ is the
+change in the posterior mean. Write $\tau=x_+$, let $D$ bound the
+distance from $a+x$ to the exterior on the right from below, and put
+$v_0=\max(|x+m_1|,|x-m_2|)$. For signed $z$, the bounds on
+$\delta_\sigma$ at noise offset $\sigma z$ are
+\begin{align*}
+ A_-(z)&=\frac{2.3(1+B/4.2)}{P}
+ e^{-4.2(1.90+\tau-z)+(w+m_2)(z+B/2-\tau)_+},
+ \qquad z\le1.90+\tau,\\
+ A_+(z)&=\frac{1-P}{P}\{\max(D,z+1)+B\}
+ e^{((|z|+v_0)^2+V-(D-z)_+^2)/2}.
+\end{align*}
+For the first bound use \eqref{tie6:trace} at $w_*+x-z$, since
+$w_*+x\ge\tau$. In the same likelihood units the branch contributes
+at least $P\exp(-(w+m_2)(z+B/2-\tau)_+)$ by Jensen and
+$0\le v+w_*\le B$. Changing the reference from $u$ to the branch
+mean costs the factor $1+B/4.2$. For the second bound use the density
+floor from \eqref{tie6:prior} and maximize $(j+B)\ph(z-j)$ for
+$j\ge D$ by splitting at $z+1$.
+
+A bound $2|z|+14$ applies on either side and replaces the first
+formula outside its domain. Indeed, the branch has mass above
+$e^{-40}$ by integrating on $[a-1,a]$. For any observation $y$ with
+density $p(y)$ the posterior second moment of $y-T(X)$ is at most
+$-2\log(p(y)/\ph(0))$ by Jensen applied to the inverse likelihood.
+Here this is at most $(|z|+B)^2+80$. Adding $|z|+B$ to its square
+root gives the asserted bound.
+
+Put $C=(z^2-1)/2$. Differentiating the Gaussian density at fixed
+observation shows that the change in half curvature is
+\[
+ \int\ph(z)\{C[\delta^2+2(H_0-x)\delta]-2z\delta\}\dd z.
+\]
+The posterior second moment about the branch mean is
+$V_0+\delta'+\delta^2$, where the prime differentiates in $z$.
+Set $D_+=D$, $D_-=g_-+\tau$ and $g_+=4.2$. Every exterior signal on
+side $\sigma$ is at distance at least $D_\sigma-\sigma(H_0-x)$
+from the branch mean and at least $g_\sigma$ from it. The reduction
+in the branch's variance contribution is at most
+$V_0\sum_\sigma\delta_\sigma/g_\sigma$. Since $V_0\le B^2/4$,
+\[
+ \delta^2\ge
+ \sum_\sigma (D_\sigma-\sigma(H_0-x)-B^2/(4g_\sigma))\delta_\sigma-\delta'.
+\]
+Insert this bound on $|z|\ge1$ and integrate $-C\delta'$ by parts.
+It adds $(z-zC)\delta$ under the Gaussian weight. The coefficient of
+the opposite side is nonnegative. On the facing side at offset
+$\sigma z$, $z\ge1$, we have $\sigma(H_0-x)\ge-e_\sigma$ with
+$e_+=w+x$ and $e_-=m_2-x$. For the latter bound, $x-z\le-.55<-w$
+in all tests, and the likelihood decreases on the branch, giving
+$H_0(x-z)\le\mu$. For $|z|<1$ use
+$\delta^2\le\delta_+^2+\delta_-^2$ directly. Thus, from
+\eqref{tie6:base} subtract, for each side, the integral over $z\ge0$
+against $\ph(z)$ of
+\[
+ \begin{cases}
+ (2z+2|C|B)(A_\sigma(z)+A_\sigma(-z))
+       +|C|(A_\sigma(z)^2+A_\sigma(-z)^2), & z<1,\\
+ {}[z-C(D_\sigma-e_\sigma-B^2/(4g_\sigma)-z)]_+ A_\sigma(z),& z\ge1 .
+ \end{cases}
+\]
+
+\paragraph{Successive slope bounds.}
+If the outward signal reaches $.45$ from the center, take
+$(w,W,s,t)=(.46,.90,.093,.20)$ on $x\in[0,.45]$ with
+$D=4.2+.45-x$. The verified average half curvature exceeds $.4934$.
+This contradicts $R'(a)=0$ and
+$R'(a+.45)\le.08(5.75-.45)$ from the row equation.
+We may therefore take $W=.45$. In the remaining tests use
+$[-l,b]=[-w,W]$, $D=4.2$, and the smaller of $s,.074$ for $a\ge20$.
+Since $T'=K/(K+R''/2)$, each slope bound updates the displacements
+by multiplication by $L$ and $q$, retaining tighter previous bounds.
+The last test gives $V<.009$ uniformly over the three center ranges.
+\[
+\begin{array}{cccc|cc}
+ w&W&s&t&\text{lower bound on }R''/2&\text{upper bound on }T'\\\hline
+ .46&.45&.093&.20&.4830&.080\\
+ .46&.45&.080&.080&.6157&.062\\
+ .38&.36&.062&.062&.8090&.050\\
+ .305&.29&.050&.050&.8916&.045\\
+ .275&.26&.045&.045&.9139&.043\\
+ .265&.25&.043&.043&.92068&.04164
+\end{array}
+\]
+The diameter bound now follows from $L+q\le11.85$.
+To improve the outgoing jump, suppose it lies in $[G,G+.05]$
+for one of the eight cells from $4.2$ to $4.6$. Relative to the right
+trace and at observation offset $-r$, $.60\le r\le4.2$, the preceding
+branch contributes at least
+$p_0=(.865/.135)\exp(d(r-d/2))$ in trace likelihood units, with
+$d=G+.05+.498$. Indeed, its mass relative to the suffix is at least
+$.865/.135$ and all its distances are between $G$ and $d$.
+Thus, $A\ge Gp_0/(1+p_0)$ in the trace test. The resulting integral
+of $B(A,r)^2\ph(r)$ exceeds $.225$ in all eight cases, whereas the
+right trace risk is below $.22$ by Theorem~\ref{cont6:advance}.
+
+
+\paragraph{An upper curvature bound.}
+A lower slope bound is also needed. Measure signals from the incoming
+trace $u$ and write $D=u-(a-L)$. For a central branch choose the
+orientation that makes $u$ the nearer trace in signal to the point
+being tested. The branch signal lies in $[0,B]$ relative to $u$.
+Write $H_0(z)$ for its conditional mean at offset $z$ and
+$\delta=h(u+z)-u-H_0(z)$. Suppose $R(u)\le V_*$.
+For $0\le t\le B$ and $\eta,\lambda\ge0$ set
+\[
+ E=e^{tz-t^2/2},\qquad C_t=((z-t)^2-1)/2,\qquad
+ A=EC_t+\eta z-\lambda,\qquad J=2E(z-t+tC_t)+2\eta .
+\]
+The half curvature at the test point satisfies
+\begin{equation}\label{tie6:upper}
+ \frac{R''(u+t)}2\le1+.08\eta D+\lambda V_*
+ +\int\ph(z)\{A\delta^2+(2AH_0-J)\delta\}\dd z .
+\end{equation}
+To verify this, add $\eta R'(u)-\lambda R(u)$ to the half curvature
+and subtract the analogous expression for the branch receiver.
+Expanding gives the integral. The branch expression is at most one.
+Indeed, with $V_0=H_0'\le B^2/4$, its half curvature integrand is at
+most $(1-V_0)^2+B^2V_0\le1$ since $B\le.5$. Its derivative at the
+trace is $-2\E[H_0(Z)(1-V_0(Z))]\le0$. Now use $R'(u)=-.08D$.
+
+Suppose the exterior on the right has mass ratio at most $M$ to this
+branch and is at distance at least $G$ from $u$. An upper bound $c$
+on $\delta$ follows from
+\begin{equation}\label{tie6:env}
+ M\sup_{j\ge G}(j+b-c)_+e^{jy-j^2/2}
+ \le c\exp(\min(0,B(z-B/2)))
+\end{equation}
+with $b=0$, $y=z$. The left side bounds the excess posterior
+numerator from that exterior, and the right uses the minimum branch
+likelihood. For an upper bound on $-\delta$ use the left mass ratio
+and gap, $b=B$, $y=-z$, with the same right side.
+
+For a central branch take $G=5.84$ and $M=2.6$ on either side
+since the branch mass exceeds $.285$. On the first exterior branch
+use $(G,M)=(5.84,30)$ on the left and $(5.075,.405)$ on the right.
+The branch contains $[a-2.5,a+2.15]$ and has mass above $.034$
+even at $a=11.4$. The right ratio is at most
+$Q(6.15)/(Q(1.5)-Q(6.15))<.405$ by the increasing hazard.
+The row identity $R'(T(x))=.08(x-T(x))$ implies
+\[
+ R(T(x))\le R(a)+.04(.042)(x-a)^2
+\]
+by integrating with $T'<.042$ and $T(a)=a$. Thus, with $B=.35$
+we can take $V_*=.190$ for central branches and $.211$ for first
+exterior branches, using incoming lengths at most $4.15$ and $4$
+respectively and $R(a)<.16$ in both cases.
+
+For all later branches use $G=4.60$, $M=m_0/(1-m_0)$ on the right.
+The following values of $m_0$ bound $Q(a+2.30)/Q(a-L)$ at the
+lowest $a,L$ in each range, using $L\ge\max(1.9,D)$ in the last two.
+The diameter bounds follow from $.04164(L+5.75)$.
+\[
+\begin{array}{c|c|ccccc}
+ a&\text{condition}&D\le&B&m_0&V_*&H\\ \hline
+ {[10,20)}&L\le2.8&2.8&.36&.135&.24&.11\\
+ &2.8\le L\le3.5&3.5&.39&.098&.24&.11\\
+ &3.5\le L\le4&4&.41&.075&.24&.11\\
+ &L\ge4&4.78&.443&.065&.24&.11\\
+ {[20,41]}&D\le4.8&4.8&.498&.029&.22&.075\\
+ &D\ge4.8&5.85&.498&.004&.22&.075
+\end{array}
+\]
+Here $H$ bounds the prior mean relative to $u$ and therefore
+$H_0(z)$ for $z\le0$. The prior mean is at most $.042\tau(a-L)$,
+where $\tau(c)=\E[X-c\mid X>c]$ decreases in $c$ by the increasing
+hazard. Use $a-L\ge6.45$ and $13.9$ in the two ranges, respectively.
+The first bound holds since the first exterior exit is beyond
+$4+2.45$. For $z\ge-1.90$, \eqref{tie6:trace} gives
+\[
+ -\delta\le2.3(1+B/4.2)(1+M)
+ e^{-4.2(z+1.90)+H(B/2-z)_+}
+\]
+by the same density comparison used for $A_-$. On the entire line,
+$-\delta\le(B-z)_++\sqrt{(|z|+B)^2+\kappa}$ by the inverse likelihood
+bound, with $\kappa=22,80$ in the two ranges since the branch mass
+exceeds $e^{-\kappa/2}$ by integrating on $[a-1,a]$.
+
+The resulting upper bounds in \eqref{tie6:upper} are shown below.
+Use $0\le t\le B/2$ on central branches and $0\le t\le B$ elsewhere,
+with $t_0$ the lower endpoint of a test cell.
+\[
+\begin{array}{l|ccc}
+ &\eta&\lambda&\text{upper bound on }R''/2\\\hline
+ \text{Central}&0&2.8-2t_0&1.667\\
+ \text{First exterior}&0&2.2-2.4t_0&1.703\\
+ \text{Later},\ a<20&.6&1.5-3t_0&1.855\\
+ \text{Later},\ a\ge20&\max(.52,1.3-2t_0)&0&1.793
+\end{array}
+\]
+The row equation gives $T'>.021$ in every case.
+
+\paragraph{Conditional variances.}
+On any source interval of length $H$ the Gaussian variance is at
+most $H^2/12$. To see this, match its conditional mean by a density
+proportional to $e^{tx}$ on the same interval. The tilted mean is
+continuous in $t$ and ranges between the two endpoints. The ratio
+of the Gaussian density to the tilted density is log concave.
+If the former exceeds the latter on $(c,d)$, integrate the difference
+against $(x-c)(x-d)$ to bound the Gaussian variance by the tilted
+variance. This last variance equals $H^2/12$ at zero and
+$H^2(1/z^2-1/\sinh^2 z)/4$ for $z=tH/2\ne0$. The bound follows
+by expanding $(1-z^2/3)\sinh^2 z\le z^2$ in powers of $z$.
+
+For central and first exterior branches $H\le8.30$ suffices.
+For the others, the distance $Y$ from the incoming endpoint has
+survival function $S$ with $S(x+y)\le S(x)S(y)$ for nonnegative
+$x,y$, by the same density ratio proof of increasing hazard on
+a truncated interval. Integrating gives
+$\E Y^2/2\le(\E Y)^2$. Hence, $\Var Y\le\tau(6.45)^2<2.39^2$.
+In every case the source variance is below $5.75$. The independent
+copy formula bounds the signal variance between $.021^2$ and
+$.042^2$ times the source variance. Finally the integrated row
+inequality gives $R(T(x))<.22+.04(.042)6.1^2<.283$.
+This completes Proposition~\ref{tie6:slopes} subject to the finite
+estimates, which we specify next.
+
+\paragraph{Interval verification of the curvature bounds.}
+The code \texttt{slopes.cpp} uses \texttt{interval.hpp} with
+round-to-nearest binary64, gradual underflow and contraction disabled.
+The mesh endpoints for the curvature integrals are integer ratios. Each basic endpoint operation,
+including a square root, is enlarged by one neighboring floating-point
+number. For $0\le x\le320$ evaluate the degree $16$ Taylor polynomial
+of $\exp$ at $x/2048$, add $[0,2^{-80}]$ and square eleven times.
+The remainder before squaring is at most $2(5/32)^{17}/17!<2^{-80}$.
+For negative arguments use reciprocals. The normalizing constant is
+enclosed by Machin's formula and alternating arctangent sums.
+
+For the source comparisons enclose $100\int_c^\infty e^{-x^2/50}\dd x$
+by rectangles of width $.01$ through $65$, adding $10^{-30}$ to the
+upper sum for the missing tail by Mills' inequality. Use
+$\tau(c)=25f(c)/Q(c)-c$. The two trace tests use width $.001$ in
+$r$, evaluating the density at the right endpoint and the increasing
+bound $B(A,r)$ at the left. The first integral exceeds $.24232$
+and the least of the eight exit integrals exceeds $.22542$.
+
+For \eqref{tie6:prior} take unit cells in $a$, cells of width $.2$
+starting at $1.9$ in $L$, and grid spacing $.01$ in $d$ through $s$
+times the lower endpoint of the length cell. On the $.01$ grid in
+$\xi$ the weight $e^{-\xi(2a+\xi)/50}$ is decreasing. Use its left
+endpoints in numerators and right endpoints in denominators.
+Evaluate decreasing functions of $Y$ at the left endpoint and
+increasing ones at the right. Take separate maxima of $m_1,m_2,V,F$
+in the three center ranges. Use cells of width $.005$ in $x$ and
+$.002$ in $z\in[0,10]$ for the two exterior terms. Use the largest
+density and absolute argument, the smallest $\tau,D$ and the largest
+signed observation in the likelihood bound for each direction.
+For $A_+$ an increase of $D$ only decreases the bound, since the
+prefactor increases only when $D\ge z+1$. For $A_-$ use the linear
+bound alone whenever the cell may cross the cutoff. For $z\ge1$
+bound the product with $C$ below by the lesser product of its two
+endpoints with the lower bound on the other factor. The omitted
+tail debit $10^{-12}$ covers both sides by integrating
+$2(2z+14)[z+(z^2/2)(z+3)]\ph(z)$ beyond $10$.
+
+For \eqref{tie6:env} the maximum occurs at the larger of $G$ and
+$(y+c-b+\sqrt{(y-c+b)^2+4})/2$. Use the largest $y$ and the smallest
+$z$ on each observation cell. Bisection only proposes $c$, which
+must pass the interval inequality at the end. In the upper curvature
+test both $t$ and $z$ use cells of width $.002$, clipping the last
+$t$ cell. Enclose $A,J$ on the cell and maximize the quadratic in
+\eqref{tie6:upper} separately for the two signs using the upper
+coefficients in the variable $|\delta|$. A convex quadratic needs
+only the two endpoints. For a concave one clip its vertex to the
+allowed interval. Multiply by the upper density since zero is feasible.
+The omitted tails on $|z|>10$ cost below $10^{-9}$. Indeed
+$|\delta|\le2|z|+14$ there by the same inverse likelihood bound and
+the absolute integrand before the density is at most
+$10^5(1+|z|)^4(1+E)$. Translate the Gaussian by $t\le.5$ and use
+its fourth moment tails.
+
+
+\subsection{The equality of the two endpoint costs}
+
+At a switch $c$, denote the conditional means of the signals on the
+left and right incident branches by $m_-,m_+$. Define
+\[
+ g=m_+-m_-,\qquad e=c-\frac{m_-+m_+}{2},\qquad
+ d_l=c-m_-=\frac g2+e,\qquad d_r=m_+-c=\frac g2-e .
+\]
+The notation $m(c)$ still denotes the minimized row cost.
+Let $L,R_c$ be the incident source widths and write $c_p=c-L$,
+$c_n=c+R_c$ for the neighboring switches. A subscript $p$ or $n$
+on a quantity defined at $c$ denotes evaluation at that neighboring
+switch in the same orientation.
+
+\paragraph{Where the complete-branch bounds apply.}
+Every switch in $[0,34.5]$ has both incident centers in $[-41,41]$.
+For an exit from a second or later exterior center, the next center
+is below $34.5+1.08(5.85)=40.818$ by Lemma~\ref{cont6:incoming}.
+This argument uses the incoming estimate before imposing a bound
+on the location of that next center. The earlier switches are already
+covered by Theorem~\ref{geo6:main}.
+
+At any common switch among the central and first exterior centers
+write $l$ for their separation and $E$ for the offset of $c$ from
+their midpoint. Integrating $m'(x)=.08(x-T(x))$ from both centers
+using Proposition~\ref{tie6:slopes} and the center risks below $.16$
+gives
+\[
+ .958(l/2+|E|)^2-.979(l/2-|E|)^2\le4 .
+\]
+The left side increases in $|E|$ up to $l/2$, and at $.36$ its
+minimum over $[6.193,7.222]$ exceeds $4.11$ by concavity in $l$.
+Thus, $|E|<.36$. The signal radii $.175$ give the first line of the
+following initial intervals. This line applies through $c=6.45$
+since an exit from the positive first exterior center is beyond
+$4+2.45$. The second line applies throughout the indicated ray.
+\[
+\begin{array}{c|ccccc}
+ c &g&e&d_l&d_r&L,R_c\\\hline
+ {[0,6.45]}&[5.843,7.572]&[-.535,.535]&[2.52,4.325]&[2.52,4.325]&[5.15,8.30]\\
+ {[0,34.5]}&[4.2,12.1]&[-2.2,2.2]&[2.05,6.01]&[1.9,6.32]&[4.2,11.86]
+\end{array}
+\]
+For the second line at exterior exits the outward source length
+belongs to $[2.30,5.75]$. Thus, $d_l$ lies between
+$(1-.042)2.30$ and $5.75+.042(6.1)$. If $u=T(c+)=c+D$ then
+$D\le d_r\le5.85+.042\tau(c)\le5.85+.042(4)$ by the incoming
+slope bound on the right branch and truncation of the excess law.
+These estimates give $g<12.1$ and $|e|<2.2$. The bound on $d_l$
+continues to hold at a further outward switch beyond $34.5$ whenever
+its left branch is known to be complete with center at most $41$.
+
+\paragraph{Replacing a trace by the conditional mean.}
+Take either incident branch. Let $X_a$ be the conditioned source,
+$\mu=\E T(X_a)$ and $T(t)=\mu$. Write $Y=|c-X_a|$,
+$\alpha=.021$, $\beta=.042$. Integrating $m'$ from $t$ gives
+\begin{align}
+ m(c)&=K(c-\mu)^2+R(\mu)-B_a,\qquad
+ B_a=2K\int_t^c(T(x)-\mu)\dd x,\notag\\
+ K\alpha(\E Y)^2&\le B_a\le
+ K\{\beta(\E Y)^2+(\beta-\alpha)\Var Y\}.
+ \label{tie6:debit}
+\end{align}
+Indeed, reflect to make $c$ the right endpoint. Then $B_a/(2K)$
+is the integral of $(T(x)-\mu)_+$ over the branch. Write
+$T(x)=\alpha x+H(x)$ with $H$ increasing and
+$(\beta-\alpha)$-Lipschitz. Separate the two positive parts, and for
+the second use Jensen and
+$\E(H(x)-H(X_a))_+\le(\beta-\alpha)\E(x-X_a)_+$.
+This yields the upper bound. For the lower bound integrate
+$T(x)-\mu$ on $[c-\E Y,c]$. The uniform law on this interval
+dominates $X_a$ in stochastic order. In fact, the increasing hazard
+of $Y$ bounds its mean residual life by $\E Y$, yielding
+$\E Y\le v+\Pr(Y>v)\E Y$. The contribution of $H$ is therefore
+nonnegative. The linear part gives the lower bound.
+Subtracting the two equal endpoint costs yields
+\begin{equation}\label{tie6:offset}
+ .08ge=R(m_+)-R(m_-)+B_- - B_+ .
+\end{equation}
+
+For a right endpoint $c$ and length $L$, the mean distance
+$\E Y$ increases in $c,L$ by the density ratio in the distance
+coordinate. The source variance increases in $L$ at fixed $c$,
+since its derivative has the sign of the squared distance from
+the added endpoint to the mean minus the variance. This is
+nonnegative by the survival argument above. At fixed $L$ the
+variance decreases in $|c-L/2|$. To verify this, take independent
+copies with absolute difference $h$. Integrating over their midpoint
+gives a density in $h$ proportional to
+\[
+ e^{-h^2/100}\int_0^{(L-h)/2} e^{-u^2/25}
+             \cosh(2u(c-L/2)/25)\dd u .
+\]
+As $|c-L/2|$ increases, the ratio of the new integral to the old
+one decreases in $h$ by the increasing ratio of hyperbolic cosines.
+Apply the independent copy formula again. The absolute derivative of
+the variance under translation is bounded by
+$L^3/300$, since the derivative is minus the third central moment
+divided by $25$. These facts allow the source calculations to use
+only endpoints and the point of closest centering. For an interval
+$[l,r]$ of mass $p=Q(l)-Q(r)$ the mean and variance are
+\[
+ \mu_X=25(f(l)-f(r))/p,\qquad
+ V_X=25+25(lf(l)-rf(r))/p-\mu_X^2 .
+\]
+
+\paragraph{Recovering bounds on the profiles.}
+For any one of the complete branches just considered, let $[a,b]$
+now denote its source interval, $M$ its conditional signal mean
+and $\mu_X$ its conditional source mean. For $a\le x\le b$,
+\[
+ |T(x)-M-.0315(x-\mu_X)|
+ \le .0105\max(\mu_X-a,b-\mu_X).
+\]
+Indeed, $T(x)-.0315x$ is $.0105$-Lipschitz. Its deviation from
+its conditional mean is bounded by $.0105$ times the conditional
+mean of $|x-X|$, which is convex in $x$. In particular a comparison
+to an affine reference only needs the two endpoints. For a
+polynomial reference in a Chebyshev basis, add the sum of absolute
+coefficients of the higher terms. For a constant reference use
+$M-.042(\mu_X-a)\le T(x)\le M+.042(b-\mu_X)$ directly, by order
+and integration from the two endpoints. The identities
+$a=M-d_r(a)$ and $b=M+d_l(b)$ also apply in these bounds.
+
+\paragraph{Risk on one observation half-line.}
+Center the signal on a complete branch at its mean $\mu$, call
+the offset $W$, and put $H(z)=h(\mu+z)-\mu$. Let $D=.5$,
+$V=.0102$ and $E_0=.9949$. By Proposition~\ref{tie6:slopes},
+$|W|\le D$, $\E W=0$, $\E W^2\le V$ and $R(\mu)<.30$.
+Each of the two exterior populations is at least $4.2$ away.
+The likelihood factor $F$ and its logarithmic derivative satisfy
+\begin{align*}
+ E_0&\le F(z):=\E e^{zW-W^2/2}\le
+ A(|z|),& A(t)&=1+V(e^{Dt}-1-Dt)/D^2,\\
+ -B(-z)&\le F'(z)/F(z)\le B(z),&
+ B(t)&=\min\{D,V[D/2+(e^{Dt_+}-1)/D]/E_0\}.
+\end{align*}
+Use Jensen below and the exponential series with centering above.
+For the derivative, $|F'(0)|\le DV/2$ and
+$0\le F''(z)\le V e^{D|z|}$. The inverse likelihood bound gives
+$|H(z)|\le2|z|+11$, since this branch has mass above $e^{-40}$.
+
+Write $N_\pm(z)$ for the integral of $|w|e^{zw-w^2/2}$ over signals
+on the corresponding exterior side, divided by the current branch
+mass, with $w=T(X)-\mu$. At $b=1.65$, monotonicity and
+$\Pr(Z>b)>.049$ give $|H(\pm b)|<2.48$. Consequently
+\[
+ (1-2.48/4.2)N_+(b)\le
+ (2.48+D)A(b)+(1+2.48/4.2)e^{-8.4b}N_-(-b).
+\]
+Indeed the exterior zeroth moments are bounded by their first
+absolute moments divided by $4.2$. The likelihood on the opposite
+side decreases by at least the factor $e^{-8.4b}$ from $-b$ to $b$.
+Using the reflected inequality and transporting the resulting bound
+to smaller observations gives
+\begin{equation}\label{tie6:N}
+ N_+(z)\le 8e^{4.2(z-b)}\qquad(z\le b).
+\end{equation}
+
+Suppose the next higher branch has mean distance $l$ and mass
+ratio $r$ to the present branch. With just these two branches,
+the posterior probability $\pi$ of the second has odds
+$r e^{l(z-l/2)}F_2(z-l)/F_1(z)$. For $0\le z\le l+b$, letting
+$C=1+(l+D)/4.2$, we obtain
+\begin{align*}
+ H(z)_+&\le (1-\pi)B(z)+
+ \pi\{l+B(z-l)+8C e^{4.2(z-l-b)}/E_0\},\\
+ H(z)_+&\ge [\pi(l-B(l-z))-B(0)-8C e^{-4.2(z+b)}/E_0]_+ .
+\end{align*}
+For the upper bound discard all lower signals. The two-branch
+posterior mean is at least $-D$. Thus, the additional numerator relative
+to this mean is bounded by $C$ times the first moment beyond the
+second branch, in its likelihood units. Use \eqref{tie6:N} there and
+divide by the two-branch density. For the lower bound discard all
+higher signals beyond the second branch and use the reflected
+estimate at the first branch. The negative part on this half-line
+is at most $B(0)+8e^{-4.2b}/E_0$, whose squared integral against
+$\ph$ is below $.000059$. The code verifies this constant and
+\eqref{tie6:N}, using lower rectangles of width $.001$ to $6$ for
+the Gaussian tail. When the next branch is unspecified and the
+total higher mass ratio is at most $r$, use zero below and
+\[
+ \min\{2z+11,\ B(z)+r E_0^{-1}\max(4.2,z+1)
+                    e^{(z^2-(4.2-z)_+^2)/2}\}
+\]
+above. This follows by bounding $w e^{zw-w^2/2}$ over $w\ge4.2$.
+The required ratio on the outward side of the right branch is then
+$Q(c_n)/(Q(c)-Q(c_n))$, which counts the entire remaining tail.
+
+For tighter bounds when both variances are at most $v$, put
+$\psi_j(x)=\sum_{i\ge0}x^i/(i+j)!$. With $t=a-W/2$ for $a=z$ or
+$z-l$, centering gives
+\[
+ F'(a)=\E[W^2t\psi_1(Wt)],\qquad
+ F(a)-1=\E[W^2(t^2\psi_2(Wt)-1/2)].
+\]
+The functions $\psi_j$ increase by their integral remainders.
+If $\pi_0$ has odds $re^{l(z-l/2)}$ and $h_0=l\pi_0$, the two-branch
+posterior minus $h_0$ has numerator
+\[
+ (1-\pi_0)[F_1'-h_0(F_1-1)]
+    +\pi_0[F_2'+(l-h_0)(F_2-1)]
+\]
+and denominator $(1-\pi_0)F_1+\pi_0F_2\ge1-v/2$.
+Thus, for an upper bound keep the positive part of each coefficient
+of $W^2$ before using $v$. For a lower bound use its negative part.
+The two-branch posterior increases with the mass ratio $r$ by
+separation of the two supports. Consequently adjacent mass knots
+enclose all intervening values, with the same exterior corrections.
+Since $H_+$ is increasing, left and right rectangles on the
+positive half-line bound the integral of its square. Reflection
+gives the other half of $R(\mu)$.
+
+
+\subsection{The average first action beyond the switch}
+
+For the switch $c$ write $b=Q(c_p)/Q(c)-1$,
+$q=Q(c_n)/Q(c)$ and $j=1-q$. Thus, $b,j$ are the incident source
+masses in units of $Q(c)$. The average first action on the suffix is
+\begin{equation}\label{tie6:source}
+ F_c=\E[T(X)-X\mid X>c]=d_r-\tau(c)+q\,\E[T(X)-m_+\mid X>c_n].
+\end{equation}
+When the next branch is known the last expectation equals
+$g_n+q_n\E[T(X)-m_{+,n}\mid X>c_{nn}]$. This identity can be
+repeated, with each additional suffix multiplied by its probability
+relative to the preceding one.
+
+For a remaining outward switch $t$ from an exterior center at most
+$41$, write $u=T(t+)=t+D$. Lemma~\ref{cont6:incoming} gives
+$0\le T(t+x)-u\le.093x$ through $x=D$. Beyond this use $u$ as a
+trial for row $t+x$. Since $R(u)<.24$, we have
+\[
+ T(t+x)-u\le x-D+\sqrt{(x-D)^2+6}\le2(x-D)+\sqrt6 .
+\]
+Consequently, for $t\ge8.4$,
+\[
+ 1.9\le\E[T(X)-t\mid X>t]\le
+ 5.85+.093(25/8.4)+50/10.3+\sqrt6<14.6
+\]
+by $\tau(t)\le25/t$, obtained by comparing the excess density
+with an exponential of rate $t/25$.
+For $c>21$ use $t=c_n$. For $c\le21$ use $t=c_{nn}$, since
+$c_n\le32.86$ and $c_{nn}\ge8.4$. When $c\le10$ one can expand
+again to $t=c_{nnn}$ because $c_{nn}\le33.72$. In this last case
+the remaining expectation relative to the mean just before $t$
+is in $[3.9,21]$ by adding $d_l(t)\in[2.05,6.01]$. In all three
+cases we need only the branch on the left of the final switch to
+have its center at most $41$. Its starting cut is at most $34.5$.
+
+\paragraph{Mass ratios and orientation.}
+For the risk of $m_-$ the opposing mass ratios on the left and right
+are $b_p/(1-q_p)$ and $j/b$, respectively. For $m_+$ they are
+$b/j$ and $(1-q_n)/b_n$ when the next branch is specified. These
+identities follow by dividing the adjacent branch masses, with
+$q_p=1/(1+b)$ and $b_n=1/q-1$. The widths also satisfy
+$L=d_l+d_{r,p}$ and $R_c=d_r+d_{l,n}$. Reflection exchanges
+$d_l,d_r$ and the two widths and negates $e$. When a neighboring
+cut lies on the other ray, evaluate its masses in the original
+orientation of the expansion. In particular, $Q$ in the two ratio
+identities is still the upper tail in that orientation.
+
+\paragraph{The observation expression.}
+Let $\mu_\pm$ be the two subprobability laws of $T(X)$ for
+$X<c$ and $X>c$, respectively. Write $P_\pm=\ph*\mu_\pm$,
+$P=P_-+P_+$ and $\mathcal H(x,t)=(x+t)(xt-1)$. Then
+\begin{equation}\label{tie6:force}
+ F_c=\frac1{.08Q(c)}\iiint
+ \frac{\ph(y-u)\ph(y-v)}{P(y)}
+ \mathcal H(y-u,v-y)\dd y\,\mu_-(\dd u)\mu_+(\dd v).
+\end{equation}
+Indeed, with $s=P'/P$ the posterior is $y+s(y)$, whence
+$R=1+\ph*(s^2+2s')$ by Gaussian integration by parts.
+Integrate $R'(T(x))=.08(x-T(x))$ over $x>c$. We obtain
+\[
+ .08Q(c)F_c=\int P_+'(s^2+2s')\dd y
+  =\int\frac{P_-''P_+'-P_-'P_+''}{P}\dd y .
+\]
+For the second equality use $s'=P''/P-s^2$ and integrate
+$-P_+''s$ by parts. Expansion of the Gaussian derivatives proves
+\eqref{tie6:force}. The trial $T(x)=0$ on a single row gives
+$|T(x)|\le |x|+\sqrt{x^2+R(0)/K}$, which supplies Gaussian tails
+for the observation density and its derivatives. Posterior moments
+have polynomial growth by keeping a bounded signal interval of
+positive probability in the denominator and splitting the numerator
+at $|T-y|=2|y|+C$ for a sufficiently large constant $C$. These
+bounds justify the integrations.
+
+\paragraph{Restricting the integral to two branches.}
+Write $F^0$ for \eqref{tie6:force} restricted to the two incident
+branches, including the restriction in the denominator but keeping
+the same normalization. Put $z=y-m_-$ and $t=g-z$. We give explicit
+bounds for the loss from this restriction. They also explain how to
+use uncertain values of the masses $b,j$ in a signed integral.
+
+For an incident pair write $x=y-u$ and $s=v-y$. If $xs<1$, the
+smaller argument is below $.26$ since $x+s\ge4.2$. The greater
+argument is then at least $h=g-1.26$ and
+$|\mathcal H|\le(g+1)(1+\max(x,s)^2)$. Cancel the likelihood of
+the smaller argument against the denominator after integrating
+its label. Thus the negative magnitude of the restricted integral
+is at most
+\begin{equation}\label{tie6:neg}
+ N=\frac{(g+1)(b+j)}{.08}(h+2/h)\ph(h),
+\end{equation}
+using $\int_h^\infty (1+x^2)\ph(x)\dd x\le(h+2/h)\ph(h)$.
+
+For two ordered populations of masses $p,r$ separated by $D\ge8.4$,
+their absolute contribution with the full denominator is bounded by
+\begin{equation}\label{tie6:far}
+ 8.84\frac{\sqrt{pr}}{Q(c)} e^{-D^2/8}
+ \left[B^3+7B^2+24B+37\right],\qquad B=D+1 .
+\end{equation}
+To prove this, split the product of likelihoods into two square
+roots. At each observation the first square root divided by $P$
+integrates over both label laws to at most $\sqrt{pr}/2$ by
+Cauchy--Schwarz and the arithmetic-geometric mean inequality.
+Measure $y$ from the midpoint of the separating interval and let
+$a_1,a_2\ge0$ be the additional distances of the two signals
+from the interval. Completing the square bounds the second factor
+by $\ph(0)\exp[-D^2/8-D(a_1+a_2)/4-y^2/4]$.
+Multiplying by the polynomial bound $(B+a_1+a_2+2|y|)^3$ yields
+a decreasing function of $a_1+a_2$. Setting it to zero and
+integrating gives \eqref{tie6:far}. The constant before the
+polynomial is at most $\sqrt2/.16$, and the two odd-moment
+coefficients are $12/\sqrt\pi$ and $64/\sqrt\pi$.
+
+Use three applications of \eqref{tie6:far}. The branch preceding
+the left one is paired with the entire right side, the still earlier
+population with the entire right side, and the left branch with
+the population beyond the right branch. The required lower distances
+and upper mass products are
+\[
+\begin{array}{l|c}
+ D&pr/Q(c)^2\\\hline
+ D_l=\max\{8.4,g+\max(4.2,g_p-.5)-.5\}&b_p(1+b)\\
+ D_l+4.2&1/Q(c)\\
+ D_r=\max\{8.4,g+\max(4.2,g_n-.5)-.5\}&bq .
+\end{array}
+\]
+These bounds use only the jumps and the deviations of each signal
+from its mean. Use zero for $g_n$ when that gap is unavailable.
+
+For the lower bound keep the middle observation interval
+$z,t\ge w=.5+1.01/(g-1.4)$. All pairs there have $x,s>0$ and
+$xs>1$ since $(w-.5)(g-w-.5)>1$. On this set $\mathcal H$ is
+positive and increasing in each argument. At fixed $y$ the integrated
+expression equals $P_-P_+/(P_-+P_+)$ times the expectation of
+$\mathcal H$ under independent posterior draws on the two sides.
+Adding more distant signals increases both factors.
+
+On $z<w$ the positive restricted contribution is bounded by
+\[
+ \frac{j(g+1)1.451}{.08}\ph(g-w)
+                 \{1+.0441e^{(g-w)/2}\}.
+\]
+Indeed, $x\le w+.5<1.451$. After canceling the left likelihood
+against the denominator integrate $s\ph(s)$ in $y$, obtaining the
+density at $g-w$ translated by the right signal offset. For either
+centered offset $\xi$, $|\xi|\le.5$ and $\E\xi^2\le.011$ give
+\[
+ \E e^{v\xi-\xi^2/2}\le1+.044(e^{|v|/2}-1-|v|/2)
+\]
+by the exponential series. Use the reflected estimate with $b$ in
+place of $j$ on $t<w$. For all remote pairs together a negative
+term requires the larger argument to exceed
+$h_1=\min(D_l,D_r)-.131$. Calling it $a$, bound the absolute
+polynomial by $2a(1+a^2)$ and retain its own Gaussian after
+canceling the other side. The two sides' original masses sum to
+one. The total negative contribution is therefore at most
+$25(h_1^2+3)\ph(h_1)/Q(c)$.
+
+For fixed conditional laws, the positive and absolute negative
+parts of $F^0$ are both increasing in $b,j$ by the factor
+$bj/(bA+jB)$ with $A,B>0$. Evaluate the signed integral at the
+upper masses for an upper bound, add \eqref{tie6:neg} there to
+recover a bound on the positive part, and add the three remote
+bounds. For a lower bound the middle contribution is at least
+the signed integral at the lower masses minus the two outer
+positive bounds. Subtract \eqref{tie6:neg} at the upper masses
+and the remote negative bound. Each direction needs only one
+allowance for the incident negative part.
+
+\paragraph{Bounding the signed integral without prescribing profiles.}
+On the left put $\xi=u-m_-$, and on the right put $\xi=m_+-v$.
+Let $H_k$ denote the probabilists' Hermite polynomials. On the left
+set $V=\E\xi^2$ and define
+\[
+ A_k(z)=\frac{\E[H_k(z-\xi)\ph(z-\xi)]}{\ph(z)}
+       =H_k(z)+V D_k(z),\qquad 0\le k\le2.
+\]
+Write $B_k(t)=H_k(t)+W E_k(t)$ on the right with its own variance
+$W$. Coefficients multiplied by a zero variance may be chosen
+arbitrarily within the bounds below. Put
+\[
+ h_0=\log(b/j),\quad \alpha=\frac{e^{h_0}\ph(z)}
+ {e^{h_0}\ph(z)+\ph(t)},\quad
+ \mathcal D=\alpha A_0(z)+(1-\alpha)B_0(t),\quad
+ P_0=\mathcal H(z,t).
+\]
+Using $\mathcal H(x,s)=H_1(x)H_2(s)+H_2(x)H_1(s)$, the integrand
+of $.08F^0/\sqrt{bj}$ is
+\begin{align*}
+ &\frac{e^{h_0/2}\ph(z)\ph(t)}{e^{h_0}\ph(z)+\ph(t)}
+ \left(P_0+\frac{VS+WT_0+VWU}{\mathcal D}\right),\\
+ S&=D_1H_2(t)+D_2H_1(t)-P_0\alpha D_0,\\
+ T_0&=E_1H_2(z)+E_2H_1(z)-P_0(1-\alpha)E_0,\qquad
+ U=D_1E_2+D_2E_1 .
+\end{align*}
+In this display $E_0$ is the right variance coefficient.
+The two variances are the same at every ordinate. We can therefore
+sum signed coefficients before applying their variance intervals.
+
+With $w_0=.5$, Taylor expansion gives the enclosure
+\[
+ D_k(z)\in\frac{H_{k+2}(z)}2+
+ \sum_{l=3}^5\frac{I_l H_{k+l}(z)}{l!}
+ +[-1,1]\frac{w_0^4}{720}
+  \max_{|v|\le w_0}\frac{|H_{k+6}(z-v)|\ph(z-v)}{\ph(z)} .
+\]
+Here $I_l=[-w_0^{l-2},w_0^{l-2}]$ for odd $l$ and $I_4=[0,w_0^2]$.
+The same moments $\E\xi^l/V$ occur for each $k$, allowing a common
+interval in the three terms of $S$ before multiplication. The right
+branch is treated in the same way. Jensen gives
+$\mathcal D\ge.9945$ and the centered exponential bound above gives
+an upper bound independent of $\alpha$. Since $VW\le.0055(V+W)$,
+each variance coefficient can absorb $.0055|U|$ in both directions.
+For a fixed interval divisor, linear interpolation between endpoint
+enclosures of an affine numerator encloses its quotient throughout
+the interval in $\alpha$. In $h_0$, the exact integrand can also
+be written as
+\[
+ \frac{e^{h_0/2}\ph(z)\ph(t)(A_1B_2+A_2B_1)}
+      {e^{h_0}\ph(z)A_0+\ph(t)B_0}.
+\]
+The positive weight $w(h_0)$ multiplying $A_1B_2+A_2B_1$
+satisfies $|w'|\le w/2$ and $|w''|\le w/4$ by differentiation. Linear interpolation on a mesh of width $.1$
+therefore costs at most $.1^2e^{.05}/32<.0004$ times the interpolated
+sum of absolute integrand bounds.
+
+For the exact two-branch integrand the observation trapezoid of
+spacing $.02$ on $|z|,|t|\le14$ costs below $10^{-11}$ in $F^0$.
+Indeed, the signals span at most $13.1$. On $|\Im z|\le.2$ rotate
+the likelihoods about the midpoint of this span to get a denominator
+modulus at least $\cos(1.31)>.25$ times the sum of absolute weights.
+On either edge cancel the left likelihood against the denominator
+and use the right mass $j\le1$. The integral of the modulus is below
+$10^{13}$ by integrating $(16+2|s|)^3\ph(s)$ with multiplier
+$4e^{.02}/.08$ in the real right noise $s$. Shifting each nonconstant
+Fourier integral of the periodization to the decaying edge and
+summing gives error at most $2\cdot10^{13}/(e^{20\pi}-1)$.
+For omitted mesh points keep the Gaussian on the distant side.
+The same polynomial tail integrated from $13.46$ covers the mesh,
+including one additional step and the $.5$ signal radius, and
+costs below $10^{-21}$ for either mass at most $7\cdot10^6$.
+
+
+\subsection{A switch whose next center may exceed 41}\label{tie6:terminal}
+
+The last comparison concerns a switch $p\in[31.59,32.36]$ and
+its successor $c$. Here we assume the preliminary spacing bound
+$c-p>5.8$ that the finite propagation below verifies before applying
+this comparison. In particular $c>37.3$. The branch on $[p,c]$
+has center below $41$, by the earlier argument at $p$. It is a
+later exterior branch. Write $u=T(c+)=c+D$ and $V_*=R(u)$.
+The continuation estimate gives $2.5\le D<5.85$ and $V_*<.24$,
+since the successor center $a$ exceeds $25$. The incoming slope
+through $a$ is below $.074$.
+
+Even if $a>41$, we can still use the bound
+$T(a+x)-a\le.20x$ through $x=1.2$ from Section~\ref{cont6:near}.
+Indeed the comparison on this short interval uses only $R(a)<.22$.
+The price at signal $a$ is at most $.22+.04(1.2)^2$, below $.35$,
+$.036(4-1.2)^2$ and $.16+.033(3.55-1.2)^2$. These comparisons
+exclude all other components. Within this component the signal
+displacement is below $.972$, and the local curvature and displacement
+tests in that section apply independently of the location of $a$.
+
+Keep the portion of the suffix through $c+W$, where
+$W=\min(4.7,D+1.2)$, and let $q=Q(c+W)/Q(c)$. On that portion
+\[
+ 0\le T(c+x)-u\le .074x+.126(x-D)_+\le.499 .
+\]
+Its conditional signal variance is below $.007$. Indeed the
+conditional excess is stochastically dominated by an exponential
+of rate $r=37.3/25$ by the density ratio. Integrating the squared
+bound at $D=2.5$ under this law gives
+\[
+ .074^2\frac2{r^2}+e^{-2.5r}
+ \left[2(.074)(.126)\left(\frac2{r^2}+\frac{2.5}{r}\right)
+ +.126^2\frac2{r^2}\right]<.007 .
+\]
+Write $d=u-m_-$, with $m_-$ the mean on $[p,c]$, let $g$ denote
+the gap to the retained right mean and set $A=25/c$. Then
+\begin{align*}
+ d\le g&\le d+\delta,\qquad
+ \delta=.074 A+.20 A\,Q(c+D)/Q(c),\\
+ F_c&\le D-\tau(c)+\delta+q(2A+2.4+2.45).
+\end{align*}
+Indeed, truncating the excess lowers expectations of increasing
+functions. The untruncated excess has mean at most $A$, as does
+the new excess after either $D$ or $W$. For the omitted part use
+$T(c+x)-u\le2(x-D)_++\sqrt6$ by testing the trace, and
+$(W-D)_+\le1.2$.
+
+The exact cost of the right trace equals $V_*+.04D^2$. Use
+\eqref{tie6:debit} on the left with the preceding gap and with the
+unstructured higher mass ratio $1/b$, $b=Q(p)/Q(c)-1$. For a lower
+bound on $V_*$ look at observation $u-z$ for $z>0$. In units of
+$Q(c)\ph(z)$ the left branch contributes at least
+$B=.99449 b\exp(dz-d^2/2)$ by Jensen and the variance bound.
+Every preceding signal lies at least $d-.5$ below $u$. Set
+$H=(d-.5)B/(1+B)$. Whenever $zH\ge1$, the inequality
+$(w+H)e^{-zw-w^2/2}\le H$ for $w\ge0$ shows that $u-h(u-z)\ge H$.
+Thus, a lower bound for $V_*$ follows by integrating $H^2\ph(z)$
+on this set.
+
+Finally use the lower bound from \eqref{tie6:force} with masses
+$b,1-q$ in the restricted integral. On the middle observation interval
+only order was used to add more distant signals. For the negative
+terms involving the omitted suffix and the left branch, the separation
+is at least $\max(4.2,g-.5)$ since the omitted signals exceed the
+retained mean. With $h_1=\max(4.2,g-.5)-.261$ the loss is at most
+$25(h_1^2+3)\ph(h_1)(b+q)$. For the earlier population against the
+entire right side use $h_1=g+g_p-1-.14$ and replace $b+q$ by $1/Q(c)$.
+Indeed, the separation is also at least $8.4$ in this last comparison
+by the two jumps at $p,c$. The other incident-pair bounds are
+unchanged. This supplies the two force estimates without assuming
+a complete branch on the right.
+

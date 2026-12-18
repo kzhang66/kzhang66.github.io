@@ -1,0 +1,92 @@
+\section{An offset equation for the means at a jump}\label{sec:tie100}
+The centers need not be the conditional means. We pass from one to the other by an identity which also avoids evaluating either one-sided trace at an unknown signal.
+
+Write $m(c)$ for the minimized row price and let $a$ be a complete branch, named by its fixed point. Write $\mu$ for its conditional mean signal, $X_a$ for the source conditioned on this branch, and let $t$ be the unique argument on it satisfying $T(t)=\mu$. For either endpoint $c$ let $Y=|c-X_a|$. Put $\alpha=.021,\ \beta_1=.042$ and use Theorems~\ref{th:outer100} and~\ref{th:lower100}. Then
+\begin{equation}\label{eq:tie100}
+\begin{split}
+ m(c)&=K(c-\mu)^2+R(\mu)-L_a(c),\qquad
+ L_a(c)=2K\int_t^c(T(x)-\mu)\dd x,\\
+ K\alpha(\E Y)^2&\le L_a(c)
+ \le K\{\beta_1(\E Y)^2+(\beta_1-\alpha)\Var Y\}.
+\end{split}
+\end{equation}
+Indeed integrate $m'=2K(x-T(x))$ from $t$ to $c$. For the bounds reflect to put $c$ on the right. The integral divided by $2K$ in the definition of the debit, that is $L_a(c)/(2K)$, equals the integral of $(T(x)-\mu)_+$ over the cell. For the upper bound write $T(x)=\alpha x+H(x)$ with $H$ increasing and Lipschitz with constant $\beta_1-\alpha$. Separate the two positive parts and apply Jensen to the second using $\E(H(x)-H(X_a))_+\le(\beta_1-\alpha)\E(x-X_a)_+$. For the lower bound integrate $T(x)-\mu$ on $[c-\E Y,c]$. The uniform variable there stochastically dominates $X_a$. Indeed $Y$ has increasing hazard by log concavity, hence its expected residual life at $v$ is at most $\E Y$, giving $\E Y\le v+\Pr(Y>v)\E Y$. Thus the contribution of $H$ is nonnegative and the linear part gives the stated bound. The hazard assertion also follows directly by integrating the decreasing density ratio at a positive translation over translations.
+
+For a jump from left mean $\mu_i$ to right mean $\mu_j$, write $g=\mu_j-\mu_i$, $e=c-(\mu_i+\mu_j)/2$. Subtraction gives the equation used below:
+\begin{equation}\label{eq:offset100}
+              .08g e = R(\mu_j)-R(\mu_i)+L_i(c)-L_j(c).
+\end{equation}
+In particular large common estimation risks cancel to first order. The other equation in the next section uses the force integrated over the entire suffix.
+
+\subsection{Half-line bounds at an unknown mean}
+Here are details of \texttt{rank/tie100.hpp}. Each packet used in the two-sided tests is a complete branch centered within $[-41,41]$. By Lemma~\ref{lem:variance100} one may use the diameter $D=.50$, conditional signal variance bound $V=.0102$ and source variance bound $\min(5.75,\text{length}^2/12)$. Also $R(\mu)<.30$ by the same estimates. Each side of the packet is separated from other signals by more than $4.2$. The packet has mass above $e^{-40}$ by keeping a unit source interval next to its center on the side towards zero. At observation $\mu+z$ write $H(z)=h_T(\mu+z)-\mu$. Thus $|H(z)|\le2|z|+11$ by conditional Jensen as in the proof of Theorem~\ref{th:outer100}.
+
+For the centered signal $W$ in its own packet put
+\[
+ F(z)=\E e^{zW-W^2/2},\; 
+ A(t)=1+V(e^{Dt}-1-Dt)/D^2,\; 
+ B(t)=\min\{D,V[D/2+(e^{Dt_+}-1)/D]/E_0\},\quad E_0=.9949 .
+\]
+Then
+\[
+ E_0\le F(z)\le A(|z|),\qquad
+                  -B(-z)\le F'(z)/F(z)\le B(z).
+\]
+The first pair follows by Jensen and the exponential series using centering. For the second note $|F'(0)|\le DV/2$, $0\le F''(z)\le V e^{D|z|}$ and use monotonicity of the packet posterior.
+
+Let $N_+(z)$ denote the integral of $w e^{zw-w^2/2}$ over all higher packets, $w=T(X)-\mu$, divided by the mass of the current packet. Use the reflected definition for $N_-$. At $b=1.65$ the full posterior satisfies $|H(\pm b)|<2.48$ by monotonicity and $\bar\Phi(b)>.049$ (sum lower rectangles to 6 with spacing $.001$). Hence
+\[
+ (1-2.48/4.2)N_+(b)
+ \le(2.48+D)A(b)+(1+2.48/4.2)e^{-8.4b}N_-(-b)
+\]
+and the reflected estimate holds. Solving these two inequalities and transporting likelihood ratios gives
+\[
+ N_+(z)\le8 e^{4.2(z-b)}\quad(z\le b).
+\]
+This step eliminates the potentially enormous ratio of distant packet masses to the current one.
+
+For the positive observation half let the next mean be at distance $l$, with packet mass ratio $r$ relative to the current one. First use these two packets alone and let $\pi$ be the posterior weight on the second. Its odds are
+$r e^{l(z-l/2)}F_2(z-l)/F_1(z)$.
+At $0\le z\le l+b$, upper and lower estimates on the positive part of $H(z)$ are
+\[
+\begin{split}
+ U(z)&=(1-\pi)B(z)+
+ \pi\left(l+B(z-l)+(1+(l+D)/4.2)\cdot 8 e^{4.2(z-l-b)}/E_0\right),\\
+ D_*(z)&=\left[\pi(l-B(l-z))-B(0)-
+              (1+(l+D)/4.2)8 e^{-4.2(z+b)}/E_0\right]_+ .
+\end{split}
+\]
+For the upper estimate discard all lower packets and use the $N_+$ estimate at the next packet. The two-packet mean $H_{12}$ is at least $-D$. Thus the extra posterior numerator, relative to that mean and divided by the two-packet density, is at most
+$\pi(1+(l+D)/4.2)N_+(z-l)/E_0$.
+Similarly, discard the higher packets before estimating the opposing side for the lower bound. On this half the negative part of $H$ is at most $B(0)+8e^{-4.2b}/E_0$, whose squared integral costs less than $.000059$. If the next packet is unspecified with total higher mass ratio at most $r$, use zero below and
+\[
+ \min\{2z+11,B(z)+r E_0^{-1}\max(4.2,z+1)e^{(z^2-(4.2-z)_+^2)/2}\}
+\]
+above, by maximizing the likelihood times the distance over distances at least $4.2$.
+
+The basic table uses distance bins of width $.01$ from $4.2$ to $12.6$, mass ratio knots $\exp(j/100)$, $-1800\le j\le1800$, and observation spacing $.005$ through 8. For each bin $[l_-,l_+]$ take the minimum exponent $l(z-l/2)$ at an endpoint and its maximum by projecting $z$ on the bin. Use $E_0$ and $A$ at the largest absolute argument to bound the two likelihood factors in the odds. Insert adverse endpoints in $U,D_*$ and use $2z+11,0$ past $l_-+b$ with the equality bin permitted the crude bounds. The exact positive part of the posterior is increasing, hence the right and left endpoints give upper and lower rectangle estimates for its square. With midpoint $x$ use mass bounds equal to mesh width times $\ph(x)$ times $1+3\cdot10^{-6}z_{\rm right}^2$ and $1-3\cdot10^{-6}$, respectively. These follow from Jensen below and integrating $\cosh(xt)$ over a centered bin above. Use monotone envelopes in distance by running maxima over higher bins for the upper estimate and minima over lower bins for the lower estimate. In the mass ratio use the first upper or last lower knot respectively, valid by increasing bounds in $\pi$. Use the trivial bounds $0,.30$ on an untested side. The reflected test adds the opposite half.
+
+\subsection{A refinement using centered second moments}
+In \texttt{rank/sharp.hpp} consider the same half with distance bin $[l_-,l_+]$ inside $[6.15,8.55]$ and a variance bound $v$ valid for \emph{both} packets. Use the least admissible choice in $\{.0039,.0065,.0102\}$ with the safety in the file. For either centered packet put $a=z$ or $a=z-l$ as appropriate. In terms of a signal offset $w$ set $t=a-w/2$ and $\psi_j(x)=\sum_{i\ge0}x^i/(i+j)!$. Then
+\[
+             F'(a)=\E[W^2 t\psi_1(Wt)],\qquad
+ F(a)-1=\E[W^2(t^2\psi_2(Wt)-1/2)].
+\]
+These identities use centering. Bound the two factors multiplying $W^2$ by intervals $A_i,B_i$ for packet $i=1,2$. Subdivide $[-.5,.5]$ in steps of $1/64$ and use endpoint products with the increasing $\psi_j$ (by their integral remainders), taking the hull. The $z-l$ argument is centered at the nearest $.004$ mesh point to $z-(l_-+l_+)/2$ with radius $.00601$, sufficient since every bin midpoint differs from its mesh projection by $.001$.
+
+Let $\pi_0$ use the single-point odds $r e^{l(z-l/2)}$, and $h_0=l\pi_0$. The exact deviation $H_{12}-h_0$ has numerator
+\[
+     (1-\pi_0)[F_1'-h_0(F_1-1)]
+         +\pi_0[F_2'+(l-h_0)(F_2-1)]
+\]
+and denominator at least $1-.50001v$. Thus for an upper bound keep the positive parts of $A_1-h_0 B_1,A_2+(l-h_0)B_2$, multiplying by $v$ and the upper probability factors before division. Keep negative parts analogously below. Use interval products with $h_0\in[l_-\pi_{0,-},l_+\pi_{0,+}]$ and $l-h_0\in[l_-(1-\pi_{0,+}),l_+(1-\pi_{0,-})]$. These bounds apply at mass ratio knots. At an intervening ratio use the two neighboring knots since $H_{12}$ itself increases with that ratio. Add the same far and opposing errors as before, bounding the far probability factor by one. The observation grid now has spacing $.004$ through 7, always below $l_-+b$, and the mass knots are $\exp(j/65)$ for $|j|\le715$. Intersect with the basic bounds.
+
+\paragraph{Source comparisons and rounding.}
+For the debit in Eq.~\eqref{eq:tie100} reflect to give right endpoint $c$ and length $L$. The mean distance
+\[
+ c-25\frac{f(c-L)-f(c)}{\Phi(c/5)-\Phi((c-L)/5)}
+\]
+increases with both $c,L$ by the density ratio in the distance coordinate. Round both to a $.005$ grid outwards, using reflected Gaussian tail differences for $c<0$. The source tail is integrated to $75$ by Simpson panels of width $.005$. On the integration interval the relative fourth derivative is bounded by 90 and each panel's density ratio is below $1.02$. The omission relative to tails through $48$ is below $10^{-26}$ by Mills. The resulting mean error is below $10^{-6}$ with the exponentials of Theorem~\ref{th:outer100} and binary64 accumulation. Indeed the tail difference for a cell of length above 4 retains at least $.4$ of the larger term, and the sum of endpoint densities divided by cell mass is below 5 by integrating one unit at the closer end or using a unit interval about zero when available.
+
+In the tables ordinary exponentials have relative error below $3\cdot10^{-11}$ by the same scaled series. The two $\psi_j$ are evaluated by series through degree $16-j$ at $|x|\le .05$, and by their exponential formulas elsewhere. The minimum denominator $x^2$ in the latter formula exceeds $.0025$, and for $|x|\le .5$ the numerator error is below $6\cdot10^{-11}$. For $.5<|x|\le4.6$ the exponential's absolute error is below $3.1\cdot10^{-9}$, with $|t|\le9$. These estimates and elementary rounding fit the $2\cdot10^{-6}$ padding in each coefficient interval (for $|x|>.5$ use $(e^{|x|}+1)/x^2<11$ on the indicated range). The table sums use at most 1751 nonnegative terms. In the basic test the upper and lower probabilities have absolute errors below $10^{-8}$ by the relative sensitivity of odds and $F\ge.9949$, in fact below $2\cdot10^{-10}$ using the two likelihood factors and knot errors. For the centered test, the form $1/(1-.50001v)$ gives the same probability error bound for the single-point odds. Direct products in the resulting signal bounds cost below $2\cdot10^{-8}$ in absolute error, including the far exponential term on the basic table where its multiplier is below 36. One may charge $10^{-6}$ for the squared integrals since all retained signal bounds are below 52 and the direct products use the relative exponential errors above. Upper sums add $.000069$ or $.000061$ covering this, the negative part and the Gaussian tail beyond 8 or 7. Lower sums subtract $10^{-6}$. Knot comparisons enlarge the input ratios by relative $10^{-6}$ in either direction, and the distance grids use an outward allowance of $10^{-7}$ or greater. The final offset numerator carries an extra $10^{-6}$ on both sides.
+

@@ -1,0 +1,33 @@
+Sixth-order remainder multiplier 8.930620029923e-05 < .00009
+Combined density slack 1.021735439613 < 1.04
+Absolute operation majorant 395.7461589009 < 400
+Integrated allowance 4.115760052569e-06 < 5e-06
+Weight interpolation 0.0003285222176175 < 0.0004
+Log series tail 1.504621342677e-21 < 3e-21
+Translation and arithmetic error 0.002937410338333 < 0.003
+Incoming source displacement bound 13.43115464632 < 14.6
+Outer trace displacement (unconditional) 40.818 < 41
+Positive-strip threshold 1.360714285714 < 1.451
+Square trace debit 5.436309970264e-05 < 5.9e-05
+Two-sided posterior bound 7.412415582796 < 8
+Retained terminal packet variance 0.006413799410466 < 0.007
+Terminal gap expansion including bin overlap 0.06481705306122 < 0.08999
+Far cubic leading constant squared 78.125 < 48841/625
+Far cubic second coefficient squared 45.83666232704 < 49
+Far cubic last coefficient squared 1303.79839508 < 1369
+Reciprocal tail at c=34.5 384939639924 < 1000000000000.0
+Dropped remote tails 4.571094916242e-38 < 1e-23
+Remote negative cutoff 2.275186154351e-81 < 1e-50
+Argument for s <= 3.3486 1.032765721531 < 517/500
+Max cut derivative 1.323053322899 < 1.34
+Max width derivative 1.323053322899 < 1.34
+Max profile derivative 1.37522199915 < 1.39
+Readout cut padding 0.00067144 < 0.00068
+Readout profile padding 0.00069749 < 0.00071
+Cell 1 conditional mean derivative 1.888485943211 < 2
+Cell 1 distance allowance 0.001618571457549 < 0.0022
+Cell 1 mean allowance 0.0009472314575487 < 0.0015
+Cell 10 conditional mean derivative 1.96131867958 < 2
+Cell 10 distance allowance 0.001655060658469 < 0.0022
+Cell 10 mean allowance 0.0009837206584694 < 0.0015
+PASS: exact rational side checks
