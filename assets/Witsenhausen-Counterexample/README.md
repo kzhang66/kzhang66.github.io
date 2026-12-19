@@ -13,7 +13,20 @@ How can we construct a pair of globally optimal control laws when the first cont
 
 The December 18, 2026 manuscript is archived on Zenodo as an open-access preprint. The [version-specific DOI](https://doi.org/10.5281/zenodo.25402366) identifies the exact v14 PDF. The [all-versions DOI](https://doi.org/10.5281/zenodo.25402365) resolves to the latest archived version. The Zenodo record is licensed under CC BY 4.0.
 
-The two citations below refer to the same manuscript. The Zenodo citation follows the deposit metadata, which lists Kaiqing Zhang as the human creator. The original manuscript citation reflects the byline of the paper, which credits GPT-6.3 Astra (OpenAI) and Kaiqing Zhang. The AI attribution and disclosure in the archived PDF are unchanged.
+The two citations below refer to the same manuscript. The original manuscript citation reflects the byline of the paper, which credits GPT-6.3 Astra (OpenAI) and Kaiqing Zhang. The Zenodo citation follows the deposit metadata, which lists Kaiqing Zhang as the human creator. The AI attribution and disclosure in the archived PDF are unchanged.
+
+**Original manuscript citation**
+
+```bibtex
+@misc{astraZhang2026witsenhausen,
+  author = {{GPT-Astra 6.3 (OpenAI)} and Zhang, Kaiqing},
+  title  = {A Constructive Solution to {Witsenhausen's} Counterexample},
+  year   = {2026},
+  month  = dec,
+  date   = {2026-12-18},
+  url    = {https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Witsenhausen-Counterexample}
+}
+```
 
 **Zenodo citation (DOI)**
 
@@ -27,19 +40,6 @@ The two citations below refer to the same manuscript. The Zenodo citation follow
   version   = {v14},
   doi       = {10.5281/zenodo.25402366},
   url       = {https://doi.org/10.5281/zenodo.25402366}
-}
-```
-
-**Original manuscript citation**
-
-```bibtex
-@misc{astraZhang2026witsenhausen,
-  author = {{GPT-Astra 6.3 (OpenAI)} and Zhang, Kaiqing},
-  title  = {A Constructive Solution to {Witsenhausen's} Counterexample},
-  year   = {2026},
-  month  = dec,
-  date   = {2026-12-18},
-  url    = {https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Witsenhausen-Counterexample}
 }
 ```
 
