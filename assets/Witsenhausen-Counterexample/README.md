@@ -19,7 +19,7 @@ The two citations below refer to the same manuscript. The original manuscript ci
 
 ```bibtex
 @misc{astraZhang2026witsenhausen,
-  author = { {GPT-Astra 6.3 (OpenAI)} and Zhang, Kaiqing},
+  author = { {GPT-6.3 Astra (OpenAI)} and Zhang, Kaiqing},
   title  = {A Constructive Solution to {Witsenhausen's} Counterexample},
   year   = {2026},
   month  = dec,
@@ -45,12 +45,12 @@ The two citations below refer to the same manuscript. The original manuscript ci
 
 ## Verification and research records
 
-- [Lean 4 sources, theorem index and build instructions](../Lean/) cover the construction, the structure of optimal signals and the cost of implementation. See the [independent rebuild on a second machine](../Lean/reproduction/).
+- [Lean 4 sources, theorem index and build instructions](../Lean/) cover the construction, the structure of optimal signals and the cost of implementation. See the [rebuild on a second machine](../Lean/reproduction/).
 - [Previous versions](Previous%20versions/Index.md) include a [research timeline](Previous%20versions/Timeline.md) and [file records](Previous%20versions/File-records.csv) with dates and SHA-256 digests.
 - [OpenTimestamps records](../timestamps/) identify earlier versions by their SHA-256 digests.
 - [Witsenhausen leaderboard](https://witsenhausen.org/leaderboard.html) reports the performance of submitted numerical controllers.
 
-At the classical parameters, the computer-assisted argument in Section 6 gives a sharper lower bound than the unconditional Lean result. The [formalization guide](../Lean/#what-has-been-proved-in-lean-at-the-classical-parameters) lists the additional hypotheses for the 24-decimal interval and the action estimates.
+At the classical parameters, the computer-assisted argument in Section 6 gives a sharper lower bound than the unconditional Lean result. The [formalization guide](../Lean/#cost-bounds-at-the-classical-parameters) lists the additional hypotheses for the 24-decimal interval and the action estimates.
 
 
 ## Compiling the manuscript
