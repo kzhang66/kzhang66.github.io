@@ -90,4 +90,4 @@ The script checks the source hashes, builds the dependency closure, and prints t
 
 ## Scope of the source archive
 
-The v14 archive contains 12,166 project modules, including intermediate lemmas and conditional results. Its compilation records come from incremental builds. The clean builds documented above cover the 24 declarations indexed under Sections 2–5, the receiver results and label 6.1-coarse, together with the 7,160 modules that they require.
+The v14 archive contains 12,166 project modules, including intermediate lemmas and conditional results. A [second machine](reproduction/) compiled all of them from source in an empty build directory, and `check.py all` passed there for the 28 indexed declarations.
