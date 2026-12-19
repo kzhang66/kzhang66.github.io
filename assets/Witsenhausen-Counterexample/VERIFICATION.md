@@ -27,7 +27,7 @@ The interval calculation in Appendix E.9.3 uses the contrapositive. If a certifi
 
 ## Checks recorded for an earlier v14 build
 
-The following historical transcripts in checks/v14 refer to a previous 182-page build. Earlier transcripts remain in their original directories.
+The following historical transcripts in checks/v14 refer to a previous 182-page build. Earlier transcripts remain in their original directories. For the current build, the identity tests, the fits, the cost checks, the trace test and the continuation programs were rerun, and their transcripts are in [checks/reproduce](checks/reproduce/README.md).
 
 - The project, the single-file TeX edition and the separate source archive produced identical text, figures and link destinations on all 182 pages. The two reading copies were compared with the complete PDF one page at a time. See editions.txt and reading.txt.
 - Among numbered statements, only the hypothesis of Lemma E.14 changed. The only changed proof environment is its proof. The equation numbers, labels and order of results are unchanged.
@@ -40,4 +40,4 @@ The following historical transcripts in checks/v14 refer to a previous 182-page 
 
 A separate Lean 4 project covers part of the analysis, including the corrected form of Lemma E.14 and its use with positive weights. The project records also cover the main construction, convergence of the actions, tail jumps and the leading cost under the gain constraint. The formalization may use different estimates or proofs. The full numerical certificate of Theorem 6.1 has additional dependencies. The corresponding source snapshot is available in [assets/Lean](../Lean/).
 
-The complete localization pipeline in audit/reproduce.sh was rerun for this revision on December 19, 2026. All 26 commands completed, and every output with an archived transcript agrees with that transcript. The new transcripts and a command-by-command comparison are in [checks/reproduce](checks/reproduce/README.md). The paper uses different arguments to enclose a feasible cost, bound its gap to the optimum, and compare the two actions with those of every optimum.
+The complete localization pipeline in audit/reproduce.sh was rerun for this revision on December 19, 2026. All 26 commands completed, and every output with an archived transcript agrees with that transcript. The identity tests, the regeneration of the ten fits, all 52 cost checks and the trace test were also rerun. The new transcripts and a command-by-command comparison are in [checks/reproduce](checks/reproduce/README.md). The paper uses different arguments to enclose a feasible cost, bound its gap to the optimum, and compare the two actions with those of every optimum.
