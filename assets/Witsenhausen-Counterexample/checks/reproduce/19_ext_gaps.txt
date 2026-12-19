@@ -1,0 +1,6 @@
+trace through 740 lower 0.226146491964
+trace through 780 lower 0.231697890161
+half curvature, derivative margin, risk margin 0.134131250828 0.0504048590057 0.0643834843714 
+switch 350 to 550 margin 1.65704316019
+switch 550 to 1000 margin 0.0718929810194
+switch 550 to 1000 margin 0.0905016351042

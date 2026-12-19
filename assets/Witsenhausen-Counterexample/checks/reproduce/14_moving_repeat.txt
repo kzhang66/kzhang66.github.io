@@ -1,0 +1,41 @@
+twelve 0
+twelve 1
+twelve 3
+twelve 2
+twelve 4
+twelve 5
+twelve 7
+twelve 6
+twelve 9
+twelve 8
+twelve 10
+twelve 11
+twelve 12
+twelve 13
+twelve 14
+twelve 15
+twelve 16
+twelve 17
+twelve 18
+twelve 19
+twelve 20
+twelve 21
+twelve 22
+twelve 23
+twelve 24
+twelve 25
+twelve 26
+twelve 27
+twelve 28
+twelve 29
+twelve 30
+twelve 31
+twelve 32 panels, rational row lower bounds 0.023637309 0.072878398 endpoint upper 0.012841202 squared norm upper 6.65570839
+thirteen 1
+thirteen 0
+thirteen 2
+thirteen 3
+thirteen 4 panels, rational row lower bounds 0.040876586 0.079632908 endpoint upper 0.01530797 squared norm upper 6.918073138
+local 0
+local 1 panels, rational row lower bounds 0.043168609 0.091207234 endpoint upper 0.014518938 squared norm upper 6.802701403
+all strengthened panel checks passed

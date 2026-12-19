@@ -1,0 +1,9 @@
+incumbent upper 0.9407331618367
+short 5.2 lower 1.34424415339
+short 7 lower 1.01971107967
+short 7.7 lower 1.046767338299
+short 7.9 lower 1.008738844513
+delta 0.9 lambda 0 lower 0.8955530927101
+delta 0.15 lambda 0 lower 0.9274133004087
+delta 0.05 lambda 0 lower 0.9448800847516
+delta 0.05 lambda 0.125 lower 0.9419956654193

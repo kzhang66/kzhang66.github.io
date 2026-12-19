@@ -1,0 +1,7 @@
+different cells 0.044569974764
+phase/arc.txt
+gap floor 5.4028126406 height ceilings 0.826094164117 2.966122483 paired lower 0.177714774192
+extrapolate/wide13.txt
+gap floor 5.4028126406 height ceilings 0.826094164117 2.966122483 paired lower 0.124208914789
+ext/extarc.txt
+gap floor 5.4028126406 height ceilings 0.826094164117 2.966122483 paired lower 0.124208914789

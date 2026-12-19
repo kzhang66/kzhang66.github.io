@@ -1,0 +1,4 @@
+Raw coefficient sums checked.
+Terminal density, analytic tails, Jacobians and residual charges checked.
+Interpolation norm bounds checked.
+Uniform row, force and norm budgets checked.

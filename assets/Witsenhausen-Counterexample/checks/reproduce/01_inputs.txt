@@ -1,0 +1,8 @@
+arc.txt: 6 identical copies, SHA-256 1c38a7ebe474725df568e79d12b6f84abfcccb739718752cf4e93424b53578e3
+wide13.txt: 4 identical copies, SHA-256 6a4fbc20458fc6107d1f74b66f8419f5a6e3092ccb889aa83f7344ccec57a299
+extarc.txt: 6 identical copies, SHA-256 5cdd895e6e4807d8bbe7d3a6d757a54528810c61b09c34c667767f99d7f8ab86
+lift13.txt: 5 identical copies, SHA-256 fe65b05660cefe84019e9cbfd0f87fc76cb26023e5ea6a5fc1946fd76ad7953c
+I94.json: 4 identical copies, SHA-256 7774a250e31be1fd1e360e4d771c0f2ccc8cbaf1a429ef702d5ef42643399db2
+rule.txt: 5 identical copies, SHA-256 d11fe3b982a0d3cc0ee368df62efd83e4205bf018aa3b1d140c3942361216666
+gridrisk.txt: 2 identical copies, SHA-256 e4711a62dcb37b470bf3f09eb0e050093565efe30c14ef285fe32c8ca411d2d3
+Final arithmetic in Theorem 6.1 passed.

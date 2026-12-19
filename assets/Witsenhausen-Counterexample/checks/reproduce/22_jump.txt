@@ -1,0 +1,12 @@
+Integral lower 0.06194327424357279672318480713
+Overlap upper 0.1581344708177504727152787901
+Integer comparisons passed
+All nominal phase, alignment, endpoint and lift tests passed in rational arithmetic.
+12, first budget 1.0632968557798061e-09
+12, second budget 2.124532725302937e-11
+13, wide budget 5.927069815585282e-15
+Sixth switch contradiction. Old cost > .659, trial cost < .656.
+Local at 47.0 budget 3.043439026614585e-21 lower trace 44.45416550536
+Local at 48.5 budget 1.1723064808352749e-22 lower trace 44.524514902045
+All original transfer thresholds passed.
+Retaining the omitted-cost lower bound gives 8.2864230032e-23

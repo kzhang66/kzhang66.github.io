@@ -1,0 +1,8 @@
+ODE lower 0.35040107927534
+Verified 8200 grid entries. Separation 0.71522198353385 0.5487005595019 0.34479906007939
+High barrier slack 0.00087118170298273
+Mixed restricted comparison after subtraction 0.015300668238415
+Tilted projection slack 0.0015007430639298
+All scalar inequalities verified.
+floor 16579261002 units 1/100000000000
+Lower bound 24864891503/150000000000 > 3315318867/20000000000

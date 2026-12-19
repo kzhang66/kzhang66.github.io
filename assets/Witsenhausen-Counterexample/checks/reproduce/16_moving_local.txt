@@ -1,0 +1,7 @@
+local 1 rational ratios > 0.043168609 0.091207234 G < 0.014519038 q^2 < 6.802702403
+local LDL pivots, rounded down to 6 decimals [0.00123, 0.036692, 0.136132, 0.13552, 0.097244, 0.008528, 0.021654, 0.084599, 0.135613, 0.071822, 0.001073]
+gives .060 V_in^2 + .085 V_out^2 + .020 W^2 before linear residuals
+debit = 3.095190285439014e-25 remaining V_in², V_out², W² 0.055 0.08 0.015
+debit = 2.1808675487449277e-27 remaining V_in², V_out², W² 0.019 0.044 0.019
+debit = 3.4940957215118275e-28 remaining V_in², V_out², W² 0.0 0.025 0.0
+conditional no-fill bounds |s-d|<2.09e-8, |v6|<.000992, V<2.82e-11, W<5.40e-11
