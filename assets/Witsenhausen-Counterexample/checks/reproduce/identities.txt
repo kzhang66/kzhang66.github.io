@@ -1,0 +1,4 @@
+Indexed expectations 264
+Distinct labels and referenced targets 352 297
+Score, posterior derivatives and projection at 191 observations passed
+Exchange, projection coefficient, jump comparison, search width, affine and kernel checks passed

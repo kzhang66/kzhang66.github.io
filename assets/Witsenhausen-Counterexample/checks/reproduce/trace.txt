@@ -1,0 +1,10 @@
+The three weight routines agree. Both interval tests use the same grid.
+445 weights checked. Computed minimum 4.5399929762479216e-05 and maximum 3.0041660239480397.
+binary lower margin 0.0933546050369
+prepared lower row bounds
+first entry comparison lower outside saved cells 0.0005002099719693
+The 11,963 remaining cells match the archived digest.
+price checked
+binary checked
+saved prices checked 0
+relative gain, 11963 cells, minimum 0.0012439121160237

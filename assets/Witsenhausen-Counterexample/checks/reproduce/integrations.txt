@@ -1,0 +1,76 @@
+File digests match.
+All ten old intervals match the v9 endpoints.
+1 -5.001733e-6 -5.001733e-6 2.321350e-19 2.590000e-21 6.322406e-18 total 6.557130e-18
+16.54570 16.21860 16.03862 
+2 -4.698488e-7 -4.698488e-7 1.616388e-16 2.384204e-16 6.330017e-18 total 4.063892e-16
+16.65825 16.01022 16.00640 
+extra 0.166922310095540817683694 0.166922310095540817683696 saving 2.36388154E-16 2.36388158E-16
+fit minus optimum 1.3731E-23 1.5831E-23
+original minus optimum 4.06389231731E-16 4.06389233831E-16
+extra minus optimum 1.70001075731E-16 1.70001077831E-16
+3 -1.872085e-8 -1.872086e-8 3.646414e-15 7.440000e-22 8.690200e-18 total 3.655105e-15
+16.49920 16.22070 16.12841 
+4 7.808824e-10 -7.808080e-10 2.119501e-14 6.857716e-14 9.525748e-18 total 8.978170e-14
+15.97713 16.06597 15.98893 
+extra 0.477670954731589920882781 0.477670954731589920882783 saving 6.8340469469E-14 6.8340469474E-14
+5 6.220436e-11 -6.222510e-11 8.577138e-14 5.289953e-17 7.366860e-18 total 8.583165e-14
+16.97864 16.73221 16.05114 
+
+Upper first RMS vs I 1.2572730850816074e-07
+Upper second RMS vs I 1.4571052673286046e-05
+Upper vs all optima (v9 Thm 6.2) 0.00013012572730850816 0.00018457105267328605
+
+fit-1-1 verified
+fit-1-0 verified
+P-1-90 verified
+P-1-180 verified
+U-1-360 verified
+P-1-360 verified
+S-1-360 verified
+fit-2-1 verified
+submitted-1 verified
+other-1 verified
+fit-2-0 verified
+P-1-720 verified
+P-2-90 verified
+P-2-180 verified
+P-2-360 verified
+U-2-360 verified
+S-2-360 verified
+submitted-2 verified
+other-2 verified
+fit-3-1 verified
+fit-3-0 verified
+P-2-720 verified
+P-3-90 verified
+extra-2 verified
+P-3-180 verified
+P-3-360 verified
+U-3-360 verified
+S-3-360 verified
+submitted-3 verified
+fit-4-1 verified
+other-3 verified
+fit-4-0 verified
+P-4-90 verified
+P-3-720 verified
+P-4-180 verified
+P-4-360 verified
+U-4-360 verified
+S-4-360 verified
+submitted-4 verified
+other-4 verified
+fit-5-1 verified
+fit-5-0 verified
+P-5-90 verified
+P-4-720 verified
+extra-4 verified
+P-5-180 verified
+P-5-360 verified
+U-5-360 verified
+S-5-360 verified
+submitted-5 verified
+other-5 verified
+P-5-720 verified
+52 cost checks passed
+OK

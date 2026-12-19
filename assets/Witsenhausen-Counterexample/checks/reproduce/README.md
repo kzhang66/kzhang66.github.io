@@ -31,3 +31,16 @@ The output of `sh quick.sh`, in `quick.txt`, is identical to `checks/packaged/qu
 | `24_transfer.txt` | `python3 code/exterior/transfer.py` | 0.5 | Identical to `checks/transfer.txt` |
 | `25_bootstrap.txt` | `python3 code/exterior/bootstrap.py` | 20.4 | Identical to `checks/bootstrap.txt` and `checks/exterior-new.log` |
 | `26_action.txt` | `python3 code/exterior/action.py` | 1.4 | The first 19 lines are identical to `checks/action.txt`; the last seven lines report the check of the six jump heights in Section 6.3, which that transcript does not include |
+
+## The other commands of the package README
+
+The remaining commands of the Reproduction section of the package README were run on the same day in a fresh working copy of this revision.
+
+| File | Command | Seconds | Comparison with the archived transcript |
+|---|---|---|---|
+| `identities.txt` | `python3 -B code/check_identities.py` | 0.1 | All checks pass. The counts of indexed expectations (264) and of distinct labels and referenced targets (352 and 297) are those of the current 187-page manuscript, whereas `checks/v14/identities.txt` records the earlier 182-page build (263, 348 and 289) |
+| `fits.txt` | `python3 -B code/fit_costs/replay.py --regenerate` | 44.8 | Identical to `checks/v14/fits.txt` apart from the timing values: ten fits, ten rounded tables, 5395 selected entries, twenty raw and two reallocated tables all match |
+| `integrations.txt` | `python3 -B code/fit_costs/replay.py --full --jobs 4` | 2537.7 | All 52 cost checks pass, and the lines agree with `checks/v14/integrations.txt` up to the order in which the parallel jobs finish |
+| `trace.txt` | `python3 -B audit/check_trace.py --entry` | 148.8 | Identical to `checks/v14/trace.txt`, with standard output and standard error recorded together |
+
+The regeneration of the fits compares the floating-point output bit for bit. It was run with Python 3.12.3, NumPy 2.3.5 and SciPy 1.17.0, the versions listed in `code/README.md`, and with `OPENBLAS_CORETYPE=SkylakeX`. With the kernels that OpenBLAS selects by default on this machine, the regenerated fits differ from the archived inputs by at most 2·10⁻¹², and the script stops as designed. The certified cost checks use the archived inputs and do not depend on this step. The other commands used Python 3.13.18.
