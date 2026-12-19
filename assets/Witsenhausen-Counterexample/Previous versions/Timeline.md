@@ -60,9 +60,9 @@ The December drafts include [Structure and Construction v2](Manuscripts/Structur
 
 ## Lean verification
 
-On December 18–19, 2026, a [second-machine build](../../Lean/reproduction/README.md) compiled the 12,166 project modules in the public v14 archive and checked the types and axiom dependencies of 28 indexed declarations. The [December 19 comparison tables](../../Lean/audit/README.md) cover 29 appendix statements and 385 inline modules. They record a comparison by reading the paper alongside the Lean declarations.
+A [clean build on a second machine](../../Lean/reproduction/README.md) compiled all 12,166 project modules in the public v14 archive and checked the types and axiom dependencies of 28 indexed declarations. The [comparison tables](../../Lean/audit/README.md) relate 29 appendix statements and 385 inline modules to the corresponding passages in the paper.
 
-For the classical parameters, the [Lean overview](../../Lean/README.md#cost-bounds-at-the-classical-parameters) distinguishes the verified upper bound in Eq. (6.6) from the weaker unconditional lower bound available in Lean at that date. The lower bound needed for the paper’s 24-decimal conclusion was still open in the formalization.
+For the classical parameters, the [Lean formalization](../../Lean/README.md#cost-bounds-at-the-classical-parameters) proves the upper bound in Eq. (6.6) and a weaker lower bound. The sharper lower bound needed to establish the optimal cost to 24 decimal places remains open in Lean.
 
 ## File dates and timestamp receipts
 
