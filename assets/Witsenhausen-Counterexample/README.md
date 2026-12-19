@@ -19,7 +19,7 @@ The two citations below refer to the same manuscript. The original manuscript ci
 
 ```bibtex
 @misc{astraZhang2026witsenhausen,
-  author = {{GPT-Astra 6.3 (OpenAI)} and Zhang, Kaiqing},
+  author = { {GPT-Astra 6.3 (OpenAI)} and Zhang, Kaiqing},
   title  = {A Constructive Solution to {Witsenhausen's} Counterexample},
   year   = {2026},
   month  = dec,
