@@ -9,4 +9,4 @@ The [reproduction](../reproduction/) shows that the archive compiles. This folde
 
 The numbered statements of Sections 2 to 6 are indexed in [results.tsv](../results.tsv) and described in the [overview](../README.md).
 
-The comparisons were done by Claude, an AI model made by Anthropic, at the author's request, on 2026-12-19, against `main.tex` of 2026-12-18 and the modules of the clean build. They are not a third-party review and are not themselves machine-checked. Every Lean declaration named in the tables can be checked with `#check` and `#print axioms` after importing its module.
+The comparisons were done by Claude, an AI model made by Anthropic, at the author's request, against `main.tex` of 2026-12-18 and the modules of the clean build. They are not a third-party review and are not themselves machine-checked. Every Lean declaration named in the tables can be checked with `#check` and `#print axioms` after importing its module.

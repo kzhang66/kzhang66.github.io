@@ -1,7 +1,7 @@
 Clean build of the cost bounds at the classical parameters (label 6.1-coarse)
 =============================================================================
 
-Date: 2026-12-18 and 2026-12-19 (UTC).
+UTC clock times only. See README.md for the original dated log.
 Run by Claude, an AI model made by Anthropic, at the author's request.
 Machine: the Linux x86-64 cloud sandbox of rebuild.log, 2 cores, 15 GB RAM.
 
@@ -27,7 +27,7 @@ Command for each project module, as in check.py and all-pairs/clean.py:
     lean -j1 -t0 -s262144 -o build/<M>.olean <M>.lean      (cwd = src, LEAN_PATH = build + Lake paths)
 Driver: pbuild.py in this folder, with two workers.
 
-The 5733 modules were compiled between 2026-12-18 21:04:20 and 2026-12-19 01:54:33 (UTC),
+The 5733 modules were compiled between 21:04:20 and 01:54:33 the following day (UTC),
 not in one uninterrupted run.
   22:18  V13EndLevelContour failed, because the object file of Mathlib.Analysis.Fourier.AddCircle,
          which it imports, had not been built. The ten Mathlib modules above were then compiled,

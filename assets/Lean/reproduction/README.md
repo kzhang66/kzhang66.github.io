@@ -1,8 +1,10 @@
 # Reproduction on a second machine
 
-This folder records a clean build of the whole v14 archive on a second machine. It was run on 2026-12-18 and 2026-12-19 by Claude, an AI model made by Anthropic, at the author's request, in a Linux x86-64 cloud sandbox with two cores and 15 GB of memory. This is not a third-party review, and it does not address whether the Lean statements match the statements in the manuscript.
+This folder records a clean build of the whole v14 archive on a second machine. It was run by Claude, an AI model made by Anthropic, at the author's request, in a Linux x86-64 cloud sandbox with two cores and 15 GB of memory. This is not a third-party review, and it does not address whether the Lean statements match the statements in the manuscript.
 
 [First log](rebuild.log) · [Second log](interval.log) · [Third log](archive.log) · [Module times](times.tsv) · [Build driver](pbuild.py) · [Output of check.py all](check-all.out) · [Six object hashes](six-objects.tsv)
+
+The second and third logs show UTC clock times without calendar dates. The original dated logs are available for the [cost bounds](https://github.com/kzhang66/kzhang66.github.io/blob/75929eabf0bfa2dd5cda11f250dcb3ccab6c90ed/assets/Lean/reproduction/interval.log) and the [remaining modules](https://github.com/kzhang66/kzhang66.github.io/blob/75929eabf0bfa2dd5cda11f250dcb3ccab6c90ed/assets/Lean/reproduction/archive.log).
 
 Inspection files: [Inspect.lean](Inspect.lean) · [InspectInterval.lean](InspectInterval.lean) · [InspectCoarse.lean](InspectCoarse.lean)
 

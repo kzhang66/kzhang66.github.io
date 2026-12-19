@@ -1,7 +1,7 @@
 Clean build of the whole archive
 ================================
 
-Date: 2026-12-19 (UTC).
+UTC clock times only. See README.md for the original dated log.
 Run by Claude, an AI model made by Anthropic, at the author's request.
 Machine: the Linux x86-64 cloud sandbox of rebuild.log, 2 cores, 15 GB RAM.
 
@@ -32,7 +32,7 @@ Command for each project module, as in check.py and all-pairs/clean.py:
     lean -j1 -t0 -s262144 -o build/<M>.olean <M>.lean      (cwd = src, LEAN_PATH = build + Lake paths)
 Driver: pbuild.py in this folder, with two workers.
 
-The 5006 modules were compiled between 2026-12-19 01:57:07 and 2026-12-19 07:38:34 (UTC). The
+The 5006 modules were compiled between 01:57:07 and 07:38:34 (UTC). The
 sandbox limits the running time of a command, so the driver was run in slices and started 8 times.
   01:57  driver started (label 6.1-conditional)
   02:06  driver started (label 6.1-conditional)

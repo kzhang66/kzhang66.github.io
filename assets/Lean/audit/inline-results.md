@@ -1,6 +1,6 @@
 # Inline results: Lean statement versus paper sentence
 
-Lean source: the v14 archive (`Witsenhausen-v14-Lean-v1.tar.xz`), 385 modules with `Inline` in their name. Paper: `main.tex` of the repository as of 2026-12-18; the statements compared are unchanged in the current 187-page version unless noted. The comparison was done by reading, by Claude, an AI model made by Anthropic, at the author's request, on 2026-12-19. It is not a third-party review and is not itself machine-checked.
+Lean source: the v14 archive (`Witsenhausen-v14-Lean-v1.tar.xz`), 385 modules with `Inline` in their name. Paper: `main.tex` of the repository as of 2026-12-18; the statements compared are unchanged in the current 187-page version unless noted. The comparison was done by reading, by Claude, an AI model made by Anthropic, at the author's request. It is not a third-party review and is not itself machine-checked.
 
 All 385 modules compiled without errors in the clean build of the whole archive (see the [archive log](../reproduction/archive.log)).
 
