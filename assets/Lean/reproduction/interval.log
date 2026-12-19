@@ -1,0 +1,147 @@
+Clean build of the cost bounds at the classical parameters (label 6.1-coarse)
+=============================================================================
+
+Date: 2026-12-18 and 2026-12-19 (UTC).
+Run by Claude, an AI model made by Anthropic, at the author's request.
+Machine: the Linux x86-64 cloud sandbox of rebuild.log, 2 cores, 15 GB RAM.
+
+This log continues rebuild.log. The archive, modules.json, the toolchain, the dependencies and the
+build directory are the same. Every project object in that directory was compiled there from
+source. No object file was copied in from elsewhere.
+
+1. Modules
+----------
+Declaration under label 6.1-coarse in results.tsv of the archive:
+    V14.Geo.OuterTrial.FineGate.classical_interval      (module V14EightResult)
+Import closure of V14EightResult:                 6609 project modules
+  compiled earlier, for rebuild.log:               876
+  compiled for this log:                          5733
+Together with the 551 other modules of rebuild.log, the build directory then held 7160 modules.
+These are exactly the modules required by the 24 declarations that all-pairs/results.tsv lists
+under labels 2.1 to 5.4, 6.1-coarse and receiver.
+
+Ten further Mathlib modules were needed. They were compiled from source with `lake build`,
+without warnings or errors, the last one being Mathlib.Analysis.Fourier.AddCircle.
+
+Command for each project module, as in check.py and all-pairs/clean.py:
+    lean -j1 -t0 -s262144 -o build/<M>.olean <M>.lean      (cwd = src, LEAN_PATH = build + Lake paths)
+Driver: pbuild.py in this folder, with two workers.
+
+The 5733 modules were compiled between 2026-12-18 21:04:20 and 2026-12-19 01:54:33 (UTC),
+not in one uninterrupted run.
+  22:18  V13EndLevelContour failed, because the object file of Mathlib.Analysis.Fourier.AddCircle,
+         which it imports, had not been built. The ten Mathlib modules above were then compiled,
+         and the module compiled at the next attempt.
+  22:58  The driver was stopped by hand to change the order of the targets.
+  23:40  The sandbox restarted, which stopped the two running compiler processes. No object was
+         written until 23:48.
+  01:47  The driver reached a two-hour limit on background jobs and was started again.
+pbuild.py resumes as check.py does. It keeps a module whose object file agrees with its stamp
+file, and compiles every other module again from its source.
+
+No module failed to compile once the object files of its imports existed.
+Compiler output: empty for every module of the closure except Asymptotics, V14SavingMills and
+V14PacketDistance, each of which printed the informational message "Try this: ring_nf".
+Sum of the compile times of the 6609 modules: 39478 s (11.0 h on one core).
+Slowest modules: PracWidth246_16 (116 s), PracWidth246_17 (116 s), V14OuterGrid (116 s), V14EachCard (116 s).
+The time and object size of each of the 7160 modules are in times.tsv.
+
+2. check.py
+-----------
+With the check.py and results.tsv of the archive:
+$ lake env python3 check.py 6.1-coarse
+Validated source hashes for 6609 modules
+6.1-coarse
+Wits.Gaussian.V14.Geo.OuterTrial.FineGate.classical_interval :
+  0.165771925745309 < Wits.Gaussian.Reference.classical.optimum ∧
+    Wits.Gaussian.Reference.classical.optimum < 0.166922310095540647682618269
+'Wits.Gaussian.V14.Geo.OuterTrial.FineGate.classical_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+With all-pairs/results.tsv copied to results.tsv, the same check.py was run on every label of that
+index except 6.1-conditional:
+$ lake env python3 check.py 2.1 2.2 3.1 3.2 3.3 3.4 3.5 4.1 4.2 4.3 5.1 5.2 5.3 5.4 6.1-coarse receiver
+It validated the source hashes of 7160 modules and printed the types of 24 declarations. Each of
+them depends on [propext, Classical.choice, Quot.sound] only. The output is in
+check-expanded-index.out.
+
+3. Object hashes
+----------------
+a. 6603 of the 6609 object files have the SHA-256 recorded as object_sha256 in modules.json.
+b. The other six are V14NextUpper, V14SixTest, V14SixPrefix, V14SixScales, V14SixBill and
+   V14SixUpper. The author's rebuild in Witsenhausen_v14_Lean_Checkpoint_5603.zip reports the same
+   six modules, and its logs give the same six new hashes as the files built here. The recorded
+   and the rebuilt values are listed in six-objects.tsv. check.py does not read object_sha256.
+c. The logs of that rebuild contain object hashes for 5603 modules. 5044 of them belong to the
+   closure of V14EightResult, and each of these 5044 has the same object hash here.
+
+4. The interval from two modules
+--------------------------------
+The proof of classical_interval in V14EightResult.lean is the pair of
+    (E5.sharpened (p := classical) ...).1      and      cost_bracket.2 ,
+and cost_bracket.2 is Reference.Rule.Block.Half.eq_6_6_right (V14EightBoth.lean).
+E5.sharpened is in V14E5InlinePrices, whose import closure has 4332 modules. eq_6_6_right is in
+V14RefPrice, whose import closure has 837 modules. The union has 4556 modules. It contains neither
+V14EachCard nor any of the six modules of 3b, and all 4556 object files have the hashes recorded
+in modules.json. InspectInterval.lean imports only these two modules and proves the interval
+with the same term.
+
+$ lake env python3 pbuild.py . inspect InspectInterval.lean
+@Wits.Gaussian.V14.E5.sharpened : ∀ {p : Wits.Gaussian.Parameters},
+  p.k = 0.2 →
+    p.σ = 5 →
+      0.165771925745309 < p.optimum ∧
+        10567979848072196587 / 63750118125000000000 ≤ p.optimum ∧
+          ∃ c, Wits.Gaussian.Local.Chain.costs.program.Complete c ∧ 16579826864 ≤ c ∧ c ≤ 16694865549
+'Wits.Gaussian.V14.E5.sharpened' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.E5.from_16000 : ∀ {p : Wits.Gaussian.Parameters},
+  p.k = 0.2 → p.σ = 5 → p.optimum < 0.16692231046570863
+'Wits.Gaussian.V14.E5.from_16000' depends on axioms: [propext, Classical.choice, Quot.sound]
+interval_from_two_modules : 0.165771925745309 < Wits.Gaussian.Reference.classical.optimum ∧
+  Wits.Gaussian.Reference.classical.optimum < 0.166922310095540647682618269
+'interval_from_two_modules' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Sum of the compile times of the 4556 modules: 18996 s (5.3 h on one core). Slowest: V14ConvZL1600024 (70 s).
+Peak resident memory of the compiler process, measured with wait4 on a second compilation of
+four modules: V14E5InlinePrices 3.2 GiB, V14RefPrice 2.9 GiB, V14ConvZL1600024 1.7 GiB and
+PracSlice0_085 1.0 GiB. The first two are the roots and the other two are the slowest modules
+of the union.
+
+5. Memory
+---------
+The build ran with two workers on a machine with 15 GB of memory. No compiler process was killed
+for lack of memory.
+V14EachCard is the module at which the author's rebuild stopped. The README of that rebuild states
+that the third run stopped at V14EachCard, which was killed even with one worker. Here the module
+compiled in 116 s. A second compilation, measured with wait4 while nothing else was running, had
+a peak resident memory of 10.8 GiB.
+V14EachCard is in the closure of V14EightResult through the imports V14EightBoth and V14EightStep.
+It is not in the closure of the two modules of section 4.
+
+6. Output of InspectCoarse.lean (verbatim)
+------------------------------------------
+$ lake env python3 pbuild.py . inspect InspectCoarse.lean
+Wits.Gaussian.V14.Geo.OuterTrial.FineGate.classical_interval : 0.165771925745309 <
+    Wits.Gaussian.Reference.classical.optimum ∧
+  Wits.Gaussian.Reference.classical.optimum < 0.166922310095540647682618269
+'Wits.Gaussian.V14.Geo.OuterTrial.FineGate.classical_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Wits.Gaussian.V14.Geo.OuterTrial.FineGate.cost_bracket : 49731480592 / 300000000000 <
+    Wits.Gaussian.Reference.classical.optimum ∧
+  Wits.Gaussian.Reference.classical.optimum < 0.166922310095540647682618269
+'Wits.Gaussian.V14.Geo.OuterTrial.FineGate.cost_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.E5.sharpened : ∀ {p : Wits.Gaussian.Parameters},
+  p.k = 0.2 →
+    p.σ = 5 →
+      0.165771925745309 < p.optimum ∧
+        10567979848072196587 / 63750118125000000000 ≤ p.optimum ∧
+          ∃ c, Wits.Gaussian.Local.Chain.costs.program.Complete c ∧ 16579826864 ≤ c ∧ c ≤ 16694865549
+'Wits.Gaussian.V14.E5.sharpened' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+7. Not covered
+--------------
+Label 6.1-conditional and the modules outside the closures above are not covered by this log.
+This reproduction does not address whether the Lean statements match the statements in the
+manuscript. A check of axioms does not discharge the hypotheses of a conditional theorem.
