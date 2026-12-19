@@ -16,12 +16,14 @@ A [second machine](reproduction/) reproduced the 983 module hashes, the declarat
 
     0.165771925745309 < J* < 0.166922310095540647682618269
 
+A [second machine](reproduction/) rebuilt all 6,609 project modules required by this declaration from an empty build directory, and `check.py 6.1-coarse` passed there. The lower bound is [E5.sharpened](selected/V14E5InlinePrices.lean#L39) and the upper bound is [eq_6_6_right](selected/V14RefPrice.lean#L93). These two modules require 4,556 modules, and [InspectInterval.lean](reproduction/InspectInterval.lean) derives the same interval from them alone.
+
 This proves the upper bound in Eq. (6.6). The gap that remains in Lean concerns the lower bound. In the paper we use computer-assisted estimates to rule out improvements from changing the branches of the signal, moving their switches and refitting the receiver.
 
 The following files show exactly where the additional hypotheses enter.
 
 1. [ReducedFive](selected/V14ThirteenReduced.lean#L12) collects the outstanding phase, anchor, coverage and panel hypotheses.
-2. [ReducedFive.exit_tables](selected/V14FifteenJointExit.lean) takes these hypotheses and further finite checks as inputs. Its conclusion includes `Statement`. [ReducedFive.with_mesh](selected/V14FifteenResult.lean) gives another formulation of the assumptions.
+2. [ReducedFive.exit_tables](selected/V14FifteenJointExit.lean) takes these hypotheses, further finite checks and `ExitTests` as inputs. The hypothesis `ExitTests` requires estimates for arbitrary optimal signals. The conclusion of `exit_tables` includes `Statement`. [ReducedFive.with_mesh](selected/V14FifteenResult.lean) gives another formulation of the assumptions.
 3. [Statement.price](selected/V14ThirteenTotal.lean#L28) converts that statement into the following **conditional** interval, whose endpoints agree when rounded to 24 decimal places.
 
         0.16692231009554064768261817015904756 < J*
@@ -82,10 +84,10 @@ lake env python3 check.py 3.4 3.5  # with the updated index
 lake env python3 check.py 6.1-coarse
 ```
 
-The inventory check uses only Python. The Lake commands obtain the dependencies. The project pins Lean 4.19.0 and Mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b. Pass any label in the first column of `results.tsv` to select a result. Run `lake env python3 check.py all` to build all the sources. This can take days. Repeating the command resumes from local build files. Use an empty build directory for a clean check or after changing the toolchain or dependencies.
+The inventory check uses only Python. The Lake commands obtain the dependencies. The project pins Lean 4.19.0 and Mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b. Pass any label in the first column of `results.tsv` to select a result. Run `lake env python3 check.py all` to build all the sources. This can take days. Repeating the command resumes from local build files. Use an empty build directory for a clean check or after changing the toolchain or dependencies. The label 6.1-coarse requires 6,609 modules, and compiling one of them, `V14EachCard`, takes about 11 GiB of memory. The [reproduction notes](reproduction/) describe a check of the same interval that does not need this module.
 
 The script checks the source hashes, builds the dependency closure, and prints the types and axiom dependencies of selected declarations. The expected standard axioms are propext, Classical.choice and Quot.sound. Read the types alongside the paper, since some proofs use different approximations or intermediate results.
 
 ## Scope of the source archive
 
-The v14 archive contains 12,166 project modules, including intermediate lemmas and conditional results. Its compilation records come from incremental builds. The clean builds documented above cover the specified results and their dependencies. A clean rebuild of the entire archive remains incomplete.
+The v14 archive contains 12,166 project modules, including intermediate lemmas and conditional results. Its compilation records come from incremental builds. The clean builds documented above cover the 24 declarations indexed under Sections 2–5, the receiver results and label 6.1-coarse, together with the 7,160 modules that they require. For six of these modules, the rebuilt object files differ from the `object_sha256` values recorded in `modules.json`, and both machines obtained the same new values, which are listed in [six-objects.tsv](reproduction/six-objects.tsv). The script `check.py` does not read these values. A clean rebuild of the conditional results for Theorem 6.1 and of the entire archive remains incomplete.
