@@ -2,6 +2,8 @@
 
 The classical problem has a Gaussian initial state with standard deviation 5, unit observation noise variance and a weight of 0.04 on the squared first action. The table gives the lower endpoint for the unrestricted problem as reported in each document. In particular, the narrow interval for a local minimum in C94 does not give the same precision for the global minimum.
 
+[Earlier work](#earlier-work) · [Global bounds](#global-bounds-from-c27-onward) · [Manuscript revisions](#manuscript-revisions) · [Lean verification](#lean-verification)
+
 [All 393 timestamps](#all-file-timestamps) · [All previous versions](Index.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Current paper](../main.pdf)
 
 ## Earlier work
@@ -14,10 +16,19 @@ Dates below use the last saved time in New York. The [file notes](Verification.m
 | 2026-07-31 | [Research memorandum](Manuscripts/Early_006_witsenhausen_global_structure.pdf) | The manuscript studies global variational certificates, the exact affine phase and dual potentials. It leaves the canonical nonlinear optimizer open. |
 | 2026-08-03 | [Finite-source bound](Manuscripts/Early_028_certified_integrated_m4_pair_lower_bound_witsenhausen.pdf) | The analysis develops an integrated pair bound for four source points. |
 | 2026-09-13 | [Reconstruction](Research-notes/Early_124_Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md) | The note studies reconstruction across bands and the remaining global search. |
+| 2026-09-17 | [Round 32](Continuations/Early_132_Witsenhausen_Round32_Report.md) | The report describes analytic inverse branches and common tangents at jumps. It records finiteness on bounded source intervals and a uniform bound on the number of pieces on bounded action intervals. |
+| 2026-09-19 | [Round 38](Continuations/Early_135_Witsenhausen_Round38_Report.md), §8 | Jensen’s formula bounds the number of critical zeros. On the action interval [−36.1, 36.1], the report bounds the number of active analytic inverse branches by 2,952, up to boundary values. |
+| 2026-09-25 | [Round 48](Continuations/Early_143_Witsenhausen_Round48_Report.md) | For a fixed decoder, a curvature estimate and Jensen’s formula give a quadratic bound on the number of curvature zeros and contact components as the interval grows. |
 | 2026-10-02 | [Round 74](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) | The report studies contractive reconstruction and encoder rigidity under geometric conditions. |
 | 2026-11-02 | [November checkpoint](Continuations/Early_260_Witsenhausen_Round92_20261102_Technical_Checkpoint.txt) | The analysis studies changes in the action distribution with fixed tails. |
 | 2026-11-14 | [Continuation 25](Continuations/Early_267_Witsenhausen_Continuation25_20261114_Technical_Checkpoint.md) | The reported interval for the optimum is approximately [0.163197, 0.166922]. |
 | 2026-11-20 | [Lower-bound note](Research-notes/Early_269_LOWER_BOUND_CERTIFICATE_0_163200397.md) | This calculation gives 0.163200397… as the lower endpoint. The C27 series below starts from a different bound. |
+| 2026-11-27 | [C050](Continuations/C050.pdf#page=6), p. 6, Eq. (8) | Each jump encloses a distinct zero of the derivative of the inverse map. Rolle’s theorem and Jensen’s formula give a bound on the number of jumps on [−R, R] that grows at most quadratically in R, uniformly over classical optimizers. |
+| 2026-11-29 | [C067](Continuations/C067.pdf#page=3), p. 3 | The disjoint intervals skipped by the signal contain distinct zeros of the second derivative of the potential. Analyticity then gives finitely many jumps on each compact source interval. |
+| 2026-12-05 | [C086](Continuations/C086.pdf#page=58), §26, p. 58 | At each depth, the algorithm chooses the lexicographically first path through finite covers of candidate signals. Each fixed-length prefix is nondecreasing and eventually stabilizes. This selects one optimizing pair even when several pairs minimize the cost. |
+| 2026-12-10 | [C089](Continuations/C089.pdf#page=8), p. 8 | Taylor coefficients of a normalized generating function serve as coordinates for the receiver. The logarithmic derivative recovers the optimal readout for the corresponding exact coordinates. |
+| 2026-12-10 | [C089](Continuations/C089.pdf#page=20), pp. 20–21 | A single quadratic bound counts both jumps and continuous inverse singularities on a bounded source interval, uniformly over classical optimizers. |
+| 2026-12-10 | [C089](Continuations/C089.pdf#page=44), pp. 44–45 | A separate construction selects the lexicographically first feasible tuple of observation cells. Stabilization of every finite prefix gives convergence of the whole sequence to one optimal pair in both actions. |
 
 ## Global bounds from C27 onward
 
@@ -37,13 +48,29 @@ Later on December 13, [Note 103](Research-notes/Universal103.pdf) treated finite
 
 ## Manuscript revisions
 
+The December drafts bring together two ideas that appear separately in C089. The receiver is encoded by a power series, and a selection rule makes the finite approximations converge to one optimal pair.
+
+| Saved in New York, 2026 | Draft | Development |
+|---|---|---|
+| Dec 13, 6:28 p.m. | [Global Control Laws](Research-notes/Global_Control_Laws.pdf#page=7), pp. 7–8 | The construction uses Taylor coefficients of the observation density normalized at zero. Among near-minimizers no smaller than the previous choice, Eq. (3.5) selects the smallest grid point. Theorem 3.1 gives convergence to one optimal pair for every positive choice of the two parameters. |
+| Dec 14, 2:32 a.m. | [Structure and Construction v3](Manuscripts/Structure_and_Construction_v3.pdf#page=8), pp. 8–10 | Eq. (3.7) orders binary prefixes lexicographically after extending them by zeros. The proof shows that the selected streams converge monotonically to the least minimizing stream, with each finite prefix eventually constant. |
+| Dec 15, 2:20 a.m. | [A Solution v10](Manuscripts/A_Solution_v10.pdf#page=154), p. 154 | The appendix paragraph “Counting the pieces on a bounded interval” gives the uniform quadratic jump bound. A second difference of the potential supplies the real point needed for Jensen’s formula. The earlier classical estimates appear in C050 and C089. |
+
 The December drafts include [Structure and Construction v2](Manuscripts/Structure_and_Construction_v2.pdf), [A Solution v13](Manuscripts/A_Solution_v13.pdf) and the [December 18 full manuscript](Manuscripts/v14/2026-12-18-1851Z-full.pdf). The [version index](Index.md#manuscript-versions) lists the intermediate drafts.
+
+## Lean verification
+
+On December 18–19, 2026, a [second-machine build](../../Lean/reproduction/README.md) compiled the 12,166 project modules in the public v14 archive and checked the types and axiom dependencies of 28 indexed declarations. The [December 19 comparison tables](../../Lean/audit/README.md) cover 29 appendix statements and 385 inline modules. They record a comparison by reading the paper alongside the Lean declarations.
+
+For the classical parameters, the [Lean overview](../../Lean/README.md#cost-bounds-at-the-classical-parameters) distinguishes the verified upper bound in Eq. (6.6) from the weaker unconditional lower bound available in Lean at that date. The lower bound needed for the paper’s 24-decimal conclusion was still open in the formalization.
 
 ## File dates and timestamp receipts
 
 The dates above refer to the last modification recorded by ChatGPT Library, converted to America/New_York and displayed to the minute. The [file records](File-records.csv) preserve both creation and modification times in UTC. For example, the 123-page manuscript has a creation time of 22:30:56 UTC on December 13 and a last modification time of 23:28:58 UTC that day. The earlier time refers to the file entry, which may have changed since its creation. The PDF creation fields are embedded metadata.
 
 These records describe saved copies. They do not independently establish first discovery, public release or mathematical correctness. The checksum list identifies the published files. The file records also give the original digests for C69 and C72, whose private project links have been removed. No OpenTimestamps proof is claimed for December 13.
+
+The [signature records](Credentials.csv) for C050, C067, C086 and C089 report valid OpenAI Media Service signatures and matching document hashes. The [verification notes](Verification.md) distinguish the signed creation times from Library dates and explain why the separate timestamp authority was marked untrusted. The earliest [OpenTimestamps receipts in this archive](../../timestamps/README.md) date from December 14.
 
 Two archived PDFs match the SHA-256 digests in the following public OpenTimestamps receipts.
 
