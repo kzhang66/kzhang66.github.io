@@ -49,6 +49,10 @@ The [unnumbered corollary after Theorem 3.1](all-pairs/) characterizes all globa
 
 [results.tsv](results.tsv) maps paper labels to modules and declarations. Prefix the last column with `Wits.Gaussian.`. The source names retain some earlier numbering. The selected files are copies for browsing. The archive includes their dependencies.
 
+## Paper and Lean statements side by side
+
+[audit/](audit/) compares the paper with the Lean statements by reading. One table lists [29 statements of Appendices A to E](audit/appendix-statements.md) with the theorems that state them, and another gives the sentence of the paper behind each of the [385 `Inline` modules](audit/inline-results.md).
+
 ## Download and check
 
 Download this directory, or use the following commands in a fresh directory with Git.
