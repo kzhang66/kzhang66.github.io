@@ -4,7 +4,8 @@ from fractions import Fraction as F
 from pathlib import Path
 from collections import Counter
 from itertools import product
-src=next(Path(__file__).resolve().parents[1].glob('Witsenhausen_A_Solution_v*.tex')).read_text()
+root=Path(__file__).resolve().parents[1]
+src=(root/'main.tex' if (root/'main.tex').exists() else next(root.glob('Witsenhausen_A_Solution_v*.tex'))).read_text()
 s=src.split(r'\begin{document}',1)[1]
 assert not re.search(r'\\E(?![_a-zA-Z])|\\mathbb\s*\{?E\b|\\operatorname\{E\}',s)
 for tok in (r'\E_X[\ph(y-s(X))]',r'\E_X[s(X)\ph(y-s(X))]',r'\E_Z[(v-h(v+Z))^2]',r'\E_X[G_{h_s}(X,s(X))]',r'\E_{X\mid X>r}[(V_r-c)E_{V_r}(z)]\le0',r'\E_{\pi_y}[(v_3-v_1)(v_3-v_2)]'):
