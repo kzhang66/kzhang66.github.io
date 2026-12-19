@@ -1,0 +1,422 @@
+Validated source hashes for 12166 modules
+2.1
+Wits.Gaussian.Parameters.lemma_2_1 (p : Wits.Gaussian.Parameters) :
+  (∃ T d, Wits.Gaussian.Admissible p.source T d ∧ p.cost T d = p.optimum) ∧
+    ∀ (S h : ℕ → ℝ → ℝ),
+      (∀ (n : ℕ), Wits.Gaussian.Admissible p.source (S n) (h n)) →
+        Filter.Tendsto (fun n => p.cost (S n) (h n)) Filter.atTop (nhds p.optimum) →
+          ∃ k T,
+            StrictMono k ∧
+              Wits.Gaussian.Admissible p.source T (p.fit T) ∧
+                p.cost T (p.fit T) = p.optimum ∧
+                  Filter.Tendsto (fun n => p.mse (S (k n)) (h (k n)) T (p.fit T)) Filter.atTop (nhds 0) ∧
+                    Wits.Gaussian.Loc (fun n => p.obs (S (k n))) (p.obs T) ∧
+                      Wits.Gaussian.Loc (fun n => deriv (p.obs (S (k n)))) (deriv (p.obs T)) ∧
+                        Wits.Gaussian.Loc (fun n => p.fit (S (k n))) (p.fit T) ∧
+                          Wits.Gaussian.Loc (fun n => deriv (p.fit (S (k n)))) (deriv (p.fit T)) ∧
+                            Wits.Gaussian.Parameters.LocC2 (fun n => Wits.Gaussian.R (p.fit (S (k n))))
+                                (Wits.Gaussian.R (p.fit T)) ∧
+                              Wits.Gaussian.Loc (fun n => p.minimum (p.fit (S (k n)))) (p.minimum (p.fit T)) ∧
+                                Wits.Gaussian.Parameters.Loc2 (fun n => p.excess (p.fit (S (k n)))) (p.excess (p.fit T))
+'Wits.Gaussian.Parameters.lemma_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2.2
+Wits.Gaussian.Parameters.lemma_2_2 (p : Wits.Gaussian.Parameters) {S h : ℝ → ℝ}
+  (ha : Wits.Gaussian.Admissible p.source S h) (ho : p.cost S h = p.optimum)
+  (hr : ∀ (x : ℝ), Filter.Tendsto S (nhdsWithin x (Set.Ioi x)) (nhds (S x))) :
+  let K := p.k ^ 2;
+  let Q := Wits.Gaussian.R (p.fit S);
+  ∫ (x : ℝ), S x ∂p.source = 0 ∧
+    √(∫ (u : ℝ), u ^ 2 ∂MeasureTheory.Measure.map S p.source) ≤ 2 * p.σ ∧
+      (∀ (x : ℝ), |S x| ≤ 2 * |x| + 2 * p.σ) ∧
+        StrictMono S ∧
+          Filter.Tendsto S Filter.atTop Filter.atTop ∧
+            Filter.Tendsto S Filter.atBot Filter.atBot ∧
+              (∀ (a b : ℝ), ∃ E, E.Finite ∧ ∀ x ∈ Set.Icc a b, x ∉ E → AnalyticAt ℝ S x ∧ 0 < deriv S x) ∧
+                (∀ (x : ℝ), HasDerivWithinAt (Wits.Dual.Phi K Q) (S x) (Set.Ioi x) x) ∧
+                  (∀ (v : ℝ),
+                      Wits.Dual.supports (MeasureTheory.Measure.map S p.source) v →
+                        Wits.Dual.bic K Q v = Wits.Dual.H K Q v) ∧
+                    ∀ (c v : ℝ),
+                      v ∈ Set.Icc (sSup (S '' Set.Iio c)) (S c) →
+                        let a := sSup (S '' Set.Iio c);
+                        let b := S c;
+                        (∃ t ∈ Set.Icc 0 1,
+                            v = (1 - t) * a + t * b ∧
+                              Wits.Dual.bic K Q v = (1 - t) * Wits.Dual.H K Q a + t * Wits.Dual.H K Q b) ∧
+                          p.excess (p.fit S) c v = Wits.Dual.H K Q v - Wits.Dual.bic K Q v
+'Wits.Gaussian.Parameters.lemma_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.1
+Wits.Gaussian.V14.theorem_3_1 (k σ : ℝ) (hk : 0 < k) (hs : 0 < σ) (f g : ℕ → ℚ) (hf : Wits.Gaussian.V14.NameOf f k)
+  (hg : Wits.Gaussian.V14.NameOf g σ) :
+  let p := { k := k, σ := σ, hk := hk, hs := hs, x := Wits.RationalOrder.states };
+  let m := ⋯;
+  Wits.Gaussian.V14.RealOutput p (Wits.Gaussian.Oracle.plant (fun n => f (n + 1)) (fun n => g (n + 1)) ⋯ ⋯) m
+'Wits.Gaussian.V14.theorem_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.1
+Wits.Gaussian.V14.theorem_3_1_rational (k σ : ℚ) (hk : 0 < k) (hs : 0 < σ) :
+  let p := { k := ↑k, σ := ↑σ, hk := ⋯, hs := ⋯, x := Wits.RationalOrder.states };
+  let w := Wits.Gaussian.Quad.outputQ p ⋯ ⋯ hs;
+  (∀ (n : ℕ) (x y : ℚ),
+      ↑(Wits.Gaussian.Quad.firstLaw k hs n x) = w.U n ↑x ∧ ↑(Wits.Gaussian.Quad.secondLaw k hs n y) = w.d n ↑y) ∧
+    (∃ r,
+        Filter.Tendsto (Wits.Gaussian.Quad.selectQ k hs) Filter.atTop (nhds r) ∧
+          Wits.Gaussian.V14.Selection p.orderedModel (Wits.Gaussian.Quad.selectQ k hs) r ∧
+            (∀ (t : Wits.Search.Bits), p.orderedModel.F t = p.optimum → Wits.Search.Before r t) ∧
+              Wits.Gaussian.V14.Conclusion p w.U w.d (Wits.Gaussian.Quad.lowerQ k hs) (Wits.Gaussian.Quad.upperQ k hs)
+                (p.orderedModel.T r) (p.orderedModel.d r)) ∧
+      StrictMono (Wits.Gaussian.Quad.sizeQ k hs) ∧
+        (∃ D, ∀ (n : ℕ), Wits.Gaussian.Quad.sizeQ k hs n ≤ D * (n + 1)) ∧
+          ∃ H T S C,
+            Wits.Gaussian.BitCost.Rates k hs H T S ∧
+              Wits.Gaussian.V14.CountedScan k hs H T S ∧
+                ∀ (n : ℕ), Wits.Gaussian.BitCost.through k hs H T S n ≤ 2 ^ (C * (n + 1) ^ 2)
+'Wits.Gaussian.V14.theorem_3_1_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.2
+Wits.Gaussian.V14.comparison (p : Wits.Gaussian.Parameters) :
+  (∀ (r : Wits.Search.Bits), p.F r ≥ p.cost (p.T r) (p.d r) ∧ p.cost (p.T r) (p.d r) ≥ p.optimum) ∧
+    (∀ (s d : ℝ → ℝ), Wits.Gaussian.Admissible p.source s d → ∃ r, p.F r ≤ p.cost s d) ∧
+      sInf (Set.range p.F) = p.optimum
+'Wits.Gaussian.V14.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.3
+Wits.Gaussian.V14.uniform_3_6 {p : Wits.Gaussian.Parameters} {a : Wits.Gaussian.Oracle.Plant}
+  (m : Wits.Gaussian.Oracle.Matches a p) (n : ℕ) (v : Wits.Search.Machine.Word (Wits.Gaussian.Oracle.width a n))
+  (r : Wits.Search.Bits) (hr : ∀ i < Wits.Gaussian.Oracle.width a n, r i = Wits.Search.Machine.bits v i) :
+  let z := Wits.Gaussian.Oracle.scores a n v;
+  let s := Wits.Gaussian.Oracle.sent a n (Wits.Gaussian.Oracle.rad a n) (Wits.Search.Machine.bits v);
+  let d := Wits.Gaussian.Oracle.received a n (Wits.Gaussian.Oracle.rad a n) (Wits.Search.Machine.bits v);
+  p.orderedModel.Evaluation n (Wits.Gaussian.Oracle.rad a n) r z s d ∧
+    |↑z - p.orderedModel.F r| ≤ Wits.Search.η n / 2 ∧ p.cost s d ≤ ↑z + Wits.Search.η n / 2
+'Wits.Gaussian.V14.uniform_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.4
+Wits.Gaussian.Parameters.theorem_4_5_grid (p : Wits.Gaussian.Parameters) :
+  ∃ w a z C D,
+    w.encloses z ∧
+      ∀ (b : ℕ),
+        1 ≤ b →
+          ∃ q,
+            b ≤ q + 1 ∧
+              q + 1 ≤ C * b ∧
+                Wits.Gaussian.Parameters.Plan.passes z b q ∧
+                  (∀ j < q, ¬Wits.Gaussian.Parameters.Plan.passes z b j) ∧
+                    ∑ j ∈ Finset.range (q + 1), (Wits.Search.Machine.words (a.e.width j)).card ≤ 2 ^ (D * b ^ 2) ∧
+                      a.covers b q
+'Wits.Gaussian.Parameters.theorem_4_5_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.4
+Wits.Gaussian.BitCost.theorem_4_5_bits {σ k : ℚ} {p : Wits.Gaussian.Parameters} (hk : ↑k = p.k) (he : ↑σ = p.σ)
+  (hs : 0 < σ) :
+  ∃ H T S C D,
+    Wits.Gaussian.BitCost.Rates k hs H T S ∧
+      ∀ (b : ℕ),
+        1 ≤ b →
+          let j := Wits.Gaussian.Quad.coverIndex k hs b;
+          b ≤ j ∧
+            j + 1 ≤ C * b ∧
+              Wits.Gaussian.BitCost.through k hs H T S j ≤ 2 ^ (D * b ^ 2) ∧
+                ∀ (U g : ℝ → ℝ),
+                  Wits.Gaussian.Admissible p.source U g →
+                    p.cost U g = p.optimum →
+                      ∃ v ∈ Wits.Gaussian.Quad.coverList k hs b,
+                        let s := Wits.Search.Machine.bits v;
+                        let m := Wits.Gaussian.Quad.cutoffQ k hs j;
+                        let f := Wits.Gaussian.Quad.signalReal p k σ j m s;
+                        let h := Wits.Gaussian.Quad.receiveReal σ j m s;
+                        Wits.Grid.RationalStep f ∧
+                          Wits.Grid.RationalStep h ∧
+                            Wits.Gaussian.Admissible p.source f h ∧
+                              p.cost f h ≤ p.optimum + 4 * Wits.Search.η j ∧ p.act f h U g < (1 / 2) ^ b
+'Wits.Gaussian.BitCost.theorem_4_5_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.5
+Wits.Gaussian.V11.theorem_3_8 {p : Wits.Gaussian.Parameters} {plan : p.Plan} (w : plan.Output) :
+  (∀ (n : ℕ) (A : ℝ → ℝ),
+      Wits.Gaussian.V11.Signal p A →
+        p.act A (p.fit A) (w.U n) (p.fit (w.U n)) ≤
+          √(Wits.Gaussian.V11.Gamma w n A) + Wits.Gaussian.V11.psi p (Wits.Gaussian.V11.Gamma w n A) +
+            Wits.Gaussian.V11.psi p (Wits.Gaussian.V11.upper w n - Wits.Gaussian.V11.lower w n)) ∧
+    ∃ r,
+      Filter.Tendsto (Wits.Search.Machine.run w.scores) Filter.atTop (nhds r) ∧
+        (∀ (t : Wits.Search.Bits), p.F t = p.optimum → Wits.Search.Before r t) ∧
+          Wits.Gaussian.Admissible p.source (p.T r) (p.d r) ∧
+            p.cost (p.T r) (p.d r) = p.optimum ∧
+              (∀ (V : ℕ → ℝ → ℝ),
+                  (∀ (n : ℕ), Wits.Gaussian.V11.Signal p (V n)) →
+                    (Filter.Tendsto (fun n => p.mse (V n) (p.fit (V n)) (p.T r) (p.d r)) Filter.atTop (nhds 0) ↔
+                      Filter.Tendsto (fun n => Wits.Gaussian.V11.Gamma w n (V n)) Filter.atTop (nhds 0))) ∧
+                ∃ B,
+                  (∀ (n : ℕ) (x : ℝ),
+                      Wits.Last (p.k ^ 2) (Wits.Gaussian.R (Wits.Gaussian.V11.refitted w n)) x (B n x)) ∧
+                    Filter.Tendsto (fun n => Wits.Gaussian.V11.Gamma w n (B n)) Filter.atTop (nhds 0) ∧
+                      Filter.Tendsto (fun n => p.mse (B n) (p.fit (B n)) (p.T r) (p.d r)) Filter.atTop (nhds 0) ∧
+                        (∀ (I : Set ℝ),
+                            IsCompact I →
+                              (∀ x ∈ I, AnalyticAt ℝ (p.T r) x) →
+                                (∀ x ∈ I, ∀ (v : ℝ), Wits.Opt (p.k ^ 2) (Wits.Gaussian.R (p.d r)) x v → v = p.T r x) →
+                                  Wits.Gaussian.V11.uniform_two B (p.T r) I) ∧
+                          ∀ (x a b : ℝ),
+                            Wits.Gaussian.V11.two_minima (p.k ^ 2) (Wits.Gaussian.R (p.d r)) x a b →
+                              Wits.Gaussian.V11.tracks B x a b
+'Wits.Gaussian.V11.theorem_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+4.1
+Wits.Gaussian.Second.theorem_3_1 {p : Wits.Gaussian.Parameters} {T : ℝ → ℝ} (ht : T ∈ p.canonical) (hk : 0.1998 ≤ p.k)
+  (hk' : p.k ≤ 0.2002) (hs : 4.998 ≤ p.σ) (hs' : p.σ ≤ 5.002) :
+  (∃ c ∈ Set.Ioo (-5.4) 5.4,
+      1 < T c - Wits.Gaussian.Trace.leftSignal T c ∧
+        ∃ r ∈ Set.Ioo (-18) 18, r ≠ c ∧ 1 / 2 < T r - Wits.Gaussian.Trace.leftSignal T r) ∧
+    ∃ a b, Wits.Dual.boundedGap (MeasureTheory.Measure.map T p.source) a b ∧ 1 < b - a
+'Wits.Gaussian.Second.theorem_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+4.1
+Wits.Gaussian.Second.all_optimal {p : Wits.Gaussian.Parameters} {S h : ℝ → ℝ}
+  (ha : Wits.Gaussian.Admissible p.source S h) (ho : p.cost S h = p.optimum) (hk : 0.1998 ≤ p.k) (hk' : p.k ≤ 0.2002)
+  (hs : 4.998 ≤ p.σ) (hs' : p.σ ≤ 5.002) :
+  (∃ T ∈ p.canonical,
+      S =ᵐ[p.source] T ∧
+        ∃ c ∈ Set.Ioo (-5.4) 5.4,
+          1 < T c - Wits.Gaussian.Trace.leftSignal T c ∧
+            ¬ContinuousAt S c ∧
+              ∃ r ∈ Set.Ioo (-18) 18, r ≠ c ∧ 1 / 2 < T r - Wits.Gaussian.Trace.leftSignal T r ∧ ¬ContinuousAt S r) ∧
+    ∃ a b, Wits.Dual.boundedGap (MeasureTheory.Measure.map S p.source) a b ∧ 1 < b - a
+'Wits.Gaussian.Second.all_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+4.2
+Wits.Gaussian.Remote.theorem_3_2 {p : Wits.Gaussian.Parameters} {T : ℝ → ℝ} (hk : p.k ≤ 0.21) (hs : 4.99 ≤ p.σ)
+  (ht : T ∈ p.canonical) :
+  ∀ᶠ (s : ℝ) in Filter.atTop,
+    (∃ r ∈ Set.Ioo s (2 * s), 1.075 / p.σ ^ 2 * |r| < T r - Wits.Gaussian.Trace.leftSignal T r) ∧
+      ∃ r ∈ Set.Ioo (-2 * s) (-s), 1.075 / p.σ ^ 2 * |r| < T r - Wits.Gaussian.Trace.leftSignal T r
+'Wits.Gaussian.Remote.theorem_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+4.3
+Wits.Gaussian.V13.Fin.Pack.theorem_4_3 :
+  (∀ (p : Wits.Gaussian.Parameters),
+      16 ≤ Real.log (1 / p.k) →
+        let D := Real.log (1 / p.k);
+        let r := p.optimum / (p.k ^ 2 * Wits.Gaussian.V13.Fin.M p (4 * √D));
+        1 - 4 * (Real.log D / D) ≤ r ∧ r ≤ 1 + 2 * (Real.log D / D)) ∧
+    ∀ (P : ℕ → Wits.Gaussian.Parameters) (U : ℕ → ℝ → ℝ),
+      Wits.Gaussian.Wide.broad P →
+        (∀ (n : ℕ), U n ∈ (P n).canonical) →
+          Filter.Tendsto (fun n => (P n).optimum / ((P n).k ^ 2 * Real.log (1 / (P n).k))) Filter.atTop (nhds (4 / 3)) ∧
+            Filter.Tendsto (fun n => (∫ (x : ℝ), (U n x - x) ^ 2 ∂(P n).source) / Real.log (1 / (P n).k)) Filter.atTop
+                (nhds (4 / 3)) ∧
+              Filter.Tendsto
+                  (fun n =>
+                    (∫ (x : ℝ), Wits.Gaussian.R ((P n).fit (U n)) (U n x) ∂(P n).source) /
+                      ((P n).k ^ 2 * Real.log (1 / (P n).k)))
+                  Filter.atTop (nhds 0) ∧
+                ∀ (M γ : ℝ),
+                  0 < M →
+                    0 < γ →
+                      γ < 4 →
+                        Filter.Tendsto
+                            (fun n =>
+                              ↑(Wits.Gaussian.Wide.marks (P n) (U n) (Wits.Gaussian.Wide.root (P n)) M γ).card /
+                                (M * (P n).σ / (2 * Wits.Gaussian.Wide.root (P n))))
+                            Filter.atTop (nhds 1) ∧
+                          ∀ (η : ℝ),
+                            0 < η →
+                              Filter.Tendsto
+                                (fun n =>
+                                  ↑(Wits.Gaussian.Wide.unusual (P n) (U n) (Wits.Gaussian.Wide.root (P n)) M γ η).card /
+                                    ((P n).σ / Wits.Gaussian.Wide.root (P n)))
+                                Filter.atTop (nhds 0)
+'Wits.Gaussian.V13.Fin.Pack.theorem_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+5.1
+Wits.Gaussian.Fine.theorem_5_1 (p : Wits.Gaussian.Parameters) :
+  (∀ (N : ℕ),
+      1 ≤ N →
+        2 * Wits.Gaussian.TableBound.bell 1 / (3 * (1 + (13 + 144 * p.σ ^ 2) / p.k ^ 2)) *
+              (p.k ^ 2 * p.σ ^ 2 / ↑N ^ 2) ≤
+            p.JN N - p.optimum ∧
+          p.JN N - p.optimum < 96 * p.k ^ 2 * p.σ ^ 2 / ↑N ^ 2) ∧
+    (∀ T ∈ p.canonical,
+        MeasureTheory.Integrable (Wits.Gaussian.Fine.mass p T) MeasureTheory.volume ∧
+          0 < ∫ (x : ℝ), Wits.Gaussian.Fine.mass p T x) ∧
+      Filter.Tendsto (fun n => ↑n ^ 2 * (p.JN n - p.optimum)) Filter.atTop (nhds (Wits.Gaussian.Fine.Astar p)) ∧
+        (∃ T ∈ p.canonical, Wits.Gaussian.Fine.A p T = Wits.Gaussian.Fine.Astar p) ∧
+          0 < Wits.Gaussian.Fine.Astar p ∧
+            (∀ (L : ℕ → ℕ) (U H : ℕ → ℝ → ℝ) (V : ℝ → ℝ),
+                (∀ (n : ℕ), Wits.Gaussian.Admissible p.source (U n) (H n)) →
+                  (∀ (n : ℕ), Wits.Gaussian.Parameters.levels (L n) (U n)) →
+                    Filter.Tendsto L Filter.atTop Filter.atTop →
+                      Filter.Tendsto (fun n => ↑(L n) ^ 2 * (p.cost (U n) (H n) - p.JN (L n))) Filter.atTop (nhds 0) →
+                        MeasureTheory.MemLp V 2 p.source →
+                          Filter.Tendsto (fun n => ∫ (x : ℝ), (U n x - V x) ^ 2 ∂p.source) Filter.atTop (nhds 0) →
+                            ∃ T ∈ p.canonical,
+                              V =ᵐ[p.source] T ∧ Wits.Gaussian.Fine.A p T = Wits.Gaussian.Fine.Astar p) ∧
+              ∀ T ∈ p.canonical,
+                ∀ (L : ℕ → ℕ),
+                  Filter.Tendsto L Filter.atTop Filter.atTop →
+                    (∀ (n : ℕ), 0 < L n) →
+                      ∃ U,
+                        (∀ (n : ℕ),
+                            Wits.Gaussian.Admissible p.source (U n) (p.fit T) ∧
+                              Wits.Gaussian.Parameters.levels (L n) (U n) ∧ Monotone (U n)) ∧
+                          Filter.Tendsto (fun n => ↑(L n) ^ 2 * (p.cost (U n) (p.fit T) - p.optimum)) Filter.atTop
+                              (nhds (Wits.Gaussian.Fine.A p T)) ∧
+                            ∀ (a b : ℝ),
+                              Filter.Tendsto (fun n => ↑(U n '' Set.Ioc a b).ncard / ↑(L n)) Filter.atTop
+                                (nhds
+                                  ((∫ (x : ℝ) in Set.Ioc a b, Wits.Gaussian.Fine.mass p T x) /
+                                    ∫ (x : ℝ), Wits.Gaussian.Fine.mass p T x))
+'Wits.Gaussian.Fine.theorem_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+5.2
+Wits.Gaussian.TableBound.theorem_5_3 (p : Wits.Gaussian.Parameters) :
+  Filter.Tendsto (fun L => L * (Wits.Gaussian.Gain.best p L - p.optimum)) Filter.atTop
+      (nhds (Wits.Gaussian.Gain.Bstar p)) ∧
+    (∃ T ∈ p.canonical, Wits.Gaussian.Gain.coeff p T = Wits.Gaussian.Gain.Bstar p) ∧
+      (0 < Wits.Gaussian.Gain.Bstar p ↔ ∀ T ∈ p.canonical, (Wits.Gaussian.Gain.jumps T).Nonempty) ∧
+        (0.1998 ≤ p.k →
+          p.k ≤ 0.2002 →
+            4.998 ≤ p.σ →
+              p.σ ≤ 5.002 → ∀ (L : ℝ), 0 ≤ L → min 2e-3 (17e-3 / (1 + L)) ≤ Wits.Gaussian.Gain.best p L - p.optimum)
+'Wits.Gaussian.TableBound.theorem_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+5.2
+Wits.Gaussian.Gain.selection {p : Wits.Gaussian.Parameters} {U H : ℕ → ℝ → ℝ} {L : ℕ → ℝ} {V : ℝ → ℝ}
+  (ha : ∀ (n : ℕ), Wits.Gaussian.Admissible p.source (U n) (H n))
+  (hg : ∀ (n : ℕ), Wits.Gaussian.Parameters.gain (L n) (U n)) (hl : ∀ (n : ℕ), 0 ≤ L n)
+  (hl' : Filter.Tendsto L Filter.atTop Filter.atTop)
+  (he : Filter.Tendsto (fun n => L n * (p.cost (U n) (H n) - Wits.Gaussian.Gain.best p (L n))) Filter.atTop (nhds 0))
+  (hv : MeasureTheory.MemLp V 2 p.source)
+  (hs : Filter.Tendsto (fun n => ∫ (x : ℝ), (U n x - V x) ^ 2 ∂p.source) Filter.atTop (nhds 0)) :
+  ∃ T ∈ p.canonical, V =ᵐ[p.source] T ∧ Wits.Gaussian.Gain.coeff p T = Wits.Gaussian.Gain.Bstar p
+'Wits.Gaussian.Gain.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+5.3
+Wits.Gaussian.Spline.Branch.proposition_5_4 {a b : ℝ} {p : Wits.Gaussian.Parameters}
+  (H : Wits.Gaussian.Spline.Branch p a b) :
+  (∀ (n : ℕ), 0 < n → ∃ M, H.graded M ∧ ∃! P, H.projects M P) ∧
+    ∀ (L : ℕ → ℕ) (M : (n : ℕ) → Wits.Gaussian.Spline.Mesh a b (L n)) (P : ℕ → ℝ → ℝ),
+      Filter.Tendsto L Filter.atTop Filter.atTop →
+        (∀ (n : ℕ), H.graded (M n)) →
+          (∀ (n : ℕ), H.projects (M n) (P n)) →
+            (∀ (n : ℕ),
+                Wits.Gaussian.Admissible p.source (P n) (p.fit H.T) ∧
+                  Wits.Gaussian.Admissible p.source (P n) (p.fit (P n))) ∧
+              (∃ C > 0, ∀ᶠ (n : ℕ) in Filter.atTop, ∀ x ∈ Set.Icc a b, |P n x - H.T x| ≤ C / ↑(L n) ^ 2) ∧
+                Filter.Tendsto
+                    (fun n =>
+                      ↑(L n) ^ 4 *
+                        (Wits.Gaussian.Spline.Branch.reduced p (P n) - Wits.Gaussian.Spline.Branch.reduced p H.T))
+                    Filter.atTop (nhds ((∫ (x : ℝ) in Set.Icc a b, H.w x * H.q x ^ 2 / H.ρ x ^ 4) / 720)) ∧
+                  ∃ C ≥ 0,
+                    ∀ᶠ (n : ℕ) in Filter.atTop,
+                      0 ≤ p.cost (P n) (p.fit H.T) - Wits.Gaussian.Spline.Branch.reduced p (P n) ∧
+                        p.cost (P n) (p.fit H.T) - Wits.Gaussian.Spline.Branch.reduced p (P n) ≤ C / ↑(L n) ^ 8
+'Wits.Gaussian.Spline.Branch.proposition_5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+5.4
+Wits.Gaussian.V14.theorem_5_4 (p : Wits.Gaussian.Parameters) :
+  ∃ T ∈ p.canonical,
+    IsLeast (Wits.Gaussian.V13.Design.Mesh.massW p '' p.canonical) (Wits.Gaussian.V13.Design.Mesh.massW p T) ∧
+      Filter.Tendsto (Wits.Gaussian.V14.scaledValue p Wits.Gaussian.V14.freeDesign) Filter.atTop
+          (nhds (Wits.Gaussian.V13.Design.Mesh.massW p T ^ 5 / 720)) ∧
+        Filter.Tendsto (Wits.Gaussian.V14.scaledValue p Monotone) Filter.atTop
+            (nhds (Wits.Gaussian.V13.Design.Mesh.massW p T ^ 5 / 720)) ∧
+          (0 < Wits.Gaussian.V13.Design.Mesh.massW p T ^ 5 / 720 ↔ ¬Wits.Gaussian.V14.affineOptimum p) ∧
+            ∀ (M : ℕ → ℕ) (U H : ℕ → ℝ → ℝ) (D : ℕ → Finset ℝ) (S : ℝ → ℝ),
+              (∀ (n : ℕ), Wits.Gaussian.Admissible p.source (U n) (H n)) →
+                Filter.Tendsto M Filter.atTop Filter.atTop →
+                  (∀ᶠ (n : ℕ) in Filter.atTop, Wits.Gaussian.V14.affineAway (U n) (D n) ∧ (D n).card < M n) →
+                    MeasureTheory.MemLp S 2 p.source →
+                      Filter.Tendsto (fun n => ∫ (x : ℝ), (U n x - S x) ^ 2 ∂p.source) Filter.atTop (nhds 0) →
+                        Filter.Tendsto
+                            (fun n =>
+                              ↑(M n) ^ 4 *
+                                (p.cost (U n) (H n) - Wits.Gaussian.V14.affValue p Wits.Gaussian.V14.freeDesign (M n)))
+                            Filter.atTop (nhds 0) →
+                          ∃ V ∈ p.canonical,
+                            S =ᵐ[p.source] V ∧
+                              Wits.Gaussian.V13.Design.Mesh.massW p V = Wits.Gaussian.V13.Design.Mesh.massW p T ∧
+                                (0 < Wits.Gaussian.V13.Design.Mesh.massW p V →
+                                  ∀ (I : Set ℝ),
+                                    I.OrdConnected →
+                                      Filter.Tendsto (fun n => Wits.Gaussian.V14.cutShare (M n) (D n) I) Filter.atTop
+                                        (nhds
+                                          ((∫ (x : ℝ) in I, Wits.Gaussian.V13.Design.Mesh.weight p V x) /
+                                            Wits.Gaussian.V13.Design.Mesh.massW p V)))
+'Wits.Gaussian.V14.theorem_5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+5.4
+Wits.Gaussian.V14.upper_design (p : Wits.Gaussian.Parameters) : Wits.Gaussian.V14.upperDesign p
+'Wits.Gaussian.V14.upper_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+6.1-coarse
+Wits.Gaussian.V14.Geo.OuterTrial.FineGate.classical_interval :
+  0.165771925745309 < Wits.Gaussian.Reference.classical.optimum ∧
+    Wits.Gaussian.Reference.classical.optimum < 0.166922310095540647682618269
+'Wits.Gaussian.V14.Geo.OuterTrial.FineGate.classical_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+6.1-coarse
+Wits.Gaussian.Reference.Rule.Block.Half.eq_6_3 :
+  0.16692231009554064768261826809 < Wits.Gaussian.Reference.benchmark ∧
+    Wits.Gaussian.Reference.benchmark < 0.16692231009554064768261826810
+'Wits.Gaussian.Reference.Rule.Block.Half.eq_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+6.1-coarse
+Wits.Gaussian.Reference.eq_6_4_left : 0 < Wits.Gaussian.Reference.benchmark - Wits.Gaussian.Reference.classical.optimum
+'Wits.Gaussian.Reference.eq_6_4_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+6.1-conditional
+Wits.Gaussian.V14.Inward.Reach.Joint.Window.ReducedFive.with_mesh
+  (e : Wits.Gaussian.V14.Inward.Reach.Joint.Window.ReducedFive)
+  (hl : Wits.Gaussian.V14.Inward.Reach.Joint.Window.Pending12)
+  (hp : Wits.Gaussian.V14.RayProof.Midpoint.Compact.Integer.Fast.Paid)
+  (he : ∀ T ∈ Wits.Gaussian.Reference.classical.canonical, ¬Wits.Gaussian.V14.Inward.Reach.Joint.Window.MeshFailure T) :
+  Wits.Gaussian.V14.Inward.Reach.Joint.Window.Statement ∧
+    Wits.Gaussian.V14.Inward.Reach.Joint.Window.AllMovements ∧
+      (∃! x,
+          Wits.Gaussian.V14.Inward.Reach.Joint.Window.Stationary x ∧
+            Wits.Gaussian.V14.Inward.Reach.Joint.Window.Positioned x) ∧
+        Wits.Gaussian.V14.Inward.Reach.Joint.Window.AllClosed
+'Wits.Gaussian.V14.Inward.Reach.Joint.Window.ReducedFive.with_mesh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+6.1-conditional
+Wits.Gaussian.V14.Inward.Reach.Joint.Window.ReducedFive.exit_tables
+  (e : Wits.Gaussian.V14.Inward.Reach.Joint.Window.ReducedFive)
+  (hl : Wits.Gaussian.V14.Inward.Reach.Joint.Window.Pending12)
+  (hp : Wits.Gaussian.V14.RayProof.Midpoint.Compact.Integer.Fast.Paid)
+  (hm : Wits.Gaussian.V14.Inward.Reach.Joint.Window.BandTables)
+  (he : Wits.Gaussian.V14.Inward.Reach.Joint.Window.ExitTests) :
+  Wits.Gaussian.V14.Inward.Reach.Joint.Window.Statement ∧
+    Wits.Gaussian.V14.Inward.Reach.Joint.Window.AllMovements ∧
+      (∃! x,
+          Wits.Gaussian.V14.Inward.Reach.Joint.Window.Stationary x ∧
+            Wits.Gaussian.V14.Inward.Reach.Joint.Window.Positioned x) ∧
+        Wits.Gaussian.V14.Inward.Reach.Joint.Window.AllClosed
+'Wits.Gaussian.V14.Inward.Reach.Joint.Window.ReducedFive.exit_tables' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+6.1-conditional
+Wits.Gaussian.V14.Inward.Reach.Joint.Window.Statement.price
+  (s : Wits.Gaussian.V14.Inward.Reach.Joint.Window.Statement) :
+  0.16692231009554064768261817015904756 < Wits.Gaussian.Reference.classical.optimum ∧
+    Wits.Gaussian.Reference.classical.optimum < 0.166922310095540647682618268095960 ∧
+      0.166922310095540647682618268095960 - 0.16692231009554064768261817015904756 < 97937e-30
+'Wits.Gaussian.V14.Inward.Reach.Joint.Window.Statement.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+6.1-conditional
+Wits.Gaussian.V14.Inward.Reach.Joint.WithPhaseRows.Four.classical_limits {h S : ℝ → ℝ}
+  (hrows : Wits.Gaussian.V14.PhaseFourBounds.FourBounds)
+  (hi : Wits.Gaussian.Reference.ReferenceInterval Wits.Gaussian.Reference.benchmark)
+  (hj : Wits.Gaussian.Reference.benchmark - Wits.Gaussian.Reference.Rule.centralOpt < 432112013e-31)
+  (hg : Wits.Gaussian.V14.Inward.Reach.Joint.WithPhaseRows.FrontCoverage)
+  (hm : Wits.Gaussian.V14.Inward.Reach.Joint.WithPhaseRows.Weighted.EnergyTests)
+  (hw : Wits.Gaussian.V14.Inward.Reach.Joint.PanelPrice)
+  (he : Wits.Gaussian.V14.Inward.Reach.Joint.WithPhaseRows.TailEstimate)
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  Wits.Gaussian.V14.Inward.Reach.Joint.Accuracy S
+'Wits.Gaussian.V14.Inward.Reach.Joint.WithPhaseRows.Four.classical_limits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+receiver
+Wits.Gaussian.V14.Inline569.change_of_law {p : Wits.Gaussian.Parameters} {S T : ℝ → ℝ}
+  (hs : Wits.Gaussian.V11.Signal p S) (ht : Wits.Gaussian.V11.Signal p T)
+  (hl : MeasureTheory.Measure.map S p.source ≠ MeasureTheory.Measure.map T p.source) :
+  DiscreteTopology ↑{y | p.fit S y = p.fit T y} ∧
+    (∀ (K : Set ℝ), IsCompact K → {y | y ∈ K ∧ p.fit S y = p.fit T y}.Finite) ∧
+      ∀ (μ : MeasureTheory.Measure ℝ), MeasureTheory.NoAtoms μ → ∀ᵐ (y : ℝ) ∂μ, p.fit S y ≠ p.fit T y
+'Wits.Gaussian.V14.Inline569.change_of_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+receiver
+Wits.Gaussian.V14.LocalLaw.changed_law_same_zero (p : Wits.Gaussian.Parameters) {a : ℝ} (ha : 0 < a) :
+  ∃ S,
+    Continuous S ∧
+      StrictMono S ∧
+        (∀ (x : ℝ), a ≤ |x| → S x = x) ∧
+          0 < p.source {x | S x ≠ x} ∧
+            MeasureTheory.Measure.map S p.source ≠ MeasureTheory.Measure.map id p.source ∧
+              p.fit S 0 = p.fit id 0 ∧
+                ∀ (μ : MeasureTheory.Measure ℝ), MeasureTheory.NoAtoms μ → ∀ᵐ (y : ℝ) ∂μ, p.fit S y ≠ p.fit id y
+'Wits.Gaussian.V14.LocalLaw.changed_law_same_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

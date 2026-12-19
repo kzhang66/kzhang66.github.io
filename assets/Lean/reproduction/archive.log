@@ -1,0 +1,105 @@
+Clean build of the whole archive
+================================
+
+Date: 2026-12-19 (UTC).
+Run by Claude, an AI model made by Anthropic, at the author's request.
+Machine: the Linux x86-64 cloud sandbox of rebuild.log, 2 cores, 15 GB RAM.
+
+This log continues rebuild.log and interval.log. The archive, modules.json, the toolchain, the
+dependencies and the build directory are the same. Every project object in that directory was
+compiled there from source. No object file was copied in from elsewhere.
+
+1. Modules
+----------
+modules.json lists 12166 project modules.
+  compiled for rebuild.log:                         1427
+  compiled for interval.log:                        5733
+  compiled for this log:                            5006
+    required by label 6.1-conditional:              1639
+    not required by any indexed declaration:        3367
+Label 6.1-conditional lists four declarations, in V14FifteenResult, V14FifteenJointExit,
+V14ThirteenTotal and V14ThirteenFour. Their import closures contain 3934 modules, of which 2295 had
+been compiled for the two earlier logs. After these 1639 modules the build directory held the 8799
+modules required by the 28 declarations of the index. The other 3367 modules are not imported by any
+of them.
+
+Fifty further Mathlib modules were needed, the last one being Mathlib.NumberTheory.ZetaValues, which
+V13StageTrigBernoulli imports. They were compiled from source with `lake build` between 02:22:29 and
+02:26:06, without warnings or errors, before the driver reached a module that imports them. Mathlib
+and its dependencies then amounted to 2589 modules compiled from source.
+
+Command for each project module, as in check.py and all-pairs/clean.py:
+    lean -j1 -t0 -s262144 -o build/<M>.olean <M>.lean      (cwd = src, LEAN_PATH = build + Lake paths)
+Driver: pbuild.py in this folder, with two workers.
+
+The 5006 modules were compiled between 2026-12-19 01:57:07 and 2026-12-19 07:38:34 (UTC). The
+sandbox limits the running time of a command, so the driver was run in slices and started 8 times.
+  01:57  driver started (label 6.1-conditional)
+  02:06  driver started (label 6.1-conditional)
+  02:16  driver started (label 6.1-conditional)
+  02:34  driver started (label 6.1-conditional)
+  03:29  driver started (label 6.1-conditional)
+  03:38  driver started (all remaining modules)
+  05:29  driver started (all remaining modules)
+  07:19  driver started (all remaining modules)
+pbuild.py resumes as check.py does. It keeps a module whose object file agrees with its stamp file,
+and compiles every other module again from its source. The longest interval without a new object
+file was 210 seconds, during the compilation of V14SharpSheet130Paid, and the longest one at a
+restart of the driver was 155 seconds.
+
+No module failed to compile.
+Compiler output: empty for 4935 of the 5006 modules. V14OuterLimits and V14RemoteUpper printed the
+informational message "Try this: ring_nf". V14PhaseHessianLedgerChecked printed timing lines of the
+form "type checking took ... ms". 68 modules (66 modules named V14Bridge..., V14RayFastBridge and
+V14RayFastStripEq) contain #print axioms commands and printed 109 reports. Of these reports, 101
+list propext, Classical.choice and Quot.sound, four list propext and Quot.sound, and four state that
+the declaration does not depend on any axioms. No output contains a warning or an error.
+Sum of the compile times of the 5006 modules: 39983 s (11.1 h on one core).
+Sum of the compile times of all 12166 modules: 80984 s (22.5 h on one core).
+Slowest of the 5006 modules: V14SharpSheet134Paid (448 s), V14SharpSheet132Paid (399 s),
+V14SharpSheet130Paid (210 s), V14SharpSheet128Paid (156 s).
+The time and object size of each of the 12166 modules are in times.tsv.
+
+2. check.py
+-----------
+With the check.py of the archive and the index results.tsv of this repository, which has 28 rows:
+$ lake env python3 check.py all
+It validated the source hashes of 12166 modules, found an object file agreeing with its stamp for
+each of them, and printed the types of 28 declarations. Each of them depends on [propext,
+Classical.choice, Quot.sound] only. The output is in check-all.out.
+
+The four declarations under label 6.1-conditional take hypotheses, which check-all.out prints as
+part of their types. A clean build and a check of axioms do not discharge these hypotheses.
+
+3. Object hashes
+----------------
+a. 12159 of the 12166 object files have the SHA-256 recorded as object_sha256 in modules.json.
+b. Six of the other seven are V14NextUpper, V14SixTest, V14SixPrefix, V14SixScales, V14SixBill and
+V14SixUpper, as in interval.log. six-objects.tsv lists the recorded and the rebuilt values.
+c. The seventh is V14InlineMidpoints. Its source file has the recorded SHA-256. No other module
+imports it, and it is not among the modules of the author's rebuild logs. Three further compilations
+of this module on this machine gave the same object file each time.
+     recorded in modules.json: 5899b11562b6320c86fcd5fb4733c71ad990438f1095a636b8055bb9e13630a1
+     built here:               1401ac4ab0bc49a99ff4df39ac62d64b869f575b81a8b3d3eba5b0f3ec039d56
+   check.py does not read object_sha256.
+d. The logs of the author's rebuild in Witsenhausen_v14_Lean_Checkpoint_5603.zip contain object
+hashes for 5603 modules. Each of these modules has the same object hash in this build.
+e. Each of the 12166 source files has the SHA-256 recorded in modules.json, and each object file
+agrees with its stamp file.
+
+4. Sources
+----------
+A text search of the 12166 source files found no file that contains the word sorry, admit, axiom,
+native_decide, bv_decide, implemented_by, unsafe, opaque, partial or run_cmd, or the string #eval,
+@[extern or +native, either in code or in comments. 260 source files define term elaborators, 515 in
+all. Each elaborator computes a natural number while the file is elaborated and returns it as a
+literal, which the file uses as the value of a definition. 253 of these files prove statements about
+their literals with `decide +kernel`, and the other seven only define the literal. These proofs are
+checked by the kernel like those of every other declaration. This search is not a proof. The check
+of axioms in check-all.out covers the 28 indexed declarations.
+
+5. Corollary after Theorem 3.1
+------------------------------
+With WITS_OUT=build, all-pairs/verify.py compiled all-pairs/V14AllOptimalPairs.lean against the
+finished build directory. Its output is identical to all-pairs/verification.log and ends in "PASS 4
+declarations".
