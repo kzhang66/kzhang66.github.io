@@ -7,16 +7,22 @@ How can we construct a pair of globally optimal control laws when the first cont
 
 ## How to cite this paper
 
-[Download the BibTeX entry](citation.bib)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25402366.svg)](https://doi.org/10.5281/zenodo.25402366)
+
+[Zenodo record (v14)](https://zenodo.org/records/25402366) · [Download the BibTeX entry](citation.bib)
+
+The December 18, 2026 manuscript is archived on Zenodo as an open-access preprint. The [version-specific DOI](https://doi.org/10.5281/zenodo.25402366) identifies the exact v14 PDF. The [all-versions DOI](https://doi.org/10.5281/zenodo.25402365) resolves to the latest archived version. The manuscript retains its AI contribution disclosure. The Zenodo record is licensed under CC BY 4.0.
 
 ```bibtex
-@misc{astraZhang2026witsenhausen,
-  author = { {GPT-Astra 6.3 (OpenAI)} and Zhang, Kaiqing},
-  title  = {A Constructive Solution to {Witsenhausen's} Counterexample},
-  year   = {2026},
-  month  = dec,
-  date   = {2026-12-18},
-  url    = {https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Witsenhausen-Counterexample}
+@misc{zhang_2026_25402366,
+  author    = {Zhang, Kaiqing},
+  title     = {A Constructive Solution to {Witsenhausen's} Counterexample},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  version   = {v14},
+  doi       = {10.5281/zenodo.25402366},
+  url       = {https://doi.org/10.5281/zenodo.25402366}
 }
 ```
 
