@@ -95,3 +95,7 @@ The script checks the source hashes, builds the dependency closure, and prints t
 ## Scope of the source archive
 
 The v14 archive contains 12,166 project modules, including intermediate lemmas and conditional results. A [second machine](reproduction/) compiled all of them from source in an empty build directory, and `check.py all` passed there for the 28 indexed declarations.
+
+## Double check by kernel replay
+
+The clean build is a complete check on its own, since compiling a module has Lean's kernel check every declaration in it. As a double check, kept separate from that build, the kernel checked 9,080 modules a second time directly from the compiled object files. They include every module required by the 24 indexed declarations that take no hypotheses and by the declarations compared in [audit/](audit/). All of them passed. The [double-check folder](double-check/) gives the scope, the results for each module and the program.
