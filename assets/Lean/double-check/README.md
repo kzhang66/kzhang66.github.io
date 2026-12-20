@@ -1,0 +1,41 @@
+# Double check: kernel replay of the compiled modules
+
+This folder records a double check, kept separate from the clean build in [reproduction/](../reproduction/). The clean build is a complete check on its own, because compiling a module already has Lean's kernel check every declaration in it. The double check reads the object files produced by that build back in, rebuilds the environment of each module from its imports, and sends every declaration of the module to the kernel a second time with `Lean.Environment.replay`. It thus checks the stored proof terms themselves, independently of the elaborator and the tactics that produced them. It was run by Claude, an AI model made by Anthropic, at the author's request, on December 19, 2026, in the same Linux x86-64 sandbox as the clean build, with Lean 4.19.0 and the pinned Mathlib revision.
+
+[Modules](modules.txt) · [Results](results.tsv) · [Replay program](Replay.lean) · [Driver](replay.py)
+
+## Scope
+
+The check covers 9,080 modules, listed in build order in [modules.txt](modules.txt). They form the import closure of the following.
+
+- The 24 declarations of the [index](../results.tsv) outside label 6.1-conditional, which take no hypotheses. Their closure has 7,160 modules.
+- All 385 modules whose names contain `Inline`, which [audit/inline-results.md](../audit/inline-results.md) compares with the paper.
+- The modules named in [audit/appendix-statements.md](../audit/appendix-statements.md).
+- Ten further modules with declarations for sentences of the main text.
+
+## Result
+
+All 9,080 modules passed. Together they contain 95,132 declarations checked by the kernel, among them 76,359 theorems, and none of them is an `axiom`. The replay took 10.9 hours of CPU time.
+
+| Column of [results.tsv](results.tsv) | Meaning |
+| --- | --- |
+| `object_sha256` | SHA-256 of the object file that was replayed |
+| `constants` | declarations sent to the kernel |
+| `theorems` | theorems among them |
+| `axioms` | `axiom` declarations among them |
+| `skipped` | compiler artifacts that are not sent to the kernel |
+| `ms` | wall-clock time of the replay |
+
+The replayed object files are those of the clean build. For 9,073 of them the hash agrees with `object_sha256` in `modules.json`. The other seven are the six modules listed in [six-objects.tsv](../reproduction/six-objects.tsv) and `V14InlineMidpoints`, which [reproduction/README.md](../reproduction/README.md) discusses.
+
+The program skips unsafe and partial constants. In these modules all of them are artifacts of code generation: 1,595,162 `_cstage` definitions, 437 `_spec` specializations, 280 `_unsafe_rec` implementations and 83 `_elambda` definitions. The kernel does not allow a safe declaration to refer to an unsafe one. Mathlib and the Lean core library are outside this replay; the clean build compiled them from source.
+
+## Reproduction
+
+After a clean build as described in [reproduction/](../reproduction/), copy `Replay.lean` into the extracted `Witsenhausen-v14` directory and run
+
+```sh
+lake env sh -c 'LEAN_PATH=build:$LEAN_PATH lean -s262144 --run Replay.lean Base Search'
+```
+
+with any list of modules in place of `Base Search`. Each module gives one line with the counts above, starting with `OK` or `FAIL`. [replay.py](replay.py) is the driver used here. It runs batches of modules in parallel and resumes from its results file. The paths at its top are those of the sandbox.
