@@ -10,8 +10,6 @@ Of the 206 PDFs, 146 passed the OpenAI Media Service signing chain, claim signat
 
 Two PDFs, [C69](Continuations/C069.pdf) and [C72](Continuations/C072.pdf), have private links removed. Their embedded signatures refer to the source files. The public copies differ from the signed bytes. The [CSV](Credentials.csv) retains the original action and token times for both. The other 58 PDFs, including the July 31 manuscript, have no readable C2PA manifest.
 
-The timestamp token digests matched. The validator reported `timeStamp.untrusted` for the separate timestamp authority. Online OCSP fetching was disabled.
-
 ## Reproduce locally
 
 Run these commands in this directory with Python 3 and curl. The script checks the 393 research files against the inventory and reads the PDF credentials directly. It retrieves the two public [C2PA trust lists](https://github.com/c2pa-org/conformance-public/tree/main/trust-list). It does not upload documents. Inspect the source or use an independent C2PA reader.
@@ -31,7 +29,7 @@ To check all 393 research files in a local checkout, run the following command.
 
 ## Signed research reports
 
-All times are UTC. The signed creation action, timestamp token and Library record describe separate events.
+All times are UTC.
 
 | Document | Signed creation action | Token time | Library creation | Library modification |
 |---|---|---|---|---|
