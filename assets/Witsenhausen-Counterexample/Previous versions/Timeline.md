@@ -68,9 +68,9 @@ For the classical parameters, the [Lean formalization](../../Lean/README.md#cost
 
 The dates above refer to the last modification recorded by ChatGPT Library, converted to America/New_York and displayed to the minute. The [file records](File-records.csv) preserve both creation and modification times in UTC. For example, the 123-page manuscript has a creation time of 22:30:56 UTC on December 13 and a last modification time of 23:28:58 UTC that day. The earlier time refers to the file entry, which may have changed since its creation. The PDF creation fields are embedded metadata.
 
-These records describe saved copies. They do not independently establish first discovery, public release or mathematical correctness. The checksum list identifies the published files. The file records also give the original digests for C69 and C72, whose private project links have been removed. No OpenTimestamps proof is claimed for December 13.
+The checksum list identifies the published files. The file records also give the original digests for C69 and C72, whose private project links have been removed.
 
-The [signature records](Credentials.csv) for C050, C067, C086 and C089 report valid OpenAI Media Service signatures and matching document hashes. The [verification notes](Verification.md) distinguish the signed creation times from Library dates and explain why the separate timestamp authority was marked untrusted. The earliest [OpenTimestamps receipts in this archive](../../timestamps/README.md) date from December 14.
+The [signature records](Credentials.csv) for C050, C067, C086 and C089 report valid OpenAI Media Service signatures and matching document hashes. The [verification notes](Verification.md) distinguish the signed creation times from Library dates. The earliest [OpenTimestamps receipts in this archive](../../timestamps/README.md) date from December 14.
 
 Two archived PDFs match the SHA-256 digests in the following public OpenTimestamps receipts.
 
