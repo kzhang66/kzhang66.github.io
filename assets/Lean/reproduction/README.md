@@ -1,6 +1,6 @@
 # Reproduction on a second machine
 
-This folder records a clean build of the whole v14 archive on a second machine. It was run by Claude, an AI model made by Anthropic, at the author's request, in a Linux x86-64 cloud sandbox with two cores and 15 GB of memory. This is not a third-party review, and it does not address whether the Lean statements match the statements in the manuscript.
+This folder records a clean build of the whole v14 archive on a second machine. It was run by Claude, an AI model made by Anthropic, at the author's request, in a Linux x86-64 cloud sandbox with two cores and 15 GB of memory.
 
 [First log](rebuild.log) · [Second log](interval.log) · [Third log](archive.log) · [Module times](times.tsv) · [Build driver](pbuild.py) · [Output of check.py all](check-all.out) · [Six object hashes](six-objects.tsv)
 

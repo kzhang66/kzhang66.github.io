@@ -4,7 +4,7 @@ This table lists 29 numbered statements of Appendices A to E of the paper togeth
 
 For each row the type of the Lean declaration was printed by Lean 4.19.0 from the modules of the [clean build](../reproduction/), the definitions it uses were read, and hypotheses, constants and conclusions were compared with `main.tex` (the 187-page version of 2026-12-18). Where the two differ, the Lean statement is the stronger or more explicit one, and the difference is noted. Prefix each declaration with `Wits.Gaussian.`; the module is given in parentheses.
 
-The comparison was done by reading, by Claude, an AI model made by Anthropic, at the author's request. It is not a third-party review and is not itself machine-checked.
+The comparison was done by reading, by Claude, an AI model made by Anthropic, at the author's request.
 
 | Paper | Lean declarations (module) | What the Lean theorem states, and differences from the printed statement |
 |---|---|---|

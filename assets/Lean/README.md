@@ -99,3 +99,7 @@ The v14 archive contains 12,166 project modules, including intermediate lemmas a
 ## Double check by kernel replay
 
 The clean build is a complete check on its own, since compiling a module has Lean's kernel check every declaration in it. As a double check, kept separate from that build, the kernel checked 9,080 modules a second time directly from the compiled object files. They include every module required by the 24 indexed declarations that take no hypotheses and by the declarations compared in [audit/](audit/). All of them passed. The [double-check folder](double-check/) gives the scope, the results for each module and the program.
+
+## Second double check by source scan
+
+As a further double check, a scan of the source text of all 12,166 modules found no axiom declarations, no `sorry`, no calls that trust compiled code and no options that skip the kernel. It also found no notation, macros or instances that change the meaning of arithmetic, order or numerals on ℕ, ℤ, ℚ or ℝ. The [source-scan folder](source-scan/) gives the program, the full list of checks and the output.
