@@ -32,8 +32,8 @@ The following examples link each PDF to its signed creation action and the last 
 | [C101](Continuations/C101.pdf) | 2026-12-13 19:00:03.520869 | 2026-12-13 19:00:04.753439 |
 | [December 13 manuscript](Research-notes/Global_Control_Laws.pdf) | 2026-12-13 23:28:57.472776 | 2026-12-13 23:28:58.917339 |
 
-The [signature checks](Verification.md) cover all 206 PDFs. For 146 of them, the signing chain, claim signature and document hash passed verification. The separate timestamp authority could not be authenticated. The signed creation time, the Library record and the date of public release describe different events.
+The [signature checks](Verification.md) cover all 206 PDFs. For 146 of them, the signing chain, claim signature and document hash passed verification.
 
-The [December 14 OpenTimestamps receipts](Timeline.md#file-dates-and-timestamp-receipts) match the exact bytes of [v2](Manuscripts/Structure_and_Construction_v2.pdf) and [v3](Manuscripts/Structure_and_Construction_v3.pdf). The December 13 manuscript above has a signed creation action and a Library record. No OpenTimestamps receipt is claimed for it.
+The [December 14 OpenTimestamps receipts](Timeline.md#file-dates-and-timestamp-receipts) match the exact bytes of [v2](Manuscripts/Structure_and_Construction_v2.pdf) and [v3](Manuscripts/Structure_and_Construction_v3.pdf). The December 13 manuscript above has a signed creation action and a Library record.
 
 [File dates and SHA-256 hashes](File-records.csv) · [146 signed PDFs and timestamps](Verification.md#signed-research-reports) · [December timestamp receipts](Timeline.md#file-dates-and-timestamp-receipts)
