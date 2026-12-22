@@ -5,8 +5,6 @@ How can we construct a pair of globally optimal control laws when the first cont
 
 [Full paper with appendices](main.pdf) · [LaTeX source](main.tex) · [Numerical code](code/) · [Certificate checks](audit/) · [Logs](checks/)
 
-An [interactive illustration](https://kzhang66.github.io/assets/Witsenhausen-Counterexample/illustration.html) shows the cost landscape of the first controller and how its signal jumps between two equally low valleys as k and σ vary.
-
 ## How to cite this paper
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25402366.svg)](https://doi.org/10.5281/zenodo.25402366)
@@ -51,6 +49,7 @@ The two citations below refer to the same manuscript. The original manuscript ci
 - [Previous versions](Previous%20versions/Index.md) include a [research timeline](Previous%20versions/Timeline.md) and [file records](Previous%20versions/File-records.csv) with dates and SHA-256 digests.
 - [OpenTimestamps records](../timestamps/) identify earlier versions by their SHA-256 digests.
 - [Witsenhausen leaderboard](https://witsenhausen.org/leaderboard.html) reports the performance of submitted numerical controllers.
+- [Interactive illustration](https://kzhang66.github.io/assets/Witsenhausen-Counterexample/illustration.html) shows the cost landscape of the first controller for different k and σ.
 
 At the classical parameters, the computer-assisted argument in Section 6 gives a sharper lower bound than the unconditional Lean result. The [formalization guide](../Lean/#cost-bounds-at-the-classical-parameters) lists the additional hypotheses for the 24-decimal interval and the action estimates.
 
