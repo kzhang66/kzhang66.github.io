@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Witsenhausen's counterexample: the first controller's cost landscape</title>
+<style>
+:root{color-scheme:light dark;--page:#fff;--ink:#1a1a1a;--soft:#666;--line:#e2e2e2;--axis:#a3a3a3;--tint:#f3f3f3;--total:#257de0;--move:#f47230;--est:#00a383}
+@media (prefers-color-scheme:dark){:root{--page:#191919;--ink:#efefef;--soft:#a3a3a3;--line:#333;--axis:#6a6a6a;--tint:#262626;--total:#4a9af2;--move:#f08349;--est:#1fbd9f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+h1{font-size:21px;line-height:1.3;font-weight:600;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 18px;color:var(--soft)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--axis);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--tint)}
+:focus-visible{outline:2px solid var(--total);outline-offset:2px}
+.row{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.row label{width:64px;color:var(--soft)}
+.row input{flex:1;min-width:0;accent-color:var(--total)}
+.row output{width:56px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.checks,.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft)}
+.checks{margin:8px 0 14px}.checks label{display:flex;align-items:center;gap:6px}.checks input{accent-color:var(--total)}
+.legend{font-size:13px;margin:0 0 4px}.legend span{display:flex;align-items:center;gap:7px}
+svg{display:block;width:100%;height:auto}svg text{font-size:12px;fill:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stats div{background:var(--tint);border-radius:8px;padding:10px 12px}
+.stats span{display:block;font-size:12.5px;line-height:1.35;color:var(--soft);margin-bottom:2px}
+.stats b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+#say{color:var(--ink);margin:0 0 14px}#foot{font-size:13px;margin:0}
+</style>
+</head>
+<body>
+<main>
+<h1>Witsenhausen's counterexample: the first controller's cost landscape</h1>
+<p>At state x, the first controller picks the signal v with the lowest total cost. When two valleys are equally low, the signal s(x) jumps from one to the other.</p>
+<div class="presets"><button data-k=".03" data-s="5">Small k</button><button data-k=".2" data-s="5">Classical: k = 0.2, σ = 5</button><button data-k=".7" data-s="5">k near the transition</button><button data-k="2.5" data-s="5">Large k</button><button data-k=".2" data-s="1">Small σ</button><button id="play">Sweep k upward</button></div>
+<div class="row"><label for="k">k</label><input type="range" id="k" min="-1.55" max=".5" step=".001" value="-.699"><output id="ko" for="k"></output></div>
+<div class="row"><label for="s">σ</label><input type="range" id="s" min=".5" max="10" step=".5" value="5"><output id="so" for="s"></output></div>
+<div class="row"><label for="x">State x</label><input type="range" id="x" min="-10" max="10" step=".01" value="0"><output id="xo" for="x"></output></div>
+<div class="checks"><label><input type="checkbox" id="snap" checked>Keep x at a switch</label><label><input type="checkbox" id="zoom">Zoom in on the valleys</label></div>
+<div class="legend"><span><svg style="width:24px" viewBox="0 0 24 6"><path d="M0 3H24" stroke="var(--total)" stroke-width="2.5"/></svg>Total cost</span><span><svg style="width:24px" viewBox="0 0 24 6"><path d="M0 3H24" stroke="var(--move)" stroke-width="2" stroke-dasharray="9 5"/></svg>Displacement cost k²(v − x)²</span><span><svg style="width:24px" viewBox="0 0 24 6"><path d="M0 3H24" stroke="var(--est)" stroke-width="2" stroke-dasharray="2 3"/></svg>Estimation cost R(v)</span></div>
+<svg id="top" viewBox="0 0 700 272" role="img" aria-label="Cost curves"></svg>
+<svg id="low" viewBox="0 0 700 192" role="img" aria-label="Signal curve"></svg>
+<div class="stats"><div><span>Distance between the two valleys</span><b id="m1"></b></div><div><span>Barrier height ÷ valley height</span><b id="m2"></b></div><div><span>This switch is at</span><b id="m3"></b></div><div><span>Total cost ÷ best linear cost</span><b id="m4"></b></div></div>
+<p id="say" aria-live="polite" aria-atomic="true"></p>
+<p id="foot">The cost is k²E[(s(X) − X)²] + E[(s(X) − h(Y))²] with X ~ N(0, σ²), Y = s(X) + Z and Z ~ N(0, 1). The curves are computed numerically in your browser each time you move a slider.</p>
+</main>
+<script>
+(() => {
+const $ = i => document.getElementById(i), E = Math.exp, SQ = 1 / Math.sqrt(2 * Math.PI);
+
+// Gauss-Legendre rule
+const NG = 14, GX = [], GW = [];
+for (let i = 0; i < NG; i++) {
+  let z = Math.cos(Math.PI * (i + .75) / (NG + .5)), d;
+  for (let q = 0; q < 50; q++) {
+    let a = 1, b = z;
+    for (let j = 2; j <= NG; j++) { const c = ((2 * j - 1) * z * b - (j - 1) * a) / j; a = b; b = c; }
+    d = NG * (z * b - a) / (z * z - 1); z -= b / d;
+  }
+  GX.push(-z); GW.push(2 / ((1 - z * z) * d * d));
+}
+
+// Refine one candidate: exact switches, nodes on every branch, receiver refitted at each pass.
+function refine(k, S, cuts, levels, central, cycles) {
+  const K = k * k, X = 7.5 * S, dy = 1 / 8, W = 68;
+  let c = [0, ...cuts, X], x = [], w = [], s, h, ny, back = null;
+  const n = c.length - 1;
+  const nodes = () => { x = []; w = []; for (let i = 0; i < n; i++) for (let j = 0; j < NG; j++) { const l = (c[i + 1] - c[i]) / 2, z = c[i] + l * (1 + GX[j]); x.push(z); w.push(GW[j] * l * E(-z * z / 2 / S / S) * SQ / S); } };
+  const fit = () => {
+    ny = Math.ceil((s[s.length - 1] + 9) / dy) + 1;
+    const p = new Float64Array(ny), m = new Float64Array(ny);
+    for (let i = 0; i < s.length; i++) for (const a of [s[i], -s[i]]) {
+      const j1 = Math.min(ny - 1, Math.floor((a + 11) / dy));
+      for (let j = Math.max(0, Math.ceil((a - 11) / dy)); j <= j1; j++) { const e = w[i] * E(-((j * dy - a) ** 2) / 2); p[j] += e; m[j] += e * a; }
+    }
+    h = new Float64Array(ny); for (let j = 1; j < ny; j++) h[j] = p[j] > 0 ? m[j] / p[j] : h[j - 1];
+  };
+  const R = v => {
+    const q = Math.round(v / dy); let r = 0, a = 0, b = 0;
+    for (let j = q - W; j <= q + W; j++) { const u = j * dy - v, t = Math.min(ny - 1, Math.abs(j)), e = v - (j < 0 ? -h[t] : h[t]), f = E(-u * u / 2); r += f * e * e; a += f * e * (2 + u * e); b += f * (2 + 4 * u * e + (u * u - 1) * e * e); }
+    return [r * dy * SQ, a * dy * SQ, b * dy * SQ];
+  };
+  const settle = (z, v, t) => { for (let q = 0; q < t; q++) { const r = R(v), g = 2 * K * (v - z) + r[1], H = 2 * K + r[2]; v += Math.max(-.4, Math.min(.4, H > 1e-9 ? -g / H : -.1 * Math.sign(g))); } return v; };
+  nodes();
+  s = x.map((z, i) => { const b = Math.floor(i / NG); return b || !central ? levels[b] : levels[0] * z / Math.max(c[1], 1e-9); });
+  // One pass: refit the receiver, move every node to its valley, then move the switches. Returns the cost before the pass.
+  const pass = () => {
+    fit(); let J = 0;
+    for (let i = 0; i < s.length; i++) J += 2 * w[i] * (K * (s[i] - x[i]) ** 2 + R(s[i])[0]);
+    const old = x, d = c.slice(); s = s.map((v, i) => settle(x[i], v, 2));
+    for (let i = 1; i < n; i++) { let a = s[i * NG - 1], b = s[i * NG], z = c[i]; for (let q = 0; q < 2; q++) { a = settle(z, a, 2); b = settle(z, b, 2); if (b - a < .3) return NaN; z = (K * b * b + R(b)[0] - K * a * a - R(a)[0]) / (2 * K * (b - a)); } d[i] = z; }
+    for (let i = 0; i < n; i++) if (!(d[i + 1] > d[i])) return NaN;
+    c = d; nodes(); s = s.map((v, i) => v + .04 * (x[i] - old[i]));
+    return J;
+  };
+  const get = () => [...c, ...s], put = z => { c = z.slice(0, n + 1); s = z.slice(n + 1); nodes(); };
+  // Repeated passes converge slowly, so extrapolate after every two of them.
+  let J = 1 / 0;
+  for (let it = 0; it < cycles; it++) {
+    const z0 = get(), J0 = pass(), z1 = get(), J1 = pass(), z2 = get();
+    if (!(J1 < 1e9)) return null;
+    let a = 0, b = 0; for (let i = 0; i < z0.length; i++) { const g = z1[i] - z0[i], v = z2[i] - z1[i] - g; a += g * g; b += v * v; }
+    if (J0 > J + 1e-9 && it) { put(back); J = 1 / 0; back = null; continue; }
+    back = z2; J = J1;
+    if (a < 1e-20) break;
+    const t = Math.min(30, Math.max(1, Math.sqrt(a / b)));
+    const e = z0.map((v, i) => v + 2 * t * (z1[i] - v) + t * t * (z2[i] - 2 * z1[i] + v));
+    if (it > 2 && e.slice(0, n + 1).every((v, i, l) => !i || v > l[i - 1] + .5)) put(e);
+  }
+  if (back) put(back);
+  fit(); J = 0; for (let i = 0; i < s.length; i++) J += 2 * w[i] * (K * (s[i] - x[i]) ** 2 + R(s[i])[0]);
+  return { J, h, ny, dy };
+}
+
+function solve(k, S) {
+  const K = k * k, X = 5 * S, nx = 400, dx = X / nx, L = Math.max(X, 3 * S + 10) + 1, dv = Math.max(.05, L / 450), nv = Math.ceil(L / dv) + 1;
+  let dy = .2, ny = Math.ceil((L + 6) / dy) + 1, h = new Float64Array(ny);
+  const x = [], w = [], R = new Float64Array(nv); let t = 0;
+  for (let i = 0; i < nx; i++) { x[i] = (i + .5) * dx; t += w[i] = E(-x[i] * x[i] / 2 / S / S); }
+  const fit = s => {
+    const p = new Float64Array(ny), m = new Float64Array(ny);
+    for (let i = 0; i < nx; i++) { const a = s[i]; for (let j = Math.floor((a - 7) / dy); j <= (a + 7) / dy; j++) { const q = Math.abs(j); if (q >= ny) continue; const g = w[i] * E(-((j * dy - a) ** 2) / 2); p[q] += g * (j ? 1 : 2); if (j) m[q] += j > 0 ? g * a : -g * a; } }
+    for (let j = 0; j < ny; j++) h[j] = p[j] > 1e-290 ? m[j] / p[j] : j ? h[j - 1] : 0;
+  };
+  const risk = v => { const c = Math.round(v / dy), W = Math.ceil(6.2 / dy); let r = 0; for (let j = c - W; j <= c + W; j++) { const q = Math.min(ny - 1, Math.abs(j)), e = (j < 0 ? -h[q] : h[q]) - v; r += E(-((j * dy - v) ** 2) / 2) * e * e; } return r * dy * SQ; };
+  const best = s => {
+    for (let n = 0; n < nv; n++) R[n] = risk(n * dv);
+    let J = 0, a = 0;
+    for (let i = 0; i < nx; i++) {
+      const g = n => K * (n * dv - x[i]) ** 2 + R[n]; let b = 1 / 0, q = a;
+      for (let n = a; n < nv; n++) { const f = g(n); if (f < b) { b = f; q = n; } else if (n * dv > x[i] && K * (n * dv - x[i]) ** 2 > b) break; }
+      a = q; let v = q * dv;
+      if (q && q < nv - 1) { const A = g(q - 1), B = g(q), C = g(q + 1), D = A - 2 * B + C; if (D > 0) { const z = (A - C) / 2 / D; v += z * dv; b = B - (A - C) * z / 4; } }
+      s[i] = v; J += w[i] * b;
+    }
+    return J / t;
+  };
+  let lin = 1 / 0, la = 1;
+  for (let a = 0; a < 1.00001; a += .0001) { const f = K * (1 - a) ** 2 * S * S + a * a * S * S / (1 + a * a * S * S); if (f < lin) { lin = f; la = a; } }
+
+  // 1. Grid search from many staircases
+  const D = Math.max(.3, -Math.log(k)), w0 = Math.max(4.8, 4 * Math.sqrt(D + Math.log(1 + D) / 2)), starts = [];
+  for (const f of [.88, 1, 1.12, 1.25]) starts.push([w0 * f, 0, 0], [w0 * f, .5, 0]);
+  starts.push([w0, 0, 1.5 * S], [w0, 0, 2.5 * S]);
+  const run = (s, n) => { let J = 1 / 0; for (let i = 0; i < n; i++) { fit(s); const N = best(s); if (i > 5 && J - N < 1e-9 * N) return N; J = N; } return J; };
+  let pool = starts.map(q => { const s = x.map(u => u < q[2] ? la * u : q[1] ? (Math.floor(u / q[0]) + .5) * q[0] : Math.round(u / q[0]) * q[0]); return { J: run(s, 12), s }; });
+  const jumps = s => { const o = []; for (let i = 1; i < nx; i++) if (s[i] - s[i - 1] > .3) o.push(i); return o; };
+  const kind = c => c.s[0] > .15 ? 1 : jumps(c.s).length ? 0 : 2;
+  pool.sort((a, b) => a.J - b.J);
+  const top = [0, 1].map(z => pool.find(c => kind(c) == z)).filter(Boolean);
+  for (const c of top) c.J = run(c.s, 40);
+
+  // 2. Refine the best staircase of each kind and compare their costs with the best linear pair
+  let win = { J: lin, h: null };
+  for (const c of top) {
+    const z = kind(c); if (z == 2) continue;
+    const J = jumps(c.s), cuts = J.map(i => i * dx), lv = [z ? c.s[Math.floor((J[0] || nx) / 2)] : c.s[J[0] - 1], ...J.map((i, q) => c.s[Math.min(nx - 1, i + 3)])];
+    for (let g = 0; g < 30; g++) { const m = lv.length, a = lv[m - 1], b = m > 2 ? a - lv[m - 2] : w0, e = a + b * 1.05, u = (a + e) / 2; if (u > 6.6 * S || u < (cuts[cuts.length - 1] || 0) + 1) break; cuts.push(u); lv.push(e); }
+    const p = refine(k, S, cuts, lv, !z, 40);
+    if (p) { if (p.J < win.J) win = p; } else if (c.J < win.J - 1e-4) win = { J: c.J, s: c.s };
+  }
+  let s = win.s ? win.s : x.map(u => la * u);
+  if (win.s) fit(s); else if (win.h) { h = win.h; dy = win.dy; ny = win.ny; } else { const g = la * la * S * S / (1 + la * la * S * S); ny = Math.ceil((L + 16) / dy) + 1; h = Float64Array.from({ length: ny }, (_, j) => g * j * dy); }
+  if (win.h) best(s);
+  return { J: win.J, s, x, risk, lin, K, S };
+}
+
+let r, xx = 0;
+const C = v => r.K * (v - xx) ** 2 + r.risk(v);
+function valleys() {
+  const o = []; let a = C(xx - 9.1), b = C(xx - 9);
+  for (let i = 1; i <= 180; i++) {
+    const v = xx - 9 + i * .1, c = C(v);
+    if (b <= a && b < c) {
+      const D = a - 2 * b + c; let u = v - .1 + (D > 0 ? (a - c) / 2 / D * .1 : 0);
+      for (let n = 0; n < 3; n++) { const A = C(u - .02), B = C(u), H = C(u + .02), G = A - 2 * B + H; if (G > 0) u += Math.max(-.05, Math.min(.05, (A - H) / 2 / G * .02)); }
+      o.push([u, C(u)]);
+    }
+    a = b; b = c;
+  }
+  return o;
+}
+function toSwitch() {
+  if (r.s[0] > .15) { xx = 0; return; }
+  for (let i = 1; i < r.x.length; i++) if (r.s[i] - r.s[i - 1] > .3 && r.x[i] <= 4.5 * r.S && r.x[i] < 10) {
+    xx = r.x[i]; const l = r.s[i - 1], u = r.s[i];
+    for (let n = 0; n < 6; n++) { const m = valleys(), near = t => m.reduce((p, q) => Math.abs(q[0] - t) < Math.abs(p[0] - t) ? q : p), A = near(l), B = near(u); if (A == B) break; xx -= (A[1] - B[1]) / (2 * r.K * (B[0] - A[0])); }
+    return;
+  }
+  xx = Math.min(3, r.S);
+}
+function draw() {
+  // The drawing uses the real width of the page, so its text keeps its size on a phone.
+  const VW = Math.round(Math.max(300, Math.min(720, $('top').clientWidth || 700))), IW = VW - 70, RX = VW - 18;
+  $('top').setAttribute('viewBox', `0 0 ${VW} 272`); $('low').setAttribute('viewBox', `0 0 ${VW} 192`);
+  const m = valleys(), g = m.reduce((p, q) => q[1] < p[1] ? q : p), o = m.filter(q => q != g).sort((a, b) => a[1] - b[1])[0];
+  let wall = 0; if (o) { const a = Math.min(o[0], g[0]), b = Math.max(o[0], g[0]); for (let i = 0; i <= 60; i++) wall = Math.max(wall, C(a + (b - a) * i / 60)); }
+  let top = 0; for (let i = -60; i <= 60; i++) top = Math.max(top, C(xx + i * .1));
+  if (o) top = Math.max(wall * 1.4, g[1] * 3); if ($('zoom').checked) top = g[1] * 4;
+  const px = v => 52 + (v - xx + 9) / 18 * IW, py = c => 232 - Math.min(c / top, 1.2) * 215;
+  const curve = (f, st) => { let d = ''; for (let i = 0; i <= 240; i++) { const v = xx - 9 + i * .075; d += (i ? 'L' : 'M') + px(v).toFixed(1) + ' ' + py(f(v)).toFixed(1); } return `<path d="${d}" fill="none" ${st} clip-path="url(#c1)"/>`; };
+  let q = `<defs><clipPath id="c1"><rect x="52" y="8" width="${IW}" height="226"/></clipPath></defs>`;
+  for (let i = 0; i <= 2; i++) { const c = top * i / 2; q += `<path d="M52 ${py(c)}H${RX}" stroke="var(--line)"/><text x="46" y="${py(c) + 4}" text-anchor="end">${!c ? 0 : c < .0995 ? c.toFixed(3) : c < 9.95 ? c.toFixed(2) : c.toFixed(0)}</text>`; }
+  for (let v = Math.ceil((xx - 9) / 3) * 3; v <= xx + 9; v += 3) q += `<text x="${px(v)}" y="250" text-anchor="middle">${String(v).replace('-', '−')}</text>`;
+  q += `<text x="${RX}" y="267" text-anchor="end">signal v sent by the first controller</text><path d="M${px(xx)} 12V232" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${px(xx) + 6}" y="35">v = x</text>`;
+  q += curve(v => r.K * (v - xx) ** 2, 'stroke="var(--move)" stroke-width="2" stroke-dasharray="9 5"') + curve(r.risk, 'stroke="var(--est)" stroke-width="2" stroke-dasharray="2 3"') + curve(C, 'stroke="var(--total)" stroke-width="2.5"');
+  const tie = o && o[1] - g[1] < .004 * g[1];
+  for (const p of m) if (p[1] <= top) q += `<circle cx="${px(p[0])}" cy="${py(p[1])}" r="6" stroke="var(--total)" stroke-width="2" fill="${p == g || tie && p == o ? 'var(--total)' : 'var(--page)'}"/>`;
+  $('top').innerHTML = q;
+
+  const M = Math.min(4.6 * r.S, 12), qx = v => 52 + (v + M) / 2 / M * IW, qy = v => 158 - (v + M) / 2 / M * 148; let d = '', l = null;
+  for (let i = -r.x.length; i < r.x.length; i++) { const n = i < 0 ? -i - 1 : i, X = i < 0 ? -r.x[n] : r.x[n], v = i < 0 ? -r.s[n] : r.s[n]; if (Math.abs(X) > M) continue; d += (l !== null && v - l < .3 ? 'L' : 'M') + qx(X).toFixed(1) + ' ' + qy(v).toFixed(1); l = v; }
+  q = `<defs><clipPath id="c2"><rect x="52" y="4" width="${IW}" height="158"/></clipPath></defs><path d="M52 158H${RX}M52 158V10" stroke="var(--axis)" fill="none"/><path d="M${qx(-M)} ${qy(-M)}L${qx(M)} ${qy(M)}" stroke="var(--axis)"/><path d="${d}" fill="none" stroke="var(--total)" stroke-width="2.5" clip-path="url(#c2)"/><path d="M${qx(xx)} 10V158" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  for (const p of tie ? [g, o] : [g]) q += `<circle cx="${qx(xx)}" cy="${qy(p[0])}" r="5" fill="var(--total)"/>`;
+  for (const v of [-M, 0, M]) { const u = String(+v.toFixed(1)).replace('-', '−'); q += `<text x="${qx(v)}" y="174" text-anchor="middle">${u}</text><text x="46" y="${qy(v) + 4}" text-anchor="end">${u}</text>`; }
+  $('low').innerHTML = q + `<text x="${RX}" y="189" text-anchor="end">state x (vertical axis: signal s(x); gray line: s = x)</text>`;
+
+  const ratio = r.J / r.lin, f1 = v => v.toFixed(1).replace('-', '−');
+  $('m1').textContent = o ? Math.abs(o[0] - g[0]).toFixed(1) : 'One valley';
+  $('m2').textContent = o ? (wall / g[1] < 10 ? (wall / g[1]).toFixed(1) : Math.round(wall / g[1]).toLocaleString('en-US')) + '×' : 'No barrier';
+  $('m3').textContent = tie ? (Math.abs(xx) < .005 ? 'x = 0' : `x = ${xx.toFixed(2)}`) : '–';
+  $('m4').textContent = (Math.min(1, ratio) * 100).toFixed(ratio > .9995 ? 0 : 1) + '%';
+  $('say').textContent = !o ? 'There is only one valley near this x, and the curve is close to a parabola.' : tie ? 'Both valleys are equally low. This x is a switch, and the signal jumps here.' : 'There is more than one valley, but only the filled one is lowest, so the signal stays on this branch.';
+  $('top').setAttribute('aria-label', `Cost curves at x = ${xx.toFixed(2)}. Valleys at v = ${m.map(p => f1(p[0])).join(', ')}.`);
+  $('low').setAttribute('aria-label', `Signal curve. At x = ${xx.toFixed(2)} the signal is ${f1(g[0])}.`);
+  $('x').max = Math.min(10, 4.6 * r.S); $('x').min = -$('x').max; $('x').value = xx; $('xo').textContent = xx.toFixed(2).replace('-', '−');
+}
+const kv = () => 10 ** +$('k').value, labels = () => { const k = kv(); $('ko').textContent = k.toFixed(k < .0995 ? 3 : 2); $('so').textContent = (+$('s').value).toFixed(1); };
+function go() { labels(); const S = +$('s').value; r = solve(kv(), S); if ($('snap').checked) toSwitch(); else xx = Math.max(-4.6 * S, Math.min(4.6 * S, xx)); draw(); }
+let wait, T = 0;
+const stop = () => { clearTimeout(T); T = 0; $('play').textContent = 'Sweep k upward'; };
+$('k').oninput = $('s').oninput = () => { stop(); labels(); clearTimeout(wait); wait = setTimeout(go, 40); };
+$('x').oninput = () => { $('snap').checked = false; xx = +$('x').value; draw(); };
+$('snap').onchange = () => { if ($('snap').checked) toSwitch(); draw(); };
+$('zoom').onchange = draw;
+let width = 0; addEventListener('resize', () => { const v = $('top').clientWidth; if (v != width) { width = v; draw(); } });
+document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { stop(); $('k').value = Math.log10(b.dataset.k); $('s').value = b.dataset.s; $('snap').checked = true; go(); });
+$('play').onclick = () => { if (T) return stop(); $('play').textContent = 'Stop'; $('snap').checked = true; let u = -1.55; const f = () => { $('k').value = u; go(); u += .04; if (u > .45) stop(); else T = setTimeout(f, 120); }; T = 1; f(); };
+go();
+})();
+</script>
+</body>
+</html>

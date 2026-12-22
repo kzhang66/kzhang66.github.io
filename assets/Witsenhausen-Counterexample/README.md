@@ -5,6 +5,8 @@ How can we construct a pair of globally optimal control laws when the first cont
 
 [Full paper with appendices](main.pdf) · [LaTeX source](main.tex) · [Numerical code](code/) · [Certificate checks](audit/) · [Logs](checks/)
 
+An [interactive illustration](https://kzhang66.github.io/assets/Witsenhausen-Counterexample/illustration.html) shows the cost landscape of the first controller and how its signal jumps between two equally low valleys as k and σ vary.
+
 ## How to cite this paper
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25402366.svg)](https://doi.org/10.5281/zenodo.25402366)
