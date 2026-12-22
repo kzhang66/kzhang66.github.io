@@ -10,11 +10,16 @@ This archive brings together 281 early research files and 112 later notes and ma
 |---|---|---|
 | 2026-04-11 16:09 | [Five-well experiment](Research-notes/Early_003_wits_step3_results.json) | Numerical evaluation of a candidate policy (uploaded results) |
 | 2026-07-31 15:17 | [Global variational certificates](Manuscripts/Early_006_witsenhausen_global_structure.pdf) | The affine phase and dual potentials |
+| 2026-07-31 17:50 | [Finite programs and selection](Research-notes/Early_007_exact_policy_recovery_theorem.md) | Recovery of all optimal signals and selection of one |
 | 2026-08-03 04:03 | [A finite-source lower bound](Manuscripts/Early_028_certified_integrated_m4_pair_lower_bound_witsenhausen.pdf) | Pairwise comparisons for four source points |
 | 2026-09-13 21:56 | [Reconstruction across bands](Research-notes/Early_124_Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md) | Reduction of the global search |
 | 2026-10-02 19:25 | [Round 74](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) | Contractive reconstruction and encoder rigidity |
+| 2026-10-09 11:34 | [Round 101](Continuations/Early_227_Witsenhausen_Round101_Report.pdf) | The exact parameter range in which an affine pair is optimal |
 | 2026-11-14 14:17 | [Continuation 25](Continuations/Early_267_Witsenhausen_Continuation25_20261114_Technical_Checkpoint.md) | Bounds on the unrestricted optimum |
 | 2026-11-20 20:22 | [Lower-bound certificate](Research-notes/Early_269_LOWER_BOUND_CERTIFICATE_0_163200397.md) | A lattice approximation and decoder correction |
+| 2026-11-24 22:20 | [Continuation 29](Continuations/C029.pdf) | A sequence of finite policies converging to one optimal pair |
+| 2026-11-25 14:59 | [Continuation 35](Continuations/C035.pdf) | Spacing of the tail jumps of every optimal signal |
+| 2026-11-27 21:17 | [Continuation 55](Continuations/C055.pdf) | Time bound for the optimal cost and a near-optimal signal |
 | 2026-12-12 02:20 | [Continuation 94](Continuations/C094.pdf) | Local optimality on the full line |
 | 2026-12-13 12:54 | [Continuation 100](Continuations/C100.pdf) | Connecting the local analysis to a global lower bound |
 | 2026-12-13 14:00 | [Continuation 101](Continuations/C101.pdf) | A tighter interval and a selection rule |
