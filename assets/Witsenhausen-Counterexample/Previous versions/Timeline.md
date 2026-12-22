@@ -1,8 +1,8 @@
 # Research timeline
 
-The classical problem has a Gaussian initial state with standard deviation 5, unit observation noise variance and a weight of 0.04 on the squared first action. The table gives the lower endpoint for the unrestricted problem as reported in each document. In particular, the narrow interval for a local minimum in C94 does not give the same precision for the global minimum.
+The classical problem has a Gaussian initial state with standard deviation 5, unit observation noise variance and a weight of 0.04 on the squared first action. The table from C27 onward gives the lower endpoint for the unrestricted problem as reported in each document. In particular, the narrow interval for a local minimum in C94 does not give the same precision for the global minimum.
 
-[Earlier work](#earlier-work) · [Global bounds](#global-bounds-from-c27-onward) · [Manuscript revisions](#manuscript-revisions) · [Lean verification](#lean-verification)
+[Earlier work](#earlier-work) · [Two-sided bounds](#two-sided-bounds-september-to-november) · [Global bounds from C27](#global-bounds-from-c27-onward) · [Manuscript revisions](#manuscript-revisions) · [Lean verification](#lean-verification)
 
 [All 393 timestamps](#all-file-timestamps) · [All previous versions](Index.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Current paper](../main.pdf)
 
@@ -14,25 +14,51 @@ Dates below use the last saved time in New York. The [file notes](Verification.m
 |---|---|---|
 | 2026-04-11 | [Numerical experiment](Research-notes/Early_003_wits_step3_results.json) | The uploaded five-well calculation records a cost of 0.16692231226648602. Its relation to the benchmark is inferred from the code and values. |
 | 2026-07-31 | [Research memorandum](Manuscripts/Early_006_witsenhausen_global_structure.pdf) | The manuscript studies global variational certificates, the exact affine phase and dual potentials. It leaves the canonical nonlinear optimizer open. |
+| 2026-07-31 | [Finite programs and selection](Research-notes/Early_007_exact_policy_recovery_theorem.md), Theorems 2.1 and 3.1 | For all positive k and σ, finite searches with explicit error bounds enclose the optimal cost, and their near-minimizers converge to the set of all optimal signals. A fixed sequence of scalar minimizations singles out one optimal signal, and policies from the finite searches converge to it. |
 | 2026-08-03 | [Finite-source bound](Manuscripts/Early_028_certified_integrated_m4_pair_lower_bound_witsenhausen.pdf) | The analysis develops an integrated pair bound for four source points. |
 | 2026-09-05 | [Macroscopic jumps](Research-notes/Early_118_Witsenhausen_Macroscopic_Jumps_2026-09-05.md) | For σ > 1 and 0 < k ≤ 1 − 1/σ, the tail-jump theorem gives infinitely many jumps in each tail of every optimal signal. At every sufficiently large scale R, some jump at a state of order R has height at least a fixed fraction of R. |
 | 2026-09-13 | [Reconstruction](Research-notes/Early_124_Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md) | The note studies reconstruction across bands and the remaining global search. |
+| 2026-09-15 | [Round 24](Continuations/Early_127_Witsenhausen_Round24_Report.md), §3 | At the classical parameters, an exhaustive search returns a pair of rational step functions whose cost is within ε of the optimum. It takes time exp(O(log²(1/ε))). |
+| 2026-09-16 | [Round 28](Continuations/Early_128_Witsenhausen_Round28_Report.md), §3 | At the classical parameters, no optimal signal T satisfies a nonzero polynomial equation P(x, T(x)) = 0 on a set of states of positive probability. |
 | 2026-09-17 | [Round 32](Continuations/Early_132_Witsenhausen_Round32_Report.md) | The report describes analytic inverse branches and common tangents at jumps. It records finiteness on bounded source intervals and a uniform bound on the number of pieces on bounded action intervals. |
 | 2026-09-19 | [Round 38](Continuations/Early_135_Witsenhausen_Round38_Report.md), §8 | Jensen’s formula bounds the number of critical zeros. On the action interval [−36.1, 36.1], the report bounds the number of active analytic inverse branches by 2,952, up to boundary values. |
+| 2026-09-20 | [Round 43](Continuations/Early_139_Witsenhausen_Round43_Report.md), §§1–2 | At the classical parameters, the ratio of an optimal signal to the state oscillates without a limit in each tail. No optimal signal is therefore definable in an o-minimal structure, which rules out formulas built from finitely many field operations, exponentials, logarithms and real powers. |
 | 2026-09-25 | [Round 48](Continuations/Early_143_Witsenhausen_Round48_Report.md) | For a fixed decoder, a curvature estimate and Jensen’s formula give a quadratic bound on the number of curvature zeros and contact components as the interval grows. |
 | 2026-10-02 | [Round 74](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) | The report studies contractive reconstruction and encoder rigidity under geometric conditions. |
+| 2026-10-09 | [Round 101](Continuations/Early_227_Witsenhausen_Round101_Report.pdf#page=1), pp. 1–4 | For σ ≤ 1/2, the optimal pair is affine for every k > 0. For σ > 1/2, an affine pair is optimal exactly when k ≥ (2 − t)√(1 − t²), where t in (0, 1) solves σ²t(2 − t)(1 + t)² = 1. At σ = 5 the threshold is k ≈ 1.980192. The affine optimum is unique, including at the threshold. |
 | 2026-11-02 | [November checkpoint](Continuations/Early_260_Witsenhausen_Round92_20261102_Technical_Checkpoint.txt) | The analysis studies changes in the action distribution with fixed tails. |
 | 2026-11-14 | [Continuation 25](Continuations/Early_267_Witsenhausen_Continuation25_20261114_Technical_Checkpoint.md) | The reported interval for the optimum is approximately [0.163197, 0.166922]. |
 | 2026-11-20 | [Lower-bound note](Research-notes/Early_269_LOWER_BOUND_CERTIFICATE_0_163200397.md) | This calculation gives 0.163200397… as the lower endpoint. The C27 series below starts from a different bound. |
+| 2026-11-24 | [C029](Continuations/C029.pdf#page=1), pp. 1–3, Theorem 1 | At the classical parameters, a finite rational search at stage j returns a staircase signal whose cost is less than 3·2⁻ᵇ above the optimum, with b = 2ʲ⁻¹. The whole sequence converges in mean square to one optimal signal, even if several pairs are optimal, and the receivers converge uniformly on bounded intervals. The finite lists produced by the search converge to the set of all optimal signals. |
+| 2026-11-25 | [C031](Continuations/C031.pdf#page=1), pp. 1–2 and 4, Theorems 1 and 4 | At the classical parameters, every signal with at most n values costs at least 0.0123/n² more than the optimum, for every n ≥ 1. Theorem 4 identifies the limit of n² times the smallest extra cost. |
 | 2026-11-25 | [C033](Continuations/C033.pdf#page=1), p. 1, Theorem 1 | At the classical parameters, every optimal signal has at least three jumps of height greater than 1 in (−18, 18). If the signal must be L-Lipschitz, the extra cost is at least 1/(20 max{4, L}) for every L > 0 and equals B/L + o(1/L), where the coefficient B is a minimum over the unrestricted optimal signals. |
+| 2026-11-25 | [C034](Continuations/C034.pdf#page=1), p. 1, Theorem 1 and [C035](Continuations/C035.pdf#page=3), pp. 3–4, Theorems 2–3 | At the classical parameters, the locations of successive jumps in each tail of an optimal signal grow by a factor that converges to ρ ≈ 1.07729338968. The signal just after a jump, divided by the location of the jump, converges to about 1.03683043853. Two optimal signals that agree at infinitely many states in a bounded interval agree almost everywhere. |
 | 2026-11-25 | [C036](Continuations/C036.pdf#page=1), p. 1, Theorem 1 | At the classical parameters, if the signal takes at most n values, the extra cost lies between 10⁻⁶/n² and 23/(n − 2)² for every n ≥ 3. The theorem also gives the sharp limit of n² times the extra cost and the limiting density of the optimal cells, which is proportional to the cube root of p(x)T′(x) for the state density p and an optimal signal T. |
 | 2026-11-27 | [C050](Continuations/C050.pdf#page=6), p. 6, Eq. (8) | Each jump encloses a distinct zero of the derivative of the inverse map. Rolle’s theorem and Jensen’s formula give a bound on the number of jumps on [−R, R] that grows at most quadratically in R, uniformly over classical optimizers. |
+| 2026-11-27 | [C055](Continuations/C055.pdf#page=2), pp. 2–3, Theorem 1 | At the classical parameters, (p + 2)<sup>O(p + 1)</sup> bit operations give an interval of width at most 2⁻ᵖ for the optimal cost and a signal whose cost is within 2⁻ᵖ of it. |
 | 2026-11-29 | [C067](Continuations/C067.pdf#page=3), p. 3 | The disjoint intervals skipped by the signal contain distinct zeros of the second derivative of the potential. Analyticity then gives finitely many jumps on each compact source interval. |
 | 2026-12-03 | [C078](Continuations/C078.pdf#page=1), pp. 1–2, Theorems 1–2 | As k tends to zero, the optimal cost is asymptotic to k² times the mean squared distance from the state to a lattice of spacing 4√log(1/k), uniformly over all σ > 0. When σ divided by the spacing tends to a positive finite limit, asymptotically optimal pairs converge after scaling to rounding to the nearest lattice point. |
 | 2026-12-05 | [C086](Continuations/C086.pdf#page=58), §26, p. 58 | At each depth, the algorithm chooses the lexicographically first path through finite covers of candidate signals. Each fixed-length prefix is nondecreasing and eventually stabilizes. This selects one optimizing pair even when several pairs minimize the cost. |
+| 2026-12-05 | [C087](Continuations/C087.pdf#page=28), p. 28, Theorem 1 | At the classical parameters, a finite search returns an interval for the optimal cost, a near-optimal pair and a finite list of pairs. For every optimal pair, the list contains a pair whose two actions are both close to it in root mean square, with explicit error bounds that tend to zero as the accuracy increases. |
 | 2026-12-10 | [C089](Continuations/C089.pdf#page=8), p. 8 | Taylor coefficients of a normalized generating function serve as coordinates for the receiver. The logarithmic derivative recovers the optimal readout for the corresponding exact coordinates. |
 | 2026-12-10 | [C089](Continuations/C089.pdf#page=20), pp. 20–21 | A single quadratic bound counts both jumps and continuous inverse singularities on a bounded source interval, uniformly over classical optimizers. |
 | 2026-12-10 | [C089](Continuations/C089.pdf#page=44), pp. 44–45 | A separate construction selects the lexicographically first feasible tuple of observation cells. Stabilization of every finite prefix gives convergence of the whole sequence to one optimal pair in both actions. |
+
+## Two-sided bounds, September to November
+
+Each upper endpoint bounds the full Gaussian cost of an explicit pair.
+
+| Saved in New York, 2026 | Source | Lower endpoint | Upper endpoint |
+|---|---|---:|---:|
+| Sep 16 | [E128, Round 28](Continuations/Early_128_Witsenhausen_Round28_Report.md) | 0.15339887587420 | 0.16692231011399 |
+| Sep 17 | [E132, Round 32](Continuations/Early_132_Witsenhausen_Round32_Report.md) | 0.15948078207220 | 0.16692231009610 |
+| Sep 20 | [E139, Round 43](Continuations/Early_139_Witsenhausen_Round43_Report.md) | 0.16180769296336 | 0.166922310095798897 |
+| Sep 30 | [E163, Round 63](Continuations/Early_163_Witsenhausen_Round63_Report.md) | 0.16228687615541 | 0.166922310095630982 |
+| Oct 10 | [E235, Round 109](Continuations/Early_235_Witsenhausen_Round109_Report.pdf) | 0.16289794950450 | 0.166922310095540647684 |
+| Oct 18 | [E244, Round 41](Continuations/Early_244_Witsenhausen_Round41_Research_Summary.txt) | 0.16303307367063 | 0.166922310095540647682618268096606 |
+| Oct 22 | [E246, Round 56](Continuations/Early_246_Witsenhausen_Round56_Research_Checkpoint.txt) | 0.16317461467041 | 0.166922310095540647682618268095973 |
+| Oct 27 | [E256, Round 77](Continuations/Early_256_Witsenhausen_Round77_20261027_Technical_Checkpoint.txt) | 0.16319460579294 | 0.166922310095540647682618268095949386 |
+| Nov 26 | [C46](Continuations/C046.pdf), pp. 1 and 16 | 0.16335801022722 | 0.16692231009554064768261826809594938525667359619611 |
 
 ## Global bounds from C27 onward
 
@@ -43,10 +69,10 @@ Dates below use the last saved time in New York. The [file notes](Verification.m
 | Dec 5 | [C86](Continuations/C086.pdf), p. 1 | 0.163411702766064613 | The calculation compares a finite source with the Gaussian source and distinguishes accuracy in cost from accuracy in the two actions. |
 | Dec 10 | [C92](Continuations/C092.pdf), p. 1 | 0.163412426036923402 | A score identity sharpens the lower bound. |
 | Dec 12 | [C94](Continuations/C094.pdf), p. 1 and [C95](Continuations/C095.pdf), p. 5 | 0.163412426036923402 | C94 establishes local optimality on the full line. C95 studies stability under finitely many measurements. The global lower bound is unchanged. |
-| Dec 12, 2:59 p.m. | [C96](Continuations/C096.pdf), p. 1 | 0.16509266917 | Theorem 1 uses ordered minima of the estimation risk to locate central jumps of every optimal signal. |
+| Dec 12, 2:59 p.m. | [C96](Continuations/C096.pdf), p. 1 | 0.16509266917 | Theorem 1 uses ordered minima of the estimation risk to locate central jumps of every optimal signal. Around the origin, neighboring minima are between 6.076 and 7.396 apart, with exactly one jump between them, of height greater than 5.38. |
 | Dec 12–13 | [C98](Continuations/C098.pdf) and [C99](Continuations/C099.pdf), p. 1 | 0.16576594174 | C98 restricts the central branches. C99 gives a sequence converging to one global optimum in both actions. Whether it recovers the C94 pair remains open in C99. |
-| Dec 13, 12:54 p.m. | [C100](Continuations/C100.pdf), p. 1 | 0.16692231009554064768250026 | Theorem 1 places every unrestricted optimum in the class studied in C94. This connects the local analysis to a global lower bound. |
-| Dec 13, 2:00 p.m. | [C101](Continuations/C101.pdf), p. 1 | 0.166922310095540647682618158 | Theorem 1 tightens the interval further and gives a selection rule and an implementation. |
+| Dec 13, 12:54 p.m. | [C100](Continuations/C100.pdf), p. 1 | 0.16692231009554064768250026 | Theorem 1 places every unrestricted optimum in the class studied in C94. This connects the local analysis to a global lower bound. Every optimal signal has exactly twelve jumps in [−48.5, 48.5], near ±3.294625, ±9.963610, ±16.872317, ±24.168841, ±31.972097 and ±40.3717. |
+| Dec 13, 2:00 p.m. | [C101](Continuations/C101.pdf), p. 1 | 0.166922310095540647682618158 | Theorem 1 tightens the interval further and gives a selection rule and an implementation. The implemented pair costs less than 1.1 × 10⁻²⁵ above the optimum, and both of its actions are within 10⁻³ of those of every optimal pair in root mean square. |
 
 Later on December 13, [Note 103](Research-notes/Universal103.pdf) extended the results on finite signal resolution in C036 and bounded gain in C033 from the classical parameters to all positive k and σ. The 123-page manuscript [Constructing Globally Optimal Control Laws for Witsenhausen’s Counterexample](Research-notes/Global_Control_Laws.pdf) states the construction in Theorem 3.1 (p. 8), the result on tail jumps in Theorem 4.4 (p. 17) and the leading cost under a gain constraint in Theorem 5.3 (p. 19).
 
@@ -74,7 +100,7 @@ The dates above refer to the last modification recorded by ChatGPT Library, conv
 
 The checksum list identifies the published files. The file records also give the original digests for C69 and C72, whose private project links have been removed.
 
-The [signature records](Credentials.csv) for C033, C036, C050, C067, C078, C086 and C089 report valid OpenAI Media Service signatures and matching document hashes. The [verification notes](Verification.md) distinguish the signed creation times from Library dates. The earliest [OpenTimestamps receipts in this archive](../../timestamps/README.md) date from December 14.
+The [signature records](Credentials.csv) for Round 101, C029, C031, C033–C036, C046, C050, C055, C067, C078, C086, C087, C089, C096, C100 and C101 report valid OpenAI Media Service signatures and matching document hashes. The [verification notes](Verification.md) distinguish the signed creation times from Library dates. The earliest [OpenTimestamps receipts in this archive](../../timestamps/README.md) date from December 14.
 
 Two archived PDFs match the SHA-256 digests in the following public OpenTimestamps receipts.
 
