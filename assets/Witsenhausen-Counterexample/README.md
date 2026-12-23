@@ -51,7 +51,7 @@ The two citations below refer to the same manuscript. The original manuscript ci
 - [Witsenhausen leaderboard](https://witsenhausen.org/leaderboard.html) reports the performance of submitted numerical controllers.
 - [Interactive illustration](https://kzhang66.github.io/assets/Witsenhausen-Counterexample/illustration.html) shows the cost landscape of the first controller for different k and σ.
 
-At the classical parameters, the computer-assisted argument in Section 6 gives a sharper lower bound than the unconditional Lean result. The [formalization guide](../Lean/#cost-bounds-at-the-classical-parameters) lists the additional hypotheses for the 24-decimal interval and the action estimates.
+Since the update of December 23, 2026, the high-precision computer-assisted result at the classical parameters, Theorem 6.1, is also completely verified in Lean, for every optimal pair and without additional hypotheses. This includes the 24 decimals of the optimal cost, the twelve jumps and the action estimates. See the [Lean folder](../Lean/) for the statements and the scope of verification.
 
 
 ## Compiling the manuscript
