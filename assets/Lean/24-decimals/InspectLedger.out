@@ -1,0 +1,256 @@
+Wits.Gaussian.V14.FiveNodes.pending_closed : Wits.Gaussian.V14.Inward.Reach.Joint.Window.Pending12
+'Wits.Gaussian.V14.FiveNodes.pending_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.FiveNodes.E24_closed : ∀ {θ : ℝ} {v : Fin 14 → ℝ} {T : ℝ → ℝ} {L : Fin 13 → ℝ},
+  |θ - Wits.Gaussian.V13.FixedPath.pinned| ≤ 35e-9 →
+    (∀ (i : Fin 14), |v i| ≤ 2e-3) →
+      v 0 = 0 →
+        v 7 = 0 →
+          v 13 = 0 →
+            Measurable T →
+              Wits.Gaussian.V13.FixedPath.permitted θ v T L →
+                |deriv Wits.Gaussian.V13.FixedPath.phaseCost Wits.Gaussian.V13.FixedPath.pinned| ≤ 5 / 10 ^ 18 ∧
+                  2 / 10 ^ 7 ≤ deriv (deriv Wits.Gaussian.V13.FixedPath.phaseCost) θ ∧
+                    42e-3 * Wits.Gaussian.V13.FixedPath.actualV θ v ^ 2 -
+                          (13.3 * Wits.Gaussian.V13.FixedPath.rowLimit + 1.04 * Wits.Gaussian.V13.FixedPath.seamLimit) *
+                            Wits.Gaussian.V13.FixedPath.actualV θ v ≤
+                        Wits.Gaussian.V13.FixedPath.actualL θ v 1 - Wits.Gaussian.V13.FixedPath.actualL θ v 0 ∧
+                      -(5 * Wits.Gaussian.V13.FixedPath.rowLimit + 43e-3 * Wits.Gaussian.V13.FixedPath.actualV θ v) *
+                            Wits.Gaussian.V13.FixedPath.actualW θ v T ≤
+                          deriv (Wits.Gaussian.V13.FixedPath.physicalF θ v T) 0 ∧
+                        Wits.Variation.Curvature (Wits.Gaussian.V13.FixedPath.physicalF θ v T)
+                          (8e-2 * Wits.Gaussian.V13.FixedPath.actualW θ v T ^ 2)
+'Wits.Gaussian.V14.FiveNodes.E24_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.FiveNodes.E25_closed : ∀ {θ : ℝ} {v : Fin 14 → ℝ} {T : ℝ → ℝ} {L : Fin 13 → ℝ},
+  |θ - Wits.Gaussian.V13.FixedPath.pinned| ≤ 35e-9 →
+    (∀ (i : Fin 14), |v i| ≤ 2e-3) →
+      v 0 = 0 →
+        v 7 = 0 →
+          v 13 = 0 →
+            Measurable T →
+              Wits.Gaussian.V13.FixedPath.permitted θ v T L →
+                Wits.Gaussian.V13.FixedPath.phaseCost Wits.Gaussian.V13.FixedPath.pinned - 2782e-30 ≤
+                    Wits.Gaussian.V13.FixedPath.finalCost θ v T ∧
+                  Wits.Gaussian.V13.FixedPath.phaseCost Wits.Gaussian.V13.FixedPath.pinned - 271228544e-35 <
+                    Wits.Gaussian.V13.FixedPath.finalCost θ v T
+'Wits.Gaussian.V14.FiveNodes.E25_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.FiveNodes.Literal.E24_literal : ∀ {θ : ℝ} {v : Fin 14 → ℝ} {T : ℝ → ℝ},
+  |θ - Wits.Gaussian.V13.FixedPath.pinned| ≤ 35e-9 →
+    (∀ (i : Fin 14), |v i| ≤ 2e-3) →
+      v 0 = 0 →
+        v 7 = 0 →
+          v 13 = 0 →
+            Wits.Gaussian.V14.FiveNodes.Literal.Admissible θ v T →
+              (DifferentiableAt ℝ Wits.Gaussian.V14.FiveNodes.Literal.coreCost Wits.Gaussian.V13.FixedPath.pinned ∧
+                  |deriv Wits.Gaussian.V14.FiveNodes.Literal.coreCost Wits.Gaussian.V13.FixedPath.pinned| ≤
+                    5 / 10 ^ 18) ∧
+                (DifferentiableAt ℝ Wits.Gaussian.V14.FiveNodes.Literal.coreCost θ ∧
+                    DifferentiableAt ℝ (deriv Wits.Gaussian.V14.FiveNodes.Literal.coreCost) θ ∧
+                      2 / 10 ^ 7 ≤ deriv (deriv Wits.Gaussian.V14.FiveNodes.Literal.coreCost) θ) ∧
+                  42e-3 * Wits.Gaussian.V14.FiveNodes.Literal.V θ v ^ 2 -
+                        (13.3 * (1.34 / 10 ^ 15) + 1.04 * (0.18 / 10 ^ 15)) *
+                          Wits.Gaussian.V14.FiveNodes.Literal.V θ v ≤
+                      Wits.Gaussian.V14.FiveNodes.Literal.JD (Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1) -
+                        Wits.Gaussian.V14.FiveNodes.Literal.JD (Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 0) ∧
+                    -(5 * (1.34 / 10 ^ 15) + 43e-3 * Wits.Gaussian.V14.FiveNodes.Literal.V θ v) *
+                          Wits.Gaussian.V14.FiveNodes.Literal.W θ v T ≤
+                        deriv
+                          (fun a =>
+                            Wits.Gaussian.V14.FiveNodes.Literal.JD fun x =>
+                              Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x +
+                                a * (T x - Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x))
+                          0 ∧
+                      ∀ a ∈ Set.Icc 0 1,
+                        DifferentiableAt ℝ
+                            (fun a =>
+                              Wits.Gaussian.V14.FiveNodes.Literal.JD fun x =>
+                                Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x +
+                                  a * (T x - Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x))
+                            a ∧
+                          DifferentiableAt ℝ
+                              (deriv fun a =>
+                                Wits.Gaussian.V14.FiveNodes.Literal.JD fun x =>
+                                  Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x +
+                                    a * (T x - Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x))
+                              a ∧
+                            8e-2 * Wits.Gaussian.V14.FiveNodes.Literal.W θ v T ^ 2 ≤
+                              deriv
+                                (deriv fun a =>
+                                  Wits.Gaussian.V14.FiveNodes.Literal.JD fun x =>
+                                    Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x +
+                                      a * (T x - Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x))
+                                a
+'Wits.Gaussian.V14.FiveNodes.Literal.E24_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.FiveNodes.Literal.E25_literal : ∀ {θ : ℝ} {v : Fin 14 → ℝ} {T : ℝ → ℝ},
+  |θ - Wits.Gaussian.V13.FixedPath.pinned| ≤ 35e-9 →
+    (∀ (i : Fin 14), |v i| ≤ 2e-3) →
+      v 0 = 0 →
+        v 7 = 0 →
+          v 13 = 0 →
+            Wits.Gaussian.V14.FiveNodes.Literal.Admissible θ v T →
+              Wits.Gaussian.V14.FiveNodes.Literal.JD
+                      (Wits.Gaussian.V14.FiveNodes.Literal.phaseSignal Wits.Gaussian.V13.FixedPath.pinned) -
+                    2782e-30 ≤
+                  Wits.Gaussian.V14.FiveNodes.Literal.JD T ∧
+                Wits.Gaussian.V14.FiveNodes.Literal.JD
+                      (Wits.Gaussian.V14.FiveNodes.Literal.phaseSignal Wits.Gaussian.V13.FixedPath.pinned) -
+                    271228544e-35 <
+                  Wits.Gaussian.V14.FiveNodes.Literal.JD T
+'Wits.Gaussian.V14.FiveNodes.Literal.E25_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Wits.Gaussian.V14.FiveNodes.Literal.EssDiam : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ → Prop :=
+fun μ T d => ∀ᵐ (p : ℝ × ℝ) ∂μ.prod μ, |T p.1 - T p.2| ≤ d
+structure Wits.Gaussian.V14.FiveNodes.Literal.Admissible (θ : ℝ) (v : Fin 14 → ℝ) (T : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  Wits.Gaussian.V14.FiveNodes.Literal.Admissible.measurable : Measurable T
+  Wits.Gaussian.V14.FiveNodes.Literal.Admissible.diameter : ∀ (i : Fin 13),
+      Wits.Gaussian.V14.FiveNodes.Literal.EssDiam (Wits.Gaussian.V14.FiveNodes.Literal.cellVol θ v i) T 0.66
+  Wits.Gaussian.V14.FiveNodes.Literal.Admissible.interior : ∀ (i : Fin 13),
+      i ≠ 0 →
+        i ≠ 12 →
+          ∀ᵐ (x : ℝ) ∂Wits.Gaussian.V14.FiveNodes.Literal.cellVol θ v i,
+            |T x - Wits.Gaussian.V13.FixedPath.phaseCenter θ i| ≤ 0.45
+  Wits.Gaussian.V14.FiveNodes.Literal.Admissible.first : ∀ᵐ (x : ℝ) ∂Wits.Gaussian.V14.FiveNodes.Literal.cellVol θ v 0,
+      T x ≤ Wits.Gaussian.V13.FixedPath.phaseCenter θ 0 + 0.45
+  Wits.Gaussian.V14.FiveNodes.Literal.Admissible.last : ∀ᵐ (x : ℝ) ∂Wits.Gaussian.V14.FiveNodes.Literal.cellVol θ v 12,
+      Wits.Gaussian.V13.FixedPath.phaseCenter θ 12 - 0.45 ≤ T x
+constructor:
+  Wits.Gaussian.V14.FiveNodes.Literal.Admissible.mk {θ : ℝ} {v : Fin 14 → ℝ} {T : ℝ → ℝ} (measurable : Measurable T)
+    (diameter :
+      ∀ (i : Fin 13),
+        Wits.Gaussian.V14.FiveNodes.Literal.EssDiam (Wits.Gaussian.V14.FiveNodes.Literal.cellVol θ v i) T 0.66)
+    (interior :
+      ∀ (i : Fin 13),
+        i ≠ 0 →
+          i ≠ 12 →
+            ∀ᵐ (x : ℝ) ∂Wits.Gaussian.V14.FiveNodes.Literal.cellVol θ v i,
+              |T x - Wits.Gaussian.V13.FixedPath.phaseCenter θ i| ≤ 0.45)
+    (first :
+      ∀ᵐ (x : ℝ) ∂Wits.Gaussian.V14.FiveNodes.Literal.cellVol θ v 0,
+        T x ≤ Wits.Gaussian.V13.FixedPath.phaseCenter θ 0 + 0.45)
+    (last :
+      ∀ᵐ (x : ℝ) ∂Wits.Gaussian.V14.FiveNodes.Literal.cellVol θ v 12,
+        Wits.Gaussian.V13.FixedPath.phaseCenter θ 12 - 0.45 ≤ T x) :
+    Wits.Gaussian.V14.FiveNodes.Literal.Admissible θ v T
+def Wits.Gaussian.V14.FiveNodes.Literal.onD : (ℝ → ℝ) → ℝ :=
+fun g => ∫ (x : ℝ) in -49.4..49.4, ProbabilityTheory.gaussianPDFReal 0 25 x * g x
+def Wits.Gaussian.V14.FiveNodes.Literal.receiverD : (ℝ → ℝ) → ℝ → ℝ :=
+fun T y =>
+  (Wits.Gaussian.V14.FiveNodes.Literal.onD fun x => T x * ProbabilityTheory.gaussianPDFReal (T x) 1 y) /
+    Wits.Gaussian.V14.FiveNodes.Literal.onD fun x => ProbabilityTheory.gaussianPDFReal (T x) 1 y
+def Wits.Gaussian.V14.FiveNodes.Literal.JD : (ℝ → ℝ) → ℝ :=
+fun T =>
+  (Wits.Gaussian.V14.FiveNodes.Literal.onD fun x => 4e-2 * (T x - x) ^ 2) +
+    ∫ (y : ℝ),
+      Wits.Gaussian.V14.FiveNodes.Literal.onD fun x =>
+        (T x - Wits.Gaussian.V14.FiveNodes.Literal.receiverD T y) ^ 2 * ProbabilityTheory.gaussianPDFReal (T x) 1 y
+def Wits.Gaussian.V14.FiveNodes.Literal.phaseSignal : ℝ → ℝ → ℝ :=
+fun θ =>
+  Wits.Gaussian.V14.FiveNodes.Literal.joined (Wits.Gaussian.V13.FixedPath.phaseCut θ)
+    (Wits.Gaussian.V13.FixedPath.realSignal θ)
+def Wits.Gaussian.V14.FiveNodes.Literal.movedSignal : ℝ → (Fin 14 → ℝ) → ℝ → ℝ → ℝ :=
+fun θ v a =>
+  Wits.Gaussian.V14.FiveNodes.Literal.joined (fun i => Wits.Gaussian.V13.FixedPath.phaseCut θ i + a * v i) fun i x =>
+    Wits.Gaussian.V13.FixedPath.realSignal θ i x + a * Wits.Gaussian.V13.FixedPath.lifted v i
+def Wits.Gaussian.V14.FiveNodes.Literal.coreCost : ℝ → ℝ :=
+fun θ => Wits.Gaussian.V14.FiveNodes.Literal.JD (Wits.Gaussian.V14.FiveNodes.Literal.phaseSignal θ)
+def Wits.Gaussian.V14.FiveNodes.Literal.V : ℝ → (Fin 14 → ℝ) → ℝ :=
+fun θ v =>
+  √(∑ k ∈ {k | k ≠ 0 ∧ k ≠ 7 ∧ k ≠ 13},
+      ProbabilityTheory.gaussianPDFReal 0 25 (Wits.Gaussian.V13.FixedPath.phaseCut θ k) * v k ^ 2)
+def Wits.Gaussian.V14.FiveNodes.Literal.W : ℝ → (Fin 14 → ℝ) → (ℝ → ℝ) → ℝ :=
+fun θ v T =>
+  √(Wits.Gaussian.V14.FiveNodes.Literal.onD fun x =>
+      (T x - Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x) ^ 2)
+@Wits.Gaussian.V14.FiveNodes.Literal.admissible_minimum : ∀ {θ : ℝ} {v : Fin 14 → ℝ} {T : ℝ → ℝ},
+  |θ - Wits.Gaussian.V13.FixedPath.pinned| ≤ 35e-9 →
+    (∀ (i : Fin 14), |v i| ≤ 2e-3) →
+      v 0 = 0 →
+        v 13 = 0 →
+          Wits.Gaussian.V14.FiveNodes.Literal.Admissible θ v T → Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum T
+'Wits.Gaussian.V14.FiveNodes.Literal.admissible_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum (S : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum.receiver_measurable : Measurable
+      (Wits.Gaussian.V14.FiveNodes.Literal.receiverD S)
+  Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum.order : Wits.Gaussian.V14.FiveNodes.Literal.JD S =
+      ∫ (x : ℝ) in -49.4..49.4,
+        (4e-2 * (S x - x) ^ 2 +
+            ∫ (z : ℝ),
+              (S x - Wits.Gaussian.V14.FiveNodes.Literal.receiverD S (S x + z)) ^ 2 *
+                ProbabilityTheory.gaussianPDFReal 0 1 z) *
+          ProbabilityTheory.gaussianPDFReal 0 25 x
+  Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum.attained : Wits.Gaussian.V14.FiveNodes.Literal.printedCost S
+        (Wits.Gaussian.V14.FiveNodes.Literal.receiverD S) =
+      ENNReal.ofReal (Wits.Gaussian.V14.FiveNodes.Literal.JD S)
+  Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum.lower : ∀ (h : ℝ → ℝ),
+      Measurable h →
+        ENNReal.ofReal (Wits.Gaussian.V14.FiveNodes.Literal.JD S) ≤ Wits.Gaussian.V14.FiveNodes.Literal.printedCost S h
+  Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum.lower_real : ∀ (h : ℝ → ℝ),
+      Measurable h →
+        Wits.Gaussian.V14.FiveNodes.Literal.printedCost S h ≠ ⊤ →
+          (Wits.Gaussian.V14.FiveNodes.Literal.printedCost S h).toReal =
+              ∫ (x : ℝ) in -49.4..49.4,
+                Wits.Gaussian.V14.FiveNodes.Literal.rowCost h x (S x) * ProbabilityTheory.gaussianPDFReal 0 25 x ∧
+            Wits.Gaussian.V14.FiveNodes.Literal.JD S ≤
+              ∫ (x : ℝ) in -49.4..49.4,
+                Wits.Gaussian.V14.FiveNodes.Literal.rowCost h x (S x) * ProbabilityTheory.gaussianPDFReal 0 25 x
+  Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum.least : IsLeast
+      {q | ∃ h, Measurable h ∧ q = Wits.Gaussian.V14.FiveNodes.Literal.printedCost S h}
+      (ENNReal.ofReal (Wits.Gaussian.V14.FiveNodes.Literal.JD S))
+  Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum.least_real : IsLeast
+      {r |
+        ∃ h,
+          Measurable h ∧
+            Wits.Gaussian.V14.FiveNodes.Literal.printedCost S h ≠ ⊤ ∧
+              r =
+                ∫ (x : ℝ) in -49.4..49.4,
+                  Wits.Gaussian.V14.FiveNodes.Literal.rowCost h x (S x) * ProbabilityTheory.gaussianPDFReal 0 25 x}
+      (Wits.Gaussian.V14.FiveNodes.Literal.JD S)
+constructor:
+  Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum.mk {S : ℝ → ℝ}
+    (receiver_measurable : Measurable (Wits.Gaussian.V14.FiveNodes.Literal.receiverD S))
+    (order :
+      Wits.Gaussian.V14.FiveNodes.Literal.JD S =
+        ∫ (x : ℝ) in -49.4..49.4,
+          (4e-2 * (S x - x) ^ 2 +
+              ∫ (z : ℝ),
+                (S x - Wits.Gaussian.V14.FiveNodes.Literal.receiverD S (S x + z)) ^ 2 *
+                  ProbabilityTheory.gaussianPDFReal 0 1 z) *
+            ProbabilityTheory.gaussianPDFReal 0 25 x)
+    (attained :
+      Wits.Gaussian.V14.FiveNodes.Literal.printedCost S (Wits.Gaussian.V14.FiveNodes.Literal.receiverD S) =
+        ENNReal.ofReal (Wits.Gaussian.V14.FiveNodes.Literal.JD S))
+    (lower :
+      ∀ (h : ℝ → ℝ),
+        Measurable h →
+          ENNReal.ofReal (Wits.Gaussian.V14.FiveNodes.Literal.JD S) ≤
+            Wits.Gaussian.V14.FiveNodes.Literal.printedCost S h)
+    (lower_real :
+      ∀ (h : ℝ → ℝ),
+        Measurable h →
+          Wits.Gaussian.V14.FiveNodes.Literal.printedCost S h ≠ ⊤ →
+            (Wits.Gaussian.V14.FiveNodes.Literal.printedCost S h).toReal =
+                ∫ (x : ℝ) in -49.4..49.4,
+                  Wits.Gaussian.V14.FiveNodes.Literal.rowCost h x (S x) * ProbabilityTheory.gaussianPDFReal 0 25 x ∧
+              Wits.Gaussian.V14.FiveNodes.Literal.JD S ≤
+                ∫ (x : ℝ) in -49.4..49.4,
+                  Wits.Gaussian.V14.FiveNodes.Literal.rowCost h x (S x) * ProbabilityTheory.gaussianPDFReal 0 25 x)
+    (least :
+      IsLeast {q | ∃ h, Measurable h ∧ q = Wits.Gaussian.V14.FiveNodes.Literal.printedCost S h}
+        (ENNReal.ofReal (Wits.Gaussian.V14.FiveNodes.Literal.JD S)))
+    (least_real :
+      IsLeast
+        {r |
+          ∃ h,
+            Measurable h ∧
+              Wits.Gaussian.V14.FiveNodes.Literal.printedCost S h ≠ ⊤ ∧
+                r =
+                  ∫ (x : ℝ) in -49.4..49.4,
+                    Wits.Gaussian.V14.FiveNodes.Literal.rowCost h x (S x) * ProbabilityTheory.gaussianPDFReal 0 25 x}
+        (Wits.Gaussian.V14.FiveNodes.Literal.JD S)) :
+    Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum S
+def Wits.Gaussian.V14.FiveNodes.Literal.printedCost : (ℝ → ℝ) → (ℝ → ℝ) → ENNReal :=
+fun S h =>
+  ∫⁻ (x : ℝ) in Set.Icc (-49.4) 49.4,
+    Wits.Gaussian.V14.FiveNodes.Literal.rowCostE h x (S x) * ENNReal.ofReal (ProbabilityTheory.gaussianPDFReal 0 25 x)

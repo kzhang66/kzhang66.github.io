@@ -1,0 +1,23 @@
+Output of generate.py from this archive, without the lines of the timer. The option --check compares
+every generated source with the SHA-256 in modules.json and keeps no files.
+
+$ python3 generate.py l12 4 --check
+jobs 1793 last 1792 prepaid 2058 remaining 11839128
+bank 23 2672
+part 1816 2672
+cell 2670 2672
+finish 2672 2672
+PASS 2672 modules, 4691007237 bytes, all hashes as in modules.json
+
+The modules for e19 were checked in six parts, which ran at the same time. Part K of 0 to 5 called the
+function `segment` of generate.py with --check for every sixth module, starting with number K. The
+function stops with an error at the first hash that differs.
+
+OK 0 280 of 1678 bytes 416743081
+OK 1 280 of 1678 bytes 414978008
+OK 2 280 of 1678 bytes 412918945
+OK 3 280 of 1678 bytes 415734216
+OK 4 279 of 1678 bytes 416899504
+OK 5 279 of 1678 bytes 416423516
+
+Together 1678 modules, 2493697270 bytes, all hashes as in modules.json.
