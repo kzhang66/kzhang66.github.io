@@ -1,6 +1,6 @@
 # Research timeline
 
-The classical problem has a Gaussian initial state with standard deviation 5, unit observation noise variance and a weight of 0.04 on the squared first action. The table from C27 onward gives the lower endpoint for the unrestricted problem as reported in each document. In particular, the narrow interval for a local minimum in C94 does not give the same precision for the global minimum.
+The classical problem has a Gaussian initial state with standard deviation 5, unit observation noise variance and a weight of 0.04 on the squared first action. The table from C27 onward gives the lower endpoint for the unrestricted problem as reported in each document.
 
 [Earlier work](#earlier-work) · [Two-sided bounds](#two-sided-bounds-september-to-november) · [Global bounds from C27](#global-bounds-from-c27-onward) · [Manuscript revisions](#manuscript-revisions) · [Lean verification](#lean-verification)
 
