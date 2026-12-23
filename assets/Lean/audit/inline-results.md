@@ -4,6 +4,8 @@ Lean source: the v14 archive (`Witsenhausen-v14-Lean-v1.tar.xz`), 385 modules wi
 
 All 385 modules compiled without errors in the clean build of the whole archive (see the [archive log](../reproduction/archive.log)).
 
+The entries marked "conditional" describe modules of the v14 archive of December 18, whose hypotheses belong to the earlier route to Theorem 6.1. The update of December 23, 2026 in [24-decimals/](../24-decimals/) proves the theorem without these hypotheses.
+
 ## Numbered groups `V14Inline<N>`
 
 | Group | Paper location | Verdict | Lean statements and notes |
@@ -55,8 +57,8 @@ All 385 modules compiled without errors in the clean build of the whole archive 
 | E6 (28 modules) | App. E, proof of the lemma on short displacements: for 1.1 ≤ d ≤ 1.6 the lower bound exceeds 0.16+Kd(8.4−d) by more than 0.015; the derivative exceeds 0.08(4.15−d) by more than 0.003; the bound 1+λ(d²−0.16)−0.08η(4.15−d) | match | `E6Results.strict_tilt`, `strict_grad`, `strict_bend` (17 `E6Panel` modules hold the integral checks) |
 | Midpoints | App. E, table of the costs of the ten affine candidate signals at k = 0.1, …, 0.5 (19 decimal places) | match, unconditional | `InlineMidpoints.table_midpoints`: each printed cost is the midpoint of an outward-rounded enclosure of the actual cost, at distance 1.3·10⁻¹⁸ from both endpoints; no hypotheses |
 | ScaleDigits, OneSided | Sec. 6.4 (1.616·10⁻¹⁶, 2.384·10⁻¹⁶, saving above 58%) | match as arithmetic; the cost enclosures enter as hypotheses | `InlineScaleDigits.extension`, `InlineOneSided.save_against_actual` |
-| SwitchDigits, PhaseRoot, PhaseSamples, PhaseInline, Budget | Sec. 6.3 / App. E (switch at 3.2946246235, phase minimum, cutoffs at 44.49 and 44.66) | conditional | these statements assume `SevenForces` or `Phase.RowsMatch`, or are arithmetic on printed constants; they belong to the conditional part of Theorem 6.1 |
-| Transfer (164 modules) | Sec. 6.3, 6.4 and App. E (action errors 1.3·10⁻⁴ and 1.7·10⁻⁴, the 24-digit value, the tables of Sec. 6.4) | conditional, or arithmetic on printed numbers | `TransferConclusion.localized_implementation_transfers` and `TransferZZOriented.all_optimal` assume `Localization`, `ReferenceInterval` and a deformation bound, so they belong to the part of Theorem 6.1 that is not fully formalized; `TransferYTables.prediction5_360` is arithmetic on the printed table (counts sum to 360, within 0.7%) |
+| SwitchDigits, PhaseRoot, PhaseSamples, PhaseInline, Budget | Sec. 6.3 / App. E (switch at 3.2946246235, phase minimum, cutoffs at 44.49 and 44.66) | conditional | these statements assume `SevenForces` or `Phase.RowsMatch`, or are arithmetic on printed constants; they belong to the earlier conditional route to Theorem 6.1 |
+| Transfer (164 modules) | Sec. 6.3, 6.4 and App. E (action errors 1.3·10⁻⁴ and 1.7·10⁻⁴, the 24-digit value, the tables of Sec. 6.4) | conditional, or arithmetic on printed numbers | `TransferConclusion.localized_implementation_transfers` and `TransferZZOriented.all_optimal` assume `Localization`, `ReferenceInterval` and a deformation bound, so they belong to the earlier conditional route to Theorem 6.1; `TransferYTables.prediction5_360` is arithmetic on the printed table (counts sum to 360, within 0.7%) |
 | BranchLaw, ResourceChoice, RiskPieces, JointGraph, CoverBase, UniformPrice, StoredPrecision, FitLawInline | supporting statements | not matched to a specific sentence | |
 
 ## Depth of the comparison
