@@ -4,7 +4,7 @@ The classical problem has a Gaussian initial state with standard deviation 5, un
 
 [Earlier work](#earlier-work) · [Two-sided bounds](#two-sided-bounds-september-to-november) · [Global bounds from C27](#global-bounds-from-c27-onward) · [Manuscript revisions](#manuscript-revisions) · [Lean verification](#lean-verification)
 
-[All 393 timestamps](#all-file-timestamps) · [All previous versions](Index.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Current paper](../main.pdf)
+[All 390 timestamps](#all-file-timestamps) · [All previous versions](Index.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Current paper](../main.pdf)
 
 ## Earlier work
 
@@ -266,7 +266,6 @@ The two series are interleaved by last modification in UTC. Dates refer to the o
 | [E119 · Global Selection Certificates Conditional 2026-09-05.md](Research-notes/Early_119_Witsenhausen_Global_Selection_Certificates_Conditional_2026-09-05.md) | 2026-09-05 18:45:05.219524 | 2026-09-05 18:45:05.219524 | Library |
 | [E120 · Finite Mass Gap Insertion 2026-09-10.md](Research-notes/Early_120_Witsenhausen_Finite_Mass_Gap_Insertion_2026-09-10.md) | 2026-09-10 19:56:20.196871 | 2026-09-10 19:56:20.196871 | Library |
 | [E121 · Analytical Policy Class Continuation 2026-09-10.md](Continuations/Early_121_Witsenhausen_Analytical_Policy_Class_Continuation_2026-09-10.md) | 2026-09-10 21:06:34.791894 | 2026-09-10 21:06:34.791894 | Library |
-| [E122 · Density Literature Conflict 2026-09-11.md](Research-notes/Early_122_Density_Literature_Conflict_2026-09-11.md) | 2026-09-11 00:24:21.400348 | 2026-09-11 00:24:21.400348 | Library |
 | [E123 · Uniform Coverage and Global Selection 2026-09-11.md](Research-notes/Early_123_Witsenhausen_Uniform_Coverage_and_Global_Selection_2026-09-11.md) | 2026-09-11 03:16:15.430782 | 2026-09-11 03:16:15.430782 | Library |
 | [E124 · All Band Reconstruction and Global Search 2026-09-14.md](Research-notes/Early_124_Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md) | 2026-09-14 01:56:01.137646 | 2026-09-14 01:56:01.137646 | Library |
 | [E125 · Convex Reconstruction Outer Bounds and Tails 2026-09-14.md](Research-notes/Early_125_Witsenhausen_Convex_Reconstruction_Outer_Bounds_and_Tails_2026-09-14.md) | 2026-09-14 04:49:56.236356 | 2026-09-14 04:49:56.236356 | Library |
@@ -347,7 +346,6 @@ The two series are interleaved by last modification in UTC. Dates refer to the o
 | [E197 · Round79 Report.pdf](Continuations/Early_197_Witsenhausen_Round79_Report.pdf) | 2026-10-04 21:26:49.364561 | 2026-10-04 21:26:49.364561 | [Signed PDF](Verification.md#signed-research-reports) |
 | [E195 · 354 Round79 Report.pdf](Continuations/Early_195_354_Witsenhausen_Round79_Report.pdf) | 2026-10-04 20:56:00.349997 | 2026-10-04 21:26:49.510231 | Parent archive |
 | [E196 · 354 Round79 Report.tex](Continuations/Early_196_354_Witsenhausen_Round79_Report.tex) | 2026-10-04 20:56:00.349997 | 2026-10-04 21:26:49.510231 | Parent archive |
-| [E198 · Round80 Literature Audit.pdf](Continuations/Early_198_Witsenhausen_Round80_Literature_Audit.pdf) | 2026-10-04 22:02:23.852401 | 2026-10-04 22:02:23.852401 | [Signed PDF](Verification.md#signed-research-reports) |
 | [E199 · 358 Round81 Report.tex](Continuations/Early_199_358_Witsenhausen_Round81_Report.tex) | 2026-10-05 04:24:45.945583 | 2026-10-05 04:24:45.945583 | Parent archive |
 | [E200 · 358 late results.tex](Manuscripts/Early_200_358_late_results.tex) | 2026-10-05 04:24:45.945583 | 2026-10-05 04:24:45.945583 | Parent archive |
 | [E201 · 358 upper result.tex](Manuscripts/Early_201_358_upper_result.tex) | 2026-10-05 04:24:45.945583 | 2026-10-05 04:24:45.945583 | Parent archive |
@@ -398,7 +396,6 @@ The two series are interleaved by last modification in UTC. Dates refer to the o
 | [E246 · Round56 Research Checkpoint.txt](Continuations/Early_246_Witsenhausen_Round56_Research_Checkpoint.txt) | 2026-10-22 21:48:36.448515 | 2026-10-22 21:48:36.448515 | Library |
 | [E247 · Round57 Research Checkpoint.txt](Continuations/Early_247_Witsenhausen_Round57_Research_Checkpoint.txt) | 2026-10-22 22:39:32.392052 | 2026-10-22 22:39:32.392052 | Library |
 | [E248 · Round59 Research Checkpoint.txt](Continuations/Early_248_Witsenhausen_Round59_Research_Checkpoint.txt) | 2026-10-23 18:38:57.140214 | 2026-10-23 18:38:57.140214 | Library |
-| [E249 · Round62 Recent Literature Assessment ZH.txt](Continuations/Early_249_Witsenhausen_Round62_Recent_Literature_Assessment_ZH.txt) | 2026-10-23 22:57:02.638768 | 2026-10-23 22:57:02.638768 | Library |
 | [E250 · Round63 Technical Checkpoint.txt](Continuations/Early_250_Witsenhausen_Round63_Technical_Checkpoint.txt) | 2026-10-23 23:32:34.066143 | 2026-10-23 23:32:34.066143 | Library |
 | [E251 · Round64 Technical Checkpoint.txt](Continuations/Early_251_Witsenhausen_Round64_Technical_Checkpoint.txt) | 2026-10-24 02:29:53.772024 | 2026-10-24 02:29:53.772024 | Library |
 | [E252 · Round65 Technical Checkpoint.txt](Continuations/Early_252_Witsenhausen_Round65_Technical_Checkpoint.txt) | 2026-10-24 04:05:52.275773 | 2026-10-24 04:05:52.275773 | Library |

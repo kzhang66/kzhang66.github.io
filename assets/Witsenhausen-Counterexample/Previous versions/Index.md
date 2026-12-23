@@ -1,6 +1,6 @@
 # Previous versions
 
-[All 393 timestamps](Timeline.md#all-file-timestamps) · [Research timeline](Timeline.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Signature checks](Verification.md)
+[All 390 timestamps](Timeline.md#all-file-timestamps) · [Research timeline](Timeline.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Signature checks](Verification.md)
 
 The [earlier results](#earlier-results) include an April numerical experiment, the July 31 manuscript and the subsequent analysis of the scalar Gaussian problem. The original C27 series and manuscript versions follow below. The two series use different numbering. Dates refer to the last saved copy in New York. For files extracted from an archive, the date belongs to its parent archive.
 
@@ -332,7 +332,6 @@ The [source table](Earlier-sources.csv) distinguishes uploaded files, generated 
 | [Witsenhausen_Round79_Report.pdf](Continuations/Early_197_Witsenhausen_Round79_Report.pdf) | 2026-10-04 17:26 | 5 | Signed PDF |
 | [354_Witsenhausen_Round79_Report.pdf](Continuations/Early_195_354_Witsenhausen_Round79_Report.pdf) | 2026-10-04 17:26 | 5 | Parent archive |
 | [354_Witsenhausen_Round79_Report.tex](Continuations/Early_196_354_Witsenhausen_Round79_Report.tex) | 2026-10-04 17:26 | N/A | Parent archive |
-| [Witsenhausen_Round80_Literature_Audit.pdf](Continuations/Early_198_Witsenhausen_Round80_Literature_Audit.pdf) | 2026-10-04 18:02 | 6 | Signed PDF |
 | [358_Witsenhausen_Round81_Report.tex](Continuations/Early_199_358_Witsenhausen_Round81_Report.tex) | 2026-10-05 00:24 | N/A | Parent archive |
 | [358_Witsenhausen_Round81_Report.pdf](Continuations/Early_202_358_Witsenhausen_Round81_Report.pdf) | 2026-10-05 00:24 | 10 | Parent archive |
 | [Witsenhausen_Round81_Report.pdf](Continuations/Early_203_Witsenhausen_Round81_Report.pdf) | 2026-10-05 00:24 | 10 | Signed PDF |
@@ -377,7 +376,6 @@ The [source table](Earlier-sources.csv) distinguishes uploaded files, generated 
 | [Witsenhausen_Round56_Research_Checkpoint.txt](Continuations/Early_246_Witsenhausen_Round56_Research_Checkpoint.txt) | 2026-10-22 17:48 | N/A | Generated |
 | [Witsenhausen_Round57_Research_Checkpoint.txt](Continuations/Early_247_Witsenhausen_Round57_Research_Checkpoint.txt) | 2026-10-22 18:39 | N/A | Generated |
 | [Witsenhausen_Round59_Research_Checkpoint.txt](Continuations/Early_248_Witsenhausen_Round59_Research_Checkpoint.txt) | 2026-10-23 14:38 | N/A | Generated |
-| [Witsenhausen_Round62_Recent_Literature_Assessment_ZH.txt](Continuations/Early_249_Witsenhausen_Round62_Recent_Literature_Assessment_ZH.txt) | 2026-10-23 18:57 | N/A | Generated |
 | [Witsenhausen_Round63_Technical_Checkpoint.txt](Continuations/Early_250_Witsenhausen_Round63_Technical_Checkpoint.txt) | 2026-10-23 19:32 | N/A | Generated |
 | [Witsenhausen_Round64_Technical_Checkpoint.txt](Continuations/Early_251_Witsenhausen_Round64_Technical_Checkpoint.txt) | 2026-10-23 22:29 | N/A | Generated |
 | [Witsenhausen_Round65_Technical_Checkpoint.txt](Continuations/Early_252_Witsenhausen_Round65_Technical_Checkpoint.txt) | 2026-10-24 00:05 | N/A | Generated |
@@ -416,7 +414,6 @@ The [source table](Earlier-sources.csv) distinguishes uploaded files, generated 
 | [Witsenhausen_Macroscopic_Jumps_2026-09-05.md](Research-notes/Early_118_Witsenhausen_Macroscopic_Jumps_2026-09-05.md) | 2026-09-05 14:44 | N/A | Generated |
 | [Witsenhausen_Global_Selection_Certificates_Conditional_2026-09-05.md](Research-notes/Early_119_Witsenhausen_Global_Selection_Certificates_Conditional_2026-09-05.md) | 2026-09-05 14:45 | N/A | Generated |
 | [Witsenhausen_Finite_Mass_Gap_Insertion_2026-09-10.md](Research-notes/Early_120_Witsenhausen_Finite_Mass_Gap_Insertion_2026-09-10.md) | 2026-09-10 15:56 | N/A | Generated |
-| [Density_Literature_Conflict_2026-09-11.md](Research-notes/Early_122_Density_Literature_Conflict_2026-09-11.md) | 2026-09-10 20:24 | N/A | Generated |
 | [Witsenhausen_Uniform_Coverage_and_Global_Selection_2026-09-11.md](Research-notes/Early_123_Witsenhausen_Uniform_Coverage_and_Global_Selection_2026-09-11.md) | 2026-09-10 23:16 | N/A | Generated |
 | [Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md](Research-notes/Early_124_Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md) | 2026-09-13 21:56 | N/A | Generated |
 | [Witsenhausen_Convex_Reconstruction_Outer_Bounds_and_Tails_2026-09-14.md](Research-notes/Early_125_Witsenhausen_Convex_Reconstruction_Outer_Bounds_and_Tails_2026-09-14.md) | 2026-09-14 00:49 | N/A | Generated |

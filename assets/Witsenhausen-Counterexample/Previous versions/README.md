@@ -1,8 +1,8 @@
 # Witsenhausen’s counterexample
 
-[All 393 file dates](Timeline.md#all-file-timestamps) · [Current paper](../main.pdf) · [Research timeline](Timeline.md) · [Full index](Index.md)
+[All 390 file dates](Timeline.md#all-file-timestamps) · [Current paper](../main.pdf) · [Research timeline](Timeline.md) · [Full index](Index.md)
 
-This archive brings together 281 early research files and 112 later notes and manuscripts. The [timeline](Timeline.md#all-file-timestamps) lists all 393 records in order of last modification. For files extracted from an archive, the dates refer to the parent archive.
+This archive brings together 278 early research files and 112 later notes and manuscripts. The [timeline](Timeline.md#all-file-timestamps) lists all 390 records in order of last modification. For files extracted from an archive, the dates refer to the parent archive.
 
 ## Selected results
 
@@ -37,8 +37,8 @@ The following examples link each PDF to its signed creation action and the last 
 | [C101](Continuations/C101.pdf) | 2026-12-13 19:00:03.520869 | 2026-12-13 19:00:04.753439 |
 | [December 13 manuscript](Research-notes/Global_Control_Laws.pdf) | 2026-12-13 23:28:57.472776 | 2026-12-13 23:28:58.917339 |
 
-The [signature checks](Verification.md) cover all 206 PDFs. For 146 of them, the signing chain, claim signature and document hash passed verification.
+The [signature checks](Verification.md) cover all 205 PDFs. For 145 of them, the signing chain, claim signature and document hash passed verification.
 
 The [December 14 OpenTimestamps receipts](Timeline.md#file-dates-and-timestamp-receipts) match the exact bytes of [v2](Manuscripts/Structure_and_Construction_v2.pdf) and [v3](Manuscripts/Structure_and_Construction_v3.pdf). The December 13 manuscript above has a signed creation action and a Library record.
 
-[File dates and SHA-256 hashes](File-records.csv) · [146 signed PDFs and timestamps](Verification.md#signed-research-reports) · [December timestamp receipts](Timeline.md#file-dates-and-timestamp-receipts)
+[File dates and SHA-256 hashes](File-records.csv) · [145 signed PDFs and timestamps](Verification.md#signed-research-reports) · [December timestamp receipts](Timeline.md#file-dates-and-timestamp-receipts)

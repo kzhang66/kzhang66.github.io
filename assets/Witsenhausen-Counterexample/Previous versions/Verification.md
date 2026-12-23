@@ -1,18 +1,18 @@
 # File dates and PDF signatures
 
-[All 393 timestamps](Timeline.md#all-file-timestamps) · [File records](File-records.csv) · [Signed reports](#signed-research-reports) · [Verification results](Credentials.csv)
+[All 390 timestamps](Timeline.md#all-file-timestamps) · [File records](File-records.csv) · [Signed reports](#signed-research-reports) · [Verification results](Credentials.csv)
 
 The file records give creation and modification times from ChatGPT Library. [Earlier sources](Earlier-sources.csv) identify extracted files, which carry the dates of the parent archive. The [December receipts](Timeline.md#file-dates-and-timestamp-receipts) cover the v2 and v3 manuscripts.
 
 Two Markdown notes (Early_008 and Early_115) use spaces between adjacent LaTeX braces for GitHub Pages. The file records retain both the original and published hashes.
 
-Of the 206 PDFs, 146 passed the OpenAI Media Service signing chain, claim signature and document hash checks. The [signed creation times](#signed-research-reports) come from the C2PA actions. Library dates are separate metadata.
+Of the 205 PDFs, 145 passed the OpenAI Media Service signing chain, claim signature and document hash checks. The [signed creation times](#signed-research-reports) come from the C2PA actions. Library dates are separate metadata.
 
 Two PDFs, [C69](Continuations/C069.pdf) and [C72](Continuations/C072.pdf), have private links removed. Their embedded signatures refer to the source files. The public copies differ from the signed bytes. The [CSV](Credentials.csv) retains the original action and token times for both. The other 58 PDFs, including the July 31 manuscript, have no readable C2PA manifest.
 
 ## Reproduce locally
 
-Run these commands in this directory with Python 3 and curl. The script checks the 393 research files against the inventory and reads the PDF credentials directly. It retrieves the two public [C2PA trust lists](https://github.com/c2pa-org/conformance-public/tree/main/trust-list). It does not upload documents. Inspect the source or use an independent C2PA reader.
+Run these commands in this directory with Python 3 and curl. The script checks the 390 research files against the inventory and reads the PDF credentials directly. It retrieves the two public [C2PA trust lists](https://github.com/c2pa-org/conformance-public/tree/main/trust-list). It does not upload documents. Inspect the source or use an independent C2PA reader.
 
     python3 -m pip install c2pa-python==0.39.2
     python3 Verify.py > rechecked.csv
@@ -23,7 +23,7 @@ Trust lists change. The SHA-256 digests used on December 18, 2026 were
     62673a9e68e30f953eda65b4171e980ee111e1f12385989b1230fdfe787bfae8  C2PA-TRUST-LIST.pem
     eca8347ee71e31d226e00c85b15aca356116fefe6c26ed8c0ee1f954115b1990  C2PA-TSA-TRUST-LIST.pem
 
-To check all 393 research files in a local checkout, run the following command.
+To check all 390 research files in a local checkout, run the following command.
 
     sha256sum -c SHA256SUMS
 
@@ -38,7 +38,6 @@ All times are UTC.
 | [Round 76 Report](Continuations/Early_191_Witsenhausen_Round76_Report.pdf) | 2026-10-03 18:43:36.312209Z | 2026-10-03 18:43:36.867253Z | 2026-10-03 18:43:38.978738Z | 2026-10-03 18:43:38.978738Z |
 | [Round 78 Report](Continuations/Early_194_Witsenhausen_Round78_Report.pdf) | 2026-10-04 02:48:32.305604Z | 2026-10-04 02:48:32.812861Z | 2026-10-04 02:48:34.504395Z | 2026-10-04 02:48:34.504395Z |
 | [Round 79 Report](Continuations/Early_197_Witsenhausen_Round79_Report.pdf) | 2026-10-04 21:26:47.124614Z | 2026-10-04 21:26:47.497619Z | 2026-10-04 21:26:49.364561Z | 2026-10-04 21:26:49.364561Z |
-| [Round 80 Literature Audit](Continuations/Early_198_Witsenhausen_Round80_Literature_Audit.pdf) | 2026-10-04 22:02:21.976922Z | 2026-10-04 22:02:22.390021Z | 2026-10-04 22:02:23.852401Z | 2026-10-04 22:02:23.852401Z |
 | [Round 81 Report](Continuations/Early_203_Witsenhausen_Round81_Report.pdf) | 2026-10-05 04:24:44.023059Z | 2026-10-05 04:24:44.438615Z | 2026-10-05 04:24:46.008506Z | 2026-10-05 04:24:46.008506Z |
 | [Round 82 Report](Continuations/Early_207_Witsenhausen_Round82_Report.pdf) | 2026-10-05 05:54:43.744455Z | 2026-10-05 05:54:44.169066Z | 2026-10-05 05:54:45.473556Z | 2026-10-05 05:54:45.473556Z |
 | [Round 83 Report](Continuations/Early_208_Witsenhausen_Round83_Report.pdf) | 2026-10-05 15:04:33.370209Z | 2026-10-05 15:04:33.921659Z | 2026-10-05 15:04:36.672498Z | 2026-10-05 15:04:36.672498Z |
