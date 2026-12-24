@@ -1,0 +1,76 @@
+# Further statements of the paper, verified in Lean
+
+This folder contains Lean 4 proofs of statements that the [December 18 archive](../README.md#scope-of-the-source-archives) and the [archive for Theorem 6.1](../24-decimals/README.md) do not contain. Most of them are numbers, tables and estimates in the appendices, in particular in Appendix E. The theorems of Sections 2–5, the cost bounds at the classical parameters, Theorem 6.1 and the numbered statements of Appendix E were proved in the two earlier archives.
+
+[Table of statements](COVERAGE.tsv) · [Index for the build](results.tsv) · [Lean output](Inspect.out) · [Modules and hashes](modules.tsv) · [Build script](build.py)
+
+## Statements
+
+[COVERAGE.tsv](COVERAGE.tsv) lists 301 claims of the paper with the section, the place in the paper, the claim, the theorem, its module and a remark where the Lean statement needs one. The place is given by a numbered item nearby and a few words of the text. The column with the lines of the TeX source only serves as an index. Together the rows name 488 declarations. [Inspect.out](Inspect.out) contains their types and axioms as printed by Lean. Every declaration depends at most on propext, Classical.choice and Quot.sound.
+
+The table below names some of the main statements. Prefix each declaration with `Wits.Gaussian.V14.`, except those that begin with `V14Printed`.
+
+| Paper | Statement | Declaration (module) |
+| --- | --- | --- |
+| Section 1 | The last two coefficients can vanish: for every σ in (0, 1/8] and all large k, the optimal signal is linear and both coefficients are 0 | `Linear.last_two_coefficients_can_vanish`, `Linear.vanishing_range` (`L3Vanish`) |
+| Section 1.1 | The optimal costs with at most N signal levels do not increase with N and tend to the optimal cost | `LevelCosts.costs_decrease` (`V14LevelCosts`) |
+| Section 1.1 | Weak convergence of the entire sequence of minimizing distributions when the optimal signal distribution is unique. The existence of the minimizers for each N is a hypothesis | `FinitePoints.entire_sequence` (`L3Weak`) |
+| Section 6.3, Appendix E.21 | The projection losses of the five designs, and their agreement with the prediction within 0.7% at 360 pieces per side | `Lc.below_seven_tenths` (`LcMain`), `Lc.row1_360` and the other rows (`LcM2_*`) |
+| Appendix E.21 | The stored tables with 360 pieces per side agree with the weighted best approximations of the fitted branches, up to stated small errors | `Projection.best_P1_360` to `Projection.best_P5_360` (`PrjBP1_360` to `PrjBP5_360`) |
+| Appendix E.21 | At k = 0.2 and 0.4, extending the last line costs more than approximating all retained branches | `Lc.last_line_costs_more` (`LcMain`) |
+| Appendix A.4 | The number of functions needed to approximate the fitted receivers | `Early.Entropy.number_bound` (`EaEntropy`), with a cited theorem as a hypothesis, see below |
+| Appendix C.3 | The comparison with the vector problem | `Early.Vector.vector_equiv`, `Early.Vector.scalar_over_vector` (`EaVector`), with a cited theorem as a hypothesis, see below |
+| Appendix E.6, E.8 | The minimum costs in the path calculations | `Midb.path_minimum` (`MidbMinimum`), `Midb.marked_minima`, `Midb.row_four`, `Midb.row_five`, `Midb.outward_minima` (`MidbMinima`) |
+| Appendix E.8 | The bounds on the risk between neighboring centers | `Mid.tex3230_gap_located` (`MdLocated`) |
+| Appendix E.11 | The fixed partition and the terminal switch, for every optimal signal | `V14Printed.Rank.fixed_partition` (`LaEnv`), `V14Printed.Rank.terminal_switch` (`GpSwitch`) |
+| Appendix E.13 | The rows that are left out in the finite sums, for all three families | `Nums.Skip.omissions12`, `Nums.Skip.omissionsWide`, `Nums.Skip.omissionsLocal` (`FnSkip`) |
+| Appendix E.15 | The observations used on the two filled sides do not overlap, and the replacement after a late fifth switch, for every optimal pair | `Inward.Jumps.Claims.optimum_apart` (`GpFill`), `Press6.single_signal_optimum` (`GpLate`) |
+| Appendix E.16 | The lower bounds in the table for the seventh switch | `Tables.Band.lower_bounds` and the other theorems of this namespace |
+
+### Two cited theorems
+
+Two results of other authors are not proved here. They appear as named hypotheses, so that the type of each theorem that uses them shows this.
+
+- `Early.Vector.GroverSahaiTheorem1` states Theorem 1 of Grover and Sahai, as quoted in the paper. It is a hypothesis of `ceiling_every`, `vector_equiv` and `scalar_over_vector`.
+- `Early.Entropy.JiangZhangProposition3` states Proposition 3 of Jiang and Zhang, as quoted in the paper. It is a hypothesis of `one_scale`, `fitted_entropy` and `number_bound`.
+
+No other theorem of this folder uses these two hypotheses.
+
+### What is not in Lean
+
+- The C++ and Python programs and their binary64 rounding are not verified. Where a proof in the paper uses the result of a program, Lean proves the mathematical statement by its own certificate, or it proves the stated error bound for a model of the rounding. The remarks in the table say which. For the quotient of two polynomials in Appendix E.13.3, the conditions that the program checks while it runs are hypotheses of the theorem.
+- Counts and margins that only describe the run of a program have no Lean theorem. Examples are the largest residual of the solver and the number of candidate phase bins.
+- Other statements that the paper quotes from the literature are not proved here. The two results above are the only ones that appear as hypotheses.
+- For some steps of the printed proofs, Lean proves the result by a different route. An intermediate estimate that this route does not need may then have no theorem of its own.
+
+## The archive
+
+The archive contains 2,883 Lean modules in `src/`. The module `V14Appendix` imports all of them, so Lean accepts them together. They use 18,309 modules of the archive for Theorem 6.1 and 237 further modules of the December 18 archive. Neither is repeated here. [modules.tsv](modules.tsv) lists all of them with the place of the source, the SHA-256 of the source and the SHA-256 of the object file. The source is in `src/` of this archive for `src`, in the December 18 archive for `v14`, and in the archive for Theorem 6.1 for `24`.
+
+## Download and build
+
+First follow the [steps for the archive for Theorem 6.1](../24-decimals/README.md#download-and-build) up to `lake exe cache get`. Then run, in `assets/Lean`,
+
+```sh
+(cd appendix && sha256sum -c SHA256SUMS)
+cat appendix/parts/v14-appendix.part?? > Witsenhausen-v14-Lean-appendix.tar.xz
+tar -xJf Witsenhausen-v14-Lean-appendix.tar.xz
+cd Witsenhausen-v14
+lake env python3 ../Witsenhausen-v14-24-decimals/build.py 8 $(cat ../Witsenhausen-v14-appendix/base.txt)
+lake env python3 ../Witsenhausen-v14-appendix/build.py inventory all
+lake env python3 ../Witsenhausen-v14-appendix/build.py 8 all
+```
+
+The first call of `build.py` compiles the modules of the earlier archive that are needed here. It includes Theorem 6.1 and takes most of the time. The other script reads these objects, compares them with the listed hashes, and compiles the modules of this folder into its own directory `build`. It prints the types and axioms of the declarations in [results.tsv](results.tsv) and stops if an axiom other than the three standard ones appears. Instead of `all`, one or more labels can be given, such as `App-A` or `App-E`.
+
+The modules of this folder and the 237 modules of the December 18 archive took about 62 hours of compile time in total, with several modules compiled at the same time. Their object files take 5.1 GB. The modules `MidbUEdge*` need up to 27 GB of memory each, `MidbEdge*` up to 23 GB and `MidbTab*` up to 13 GB. The script keeps the sum of these amounts below 90 GB. Another limit can be set, for example with `MEMORY=60`.
+
+## How the modules were checked
+
+The builds and comparisons were run by Claude, an AI model made by Anthropic, at the author's request, on Linux x86-64 machines with Lean 4.19.0 and the pinned Mathlib revision.
+
+- **Build.** All 2,883 modules, and the 237 modules of the December 18 archive, were compiled from the packaged sources into a directory that was empty at the start. The 18,309 modules of the archive for Theorem 6.1 were taken from its [complete build](../24-decimals/README.md#how-the-update-was-checked), and the hash of each object file was compared. To shorten the run, a second program compiled 2,689 of the 3,120 modules on six further machines, with the same Lean command and the same sources. `build.py` compiled the other 431. Another run of `build.py` after the build checked the 3,120 modules again. It compared the hash of each source with the listed one, and the hash of each object file with the one recorded when it was compiled. All of them agreed. The object files of the 237 modules of the December 18 archive also have the hashes listed in that archive.
+- **Comparison with the first compilation.** For 3,014 of the 3,120 modules, the object files of an earlier compilation in other directories were available. Of these, 720 are identical byte for byte. In the other 2,294, a program compared the names, types and values of all declarations. The statements of all theorems agree. Differences remain only in helper declarations for compiled code and notation, and in the proof terms of 154 theorems in `TbTvMF` and `TbTvMN`, which refer to automatically generated lemmas whose private names contain the directory of the earlier compilation. Without this directory in the names, these proof terms agree as well. The other 106 modules were not part of this comparison. 104 of them belong to the December 18 archive.
+- **Axioms.** A program followed every constant that the modules use, down to Mathlib and Lean. The only axioms are the three standard ones. This covers 2,883 modules with 65,789 theorems (auxiliary ones included), and also the 18,546 modules of the earlier archives below them.
+- **Source scan.** The [program](../source-scan/) used for the December 18 archive was run on the 2,883 files. It found no axiom declarations, no `sorry`, no `native_decide` and no options that skip the kernel ([output](scan.out)). One module, `LcMeta`, defines the short forms `lit%`, `raw%`, `prod%` and `fees%`, which compute numbers with compiled code and insert them as literals. Nothing depends on the correctness of this step, since the kernel then proves every statement about these literals. The scan lists the two `unsafe` definitions and the two `implemented_by` attributes that this module uses for the purpose. The three `notation` declarations are local abbreviations.
+- **Comparison with the paper.** The statements were compared with the sentences of the paper in the same way as in [audit/](../audit/). The remarks in [COVERAGE.tsv](COVERAGE.tsv) record the differences in form.

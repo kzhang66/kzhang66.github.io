@@ -1,0 +1,236 @@
+Source scan of the Lean archive for the appendix
+
+Modules in modules.json: 2883
+Source files whose SHA-256 differs from modules.json: 0
+Source files not listed in modules.json: 0
+
+Constructs that bypass the kernel or change what a statement means
+       0  axiom declarations
+       0  sorry or admit
+       0  native_decide, decide +native, ofReduceBool, ofReduceNat or trustCompiler
+       2  implemented_by or extern
+          LcMeta.lean:32
+          LcMeta.lean:45
+       2  unsafe
+          LcMeta.lean:14
+          LcMeta.lean:40
+       0  kernel options or unchecked declarations
+       0  run_cmd, run_elab, run_meta, #eval or initialize
+       3  notation, notation3, infix, infixl, infixr, prefix, postfix or binder_predicate
+          CbCell.lean:32
+          CbGridNat.lean:11
+          CbShort.lean:12
+       2  syntax, declare_syntax_cat, macro, macro_rules or elab_rules
+          LcMeta.lean:13
+          LcMeta.lean:39
+       2  term_elab, command_elab, tactic, macro, delab or app_unexpander attributes
+          LcMeta.lean:33
+          LcMeta.lean:46
+       0  pretty-printer options (set_option pp.*)
+       0  instance attributes (attribute [instance], @[instance], @[default_instance])
+       0  unification hints
+       0  export or renaming
+       2  opaque declarations
+          LcMeta.lean:32
+          LcMeta.lean:45
+       0  Float
+       0  type aliases of ℕ, ℤ, ℚ or ℝ
+
+Instance declarations: 5
+       3  Decidable  (decision procedure)
+       2  IsProbabilityMeasure  (Prop-valued class)
+  Instances of other classes, with the type they are declared on:
+
+Custom term elaborators: 0
+       0  return a natural-number literal (Lean.mkRawNatLit) and use no other meta-level operation
+       0  are used exactly once, as the body of a definition in the same file
+
+Options set in the sources
+    2711  maxRecDepth
+    2602  maxHeartbeats
+    2381  Elab.async
+     414  autoImplicit
+       6  exponentiation.threshold
+       3  linter.unusedSectionVars
+
+Imports
+    6369  project modules
+      43  AffineData
+      37  Mathlib
+      36  V14ConvSplit
+      35  V14ConvK00
+      35  V14ConvK01
+      35  V14ConvK02
+      35  V14ConvK03
+      35  V14ConvK04
+      35  V14ConvK05
+      35  V14ConvK06
+      35  V14ConvK07
+      35  V14ConvK08
+      35  V14ConvK09
+      35  V14ConvK10
+      35  V14ConvK11
+      35  V14ConvTwelve
+      25  V14ConvRule
+       4  W61Final
+       3  CP48Later
+       3  CP70Table
+       3  CP86Measured
+       3  CentralDensity
+       3  CutsFirst
+       3  E18Square
+       2  Affine
+       2  BoxRounding
+       2  CP48Integrated
+       2  CP72WideLine
+       2  CP74Speeds
+       2  CP80ArcBridge
+       2  E18Bridge
+       2  E18Printed
+       2  FineTheorem
+       2  PracDiffFinal
+       2  PracEvery
+       2  PracFarDone
+       2  PracPrepared
+       2  S3Cloud
+       2  V13EndPathAAFourier
+       2  W61TailGap
+       1  BoxConclusions
+       1  CP48Projection
+       1  CP60Switch
+       1  CP60Travel
+       1  CP67Derivative
+       1  CP70Batches
+       1  CP76ArcAnchor
+       1  CP84WideSmooth
+       1  CP89Compact
+       1  CellLoss
+       1  Certificates
+       1  Compactness
+       1  CstCore
+       1  CstInst
+       1  CstSignal
+       1  E16Literal
+       1  E17CertRun
+       1  E17Printed
+       1  E1819Done
+       1  E18Done
+       1  E18Grid
+       1  E18Moment
+       1  E18Norms
+       1  E18Panel
+       1  E18Real
+       1  E18Samples
+       1  E19Done
+       1  E19LocalWin
+       1  E19Own
+       1  E19Printed
+       1  E23Printed
+       1  FullSequence
+       1  GainMass
+       1  GridPolicy
+       1  I94
+       1  KfSignal
+       1  LssBranch
+       1  LssForecast
+       1  LssHalf
+       1  LssInst
+       1  LssSignal
+       1  PracActualFee
+       1  PracBatchMix
+       1  PracBoundDone
+       1  PracBoundGuard
+       1  PracChainLegal
+       1  PracChainS1
+       1  PracChoose
+       1  PracCompare
+       1  PracInGrowth
+       1  PracLocated
+       1  PracLocationBatch
+       1  PracLocationMass
+       1  PracLocationMixed
+       1  PracLocationPrice
+       1  PracPocketInner
+       1  PracPocketSymmetric
+       1  PracRiseTable
+       1  PracRowClosed
+       1  PracRuleCharged
+       1  PracRuleConstant
+       1  PracRuleCover
+       1  PracRuleDropped
+       1  PracRuleScale
+       1  RemoteTheorem
+       1  RmsCalc
+       1  S3Edges
+       1  S61ThirdCost
+       1  S61ThirdFinal
+       1  S61ThirdOutcome
+       1  S61rLocal
+       1  S61rTable
+       1  TblCode
+       1  TblLower
+       1  V11LinearCost
+       1  V13C2Bilinear
+       1  V13EndPathABBand
+       1  V13EndPathZQuadrature
+       1  V13EndTextIntegral
+       1  V13Fourth
+       1  V13OffSaving
+       1  V13PackSplit
+       1  V14BridgeCapCheck
+       1  V14BridgeCoreLong
+       1  V14BridgeMatchCuts
+       1  V14BridgeMatrixInterpolation
+       1  V14BridgeMatrixQuadratic
+       1  V14BridgeMatrixWindows
+       1  V14BridgeQuadExact
+       1  V14BroadLimits
+       1  V14CP98Proof014
+       1  V14ConvBatch
+       1  V14ConvClassical
+       1  V14ConvOrigin
+       1  V14ConvReceipt
+       1  V14FitTransferBridge
+       1  V14GeoHazard
+       1  V14InlineCoverBase
+       1  V14InlineE6Results
+       1  V14InlineTransferActionTail
+       1  V14InlineTransferBins
+       1  V14InlineTransferInterpolate
+       1  V14InlineTransferSourceMean
+       1  V14InlineTransferZEnvPack
+       1  V14InlineTransferZMExp
+       1  V14InlineTransferZMHorner
+       1  V14InlineTransferZMachin
+       1  V14InlineTransferZRounded
+       1  V14InlineTransferZSquares
+       1  V14NewAnchorLedger
+       1  V14NewPhasePrices
+       1  V14NoisePass
+       1  V14NoiseSubsequence
+       1  V14NoiseTight
+       1  V14NoiseTransfer
+       1  V14OuterArcRates
+       1  V14OuterGapLiftEight
+       1  V14OuterGapLiftExp
+       1  V14OuterGapLiftFirst
+       1  V14OuterRemainder
+       1  V14PacketCentral
+       1  V14PacketGrid
+       1  V14PacketRadius
+       1  V14Ramp
+       1  V14RefAnchor
+       1  V14SavingNearRadius
+       1  V14SavingOuterTieTables
+       1  V14TabCuts
+       1  V14Theorem54
+       1  V14TravelData
+       1  V14TravelDebit
+       1  V14TravelEdges
+       1  V14TravelEquations
+       1  V14TravelGrid
+       1  V14TravelMain
+       1  W61ProofNearest
+       1  WideRisk
+
+Result: see the findings above
