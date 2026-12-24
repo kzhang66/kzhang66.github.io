@@ -1,0 +1,508 @@
+Clean build of the Lean package for Theorem 6.1 and Appendix E, December 23 and 24, 2026
+========================================================================================
+
+Input
+  24-decimals: all 39 SHA-256 sums of SHA256SUMS correct; archive of the 29 parts 7a4c5516df6f7e49f158b0ed308d24f2ef76651841ab7d599be7e127b5031d05
+  December 18 archive Witsenhausen-v14-Lean-v1.tar.xz: a0486243493388b80d0d0a237aa92a02f48c503c7032af2945f10a1b87ff5a1b
+  Lean 4.19.0 (commit 6caaee842e94), Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b, both installed before.
+  LEAN_PATH pointed to the compiled Mathlib and its packages; `lake update`, `lake exe cache get` and `lake env` were not run.
+  Linux x86-64 (Xeon 4216 and EPYC 7543). There was no directory build/ at the start.
+
+Generated sources
+  generate.py e19 32   PASS 1678 modules, 2493697270 bytes, all hashes as in modules.json   (4 min 54 s)
+  generate.py l12 32   PASS 2672 modules, 4691007237 bytes, all hashes as in modules.json   (3 min 32 s)
+  build.py inventory   source hashes valid for 15,899 modules (label 6.1) and for 21,821 modules (all)
+  To save space, generated files were removed after their compilation and written again by generate.py, with the same hashes, before the final run.
+
+Compilation: 21,821 modules, all from source into one empty directory build/, about 940 hours of process time, 55.9 GB of objects
+  Only Lean and Mathlib came from outside. No object is a link, and none was copied from an earlier build.
+  build.py                11,140 modules (10,992 of label 6.1 and 148 others)
+  second program           4,907 further modules of label 6.1, on four more nodes while build.py was running
+  first program            5,774 modules outside label 6.1, among them all 1,793 tables L12Part* (595 hours)
+  Both programs load build.py and run its lean command in the same source directories. The first one calls its function compile_one.
+  The second one writes the object to a temporary file and moves it into build/. In 30 cases build.py compiled the same module as well.
+  So label 6.1 was completed and checked by build.py, but build.py did not compile all of its modules alone.
+
+  build.py was called as follows, always in the same directory:
+    build.py 16 +L12Bank0 ... (common imports of the tables)   exit 0   1,431 modules
+    build.py 32 6.1            interrupted after 4 h 21 min and resumed
+    build.py 32 6.1            stopped after 3 h 46 min: 32 processes needed more than the 200 GB of the job (E17CertP*)
+    build.py 10 6.1            exit 0   DONE built=42 skipped=15857 of 15899, then types and axioms
+    build.py 16 all            exit 0   DONE built=20 skipped=21801 of 21821, then types and axioms of all labels
+  The first interruption followed a moment with no free disk space. Compilations that failed or stopped then were repeated.
+  No module failed for another reason.
+  From the first module to the end of `build.py 16 all`: 12 hours, on up to nine nodes.
+
+Memory seen: CP81ArcLedger alone (29 min). E17CertP000 to E17CertP050 7 GB or more each, L12Cell* and some L12Merge* up to 18 GB, L12Paid 36 GB,
+  E19PrintedArc 37 GB. build.py does not run these alone, so the number of workers has to fit the memory.
+
+Checks at the end
+  Source hashes as in modules.json                   21,821 of 21,821
+  Object hashes equal to the listed object hashes    20,060 of 20,060 (identical bytes, no exception)
+  Tables without a listed object hash                 1,761
+  All 1,793 tables L12Part* compared with the first compilation, declaration by declaration (names, universe levels, types, values, proofs),
+  after removal of the name of the source directory from generated names: 0 differences.
+  The second program compiled 1,677 modules that build.py had meanwhile finished or that were already there: identical bytes in all cases.
+  build.py inspect Inspect.lean         output identical to the published Inspect.out
+  build.py inspect InspectLedger.lean   output identical to the published InspectLedger.out
+  All 21,821 object files read: none declares an axiom (apart from unsafe helpers `_elambda` of the compiler, which the kernel does not
+  let a safe declaration use), and none mentions sorryAx, Lean.ofReduceBool, Lean.ofReduceNat or Lean.trustCompiler.
+
+Types and axioms printed by `build.py 16 all`: 37 declarations, each with [propext, Classical.choice, Quot.sound]
+========================================================================================
+6.1
+Wits.Gaussian.V14.Final.theorem61 {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  (∃ U ∈ Wits.Gaussian.Reference.classical.canonical,
+      S =ᵐ[Wits.Gaussian.Reference.classical.source] U ∧
+        (∃ d, Wits.Gaussian.V14.Inward.Jumps.ClosedSix U d) ∧
+          ∀ (s : Bool),
+            {x | Wits.Gaussian.V14.Inward.Jumps.mirror s x ∈ Wits.Gaussian.Gain.jumps U ∧ x ∈ Set.Ioc 0 49.4}.ncard =
+              6) ∧
+    0 < Wits.Gaussian.Reference.benchmark - Wits.Gaussian.Reference.classical.optimum ∧
+      Wits.Gaussian.Reference.benchmark - Wits.Gaussian.Reference.classical.optimum < 982e-28 ∧
+        (Wits.Gaussian.Reference.rms Wits.Gaussian.Reference.classical.source fun x =>
+              Wits.Gaussian.Reference.I94 x - x - (S x - x)) <
+            13e-5 ∧
+          (Wits.Gaussian.Reference.rms Wits.Gaussian.Reference.law fun w =>
+                Wits.Gaussian.Reference.classical.fit Wits.Gaussian.Reference.I94
+                    (Wits.Gaussian.Reference.I94 w.1 + w.2) -
+                  Wits.Gaussian.Reference.classical.fit S (S w.1 + w.2)) <
+              17e-5 ∧
+            (Wits.Gaussian.Reference.rms Wits.Gaussian.Reference.law fun w =>
+                  Wits.Gaussian.Reference.classical.fit Wits.Gaussian.Reference.I94
+                      (Wits.Gaussian.Reference.I94 w.1 + w.2) -
+                    Wits.Gaussian.Reference.classical.fit S (Wits.Gaussian.Reference.I94 w.1 + w.2)) <
+                134e-9 ∧
+              Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source Wits.Gaussian.Reference.I94 h ∧
+                (Wits.Gaussian.Reference.rms Wits.Gaussian.Reference.law fun w =>
+                      Wits.Gaussian.Reference.classical.fit Wits.Gaussian.Reference.I94
+                          (Wits.Gaussian.Reference.I94 w.1 + w.2) -
+                        h (S w.1 + w.2)) <
+                    132e-6 ∧
+                  (Wits.Gaussian.Reference.rms Wits.Gaussian.Reference.law fun w =>
+                        Wits.Gaussian.Reference.classical.fit Wits.Gaussian.Reference.I94
+                            (Wits.Gaussian.Reference.I94 w.1 + w.2) -
+                          h (Wits.Gaussian.Reference.I94 w.1 + w.2)) <
+                      134e-9 ∧
+                    Wits.Gaussian.Reference.classical.act Wits.Gaussian.Reference.I94
+                          (Wits.Gaussian.Reference.classical.fit Wits.Gaussian.Reference.I94) S h <
+                        132e-6 ∧
+                      0.166922310095540647682618169 < Wits.Gaussian.Reference.classical.optimum ∧
+                        Wits.Gaussian.Reference.classical.optimum < 0.166922310095540647682618269 ∧
+                          ⌊Wits.Gaussian.Reference.classical.optimum * 10 ^ 24 + 1 / 2⌋ = 166922310095540647682618 ∧
+                            |Wits.Gaussian.Reference.classical.optimum - 0.166922310095540647682618| < 5e-25
+'Wits.Gaussian.V14.Final.theorem61' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.optimum_digits :
+  0.166922310095540647682618169 < Wits.Gaussian.Reference.classical.optimum ∧
+    Wits.Gaussian.Reference.classical.optimum < 0.166922310095540647682618269 ∧
+      ⌊Wits.Gaussian.Reference.classical.optimum * 10 ^ 24 + 1 / 2⌋ = 166922310095540647682618
+'Wits.Gaussian.V14.Final.optimum_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.closing {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  Wits.Gaussian.V14.Inward.Jumps.Joined.Closing S h
+'Wits.Gaussian.V14.Final.closing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.jumps {S h : ℝ → ℝ} (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  ∃ U ∈ Wits.Gaussian.Reference.classical.canonical,
+    S =ᵐ[Wits.Gaussian.Reference.classical.source] U ∧
+      ∃ r, Wits.Gaussian.V14.Inward.Jumps.Printed.Table U r ∧ Wits.Gaussian.V14.Inward.Jumps.Printed.Comparison S U r
+'Wits.Gaussian.V14.Final.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+6.1-proof
+Wits.Gaussian.V14.Final.central_debit {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  ∃ t,
+    (t = S ∨ t = Wits.Gaussian.Remote.flipLaw S) ∧
+      Wits.Gaussian.V14.Allocation.inside Wits.Gaussian.Reference.classical (Set.Icc (-49.4) 49.4) t =
+          Wits.Gaussian.V14.Allocation.inside Wits.Gaussian.Reference.classical (Set.Icc (-49.4) 49.4) S ∧
+        ∃ T ∈ Wits.Gaussian.Reference.classical.canonical,
+          t =ᵐ[Wits.Gaussian.Reference.classical.source] T ∧
+            ∃ θ c,
+              Wits.Gaussian.V14.Inward.Jumps.Claims.Reached T θ c ∧
+                (∀ (i : Fin 13),
+                    ∀ x ∈ Set.Ioc (c i.castSucc) (c i.succ),
+                      Wits.Gaussian.V14.Inward.Jumps.Claims.trialSignal θ c x =
+                        Wits.Gaussian.V14.Inward.Jumps.Claims.nominalPoly θ i x +
+                          ∑ k,
+                            ↑(Wits.Gaussian.V13.FixedPath.atIndex (Wits.Gaussian.V14.Inward.Arc.liftRows i) ↑k) /
+                                ↑Wits.Gaussian.V14.Inward.Arc.liftScale *
+                              (c (Wits.Gaussian.V14.Inward.Arc.freeIndex k) -
+                                Wits.Gaussian.V14.Outer.Debit.refcut θ (Wits.Gaussian.V14.Inward.Arc.freeIndex k))) ∧
+                  Wits.Gaussian.V14.Inward.Jumps.Claims.CentralDebit t θ c
+'Wits.Gaussian.V14.Final.central_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.central_gain {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  Wits.Gaussian.Reference.benchmark -
+        Wits.Gaussian.V14.Allocation.inside Wits.Gaussian.Reference.classical (Set.Icc (-49.4) 49.4) S <
+      432162e-28 ∧
+    Wits.Gaussian.Reference.benchmark -
+          Wits.Gaussian.V14.Allocation.inside Wits.Gaussian.Reference.classical (Set.Icc (-49.4) 49.4) S <
+        432139833e-31 ∧
+      Wits.Gaussian.V14.Allocation.inside Wits.Gaussian.Reference.classical (Set.Icc (-49.4) 49.4) S ≤
+          Wits.Gaussian.Reference.classical.optimum ∧
+        Wits.Gaussian.V14.Allocation.inside Wits.Gaussian.Reference.classical (Set.Icc (-49.4) 49.4) S =
+            ∫ (x : ℝ) in Set.Icc (-49.4) 49.4,
+              4e-2 * (S x - x) ^ 2 +
+                Wits.Gaussian.R
+                  (Wits.Gaussian.V14.Allocation.innerFit Wits.Gaussian.Reference.classical (Set.Icc (-49.4) 49.4) S)
+                  (S x) ∂Wits.Gaussian.Reference.classical.source ∧
+          ∀ (d : ℝ → ℝ),
+            Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S d →
+              Wits.Gaussian.V14.Allocation.inside Wits.Gaussian.Reference.classical (Set.Icc (-49.4) 49.4) S ≤
+                ∫ (x : ℝ) in Set.Icc (-49.4) 49.4,
+                  4e-2 * (S x - x) ^ 2 + Wits.Gaussian.R d (S x) ∂Wits.Gaussian.Reference.classical.source
+'Wits.Gaussian.V14.Final.central_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.third_pass {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  (∀ (s : Bool), 215590e-28 ≤ Wits.Gaussian.V14.Third.tailCost S s) ∧
+    (∀ (s : Bool), 21559030540e-33 ≤ Wits.Gaussian.V14.Third.tailCost S s) ∧
+      Wits.Gaussian.V14.Third.tailCost S true + Wits.Gaussian.V14.Third.tailCost S false =
+        Wits.Gaussian.Reference.classical.optimum -
+          Wits.Gaussian.V14.Allocation.inside Wits.Gaussian.Reference.classical Wits.Gaussian.V14.TwoPass.D S
+'Wits.Gaussian.V14.Final.third_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.printed_subtraction {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  Wits.Gaussian.Reference.benchmark - Wits.Gaussian.Reference.classical.optimum < 432162e-28 - 2 * 215590e-28 ∧
+    432162e-28 - 2 * 215590e-28 = 982e-28
+'Wits.Gaussian.V14.Final.printed_subtraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.tail_sentences {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  Wits.Gaussian.V14.Proof61.Tails S
+'Wits.Gaussian.V14.Final.tail_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.local_sentences {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  ∃ t,
+    (t = S ∨ t = Wits.Gaussian.Remote.flipLaw S) ∧
+      Wits.Gaussian.V14.Allocation.inside Wits.Gaussian.Reference.classical (Set.Icc (-49.4) 49.4) t =
+          Wits.Gaussian.V14.Allocation.inside Wits.Gaussian.Reference.classical (Set.Icc (-49.4) 49.4) S ∧
+        ∃ T ∈ Wits.Gaussian.Reference.classical.canonical,
+          t =ᵐ[Wits.Gaussian.Reference.classical.source] T ∧
+            ∃ θ c,
+              Wits.Gaussian.V14.MatrixProof.nearest T θ ∧
+                0 ≤ θ ∧ Wits.Gaussian.V14.Inward.Jumps.Claims.Reached T θ c ∧ Wits.Gaussian.V14.Proof61.Local t θ c
+'Wits.Gaussian.V14.Final.local_sentences' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+numbers
+Wits.Gaussian.V14.Final.locating :
+  Wits.Gaussian.Reference.classical.cost Wits.Gaussian.Reference.I94
+          (Wits.Gaussian.Reference.classical.fit Wits.Gaussian.Reference.I94) -
+        Wits.Gaussian.Reference.classical.optimum ∈
+      Set.Ioo 0 982e-28 ∧
+    Wits.Gaussian.Reference.classical.cost Wits.Gaussian.V14.FitTransfer.curve
+            (Wits.Gaussian.Reference.classical.fit Wits.Gaussian.V14.FitTransfer.curve) -
+          Wits.Gaussian.Reference.classical.optimum ∈
+        Set.Ioo 13731e-27 15831e-27 ∧
+      Wits.Gaussian.Reference.classical.cost (Wits.Gaussian.Affine.signal Wits.Gaussian.Affine.S2)
+              (Wits.Gaussian.Reference.classical.fit (Wits.Gaussian.Affine.signal Wits.Gaussian.Affine.S2)) -
+            Wits.Gaussian.Reference.classical.optimum ∈
+          Set.Ioo 406389231731e-27 406389233831e-27 ∧
+        Wits.Gaussian.Reference.classical.cost (Wits.Gaussian.Affine.signal Wits.Gaussian.V14.MapTable.S2R)
+              (Wits.Gaussian.Reference.classical.fit (Wits.Gaussian.Affine.signal Wits.Gaussian.V14.MapTable.S2R)) -
+            Wits.Gaussian.Reference.classical.optimum ∈
+          Set.Ioo 170001075731e-27 170001077831e-27
+'Wits.Gaussian.V14.Final.locating' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.reduction :
+  0.58 <
+    1 -
+      (Wits.Gaussian.Reference.classical.cost (Wits.Gaussian.Affine.signal Wits.Gaussian.V14.MapTable.S2R)
+            (Wits.Gaussian.Reference.classical.fit (Wits.Gaussian.Affine.signal Wits.Gaussian.V14.MapTable.S2R)) -
+          Wits.Gaussian.Reference.classical.optimum) /
+        (Wits.Gaussian.Reference.classical.cost (Wits.Gaussian.Affine.signal Wits.Gaussian.Affine.S2)
+            (Wits.Gaussian.Reference.classical.fit (Wits.Gaussian.Affine.signal Wits.Gaussian.Affine.S2)) -
+          Wits.Gaussian.Reference.classical.optimum)
+'Wits.Gaussian.V14.Final.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.selected {p : Wits.Gaussian.Parameters} {s : ℕ → ℝ → ℝ} {L : ℕ → ℚ} {t u : ℝ → ℝ}
+  (hk : p.k = 1 / 5) (hσ : p.σ = 5) (c : Wits.Gaussian.V14.Receivers.Run p s L t u) :
+  Wits.Gaussian.V14.Receivers.Selected p s L t u
+'Wits.Gaussian.V14.Final.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.numbers :
+  Wits.Gaussian.Reference.FineInterval Wits.Gaussian.Reference.classical.optimum ∧
+    round (Wits.Gaussian.Reference.classical.optimum * 10 ^ 24) = 166922310095540647682618 ∧
+      (589868e-12 <
+            Wits.Gaussian.V11.fittedCost Wits.Gaussian.Reference.classical Wits.Gaussian.V13.Discrete.s400 -
+              Wits.Gaussian.Reference.classical.optimum ∧
+          Wits.Gaussian.V11.fittedCost Wits.Gaussian.Reference.classical Wits.Gaussian.V13.Discrete.s400 -
+              Wits.Gaussian.Reference.classical.optimum <
+            589869e-12) ∧
+        (370167e-15 <
+              Wits.Gaussian.V11.fittedCost Wits.Gaussian.Reference.classical Wits.Gaussian.V13.Discrete.s16000 -
+                Wits.Gaussian.Reference.classical.optimum ∧
+            Wits.Gaussian.V11.fittedCost Wits.Gaussian.Reference.classical Wits.Gaussian.V13.Discrete.s16000 -
+                Wits.Gaussian.Reference.classical.optimum <
+              370168e-15) ∧
+          |(Wits.Gaussian.V11.fittedCost Wits.Gaussian.Reference.classical Wits.Gaussian.V13.Discrete.s400 -
+                      Wits.Gaussian.Reference.classical.optimum) /
+                    (Wits.Gaussian.V11.fittedCost Wits.Gaussian.Reference.classical Wits.Gaussian.V13.Discrete.s16000 -
+                      Wits.Gaussian.Reference.classical.optimum) -
+                  1594| <
+              1 / 2 ∧
+            |400 ^ 2 *
+                      (Wits.Gaussian.V11.fittedCost Wits.Gaussian.Reference.classical Wits.Gaussian.V13.Discrete.s400 -
+                        Wits.Gaussian.V11.fittedCost Wits.Gaussian.Reference.classical
+                          Wits.Gaussian.V14.Levels.Fresh.fitSignal) -
+                    9438e-5| <
+                5e-6 ∧
+              |16000 ^ 2 *
+                      (Wits.Gaussian.V11.fittedCost Wits.Gaussian.Reference.classical
+                          Wits.Gaussian.V13.Discrete.s16000 -
+                        Wits.Gaussian.V11.fittedCost Wits.Gaussian.Reference.classical
+                          Wits.Gaussian.V14.Levels.Fresh.fitSignal) -
+                    9476e-5| <
+                5e-6
+'Wits.Gaussian.V14.Final.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.excess :
+  |Wits.Gaussian.V14.AffinePiece.J (Wits.Gaussian.Affine.signal Wits.Gaussian.Affine.S2) -
+            Wits.Gaussian.Reference.classical.optimum -
+          4064e-19| <
+      5e-20 ∧
+    |Wits.Gaussian.V14.AffinePiece.J (Wits.Gaussian.Affine.signal Wits.Gaussian.V14.MapTable.S2R) -
+              Wits.Gaussian.Reference.classical.optimum -
+            1700e-19| <
+        5e-20 ∧
+      0.58 <
+        1 -
+          (Wits.Gaussian.V14.AffinePiece.J (Wits.Gaussian.Affine.signal Wits.Gaussian.V14.MapTable.S2R) -
+              Wits.Gaussian.Reference.classical.optimum) /
+            (Wits.Gaussian.V14.AffinePiece.J (Wits.Gaussian.Affine.signal Wits.Gaussian.Affine.S2) -
+              Wits.Gaussian.Reference.classical.optimum)
+'Wits.Gaussian.V14.Final.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.AffinePiece.losses :
+  |Wits.Gaussian.V14.Forecast.forecast Wits.Gaussian.V14.Forecast.counts - 1614e-19| < 5e-20 ∧
+    |Wits.Gaussian.V14.AffinePiece.J Wits.Gaussian.V14.MapTable.projected -
+              Wits.Gaussian.V14.AffinePiece.J Wits.Gaussian.V14.FitTransfer.curve -
+            1616e-19| <
+        5e-20 ∧
+      |Wits.Gaussian.V14.AffinePiece.J (Wits.Gaussian.Affine.signal Wits.Gaussian.V14.MapTable.S2U) -
+                Wits.Gaussian.V14.AffinePiece.J Wits.Gaussian.V14.MapTable.projected -
+              2384e-19| <
+          5e-20 ∧
+        Wits.Gaussian.V14.AffinePiece.J Wits.Gaussian.V14.MapTable.projected -
+              Wits.Gaussian.V14.AffinePiece.J Wits.Gaussian.V14.FitTransfer.curve <
+            Wits.Gaussian.V14.AffinePiece.J (Wits.Gaussian.Affine.signal Wits.Gaussian.V14.MapTable.S2U) -
+              Wits.Gaussian.V14.AffinePiece.J Wits.Gaussian.V14.MapTable.projected ∧
+          Wits.Gaussian.V14.Forecast.counts 1 = 144 ∧
+            Wits.Gaussian.V14.MapTable.Allocation Wits.Gaussian.V14.MapTable.S2U [38, 144, 111, 51, 14, 2] ∧
+              Wits.Gaussian.V14.MapTable.Allocation Wits.Gaussian.Affine.S2 [38, 144, 111, 51, 14, 2] ∧
+                Wits.Gaussian.V14.MapTable.Allocation Wits.Gaussian.V14.MapTable.S2R [38, 143, 111, 51, 14, 2, 1]
+'Wits.Gaussian.V14.AffinePiece.losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.MapTable.budget_change4 :
+  Wits.Gaussian.V14.MapTable.Allocated Wits.Gaussian.Affine.S4 [96, 117, 86, 43, 15, 3] ∧
+    Wits.Gaussian.V14.MapTable.Allocated Wits.Gaussian.V14.MapTable.S4R [96, 116, 86, 43, 15, 3, 1] ∧
+      683404e-19 <
+        Wits.Gaussian.V14.MapTable.Jw4 (Wits.Gaussian.Affine.signal Wits.Gaussian.Affine.S4) -
+          Wits.Gaussian.V14.MapTable.Jw4 (Wits.Gaussian.Affine.signal Wits.Gaussian.V14.MapTable.S4R)
+'Wits.Gaussian.V14.MapTable.budget_change4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.10
+Wits.Gaussian.V14.Adjacent.OneSided.E10_closed (T : ℝ → ℝ) :
+  T ∈ Wits.Gaussian.Reference.classical.canonical →
+    Wits.Gaussian.V14.Geo.OuterTrial.FineGate.Passage Wits.Gaussian.Reference.classical T
+'Wits.Gaussian.V14.Adjacent.OneSided.E10_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.13
+Wits.Gaussian.Local.Low.Incoming.lemma_S4_4 {p : Wits.Gaussian.Parameters} {T : ℝ → ℝ} (ht : T ∈ p.canonical)
+  (hp : p.σ = 5) (hk : p.k ^ 2 = 4e-2) (r : ℝ) :
+  (r ∈ Set.Icc 6.4 72 →
+      T r - r ∈ Set.Icc 1.5 6.1 →
+        Wits.Gaussian.R (p.fit T) (T r) ≤ 0.24 →
+          5 ≤ T r - Wits.Gaussian.Trace.leftSignal T r →
+            Wits.Gaussian.Local.Low.Incoming.Joins T (Wits.Gaussian.R (p.fit T)) r 93e-3 0.103 0.483) ∧
+    (r ∈ Set.Icc 12.4 72 →
+        T r - r ∈ Set.Icc 1.5 6.1 →
+          Wits.Gaussian.R (p.fit T) (T r) ≤ 0.24 →
+            4.2 ≤ T r - Wits.Gaussian.Trace.leftSignal T r →
+              Wits.Gaussian.Local.Low.Incoming.Joins T (Wits.Gaussian.R (p.fit T)) r 74e-3 80e-3 0.396) ∧
+      (r ∈ Set.Icc 12.4 72 →
+        T r - r ∈ Set.Icc 1.9 5.9 →
+          Wits.Gaussian.R (p.fit T) (T r) ≤ 0.27 →
+            4.2 ≤ T r - Wits.Gaussian.Trace.leftSignal T r →
+              Wits.Gaussian.Local.Low.Incoming.Joins T (Wits.Gaussian.R (p.fit T)) r 87e-3 96e-3 0.444)
+'Wits.Gaussian.Local.Low.Incoming.lemma_S4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.16
+Wits.Gaussian.V14.Adjacent.OneSided.E16_closed {T : ℝ → ℝ} (ht : T ∈ Wits.Gaussian.Reference.classical.canonical) :
+  ∃ U ∈ Wits.Gaussian.Reference.classical.canonical,
+    U =ᵐ[Wits.Gaussian.Reference.classical.source] Wits.Gaussian.Remote.flipLaw T ∧
+      ∀ x ∈ Set.Icc (-41) 41,
+        Wits.Gaussian.Local.Low.Center (Wits.Gaussian.R (Wits.Gaussian.Reference.classical.fit T)) x →
+          if x < 0 then Wits.Gaussian.V14.Adjacent.OneSided.FullAt Wits.Gaussian.Reference.classical U (-x)
+          else Wits.Gaussian.V14.Adjacent.OneSided.FullAt Wits.Gaussian.Reference.classical T x
+'Wits.Gaussian.V14.Adjacent.OneSided.E16_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Adjacent.OneSided.Literal.E16_literal {T : ℝ → ℝ}
+  (ht : T ∈ Wits.Gaussian.Reference.classical.canonical) (a : ℝ) :
+  a ∈ Set.Icc (-41) 41 →
+    Wits.Gaussian.Local.Low.Center (Wits.Gaussian.R (Wits.Gaussian.Reference.classical.fit T)) a →
+      (∃! e, Wits.Gaussian.V14.Adjacent.OneSided.Literal.FullArc T a e.1 e.2) ∧
+        ∀ (ℓ r : ℝ),
+          Wits.Gaussian.V14.Adjacent.OneSided.Literal.FullArc T a ℓ r →
+            Wits.Gaussian.V14.Adjacent.OneSided.Literal.Estimates T a ℓ r
+'Wits.Gaussian.V14.Adjacent.OneSided.Literal.E16_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Adjacent.OneSided.Literal.E16_branch {T : ℝ → ℝ} {a ℓ r : ℝ}
+  (ht : T ∈ Wits.Gaussian.Reference.classical.canonical) (ha : a ∈ Set.Icc (-41) 41)
+  (hc : Wits.Gaussian.Local.Low.Center (Wits.Gaussian.R (Wits.Gaussian.Reference.classical.fit T)) a)
+  (s : Wits.Gaussian.V14.Adjacent.OneSided.Literal.FullArc T a ℓ r) :
+  Wits.Gaussian.V14.Adjacent.CompleteArc Wits.Gaussian.Reference.classical T a ℓ r ∧
+    Set.EqOn T (Wits.Gaussian.Local.Low.inverseBranch (Wits.Gaussian.R (Wits.Gaussian.Reference.classical.fit T)) a)
+        (Set.Ioo ℓ r) ∧
+      T ℓ = Wits.Gaussian.Local.Low.inverseBranch (Wits.Gaussian.R (Wits.Gaussian.Reference.classical.fit T)) a ℓ ∧
+        Wits.Gaussian.Trace.leftSignal T r =
+          Wits.Gaussian.Local.Low.inverseBranch (Wits.Gaussian.R (Wits.Gaussian.Reference.classical.fit T)) a r
+'Wits.Gaussian.V14.Adjacent.OneSided.Literal.E16_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.17
+Wits.Gaussian.V14.Final.E17_printed {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  (∃ U ∈ Wits.Gaussian.Reference.classical.canonical,
+      S =ᵐ[Wits.Gaussian.Reference.classical.source] U ∧
+        StrictMono U ∧
+          (∀ (x : ℝ), x ∈ Wits.Gaussian.Gain.jumps U ↔ ¬ContinuousAt U x) ∧
+            (∀ (s : Bool) (a b : ℝ),
+                Wits.Gaussian.V14.Press6.cellMean S s a b = Wits.Gaussian.V14.Press6.cellMean U s a b) ∧
+              Wits.Gaussian.V14.Press6.FirstHalf U) ∧
+    Wits.Gaussian.V14.E17Half.HalfAt S
+'Wits.Gaussian.V14.Final.E17_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.prop_press6 {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  Wits.Gaussian.V14.E17Printed.AtOptimizer S
+'Wits.Gaussian.V14.Final.prop_press6' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.18
+Wits.Gaussian.V14.Printed.Joined.E18_as_printed : Wits.Gaussian.V14.Printed.Joined.Full18
+'Wits.Gaussian.V14.Printed.Joined.E18_as_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.19
+Wits.Gaussian.V14.Printed.Joined.E19_as_printed : Wits.Gaussian.V14.Printed.Joined.Full19
+'Wits.Gaussian.V14.Printed.Joined.E19_as_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.20
+Wits.Gaussian.V14.Adjacent.OneSided.E20_closed {T : ℝ → ℝ} {s r : ℝ}
+  (ht : T ∈ Wits.Gaussian.Reference.classical.canonical) (hs : s ∈ Set.Icc 31.47 32.47) (hr : r ∈ Set.Icc 39.76 40.99)
+  (h₁ : Wits.Gaussian.Local.Low.Tie (Wits.Gaussian.R (Wits.Gaussian.Reference.classical.fit T)) s)
+  (h₂ : Wits.Gaussian.Local.Low.Tie (Wits.Gaussian.R (Wits.Gaussian.Reference.classical.fit T)) r)
+  (hn : ∀ z ∈ Set.Ioo s r, ¬Wits.Gaussian.Local.Low.Tie (Wits.Gaussian.R (Wits.Gaussian.Reference.classical.fit T)) z) :
+  Wits.Gaussian.V14.Outer.Gap.Conclusion Wits.Gaussian.Reference.classical T (Wits.Gaussian.Reference.classical.fit T) s
+    r (T r)
+'Wits.Gaussian.V14.Adjacent.OneSided.E20_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.21
+Wits.Gaussian.V14.Final.E21_printed : Wits.Gaussian.V14.Inward.Jumps.Folded.Printed
+'Wits.Gaussian.V14.Final.E21_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Final.fold_general : Wits.Gaussian.V14.Inward.Jumps.Folded.Fold
+'Wits.Gaussian.V14.Final.fold_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.22
+Wits.Gaussian.V14.Final.closing {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  Wits.Gaussian.V14.Inward.Jumps.Joined.Closing S h
+'Wits.Gaussian.V14.Final.closing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.23
+Wits.Gaussian.V14.E23.E23_printed {T : ℝ → ℝ} {r : ℝ} {c : Fin 14 → ℝ}
+  (ht : T ∈ Wits.Gaussian.Reference.classical.canonical) (n : Wits.Gaussian.V14.E23.Switches T r c)
+  (h : Wits.Gaussian.V14.E23.Supposed T r c) : Wits.Gaussian.V14.E23.Conditions T r c
+'Wits.Gaussian.V14.E23.E23_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.24
+Wits.Gaussian.V14.FiveNodes.E24_closed {θ : ℝ} {v : Fin 14 → ℝ} {T : ℝ → ℝ} {L : Fin 13 → ℝ}
+  (ht : |θ - Wits.Gaussian.V13.FixedPath.pinned| ≤ 35e-9) (hv : ∀ (i : Fin 14), |v i| ≤ 2e-3) (h₀ : v 0 = 0)
+  (h₇ : v 7 = 0) (h₁ : v 13 = 0) (hm : Measurable T) (ha : Wits.Gaussian.V13.FixedPath.permitted θ v T L) :
+  |deriv Wits.Gaussian.V13.FixedPath.phaseCost Wits.Gaussian.V13.FixedPath.pinned| ≤ 5 / 10 ^ 18 ∧
+    2 / 10 ^ 7 ≤ deriv (deriv Wits.Gaussian.V13.FixedPath.phaseCost) θ ∧
+      42e-3 * Wits.Gaussian.V13.FixedPath.actualV θ v ^ 2 -
+            (13.3 * Wits.Gaussian.V13.FixedPath.rowLimit + 1.04 * Wits.Gaussian.V13.FixedPath.seamLimit) *
+              Wits.Gaussian.V13.FixedPath.actualV θ v ≤
+          Wits.Gaussian.V13.FixedPath.actualL θ v 1 - Wits.Gaussian.V13.FixedPath.actualL θ v 0 ∧
+        -(5 * Wits.Gaussian.V13.FixedPath.rowLimit + 43e-3 * Wits.Gaussian.V13.FixedPath.actualV θ v) *
+              Wits.Gaussian.V13.FixedPath.actualW θ v T ≤
+            deriv (Wits.Gaussian.V13.FixedPath.physicalF θ v T) 0 ∧
+          Wits.Variation.Curvature (Wits.Gaussian.V13.FixedPath.physicalF θ v T)
+            (8e-2 * Wits.Gaussian.V13.FixedPath.actualW θ v T ^ 2)
+'Wits.Gaussian.V14.FiveNodes.E24_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.FiveNodes.Literal.E24_literal {θ : ℝ} {v : Fin 14 → ℝ} {T : ℝ → ℝ}
+  (ht : |θ - Wits.Gaussian.V13.FixedPath.pinned| ≤ 35e-9) (hv : ∀ (i : Fin 14), |v i| ≤ 2e-3) (h₀ : v 0 = 0)
+  (h₇ : v 7 = 0) (h₁ : v 13 = 0) (h : Wits.Gaussian.V14.FiveNodes.Literal.Admissible θ v T) :
+  (DifferentiableAt ℝ Wits.Gaussian.V14.FiveNodes.Literal.coreCost Wits.Gaussian.V13.FixedPath.pinned ∧
+      |deriv Wits.Gaussian.V14.FiveNodes.Literal.coreCost Wits.Gaussian.V13.FixedPath.pinned| ≤ 5 / 10 ^ 18) ∧
+    (DifferentiableAt ℝ Wits.Gaussian.V14.FiveNodes.Literal.coreCost θ ∧
+        DifferentiableAt ℝ (deriv Wits.Gaussian.V14.FiveNodes.Literal.coreCost) θ ∧
+          2 / 10 ^ 7 ≤ deriv (deriv Wits.Gaussian.V14.FiveNodes.Literal.coreCost) θ) ∧
+      42e-3 * Wits.Gaussian.V14.FiveNodes.Literal.V θ v ^ 2 -
+            (13.3 * (1.34 / 10 ^ 15) + 1.04 * (0.18 / 10 ^ 15)) * Wits.Gaussian.V14.FiveNodes.Literal.V θ v ≤
+          Wits.Gaussian.V14.FiveNodes.Literal.JD (Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1) -
+            Wits.Gaussian.V14.FiveNodes.Literal.JD (Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 0) ∧
+        -(5 * (1.34 / 10 ^ 15) + 43e-3 * Wits.Gaussian.V14.FiveNodes.Literal.V θ v) *
+              Wits.Gaussian.V14.FiveNodes.Literal.W θ v T ≤
+            deriv
+              (fun a =>
+                Wits.Gaussian.V14.FiveNodes.Literal.JD fun x =>
+                  Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x +
+                    a * (T x - Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x))
+              0 ∧
+          ∀ a ∈ Set.Icc 0 1,
+            DifferentiableAt ℝ
+                (fun a =>
+                  Wits.Gaussian.V14.FiveNodes.Literal.JD fun x =>
+                    Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x +
+                      a * (T x - Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x))
+                a ∧
+              DifferentiableAt ℝ
+                  (deriv fun a =>
+                    Wits.Gaussian.V14.FiveNodes.Literal.JD fun x =>
+                      Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x +
+                        a * (T x - Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x))
+                  a ∧
+                8e-2 * Wits.Gaussian.V14.FiveNodes.Literal.W θ v T ^ 2 ≤
+                  deriv
+                    (deriv fun a =>
+                      Wits.Gaussian.V14.FiveNodes.Literal.JD fun x =>
+                        Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x +
+                          a * (T x - Wits.Gaussian.V14.FiveNodes.Literal.movedSignal θ v 1 x))
+                    a
+'Wits.Gaussian.V14.FiveNodes.Literal.E24_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.FiveNodes.Literal.admissible_minimum {θ : ℝ} {v : Fin 14 → ℝ} {T : ℝ → ℝ}
+  (ht : |θ - Wits.Gaussian.V13.FixedPath.pinned| ≤ 35e-9) (hv : ∀ (i : Fin 14), |v i| ≤ 2e-3) (h₀ : v 0 = 0)
+  (h₁ : v 13 = 0) (h : Wits.Gaussian.V14.FiveNodes.Literal.Admissible θ v T) :
+  Wits.Gaussian.V14.FiveNodes.Literal.PrintedMinimum T
+'Wits.Gaussian.V14.FiveNodes.Literal.admissible_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.25
+Wits.Gaussian.V14.FiveNodes.E25_closed {θ : ℝ} {v : Fin 14 → ℝ} {T : ℝ → ℝ} {L : Fin 13 → ℝ}
+  (ht : |θ - Wits.Gaussian.V13.FixedPath.pinned| ≤ 35e-9) (hv : ∀ (i : Fin 14), |v i| ≤ 2e-3) (h₀ : v 0 = 0)
+  (h₇ : v 7 = 0) (h₁ : v 13 = 0) (hm : Measurable T) (ha : Wits.Gaussian.V13.FixedPath.permitted θ v T L) :
+  Wits.Gaussian.V13.FixedPath.phaseCost Wits.Gaussian.V13.FixedPath.pinned - 2782e-30 ≤
+      Wits.Gaussian.V13.FixedPath.finalCost θ v T ∧
+    Wits.Gaussian.V13.FixedPath.phaseCost Wits.Gaussian.V13.FixedPath.pinned - 271228544e-35 <
+      Wits.Gaussian.V13.FixedPath.finalCost θ v T
+'Wits.Gaussian.V14.FiveNodes.E25_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.FiveNodes.Literal.E25_literal {θ : ℝ} {v : Fin 14 → ℝ} {T : ℝ → ℝ}
+  (ht : |θ - Wits.Gaussian.V13.FixedPath.pinned| ≤ 35e-9) (hv : ∀ (i : Fin 14), |v i| ≤ 2e-3) (h₀ : v 0 = 0)
+  (h₇ : v 7 = 0) (h₁ : v 13 = 0) (h : Wits.Gaussian.V14.FiveNodes.Literal.Admissible θ v T) :
+  Wits.Gaussian.V14.FiveNodes.Literal.JD
+          (Wits.Gaussian.V14.FiveNodes.Literal.phaseSignal Wits.Gaussian.V13.FixedPath.pinned) -
+        2782e-30 ≤
+      Wits.Gaussian.V14.FiveNodes.Literal.JD T ∧
+    Wits.Gaussian.V14.FiveNodes.Literal.JD
+          (Wits.Gaussian.V14.FiveNodes.Literal.phaseSignal Wits.Gaussian.V13.FixedPath.pinned) -
+        271228544e-35 <
+      Wits.Gaussian.V14.FiveNodes.Literal.JD T
+'Wits.Gaussian.V14.FiveNodes.Literal.E25_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+E.30
+Wits.Gaussian.V14.Final.closing {S h : ℝ → ℝ}
+  (hs : Wits.Gaussian.Admissible Wits.Gaussian.Reference.classical.source S h)
+  (hp : Wits.Gaussian.Reference.classical.cost S h = Wits.Gaussian.Reference.classical.optimum) :
+  Wits.Gaussian.V14.Inward.Jumps.Joined.Closing S h
+'Wits.Gaussian.V14.Final.closing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
