@@ -108,7 +108,7 @@ The dates above refer to the last modification recorded by ChatGPT Library, conv
 
 The checksum list identifies the published files. The file records also give the original digests for C69 and C72, whose private project links have been removed.
 
-The [signature records](Credentials.csv) for Round 101, C029, C031, C033–C036, C046, C050, C055, C067, C075, C078, C086, C087, C089, C096, C100 and C101 report valid OpenAI Media Service signatures and matching document hashes. The [verification notes](Verification.md) distinguish the signed creation times from Library dates. The earliest [OpenTimestamps receipts in this archive](../../timestamps/README.md) date from December 14.
+The [signature records](Credentials.csv) for Round 101, C028, C029, C031, C033–C036, C046, C050, C055, C067, C075, C078, C086, C087, C089, C096, C100 and C101 report valid OpenAI Media Service signatures and matching document hashes. The [verification notes](Verification.md) distinguish the signed creation times from Library dates. The earliest [OpenTimestamps receipts in this archive](../../timestamps/README.md) date from December 14.
 
 Two archived PDFs match the SHA-256 digests in the following public OpenTimestamps receipts.
 
