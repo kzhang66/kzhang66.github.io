@@ -1,18 +1,18 @@
 # File dates and PDF signatures
 
-[All 390 timestamps](Timeline.md#all-file-timestamps) · [File records](File-records.csv) · [Signed reports](#signed-research-reports) · [Verification results](Credentials.csv)
+[All 388 timestamps](Timeline.md#all-file-timestamps) · [File records](File-records.csv) · [Signed reports](#signed-research-reports) · [Verification results](Credentials.csv)
 
 The file records give creation and modification times from ChatGPT Library. [Earlier sources](Earlier-sources.csv) identify extracted files, which carry the dates of the parent archive. The [December receipts](Timeline.md#file-dates-and-timestamp-receipts) cover the v2 and v3 manuscripts.
 
 Two Markdown notes (Early_008 and Early_115) use spaces between adjacent LaTeX braces for GitHub Pages. The file records retain both the original and published hashes.
 
-Of the 205 PDFs, 145 passed the OpenAI Media Service signing chain, claim signature and document hash checks. The [signed creation times](#signed-research-reports) come from the C2PA actions. Library dates are separate metadata.
+Of the 204 PDFs, 145 passed the OpenAI Media Service signing chain, claim signature and document hash checks. The [signed creation times](#signed-research-reports) come from the C2PA actions. Library dates are separate metadata.
 
-Two PDFs, [C69](Continuations/C069.pdf) and [C72](Continuations/C072.pdf), have private links removed. Their embedded signatures refer to the source files. The public copies differ from the signed bytes. The [CSV](Credentials.csv) retains the original action and token times for both. The other 58 PDFs, including the July 31 manuscript, have no readable C2PA manifest.
+Two PDFs, [C69](Continuations/C069.pdf) and [C72](Continuations/C072.pdf), have private links removed. Their embedded signatures refer to the source files. The public copies differ from the signed bytes. The [CSV](Credentials.csv) retains the original action and token times for both. The other 57 PDFs, including the July 31 manuscript, have no readable C2PA manifest.
 
 ## Reproduce locally
 
-Run these commands in this directory with Python 3 and curl. The script checks the 390 research files against the inventory and reads the PDF credentials directly. It retrieves the two public [C2PA trust lists](https://github.com/c2pa-org/conformance-public/tree/main/trust-list). It does not upload documents. Inspect the source or use an independent C2PA reader.
+Run these commands in this directory with Python 3 and curl. The script checks the 388 research files against the inventory and reads the PDF credentials directly. It retrieves the two public [C2PA trust lists](https://github.com/c2pa-org/conformance-public/tree/main/trust-list). It does not upload documents. Inspect the source or use an independent C2PA reader.
 
     python3 -m pip install c2pa-python==0.39.2
     python3 Verify.py > rechecked.csv
@@ -23,7 +23,7 @@ Trust lists change. The SHA-256 digests used on December 18, 2026 were
     62673a9e68e30f953eda65b4171e980ee111e1f12385989b1230fdfe787bfae8  C2PA-TRUST-LIST.pem
     eca8347ee71e31d226e00c85b15aca356116fefe6c26ed8c0ee1f954115b1990  C2PA-TSA-TRUST-LIST.pem
 
-To check all 390 research files in a local checkout, run the following command.
+To check all 388 research files in a local checkout, run the following command.
 
     sha256sum -c SHA256SUMS
 

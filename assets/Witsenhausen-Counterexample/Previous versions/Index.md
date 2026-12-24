@@ -1,6 +1,6 @@
 # Previous versions
 
-[All 390 timestamps](Timeline.md#all-file-timestamps) · [Research timeline](Timeline.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Signature checks](Verification.md)
+[All 388 timestamps](Timeline.md#all-file-timestamps) · [Research timeline](Timeline.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Signature checks](Verification.md)
 
 The [earlier results](#earlier-results) include an April numerical experiment, the July 31 manuscript and the subsequent analysis of the scalar Gaussian problem. The original C27 series and manuscript versions follow below. The two series use different numbering. Dates refer to the last saved copy in New York. For files extracted from an archive, the date belongs to its parent archive.
 
@@ -222,8 +222,6 @@ The [source table](Earlier-sources.csv) distinguishes uploaded files, generated 
 | [40_far_tail_rigidity_witsenhausen.pdf](Manuscripts/Early_083_40_far_tail_rigidity_witsenhausen.pdf) | 2026-08-03 23:17 | 31 | Parent archive |
 | [40_phase_synchronization_obstruction.tex](Manuscripts/Early_084_40_phase_synchronization_obstruction.tex) | 2026-08-03 23:17 | N/A | Parent archive |
 | [40_phase_synchronization_obstruction.pdf](Manuscripts/Early_085_40_phase_synchronization_obstruction.pdf) | 2026-08-03 23:17 | 5 | Parent archive |
-| [40_audit_2025_pbp_uniqueness_witsenhausen.tex](Manuscripts/Early_086_40_audit_2025_pbp_uniqueness_witsenhausen.tex) | 2026-08-03 23:17 | N/A | Parent archive |
-| [40_audit_2025_pbp_uniqueness_witsenhausen.pdf](Manuscripts/Early_087_40_audit_2025_pbp_uniqueness_witsenhausen.pdf) | 2026-08-03 23:17 | 5 | Parent archive |
 | [witsenhausen_analytical_frontier_2026-08-04.tex](Manuscripts/Early_088_witsenhausen_analytical_frontier_2026-08-04.tex) | 2026-08-03 23:17 | N/A | Generated |
 | [witsenhausen_analytical_frontier_2026-08-04.pdf](Manuscripts/Early_089_witsenhausen_analytical_frontier_2026-08-04.pdf) | 2026-08-03 23:17 | 9 | Generated |
 | [reflection_symmetry_breaking_nonuniqueness_certificate.tex](Manuscripts/Early_092_reflection_symmetry_breaking_nonuniqueness_certificate.tex) | 2026-08-04 19:46 | N/A | Generated |
