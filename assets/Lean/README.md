@@ -23,6 +23,10 @@ Each of these declarations depends only on the three standard axioms propext, Cl
 
 The remarks on formal verification in Section 6.3 and Appendix E of manuscript v14 describe the December 18 release.
 
+### Further statements of the appendices (December 24, 2026)
+
+The folder [appendix/](appendix/) adds Lean proofs of further numbers, tables and estimates of the paper, most of them in the appendices. Its [table](appendix/COVERAGE.tsv) lists 301 claims with the theorem that proves each of them. The folder also states what is not in Lean, such as the C++ and Python programs themselves and results quoted from the literature. Two of the quoted results are named hypotheses of the few statements that use them. The proofs of Theorem 6.1 and of the theorems of Sections 2–5 do not depend on this folder.
+
 ## Clean builds of Sections 2–5
 
 We rebuilt all 977 project modules required by the [19 indexed declarations in Sections 2–5](all-pairs/results.tsv) from an empty project build directory. Six additional modules cover two receiver results. The [build log](all-pairs/sections2-5.log) records the checks of all 21 declarations. The [four declarations for the corollary after Theorem 3.1](all-pairs/verification.log) passed separately.
