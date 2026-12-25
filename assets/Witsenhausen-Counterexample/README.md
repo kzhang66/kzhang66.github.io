@@ -1,7 +1,7 @@
 # A Constructive Solution to Witsenhausen’s Counterexample
 
 
-How can we construct a pair of globally optimal control laws when the first controller can use its action to communicate with the second? We study the original scalar Gaussian problem. We also ask how the geometry of an optimal signal determines the cost of implementing it with finitely many signal values, bounded gain or a fixed number of affine pieces.
+How can we construct a pair of globally optimal control laws when the first controller can use its action to communicate with the second? We study the original scalar Gaussian problem, where k² is the weight on the squared displacement and σ² is the source variance. For all k, σ > 0, the paper constructs a globally optimal pair and characterizes all such pairs. It then studies the jumps of optimal signals and the optimal cost for small k. We also ask how the geometry of an optimal signal determines the cost of implementing it with finitely many signal values, bounded gain or a fixed number of affine pieces. At k = 0.2 and σ = 5, we design numerical control laws and bound their excess cost and the errors in both control actions relative to every optimal pair.
 
 [Full paper with appendices](main.pdf) · [LaTeX source](main.tex) · [Numerical code](code/) · [Certificate checks](audit/) · [Logs](checks/)
 
@@ -45,13 +45,13 @@ The two citations below refer to the same manuscript. The original manuscript ci
 
 ## Verification and research records
 
-- [Lean 4 sources, theorem index and build instructions](../Lean/) cover the construction, the structure of optimal signals and the cost of implementation. See the [rebuild on a second machine](../Lean/reproduction/).
+- [Lean 4 sources, theorem index and build instructions](../Lean/) cover the theoretical results in Sections 2–6, including Theorem 6.1, and many numbers, tables and estimates from the appendices. The December 18 archive was also [rebuilt on a second machine](../Lean/reproduction/).
 - [Previous versions](Previous%20versions/Index.md) include a [research timeline](Previous%20versions/Timeline.md) and [file records](Previous%20versions/File-records.csv) with dates and SHA-256 digests.
 - [OpenTimestamps records](../timestamps/) identify earlier versions by their SHA-256 digests.
 - [Witsenhausen leaderboard](https://witsenhausen.org/leaderboard.html) reports the performance of submitted numerical controllers.
 - [Interactive illustration](https://kzhang66.github.io/assets/Witsenhausen-Counterexample/illustration.html) shows the cost landscape of the first controller for different k and σ.
 
-The theoretical results in Sections 2–6, including the high-precision result in Theorem 6.1, are verified in Lean. Theorem 6.1 holds for every optimal pair and needs no additional hypotheses. It includes the 24 decimals of the optimal cost, the twelve jumps and the action estimates. See the [Lean folder](../Lean/) for the statements and the scope of verification.
+The theoretical results in Sections 2–6, including the high-precision result in Theorem 6.1, are verified in Lean. At k = 0.2 and σ = 5, the Lean theorems give the optimal cost to 24 decimals, the twelve jumps of every optimal signal on [−49.4, 49.4] and the bounds on both control actions. They hold for every optimal pair and need no additional hypotheses. The C++ and Python programs in this folder are not verified in Lean. The remarks on Lean in manuscript v14 describe the release of December 18, 2026. See the [Lean folder](../Lean/) for the statements and the scope of verification.
 
 
 ## Compiling the manuscript
