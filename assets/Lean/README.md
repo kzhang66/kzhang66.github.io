@@ -113,7 +113,7 @@ The script checks the source hashes, builds the dependency closure, and prints t
 
 ## Scope of the source archives
 
-The v14 archive of December 18 contains 12,166 project modules, including intermediate lemmas and conditional results. A [second machine](reproduction/) compiled all of them from source in an empty build directory, and `check.py all` passed there for the 28 indexed declarations. The archive of the update supplies 15,471 modules, two of which are newer versions of modules of the December 18 archive. The third archive supplies 2,965 more. The folders [24-decimals/](24-decimals/) and [appendix/](appendix/) describe how they were checked. The kernel replay below was also run on all modules of the two later archives, and the source scan on all their files in `src/`. The scan does not cover the 4,350 modules of the update that a script generates.
+The v14 archive of December 18 contains 12,166 project modules, including intermediate lemmas and conditional results. A [second machine](reproduction/) compiled all of them from source in an empty build directory, and `check.py all` passed there for the 28 indexed declarations. The archive of the update supplies 15,471 modules. Two of them have the same names as modules of the December 18 archive and differ from these in one constant. The third archive supplies 2,965 more. The folders [24-decimals/](24-decimals/) and [appendix/](appendix/) describe how they were checked. The kernel replay below was also run on all modules of the two later archives, and the source scan on all their files in `src/`. The scan does not cover the 4,350 modules of the update that a script generates.
 
 ## Double check by kernel replay
 
