@@ -1,3 +1,5 @@
+Sec-1	V14ConvOrdering	Wits.Gaussian.V14.Packed.caption_gap
+Sec-1	V14ConvOrdering	Wits.Gaussian.V14.Packed.prop_E1
 Sec-1	L3Vanish	Wits.Gaussian.V14.Linear.last_two_coefficients_can_vanish
 Sec-1	L3Vanish	Wits.Gaussian.V14.Linear.vanishing_range
 Sec-1	LcMain	Wits.Gaussian.V14.Lc.below_seven_tenths
@@ -23,6 +25,8 @@ Sec-6	V14InlineSwitchDigits	Wits.Gaussian.V14.InlineSwitchDigits.highlighted
 Sec-6	V14InlineTransferYBranch	Wits.Gaussian.V14.InlineTransfer.Branch.lower
 Sec-6	V14InlineTransferYBranch	Wits.Gaussian.V14.InlineTransfer.Branch.upper
 Sec-6	W61FinalInline	Wits.Gaussian.V14.Final.numbers
+Sec-6	LcCaption	Wits.Gaussian.V14.Lc.caption_fits
+Sec-6	V14ConvOrdering	Wits.Gaussian.V14.Packed.caption_gap
 Sec-6	V14InlineSwitchDigits	Wits.Gaussian.V14.InlineSwitchDigits.switch_ten_places
 Sec-6	RdEPhase	Wits.Gaussian.V14.Reading.PhasePath.stationary_phase
 Sec-6	W61Final	Wits.Gaussian.V14.Final.closing
@@ -45,6 +49,7 @@ Sec-6	LcMain	Wits.Gaussian.V14.Lc.last_line_costs_more
 Sec-6	W61Paragraph	Wits.Gaussian.V14.Final.excess
 Sec-6	W61FinalInline	Wits.Gaussian.V14.Final.reduction
 App-A	EaEntropy	Wits.Gaussian.V14.Early.Entropy.fitted_entropy
+App-A	EaEntropy	Wits.Gaussian.V14.Early.Entropy.number_bound
 App-A	EaEntropy	Wits.Gaussian.V14.Early.Entropy.ordered
 App-A	EaEntropy	Wits.Gaussian.V14.Early.Entropy.a_square
 App-A	EaEntropy	Wits.Gaussian.V14.Early.Entropy.size_bound
@@ -227,6 +232,12 @@ App-E	LaNear	V14Printed.Rank.two_steps_back
 App-E	LaNear	V14Printed.Rank.central_switch
 App-E	LaNear	V14Printed.Rank.first_exterior
 App-E	GpSwitch	V14Printed.Rank.terminal_switch
+App-E	E18Vary	Wits.Gaussian.V14.Outer.Arc.Endpoint.Right.ph6_force_arc
+App-E	E18Vary	Wits.Gaussian.V14.Outer.Wide13.Decoder.ph6_force_wide
+App-E	V13EndPathADLiteral	Wits.Gaussian.V13.FixedPath.v13_phase_formula
+App-E	V13EndPathADDerivative	Wits.Gaussian.V13.FixedPath.phase_first_variation
+App-E	CcCenter	Wits.Gaussian.V14.Nums.Center.center_comparisons
+App-E	CP65Trials	Wits.Gaussian.V14.Outer.Arc.Endpoint.origin_price
 App-E	LbPrice	Wits.Gaussian.V14.Nums.Last.twelve_slope
 App-E	LbPrice	Wits.Gaussian.V14.Nums.Last.twelve_price
 App-E	CbAnchor	Wits.Gaussian.V14.Nums.linear_term
@@ -340,9 +351,10 @@ App-E	ClCenters	Wits.Gaussian.V14.Early.Centers.rate_ordinate
 App-E	ClComplete	Wits.Gaussian.V14.Early.Centers.Iota.complete
 App-E	ClComplete	Wits.Gaussian.V14.Early.Centers.Twelve.complete
 App-E	ClComplete	Wits.Gaussian.V14.Early.Centers.Thirteen.complete
-App-E	ClComplete	Wits.Gaussian.V14.Early.Centers.Twelve.anchors
 App-E	CdAnchor	Wits.Gaussian.V14.Early.Centers.Thirteen.anchors
 App-E	CdAnchor	Wits.Gaussian.V14.Early.Centers.differences
+App-E	CdFamilies	Wits.Gaussian.V14.Early.Centers.Twelve.anchors_free
+App-E	CcCenter	Wits.Gaussian.V14.Nums.Center.center_precision
 App-E	ClCenters	Wits.Gaussian.V14.Early.Centers.brace_bound
 App-E	ClCenters	Wits.Gaussian.V14.Early.Centers.force_error
 App-E	ClCenters	Wits.Gaussian.V14.Early.Centers.coordinate_charge
@@ -416,6 +428,9 @@ App-E	CcEdge	Wits.Gaussian.V14.Nums.Edge.close12
 App-E	CcEdge	Wits.Gaussian.V14.Nums.Edge.closeWide
 App-E	CcEdge	Wits.Gaussian.V14.Nums.Edge.closeLocal
 App-E	S2Residual	Wits.Gaussian.V14.Printed.Residuals.linear_terms
+App-E	S2Residual	Wits.Gaussian.V14.Printed.Residuals.twelve_general
+App-E	S2Residual	Wits.Gaussian.V14.Printed.Residuals.wide_general
+App-E	S2Residual	Wits.Gaussian.V14.Printed.Residuals.local_general
 App-E	S2Residual	Wits.Gaussian.V14.Printed.Residuals.local_display
 App-E	CdTails	Wits.Gaussian.V14.Nums.shifted_risk
 App-E	CdTails	Wits.Gaussian.V14.Nums.tailgap_initial
@@ -527,6 +542,7 @@ App-E	CbNumbers	Wits.Gaussian.V14.Nums.charge_early
 App-E	CdExit	Wits.Gaussian.V14.Nums.Edge.late_suffix
 App-E	CdExit	Wits.Gaussian.V14.Nums.Edge.late_denominator
 App-E	CdExit	Wits.Gaussian.V14.Nums.Edge.late_debit
+App-E	TbTaylor	Wits.Gaussian.V14.Tables.taylor16
 App-E	W61ProofDone	Wits.Gaussian.V14.Final.local_sentences
 App-E	W61ProofSentences	Wits.Gaussian.V14.Proof61.constants
 App-E	W61Central	Wits.Gaussian.V14.Final.central_debit

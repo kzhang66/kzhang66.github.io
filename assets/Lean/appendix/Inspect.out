@@ -1,3 +1,28 @@
+@Wits.Gaussian.V14.Packed.caption_gap : ∀ {p : Wits.Gaussian.Parameters},
+  p.σ = 5 →
+    p.k = 0.4 →
+      |Wits.Gaussian.V11.fittedCost p Wits.Gaussian.V13.EqualMix.Archive.through -
+            Wits.Gaussian.V11.fittedCost p Wits.Gaussian.V13.EqualMix.Archive.jump| <
+        8e-10
+'Wits.Gaussian.V14.Packed.caption_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Packed.prop_E1 : Wits.Gaussian.V13.EqualMix.Archive.cheaper
+      Wits.Gaussian.V13.EqualMix.Archive.benchmark =
+    Wits.Gaussian.V13.EqualMix.Archive.jump ∧
+  3.818 <
+      Wits.Gaussian.V11.substitution Wits.Gaussian.V13.EqualMix.Archive.benchmark
+        (Wits.Gaussian.V13.EqualMix.Archive.cheaper Wits.Gaussian.V13.EqualMix.Archive.benchmark)
+        (Wits.Gaussian.V13.EqualMix.Archive.benchmark.fit Wits.Gaussian.V13.EqualMix.Archive.through) ∧
+    3.844 <
+        Wits.Gaussian.V11.substitution Wits.Gaussian.V13.EqualMix.Archive.benchmark
+          Wits.Gaussian.V13.EqualMix.Archive.through
+          (Wits.Gaussian.V13.EqualMix.Archive.benchmark.fit
+            (Wits.Gaussian.V13.EqualMix.Archive.cheaper Wits.Gaussian.V13.EqualMix.Archive.benchmark)) ∧
+      0.560 <
+        sInf
+          (Wits.Gaussian.V11.receiverValues Wits.Gaussian.V13.EqualMix.Archive.benchmark
+            (Wits.Gaussian.V13.EqualMix.Archive.cheaper Wits.Gaussian.V13.EqualMix.Archive.benchmark)
+            Wits.Gaussian.V13.EqualMix.Archive.through)
+'Wits.Gaussian.V14.Packed.prop_E1' depends on axioms: [propext, Classical.choice, Quot.sound]
 Wits.Gaussian.V14.Linear.last_two_coefficients_can_vanish : ∃ p,
   Wits.Gaussian.Gain.Bstar p = 0 ∧
     IsLeast (Wits.Gaussian.V13.Design.Mesh.massW p '' p.canonical) 0 ∧
@@ -489,6 +514,16 @@ Wits.Gaussian.V14.Final.numbers : Wits.Gaussian.Reference.FineInterval Wits.Gaus
                   9476e-5| <
               5e-6
 'Wits.Gaussian.V14.Final.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Lc.caption_fits : 7808824e-16 <
+    Wits.Gaussian.V14.Lc.J (4 / 10) Wits.Gaussian.V14.Reading.Quadrature.other4.signal -
+      Wits.Gaussian.V14.Lc.J (4 / 10) Wits.Gaussian.V14.Lc.fit4.signal ∧
+  Wits.Gaussian.V14.Lc.J (4 / 10) Wits.Gaussian.V14.Reading.Quadrature.other4.signal -
+        Wits.Gaussian.V14.Lc.J (4 / 10) Wits.Gaussian.V14.Lc.fit4.signal <
+      7808825e-16 ∧
+    |Wits.Gaussian.V14.Lc.J (4 / 10) Wits.Gaussian.V14.Reading.Quadrature.other4.signal -
+          Wits.Gaussian.V14.Lc.J (4 / 10) Wits.Gaussian.V14.Lc.fit4.signal| <
+      8e-10
+'Wits.Gaussian.V14.Lc.caption_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
 Wits.Gaussian.V14.InlineSwitchDigits.switch_ten_places : (0 + 6.3) / 2 = 3.15 ∧
   182794e-16 < Wits.Gaussian.V13.Discrete.realOf Wits.Gaussian.V14.Levels.Fresh.b1 - 3.2946246235 ∧
     Wits.Gaussian.V13.Discrete.realOf Wits.Gaussian.V14.Levels.Fresh.b1 - 3.2946246235 < 182795e-16 ∧
@@ -748,6 +783,20 @@ Wits.Gaussian.V14.Early.Entropy.fitted_entropy : Wits.Gaussian.V14.Early.Entropy
                         ((1 / 2) ^ q) ∧
                       Real.log ↑G.card ≤ C * ↑q ^ 2
 'Wits.Gaussian.V14.Early.Entropy.fitted_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Early.Entropy.number_bound : Wits.Gaussian.V14.Early.Entropy.JiangZhangProposition3 →
+  ∀ (σ : ℝ),
+    ∃ C,
+      0 < C ∧
+        ∀ (p : Wits.Gaussian.Parameters),
+          p.σ = σ →
+            ∀ (q : ℕ),
+              1 ≤ q →
+                (∃ F,
+                    F.card = Wits.Gaussian.V14.Early.Entropy.Nfit p q ∧
+                      Wits.Gaussian.V14.Early.Entropy.Covers F (Wits.Gaussian.V14.Early.Entropy.Fitted p) (√↑q)
+                        ((1 / 2) ^ q)) ∧
+                  Real.log ↑(Wits.Gaussian.V14.Early.Entropy.Nfit p q) ≤ C * ↑q ^ 2
+'Wits.Gaussian.V14.Early.Entropy.number_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 @Wits.Gaussian.V14.Early.Entropy.ordered : ∀ {σ : ℝ} {q : ℕ},
   0 ≤ σ →
     1 ≤ q →
@@ -2529,6 +2578,56 @@ V14Printed.Rank.crossSum_le : V14Printed.Rank.crossSum ≤
                                 8.4 ≤ q ∧
                                   V14Printed.Rank.LeavesExterior (Wits.Gaussian.V14.Inward.Reach.Joint.sideLaw s T) q)
 'V14Printed.Rank.terminal_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.Outer.Arc.Endpoint.Right.ph6_force_arc : ∀ {θ : ℝ},
+  θ ∈ Set.Icc 0 (Wits.Gaussian.V14.Outer.Debit.phase + 70e-3) →
+    HasDerivAt Wits.Gaussian.V14.InnerPaper.Near.TrialGrid.arcCost
+      (Wits.Gaussian.V14.Outer.Arc.Endpoint.Right.model.terms θ) θ
+'Wits.Gaussian.V14.Outer.Arc.Endpoint.Right.ph6_force_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.Outer.Wide13.Decoder.ph6_force_wide : ∀ {θ : ℝ},
+  |θ - Wits.Gaussian.V14.Outer.Debit.phase| ≤ 0.12 →
+    HasDerivAt Wits.Gaussian.V14.InnerPaper.Near.TrialGrid.wideCost
+      (Wits.Gaussian.V14.Outer.Wide13.Decoder.model.terms θ) θ
+'Wits.Gaussian.V14.Outer.Wide13.Decoder.ph6_force_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V13.FixedPath.v13_phase_formula : ∀ {θ : ℝ},
+  |θ - Wits.Gaussian.V13.FixedPath.pinned| ≤ 35e-9 →
+    HasDerivAt Wits.Gaussian.V13.FixedPath.phaseCost
+      ((2 *
+          ∑ i,
+            ∫ (s : ℝ) in
+              Wits.Gaussian.V13.FixedPath.phaseCut θ i.castSucc..Wits.Gaussian.V13.FixedPath.phaseCut θ i.succ,
+              Wits.Gaussian.V13.FixedPath.physicalEll θ i s * Wits.Gaussian.V13.FixedPath.physicalGrad θ i s *
+                Wits.Gaussian.V13.FixedPath.sourcePdf s) +
+        ∑ k,
+          Wits.Gaussian.V13.FixedPath.sourcePdf (Wits.Gaussian.V13.FixedPath.seam θ k) *
+              deriv (fun t => Wits.Gaussian.V13.FixedPath.seam t k) θ *
+            Wits.Gaussian.V13.FixedPath.costJump false θ k)
+      θ
+'Wits.Gaussian.V13.FixedPath.v13_phase_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V13.FixedPath.phase_first_variation : ∀ {θ : ℝ},
+  |θ - Wits.Gaussian.V13.FixedPath.pinned| < 4e-3 →
+    HasDerivAt Wits.Gaussian.V13.FixedPath.phaseCost (Wits.Gaussian.V13.FixedPath.force0 θ) θ
+'Wits.Gaussian.V13.FixedPath.phase_first_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Nums.Center.center_comparisons : 117127e-21 <
+    Wits.Gaussian.V14.InnerPaper.Near.TrialGrid.arcCost Wits.Gaussian.V14.Outer.Debit.phase -
+      Wits.Gaussian.Reference.benchmark ∧
+  deriv Wits.Gaussian.V14.InnerPaper.Near.TrialGrid.arcCost Wits.Gaussian.V14.Outer.Debit.phase ∈
+      Set.Ioo 260e-18 2602e-19 ∧
+    (0 <
+          Wits.Gaussian.Reference.benchmark -
+            Wits.Gaussian.V14.InnerPaper.Near.TrialGrid.wideCost Wits.Gaussian.V14.Outer.Debit.phase ∧
+        Wits.Gaussian.Reference.benchmark -
+              Wits.Gaussian.V14.InnerPaper.Near.TrialGrid.wideCost Wits.Gaussian.V14.Outer.Debit.phase <
+            432113e-28 ∧
+          |deriv Wits.Gaussian.V14.InnerPaper.Near.TrialGrid.wideCost Wits.Gaussian.V14.Outer.Debit.phase| < 1e-24) ∧
+      0 < Wits.Gaussian.Reference.benchmark - Wits.Gaussian.V13.FixedPath.phaseCost Wits.Gaussian.V13.FixedPath.pinned ∧
+        Wits.Gaussian.Reference.benchmark - Wits.Gaussian.V13.FixedPath.phaseCost Wits.Gaussian.V13.FixedPath.pinned <
+            432113e-28 ∧
+          |deriv Wits.Gaussian.V13.FixedPath.phaseCost Wits.Gaussian.V13.FixedPath.pinned| < 1e-24
+'Wits.Gaussian.V14.Nums.Center.center_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Outer.Arc.Endpoint.origin_price : deriv
+    (Wits.Gaussian.V14.Outer.Debit.Moving.Trial.price12 Wits.Gaussian.Reference.classical) 0 =
+  0
+'Wits.Gaussian.V14.Outer.Arc.Endpoint.origin_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 @Wits.Gaussian.V14.Nums.Last.twelve_slope : ∀ {θ : ℝ},
   θ ∈ Set.Icc 0 Wits.Gaussian.V14.Outer.Debit.phase →
     (224e-9 - 17e-9 * Wits.Gaussian.V14.Outer.Debit.phase / 2) *
@@ -3819,17 +3918,6 @@ Wits.Gaussian.V14.Early.Centers.Thirteen.complete : ∀ (q : Bool),
               ∫ (y : ℝ), Wits.Gaussian.V14.Early.Mesh.Thirteen.price q y)| <
         1 / 10 ^ 30
 'Wits.Gaussian.V14.Early.Centers.Thirteen.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
-Wits.Gaussian.V14.Early.Centers.Twelve.anchors : |Wits.Gaussian.V14.Early.Centers.Twelve.cost -
-        Wits.Gaussian.V14.Outer.Debit.Moving.Trial.price12 Wits.Gaussian.Reference.classical
-          Wits.Gaussian.V14.Outer.Debit.phase| <
-    1 / 10 ^ 30 ∧
-  (DifferentiableAt ℝ (Wits.Gaussian.V14.Outer.Debit.Moving.Trial.price12 Wits.Gaussian.Reference.classical)
-      Wits.Gaussian.V14.Outer.Debit.phase →
-    |Wits.Gaussian.V14.Early.Centers.Twelve.rate -
-          deriv (Wits.Gaussian.V14.Outer.Debit.Moving.Trial.price12 Wits.Gaussian.Reference.classical)
-            Wits.Gaussian.V14.Outer.Debit.phase| <
-      1 / 10 ^ 30)
-'Wits.Gaussian.V14.Early.Centers.Twelve.anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
 Wits.Gaussian.V14.Early.Centers.Thirteen.anchors : ∀ (q : Bool),
   |Wits.Gaussian.V14.Early.Centers.Thirteen.cost q -
           Wits.Gaussian.V14.Early.Frozen.j13 q Wits.Gaussian.V14.Outer.Debit.phase| <
@@ -3849,6 +3937,36 @@ Wits.Gaussian.V14.Early.Centers.differences : (∀ (q : Bool),
           Wits.Gaussian.Reference.benchmark)| <
     2 / 10 ^ 30
 'Wits.Gaussian.V14.Early.Centers.differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wits.Gaussian.V14.Early.Centers.Twelve.anchors_free : |Wits.Gaussian.V14.Early.Centers.Twelve.cost -
+        Wits.Gaussian.V14.Outer.Debit.Moving.Trial.price12 Wits.Gaussian.Reference.classical
+          Wits.Gaussian.V14.Outer.Debit.phase| <
+    1 / 10 ^ 30 ∧
+  |Wits.Gaussian.V14.Early.Centers.Twelve.rate -
+        deriv (Wits.Gaussian.V14.Outer.Debit.Moving.Trial.price12 Wits.Gaussian.Reference.classical)
+          Wits.Gaussian.V14.Outer.Debit.phase| <
+    1 / 10 ^ 30
+'Wits.Gaussian.V14.Early.Centers.Twelve.anchors_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.Nums.Center.center_precision : ∀ {a b c c' e e' : ℝ},
+  |a -
+          (Wits.Gaussian.V14.InnerPaper.Near.TrialGrid.arcCost Wits.Gaussian.V14.Outer.Debit.phase -
+            Wits.Gaussian.Reference.benchmark)| ≤
+      1e-30 →
+    |b - deriv Wits.Gaussian.V14.InnerPaper.Near.TrialGrid.arcCost Wits.Gaussian.V14.Outer.Debit.phase| ≤ 1e-30 →
+      |c -
+              (Wits.Gaussian.Reference.benchmark -
+                Wits.Gaussian.V14.InnerPaper.Near.TrialGrid.wideCost Wits.Gaussian.V14.Outer.Debit.phase)| ≤
+          1e-30 →
+        |c' -
+                (Wits.Gaussian.Reference.benchmark -
+                  Wits.Gaussian.V13.FixedPath.phaseCost Wits.Gaussian.V13.FixedPath.pinned)| ≤
+            1e-30 →
+          |e - deriv Wits.Gaussian.V14.InnerPaper.Near.TrialGrid.wideCost Wits.Gaussian.V14.Outer.Debit.phase| ≤ 1e-30 →
+            |e' - deriv Wits.Gaussian.V13.FixedPath.phaseCost Wits.Gaussian.V13.FixedPath.pinned| ≤ 1e-30 →
+              117127e-21 + 1e-30 < a ∧
+                b ∈ Set.Ioo (260e-18 + 1e-30) (2602e-19 - 1e-30) ∧
+                  c ∈ Set.Ioo 1e-30 (432113e-28 - 1e-30) ∧
+                    c' ∈ Set.Ioo 1e-30 (432113e-28 - 1e-30) ∧ |e| < 1e-24 - 1e-30 ∧ |e'| < 1e-24 - 1e-30
+'Wits.Gaussian.V14.Nums.Center.center_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
 @Wits.Gaussian.V14.Early.Centers.brace_bound : ∀ {q v u y h : ℝ},
   |q| ≤ 6 →
     |v| ≤ 3 → |u| ≤ 45 → |y - u| ≤ 18.1 → |h| ≤ 46 → |Wits.Gaussian.V14.Early.Centers.brace q v u y h| ≤ 5 * 10 ^ 6
@@ -4976,6 +5094,32 @@ Wits.Gaussian.V14.Reading.Accounts.stored_sigmoid_argument : (Wits.Gaussian.V14.
           5.6 * A * V + 2 * A * W + d * ζ * V ≤
             (a + c) * V ^ 2 + b * W ^ 2 + H * η ^ 2 + (2.3 * H * β ^ 2 + d * ζ) ^ 2 / (4 * c)
 'Wits.Gaussian.V14.Printed.Residuals.linear_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.Printed.Residuals.twelve_general : ∀ {θ : ℝ},
+  0 ≤ θ →
+    θ ≤ Wits.Gaussian.V14.Outer.Debit.phase + 60e-3 →
+      ∀ (k : Fin 32),
+        3.355 * ↑↑k / 32 ≤ θ →
+          θ ≤ 3.355 * (↑↑k + 1) / 32 →
+            ∀ {v : Fin 8 → ℝ},
+              (∀ (j : Fin 8), |v j| ≤ Wits.Gaussian.V14.Printed.limit12 j) →
+                Wits.Gaussian.V14.Printed.Residuals.Display Wits.Gaussian.V14.Printed.twelve θ
+                  Wits.Gaussian.V14.Outer.Debit.Moving.shortSel v
+                  (fun i => Wits.Gaussian.V14.Outer.Rows.Twelve.translate k i v) 17e-3 60e-3 7e-3 6e-20
+'Wits.Gaussian.V14.Printed.Residuals.twelve_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.Printed.Residuals.wide_general : ∀ {θ : ℝ},
+  |θ - Wits.Gaussian.V14.Outer.Debit.phase| ≤ 0.12 →
+    ∀ {v : Fin 11 → ℝ},
+      (∀ (j : Fin 11), |v j| ≤ Wits.Gaussian.V14.Printed.limit13 j) →
+        Wits.Gaussian.V14.Printed.Residuals.Display Wits.Gaussian.V14.Printed.wide13 θ
+          Wits.Gaussian.V14.Outer.Debit.Moving.longSel v (Wits.Gaussian.V14.Outer.Lift.shift v) 17e-3 60e-3 7e-3 6e-20
+'Wits.Gaussian.V14.Printed.Residuals.wide_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.Printed.Residuals.local_general : ∀ {θ : ℝ},
+  |θ - Wits.Gaussian.V14.Outer.Debit.phase| ≤ 2e-3 →
+    ∀ {v : Fin 11 → ℝ},
+      (∀ (j : Fin 11), |v j| ≤ Wits.Gaussian.V14.Printed.limit13 j) →
+        Wits.Gaussian.V14.Printed.Residuals.Display Wits.Gaussian.V14.Printed.local13 θ
+          Wits.Gaussian.V14.Outer.Debit.Moving.longSel v (Wits.Gaussian.V14.Outer.Lift.shift v) 17e-3 60e-3 7e-3 6e-20
+'Wits.Gaussian.V14.Printed.Residuals.local_general' depends on axioms: [propext, Classical.choice, Quot.sound]
 @Wits.Gaussian.V14.Printed.Residuals.local_display : ∀ {θ : ℝ},
   |θ - Wits.Gaussian.V14.Outer.Debit.phase| ≤ 2e-3 →
     ∀ {v : Fin 11 → ℝ},
@@ -5987,6 +6131,13 @@ Wits.Gaussian.V14.Nums.charge_early : 17 * Real.exp (-(17 * (17 / 2 - 1.5))) /
                       z ∂Wits.Gaussian.noise ∧
                 -3e-4 < Wits.Gaussian.V14.Inward.Reach.offBand (Wits.Gaussian.Reference.classical.fit T) v 0.125
 'Wits.Gaussian.V14.Nums.Edge.late_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wits.Gaussian.V14.Tables.taylor16 : ∀ {x : ℝ},
+  0 ≤ x →
+    x ≤ 320 →
+      0 ≤ Real.exp (x / 2048) - ∑ i ∈ Finset.range 17, (x / 2048) ^ i / ↑i.factorial ∧
+        (0 < x → 0 < Real.exp (x / 2048) - ∑ i ∈ Finset.range 17, (x / 2048) ^ i / ↑i.factorial) ∧
+          Real.exp (x / 2048) - ∑ i ∈ Finset.range 17, (x / 2048) ^ i / ↑i.factorial < 2 ^ (-80)
+'Wits.Gaussian.V14.Tables.taylor16' depends on axioms: [propext, Classical.choice, Quot.sound]
 Wits.Gaussian.V14.Proof61.constants : (432112011e-31 <
       Wits.Gaussian.Reference.benchmark - Wits.Gaussian.V14.Proof61.j 3.29462462351828166 ∧
     Wits.Gaussian.Reference.benchmark - Wits.Gaussian.V14.Proof61.j 3.29462462351828166 < 432112013e-31) ∧

@@ -3,6 +3,10 @@ import V14Appendix
    every module of this archive. Run from the directory Witsenhausen-v14, after building all labels:
        lake env python3 ../Witsenhausen-v14-appendix/build.py inspect ../Witsenhausen-v14-appendix/Inspect.lean -/
 set_option autoImplicit false
+#check @Wits.Gaussian.V14.Packed.caption_gap
+#print axioms Wits.Gaussian.V14.Packed.caption_gap
+#check @Wits.Gaussian.V14.Packed.prop_E1
+#print axioms Wits.Gaussian.V14.Packed.prop_E1
 #check @Wits.Gaussian.V14.Linear.last_two_coefficients_can_vanish
 #print axioms Wits.Gaussian.V14.Linear.last_two_coefficients_can_vanish
 #check @Wits.Gaussian.V14.Linear.vanishing_range
@@ -53,6 +57,8 @@ set_option autoImplicit false
 #print axioms Wits.Gaussian.V14.InlineTransfer.Branch.upper
 #check @Wits.Gaussian.V14.Final.numbers
 #print axioms Wits.Gaussian.V14.Final.numbers
+#check @Wits.Gaussian.V14.Lc.caption_fits
+#print axioms Wits.Gaussian.V14.Lc.caption_fits
 #check @Wits.Gaussian.V14.InlineSwitchDigits.switch_ten_places
 #print axioms Wits.Gaussian.V14.InlineSwitchDigits.switch_ten_places
 #check @Wits.Gaussian.V14.Reading.PhasePath.stationary_phase
@@ -85,6 +91,8 @@ set_option autoImplicit false
 #print axioms Wits.Gaussian.V14.Final.reduction
 #check @Wits.Gaussian.V14.Early.Entropy.fitted_entropy
 #print axioms Wits.Gaussian.V14.Early.Entropy.fitted_entropy
+#check @Wits.Gaussian.V14.Early.Entropy.number_bound
+#print axioms Wits.Gaussian.V14.Early.Entropy.number_bound
 #check @Wits.Gaussian.V14.Early.Entropy.ordered
 #print axioms Wits.Gaussian.V14.Early.Entropy.ordered
 #check @Wits.Gaussian.V14.Early.Entropy.a_square
@@ -447,6 +455,18 @@ set_option autoImplicit false
 #print axioms V14Printed.Rank.first_exterior
 #check @V14Printed.Rank.terminal_switch
 #print axioms V14Printed.Rank.terminal_switch
+#check @Wits.Gaussian.V14.Outer.Arc.Endpoint.Right.ph6_force_arc
+#print axioms Wits.Gaussian.V14.Outer.Arc.Endpoint.Right.ph6_force_arc
+#check @Wits.Gaussian.V14.Outer.Wide13.Decoder.ph6_force_wide
+#print axioms Wits.Gaussian.V14.Outer.Wide13.Decoder.ph6_force_wide
+#check @Wits.Gaussian.V13.FixedPath.v13_phase_formula
+#print axioms Wits.Gaussian.V13.FixedPath.v13_phase_formula
+#check @Wits.Gaussian.V13.FixedPath.phase_first_variation
+#print axioms Wits.Gaussian.V13.FixedPath.phase_first_variation
+#check @Wits.Gaussian.V14.Nums.Center.center_comparisons
+#print axioms Wits.Gaussian.V14.Nums.Center.center_comparisons
+#check @Wits.Gaussian.V14.Outer.Arc.Endpoint.origin_price
+#print axioms Wits.Gaussian.V14.Outer.Arc.Endpoint.origin_price
 #check @Wits.Gaussian.V14.Nums.Last.twelve_slope
 #print axioms Wits.Gaussian.V14.Nums.Last.twelve_slope
 #check @Wits.Gaussian.V14.Nums.Last.twelve_price
@@ -673,12 +693,14 @@ set_option autoImplicit false
 #print axioms Wits.Gaussian.V14.Early.Centers.Twelve.complete
 #check @Wits.Gaussian.V14.Early.Centers.Thirteen.complete
 #print axioms Wits.Gaussian.V14.Early.Centers.Thirteen.complete
-#check @Wits.Gaussian.V14.Early.Centers.Twelve.anchors
-#print axioms Wits.Gaussian.V14.Early.Centers.Twelve.anchors
 #check @Wits.Gaussian.V14.Early.Centers.Thirteen.anchors
 #print axioms Wits.Gaussian.V14.Early.Centers.Thirteen.anchors
 #check @Wits.Gaussian.V14.Early.Centers.differences
 #print axioms Wits.Gaussian.V14.Early.Centers.differences
+#check @Wits.Gaussian.V14.Early.Centers.Twelve.anchors_free
+#print axioms Wits.Gaussian.V14.Early.Centers.Twelve.anchors_free
+#check @Wits.Gaussian.V14.Nums.Center.center_precision
+#print axioms Wits.Gaussian.V14.Nums.Center.center_precision
 #check @Wits.Gaussian.V14.Early.Centers.brace_bound
 #print axioms Wits.Gaussian.V14.Early.Centers.brace_bound
 #check @Wits.Gaussian.V14.Early.Centers.force_error
@@ -825,6 +847,12 @@ set_option autoImplicit false
 #print axioms Wits.Gaussian.V14.Nums.Edge.closeLocal
 #check @Wits.Gaussian.V14.Printed.Residuals.linear_terms
 #print axioms Wits.Gaussian.V14.Printed.Residuals.linear_terms
+#check @Wits.Gaussian.V14.Printed.Residuals.twelve_general
+#print axioms Wits.Gaussian.V14.Printed.Residuals.twelve_general
+#check @Wits.Gaussian.V14.Printed.Residuals.wide_general
+#print axioms Wits.Gaussian.V14.Printed.Residuals.wide_general
+#check @Wits.Gaussian.V14.Printed.Residuals.local_general
+#print axioms Wits.Gaussian.V14.Printed.Residuals.local_general
 #check @Wits.Gaussian.V14.Printed.Residuals.local_display
 #print axioms Wits.Gaussian.V14.Printed.Residuals.local_display
 #check @Wits.Gaussian.V14.Nums.shifted_risk
@@ -1045,6 +1073,8 @@ set_option autoImplicit false
 #print axioms Wits.Gaussian.V14.Nums.Edge.late_denominator
 #check @Wits.Gaussian.V14.Nums.Edge.late_debit
 #print axioms Wits.Gaussian.V14.Nums.Edge.late_debit
+#check @Wits.Gaussian.V14.Tables.taylor16
+#print axioms Wits.Gaussian.V14.Tables.taylor16
 #check @Wits.Gaussian.V14.Proof61.constants
 #print axioms Wits.Gaussian.V14.Proof61.constants
 #check @Wits.Gaussian.V14.Final.central_debit
