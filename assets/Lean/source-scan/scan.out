@@ -1,6 +1,6 @@
-Source scan of the v14 Lean archive
+Source scan of the Lean archive Witsenhausen-v14
 
-Modules in modules.json: 12166
+Modules with their source in this archive: 12166
 Source files whose SHA-256 differs from modules.json: 0
 Source files not listed in modules.json: 0
 
@@ -560,6 +560,7 @@ Custom term elaborators: 515
           V14PhaseTestFast0Batch000.lean:26  massPacket0_002
           V14PhaseTestFast0Batch000.lean:35  massPacket0_003
           V14PhaseTestFast0Compute.lean:9  bothReceiver0
+Other elab declarations: 0
 
 Options set in the sources
    12420  maxHeartbeats

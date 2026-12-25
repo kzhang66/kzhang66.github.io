@@ -27,4 +27,4 @@ After the download and extraction steps in the [overview](../README.md#download-
 python3 source-scan/scan.py Witsenhausen-v14 > source-scan/scan.out
 ```
 
-The program uses only the Python standard library, does not need Lean and took about one minute here. [scan.out](scan.out) is its output for the published archive and ends with `Result: PASS`.
+The program uses only the Python standard library, does not need Lean and took about one minute here. [scan.out](scan.out) is its output for the published archive and ends with `Result: PASS`. On December 25, the program was extended so that it can also be run on the two later archives. For the archive of this page, the findings did not change. The outputs for the other two are [24-decimals/scan.out](../24-decimals/scan.out) and [appendix/scan.out](../appendix/scan.out). They are discussed in the [description of the archive for Theorem 6.1](../24-decimals/README.md#how-the-update-was-checked) and in the [description of the archive for the appendices](../appendix/README.md#how-the-modules-were-checked).

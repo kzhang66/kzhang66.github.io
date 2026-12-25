@@ -1,11 +1,15 @@
-"""Scan the Lean sources of the v14 archive for constructs that bypass the kernel
-or can change what a statement means.
+"""Scan the Lean sources of one of the three archives for constructs that bypass
+the kernel or can change what a statement means.
 
-Usage, from the directory that contains the extracted archive:
+Usage, from the directory that contains the extracted archives:
 
     python3 source-scan/scan.py Witsenhausen-v14 > source-scan/scan.out
+    python3 source-scan/scan.py Witsenhausen-v14-24-decimals > 24-decimals/scan.out
+    python3 source-scan/scan.py Witsenhausen-v14-appendix > appendix/scan.out
 
-The program uses only the Python standard library and does not run Lean. It first
+It reads the modules whose source is in the folder src of the archive. For the
+two later archives, modules.json also lists modules of the other archives, and
+the generated modules of the archive for Theorem 6.1. The program uses only the Python standard library and does not run Lean. It first
 checks every source file against the SHA-256 recorded in modules.json. It then
 removes comments and string literals and searches the remaining text.
 """
@@ -19,7 +23,7 @@ import sys
 root = pathlib.Path(sys.argv[1])
 src = root / 'src'
 modules = json.loads((root / 'modules.json').read_text())
-names = sorted(modules)
+names = sorted(m for m, x in modules.items() if x.get('source', 'src') == 'src')
 
 
 def sha256(path):
@@ -68,9 +72,9 @@ raw = {m: (src / (m + '.lean')).read_text(encoding='utf-8') for m in names}
 code = {m: strip(t) for m, t in raw.items()}
 code_with_strings = {m: strip(t, keep_strings=True) for m, t in raw.items()}
 
-print('Source scan of the v14 Lean archive')
+print('Source scan of the Lean archive', root.resolve().name)
 print()
-print(f'Modules in modules.json: {len(names)}')
+print(f'Modules with their source in this archive: {len(names)}')
 print(f'Source files whose SHA-256 differs from modules.json: {len(mismatched)}')
 print(f'Source files not listed in modules.json: {len(unlisted)}')
 for m in mismatched + unlisted:
@@ -214,6 +218,13 @@ print(f'  {literal_only:6d}  return a natural-number literal (Lean.mkRawNatLit) 
 print(f'  {single_def:6d}  are used exactly once, as the body of a definition in the same file')
 for m, ln, tok, body in elabs:
     print(f'          {m}.lean:{ln}  {tok}')
+ANY_ELAB = re.compile(LINE + ATTR + MODS + r'elab\b[^\n]*')
+listed = {(m, ln) for m, ln, _, _ in elabs}
+other_elabs = [(m, line_of(t, x.start()), x.group(0).strip()) for m in names for t in [code_with_strings[m]]
+               for x in ANY_ELAB.finditer(t) if (m, line_of(t, x.start())) not in listed]
+print(f'Other elab declarations: {len(other_elabs)}')
+for m, ln, text in other_elabs:
+    print(f'          {m}.lean:{ln}  {text}')
 
 # 5. Options and imports, for reference.
 options = collections.Counter(x.group(1) for t in code.values()
@@ -233,6 +244,6 @@ for r, count in sorted(roots.items(), key=lambda kv: (-kv[1], kv[0])):
     print(f'  {count:6d}  {r}')
 
 print()
-ok = not mismatched and not unlisted and total == 0 and literal_only == single_def == len(elabs) and all(
+ok = not mismatched and not unlisted and not other_elabs and total == 0 and literal_only == single_def == len(elabs) and all(
     declared.get(t.split(' ')[1] if len(t.split(' ')) > 1 else '') for *_, t in others)
 print('Result:', 'PASS' if ok else 'see the findings above')
