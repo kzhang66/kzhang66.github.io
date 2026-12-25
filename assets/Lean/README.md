@@ -21,11 +21,11 @@ For k = 0.2 and σ = 5, let ι be the reference signal of the paper and J* the o
 
 Each of these declarations depends only on the three standard axioms propext, Classical.choice and Quot.sound. The folder [24-decimals/](24-decimals/) contains the new sources, the remaining statements of Appendix E, the Lean output and the build instructions. It also describes the scope of the verification. The December 18 archive is unchanged, and the new archive builds on it.
 
-The remarks on formal verification in Section 6.3 and Appendix E of manuscript v14 describe the December 18 release.
+The remarks on formal verification in the footnote on the first page, in Section 6.3 and in Appendix E of manuscript v14 describe the December 18 release.
 
 ### Further statements of the appendices (December 24 and 25, 2026)
 
-The folder [appendix/](appendix/) adds Lean proofs of further numbers, tables and estimates of the paper, most of them in the appendices. Its [table](appendix/COVERAGE.tsv) lists 395 claims with the theorems that prove them. The folder also states what is not in Lean, such as the C++ and Python programs themselves and results quoted from the literature. Two of the quoted results are named hypotheses of the few statements that use them. The proofs of the theorems in Sections 2–6 do not depend on this folder. The folder also contains, for each of Lemmas 2.2 and 3.3 and Theorems 3.4, 4.2 and 5.2, one theorem that states all clauses together.
+The folder [appendix/](appendix/) adds Lean proofs of further numbers, tables and estimates of the paper, most of them in the appendices. Its [table](appendix/COVERAGE.tsv) lists 402 claims with the theorems that prove them. The folder also states what is not in Lean, such as the C++ and Python programs themselves and results quoted from the literature. Two of the quoted results are named hypotheses of the few statements that use them. The proofs of the theorems in Sections 2–6 do not depend on this folder. The folder also contains, for each of Lemmas 2.2 and 3.3 and Theorems 3.4, 4.2 and 5.2, one theorem that states all clauses together.
 
 ## Clean builds of Sections 2–5
 
@@ -113,7 +113,7 @@ The script checks the source hashes, builds the dependency closure, and prints t
 
 ## Scope of the source archives
 
-The v14 archive of December 18 contains 12,166 project modules, including intermediate lemmas and conditional results. A [second machine](reproduction/) compiled all of them from source in an empty build directory, and `check.py all` passed there for the 28 indexed declarations. The archive of the update supplies 15,471 further modules. Its [folder](24-decimals/) describes how they were checked. The two double checks below concern the December 18 archive.
+The v14 archive of December 18 contains 12,166 project modules, including intermediate lemmas and conditional results. A [second machine](reproduction/) compiled all of them from source in an empty build directory, and `check.py all` passed there for the 28 indexed declarations. The archive of the update supplies 15,471 further modules. Its [folder](24-decimals/) describes how they were checked. The two double checks below concern the December 18 archive. The source scan was also run on the two later archives, with the outputs [24-decimals/scan.out](24-decimals/scan.out) and [appendix/scan.out](appendix/scan.out).
 
 ## Double check by kernel replay
 
