@@ -23,9 +23,9 @@ Each of these declarations depends only on the three standard axioms propext, Cl
 
 The remarks on formal verification in Section 6.3 and Appendix E of manuscript v14 describe the December 18 release.
 
-### Further statements of the appendices (December 24, 2026)
+### Further statements of the appendices (December 24 and 25, 2026)
 
-The folder [appendix/](appendix/) adds Lean proofs of further numbers, tables and estimates of the paper, most of them in the appendices. Its [table](appendix/COVERAGE.tsv) lists 301 claims with the theorem that proves each of them. The folder also states what is not in Lean, such as the C++ and Python programs themselves and results quoted from the literature. Two of the quoted results are named hypotheses of the few statements that use them. The proofs of the theorems in Sections 2–6 do not depend on this folder.
+The folder [appendix/](appendix/) adds Lean proofs of further numbers, tables and estimates of the paper, most of them in the appendices. Its [table](appendix/COVERAGE.tsv) lists 395 claims with the theorems that prove them. The folder also states what is not in Lean, such as the C++ and Python programs themselves and results quoted from the literature. Two of the quoted results are named hypotheses of the few statements that use them. The proofs of the theorems in Sections 2–6 do not depend on this folder. The folder also contains, for each of Lemmas 2.2 and 3.3 and Theorems 3.4, 4.2 and 5.2, one theorem that states all clauses together.
 
 ## Clean builds of Sections 2–5
 
@@ -56,19 +56,21 @@ The [unnumbered corollary after Theorem 3.1](all-pairs/) characterizes all globa
 | Paper | Lean source |
 | --- | --- |
 | Theorem 3.1, construction | [Real and rational parameters](selected/V14Theorem31.lean) and [a second derivation](selected/V14BridgeCoreV14Direct.lean) |
-| Theorem 3.4, approximation of all optimal pairs | [Finite cover](selected/CoverStop.lean#L122) and [bit complexity for rational parameters](selected/BitConclusion.lean#L39) |
+| Lemma 2.2, geometry of a minimizing choice | [All clauses in one theorem](selected/RdLemma22.lean#L94) |
+| Lemma 3.3, uniform evaluation | [All clauses in one theorem](selected/RdLemma33.lean#L154) |
+| Theorem 3.4, approximation of all optimal pairs | [Finite cover](selected/CoverStop.lean#L122) and [bit complexity for rational parameters](selected/BitConclusion.lean#L39), combined in [one theorem](selected/RdTheorem34.lean#L47) |
 | Theorem 3.5, testing a proposed control law | [Error bound, convergence criterion, regular branches and switches](selected/V11ProposedLaw.lean#L25) |
-| Theorems 4.1 and 4.2 | [Central jumps](selected/SecondTheorem.lean) and [tail jumps](selected/RemoteTheorem.lean) |
+| Theorems 4.1 and 4.2 | [Central jumps](selected/SecondTheorem.lean) and [tail jumps](selected/RemoteTheorem.lean), with [all clauses of Theorem 4.2](selected/RdTheorem42.lean#L24) |
 | Theorem 4.3 | [Uniform cost and jump count](selected/V13PackTheorem.lean) |
-| Theorems 5.1 and 5.2 | [Finite signals](selected/FineTheorem.lean) and [gain constraints](selected/BoxConclusions.lean) |
+| Theorems 5.1 and 5.2 | [Finite signals](selected/FineTheorem.lean) and [gain constraints](selected/BoxConclusions.lean), with [all clauses of Theorem 5.2](selected/RdTheorem52.lean#L43) |
 | Proposition 5.3 and Theorem 5.4 | [One regular branch](selected/CurveTheorem.lean) and [global allocation](selected/V14Theorem54.lean) |
 | Theorem 6.1 | [24 decimals, jumps and control errors](selected/W61Final.lean) and [the main steps of its printed proof](selected/W61ProofDone.lean) |
 
-[results.tsv](results.tsv) maps paper labels to modules and declarations of the December 18 archive, and [24-decimals/results.tsv](24-decimals/results.tsv) does the same for the update. Prefix the last column with `Wits.Gaussian.`. The source names retain some earlier numbering. The selected files are copies for browsing. The two archives include their dependencies.
+[results.tsv](results.tsv) maps paper labels to modules and declarations of the December 18 archive, and [24-decimals/results.tsv](24-decimals/results.tsv) does the same for the update. Prefix the last column with `Wits.Gaussian.`. The [index of the third archive](appendix/results.tsv) gives full names. The source names retain some earlier numbering. The selected files are copies for browsing. The December 18 archive contains all project modules that it needs. The update also uses modules of the December 18 archive, and the third archive uses modules of both.
 
 ## Paper and Lean statements side by side
 
-[audit/](audit/) compares the paper with the Lean statements by reading. One table lists [29 statements of Appendices A to E](audit/appendix-statements.md) with the theorems that state them, and another gives the sentence of the paper behind each of the [385 `Inline` modules](audit/inline-results.md). The remaining statements of Appendix E are listed in [24-decimals/](24-decimals/#statements).
+[audit/](audit/) compares the paper with the Lean statements by reading. One table lists [29 statements of Appendices A to E](audit/appendix-statements.md) with the theorems that state them, and another compares the [385 `Inline` modules](audit/inline-results.md) with the sentences of the paper that they formalize. The remaining statements of Appendix E are listed in [24-decimals/](24-decimals/#statements).
 
 ## Download and check
 
@@ -115,7 +117,7 @@ The v14 archive of December 18 contains 12,166 project modules, including interm
 
 ## Double check by kernel replay
 
-The clean build is a complete check on its own, since compiling a module has Lean's kernel check every declaration in it. As a double check, kept separate from that build, the kernel checked 9,080 modules a second time directly from the compiled object files. They include every module required by the 24 indexed declarations that take no hypotheses and by the declarations compared in [audit/](audit/). All of them passed. The [double-check folder](double-check/) gives the scope, the results for each module and the program.
+The clean build is a complete check on its own, since compiling a module has Lean's kernel check every declaration in it. As a double check, kept separate from that build, the kernel checked 9,096 modules a second time directly from the compiled object files. They include every module required by the 24 indexed declarations that take no hypotheses and by the declarations of this archive compared in [audit/](audit/). All of them passed. The [double-check folder](double-check/) gives the scope, the results for each module and the program.
 
 ## Second double check by source scan
 
