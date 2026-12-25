@@ -30,6 +30,10 @@ The replayed object files are those of the clean build. For 9,073 of them the ha
 
 The program skips unsafe and partial constants. In these modules all of them are artifacts of code generation: 1,595,162 `_cstage` definitions, 437 `_spec` specializations, 280 `_unsafe_rec` implementations and 83 `_elambda` definitions. The kernel does not allow a safe declaration to refer to an unsafe one. Mathlib and the Lean core library are outside this replay; the clean build compiled them from source.
 
+## Addition of December 25, 2026
+
+The three declarations for Theorem B.1 in [audit/appendix-statements.md](../audit/appendix-statements.md) were added to that table after December 19. They need 16 further modules, `V13AlgoLevels` to `V13AlgoGuarantee`, which are now the last 16 entries of [modules.txt](modules.txt) and [results.tsv](results.tsv). They were compiled from this archive on another Linux x86-64 machine with the same versions of Lean and Mathlib. The hashes of their object files, and of the object files of all project modules they import, agree with `modules.json`. `Replay.lean` passed on all 16. Together with these, the two files list 9,096 modules with 95,227 declarations, among them 76,423 theorems. The other numbers on this page are those of the check of December 19.
+
 ## Reproduction
 
 After a clean build as described in [reproduction/](../reproduction/), copy `Replay.lean` into the extracted `Witsenhausen-v14` directory and run
