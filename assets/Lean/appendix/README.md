@@ -1,6 +1,6 @@
 # Further statements of the paper, verified in Lean
 
-This folder contains Lean 4 proofs of statements that the [December 18 archive](../README.md#scope-of-the-source-archives) and the [archive for Theorem 6.1](../24-decimals/README.md) do not contain. Most of them are numbers, tables and estimates in the appendices, in particular in Appendix E. The table of statements also lists sentences of Section 6 and Appendix E that are proved in the two earlier archives. The theorems of Sections 2–5, the cost bounds at the classical parameters, Theorem 6.1 and the numbered statements of Appendix E were proved in the two earlier archives.
+This folder contains Lean 4 proofs of statements that the [December 18 archive](../README.md#scope-of-the-source-archives) and the [archive for Theorem 6.1](../24-decimals/README.md) do not contain. Most of them are numbers, tables and estimates in the appendices, in particular in Appendix E. The table of statements also lists some sentences of Sections 1 and 6 and Appendix E that are proved in the two earlier archives. The numbered statements of Sections 2–6, including Theorem 6.1, and those of all appendices were proved in the two earlier archives.
 
 [Table of statements](COVERAGE.tsv) · [Hypotheses](HYPOTHESES.tsv) · [Separate file for E.25](RdEDebit.lean) · [Index for the build](results.tsv) · [Lean output](Inspect.out) · [Modules and hashes](modules.tsv) · [Build script](build.py)
 
