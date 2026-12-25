@@ -1,12 +1,12 @@
 # Reproducing the bounds at k = 1/5 and σ = 5
 
-The complete proof is in the supplement to the combined manuscript. Each step starts with inequalities established in the preceding steps. The first two checks also give a separate, less precise bound without using the localization argument. The figure fitting routines are independent of all these checks.
+The complete proof is in Appendices E.6–E.19 of the paper. The labels S1–S14 on this page and in `reproduce.sh` denote these appendices in order, from S1 for E.6 to S14 for E.19. Each step starts with inequalities established in the preceding steps. The first two checks also give a separate, less precise bound without using the localization argument. The figure fitting routines are independent of all these checks.
 
 Run the commands from the directory containing the TeX source, in a working copy. Some programs regenerate their output files. Use a 64-bit x86 Linux system with Python 3.12, NumPy, GNU g++ with C++20 support, the GNU binary128 extension, 80-bit long double and 128-bit integers. Keep Python and C++ assertions enabled. The proofs specify where IEEE arithmetic, directed rounding or a bound on the errors of individual operations is used. Use gradual underflow and the supplied compiler flags. The shortest path alone requires about 700 MB of available memory.
 
 ## Run the calculations together
 
-Run `bash audit/reproduce.sh` from a fresh extraction of the project archive. It checks the shared inputs, reruns the two finite policy costs and the jump inequalities, and executes the commands below. To run just one part, use the corresponding commands directly. The checks cover the finite calculations in the proofs. They do not verify the mathematical arguments or execute the exhaustive search of Section 4.
+Run `bash audit/reproduce.sh` from a fresh extraction of the project archive. It checks the shared inputs, reruns the two finite policy costs and the jump inequalities, and executes the commands below. To run just one part, use the corresponding commands directly. The checks cover the finite calculations in the proofs. They do not verify the mathematical arguments or execute the exhaustive search of Section 3.
 
 ## Independent bounds in S1 and S2
 
@@ -18,7 +18,7 @@ python3 code/bounds/verify.py
 python3 code/reference/reference.py
 ```
 
-The first command checks the risk table and computes the integer shortest path. Subtracting the integration and rounding errors gives the lower bound 49731480592 / 300000000000. The second encloses the full Gaussian cost of I and its difference from the fitted cost on the central interval at the nominal phase. The two tests have different inputs.
+The first command checks that the copies of the shared inputs are identical. The second checks the risk table and computes the integer shortest path. Subtracting the integration and rounding errors gives the lower bound 49731480592 / 300000000000. The third encloses the full Gaussian cost of the reference signal ι and its difference from the fitted cost on the central interval at the nominal phase. The last two tests have different inputs.
 
 ## Branch geometry in S3–S6
 
