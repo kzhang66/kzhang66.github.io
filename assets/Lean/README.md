@@ -4,9 +4,9 @@ Kaiqing Zhang · Lean 4 formalization · v14
 
 Theorem 3.1 constructs a globally optimal pair for every positive choice of the two parameters. The sequence of finite designs converges in both actions in mean square, even if several pairs are optimal. The formal development also covers the structure of optimal signals and the leading cost of finite implementations.
 
-## Update (December 23, 2026): the 24-decimal result is now completely verified in Lean
+## Update (December 23, 2026): the 24-decimal result is now verified in Lean
 
-The December 18 release was already complete for what the paper claimed. It contains complete Lean proofs of all the results that the paper states as verified, namely the theorems of Sections 2–5 and the unconditional cost bounds at the classical parameters. The one theorem that still relied on computer-assisted estimates outside Lean was the high-precision result, Theorem 6.1. **This update only adds this last part. The computer-assisted high-precision result is now completely verified in Lean as well, for every optimal pair and without additional hypotheses.**
+**The theoretical results in Sections 2–6, including the high-precision result in Theorem 6.1, are verified in Lean.** Theorem 6.1 is proved for every optimal pair and without additional hypotheses. Lean's kernel also checks the computer-assisted estimates in its proof.
 
 For k = 0.2 and σ = 5, let ι be the reference signal of the paper and J* the optimal cost. The Lean theorems state the following.
 
@@ -25,7 +25,7 @@ The remarks on formal verification in Section 6.3 and Appendix E of manuscript v
 
 ### Further statements of the appendices (December 24, 2026)
 
-The folder [appendix/](appendix/) adds Lean proofs of further numbers, tables and estimates of the paper, most of them in the appendices. Its [table](appendix/COVERAGE.tsv) lists 301 claims with the theorem that proves each of them. The folder also states what is not in Lean, such as the C++ and Python programs themselves and results quoted from the literature. Two of the quoted results are named hypotheses of the few statements that use them. The proofs of Theorem 6.1 and of the theorems of Sections 2–5 do not depend on this folder.
+The folder [appendix/](appendix/) adds Lean proofs of further numbers, tables and estimates of the paper, most of them in the appendices. Its [table](appendix/COVERAGE.tsv) lists 301 claims with the theorem that proves each of them. The folder also states what is not in Lean, such as the C++ and Python programs themselves and results quoted from the literature. Two of the quoted results are named hypotheses of the few statements that use them. The proofs of the theorems in Sections 2–6 do not depend on this folder.
 
 ## Clean builds of Sections 2–5
 
