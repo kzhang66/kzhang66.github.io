@@ -1,1 +1,1 @@
-+E16Literal +E17Printed +E1819Done +E19LocalWin +E23Printed +KfSignal +LssForecast +LssInst +W61Final +W61ProofNearest
++E16Literal +E17Printed +E1819Done +E19LocalWin +E23Printed +W61Central +W61FinalInline +W61Paragraph +W61ProofDone

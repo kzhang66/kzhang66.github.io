@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the statements outside Theorem 6.1 and Appendix E from source, in dependency order.
+"""Build the further statements of the paper, most of them in the appendices, from source, in dependency order.
 
 This archive continues the December 18 archive and the archive for Theorem 6.1.
 Run it with the environment that Lake provides for the December 18 archive, from the
@@ -202,14 +202,20 @@ def build(deps, workers):
           flush=True)
 
 
-def report(selected):
-    """Print types and axioms, label by label. Fails if an axiom is not one of the three standard ones."""
-    for label in dict.fromkeys(e[0] for e in selected):
-        rows = [e for e in entries if e[0] == label]
-        check = out / 'InspectResult.lean'
+def report(selected, workers):
+    """Print types and axioms, label by label. One run of Lean takes 20 declarations, and `workers` runs go on at the
+    same time. Fails if an axiom is not one of the three standard ones."""
+    def part(job):
+        i, rows = job
+        check = out / ('InspectResult%d.lean' % i)
         check.write_text(''.join('import %s\n' % m for m in dict.fromkeys(e[1] for e in rows)) + ''.join(
             '#check %s\n#print axioms %s\n' % (e[2], e[2]) for e in rows))
-        text = subprocess.run(LEAN + [str(check)], env=env, cwd=root, check=True, stdout=subprocess.PIPE, text=True).stdout
+        return subprocess.run(LEAN + [str(check)], env=env, cwd=root, check=True, stdout=subprocess.PIPE, text=True).stdout
+
+    for label in dict.fromkeys(e[0] for e in selected):
+        rows = [e for e in entries if e[0] == label]
+        with concurrent.futures.ThreadPoolExecutor(workers) as pool:
+            text = ''.join(pool.map(part, [(i, rows[i:i + 20]) for i in range(0, len(rows), 20)]))
         print(label + '\n' + text, flush=True)
         found = text.split('depends on axioms: [')[1:]
         if len(found) + text.count('does not depend on any axioms') != len(rows) or any(set(x[:x.index(']')].replace(',', ' ').split()) - STANDARD for x in found):
@@ -233,7 +239,7 @@ def main():
     if sys.argv[1] != 'inventory':
         lean_version()
         build(deps, int(sys.argv[1]))
-        report(selected)
+        report(selected, int(sys.argv[1]))
 
 
 if __name__ == '__main__':

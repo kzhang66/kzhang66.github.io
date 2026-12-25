@@ -1,0 +1,2 @@
+'Wits.Gaussian.V14.Reading.Debit.core_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wits.Gaussian.V14.Reading.Debit.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
