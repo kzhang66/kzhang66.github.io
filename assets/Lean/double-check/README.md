@@ -15,7 +15,7 @@ The check covers 9,080 modules, listed in build order in [modules.txt](modules.t
 
 ## Result
 
-All 9,080 modules passed. Together they contain 95,132 declarations checked by the kernel, among them 76,359 theorems, and none of them is an `axiom`. The replay took 10.9 hours of CPU time.
+All 9,080 modules passed. Together they contain 95,132 declarations checked by the kernel, among them 76,359 theorems, and none of them is an `axiom`. The wall-clock times for the single modules add up to 10.9 hours.
 
 | Column of [results.tsv](results.tsv) | Meaning |
 | --- | --- |
@@ -28,11 +28,19 @@ All 9,080 modules passed. Together they contain 95,132 declarations checked by t
 
 The replayed object files are those of the clean build. For 9,073 of them the hash agrees with `object_sha256` in `modules.json`. The other seven are the six modules listed in [six-objects.tsv](../reproduction/six-objects.tsv) and `V14InlineMidpoints`, which [reproduction/README.md](../reproduction/README.md) discusses.
 
-The program skips unsafe and partial constants. In these modules all of them are artifacts of code generation: 1,595,162 `_cstage` definitions, 437 `_spec` specializations, 280 `_unsafe_rec` implementations and 83 `_elambda` definitions. The kernel does not allow a safe declaration to refer to an unsafe one. Mathlib and the Lean core library are outside this replay; the clean build compiled them from source.
+The program skips unsafe and partial constants. In these modules all of them are artifacts of code generation: 1,595,162 `_cstage` definitions, 437 `_spec` specializations, 280 `_unsafe_rec` implementations and 83 `_elambda` definitions. The kernel does not allow a safe declaration to refer to an unsafe one. Mathlib and the Lean core library are outside this replay. The clean build compiled the required modules of Mathlib and its dependencies from source and used the core library of the Lean 4.19.0 release.
 
 ## Addition of December 25, 2026
 
 The three declarations for Theorem B.1 in [audit/appendix-statements.md](../audit/appendix-statements.md) were added to that table after December 19. They need 16 further modules, `V13AlgoLevels` to `V13AlgoGuarantee`, which are now the last 16 entries of [modules.txt](modules.txt) and [results.tsv](results.tsv). They were compiled from this archive on another Linux x86-64 machine with the same versions of Lean and Mathlib. The hashes of their object files, and of the object files of all project modules they import, agree with `modules.json`. `Replay.lean` passed on all 16. Together with these, the two files list 9,096 modules with 95,227 declarations, among them 76,423 theorems. The other numbers on this page are those of the check of December 19.
+
+### All three archives
+
+On December 25, the 21,504 modules of the three archives that are not in [results.tsv](results.tsv) were replayed in the same way on Linux x86-64 machines. These are the other modules of the December 18 archive and all further modules of the archives for [Theorem 6.1](../24-decimals/README.md) and for the [appendices](../appendix/README.md). `Replay.lean` passed on all of them. [further.tsv](further.tsv) lists them in the format of [results.tsv](results.tsv). They contain 4,137,444 declarations checked by the kernel, among them 3,860,130 theorems, and none of them is an `axiom`. The program again skips unsafe and partial constants. In `LcMeta` they include the two `unsafe` definitions that belong to its short forms (see the [source scan](../appendix/README.md#how-the-modules-were-checked)). The wall-clock times for the single modules add up to 795 hours.
+
+Together, the two lists contain each of the 30,600 modules of the three archives exactly once, with 3,936,553 theorems. The object hashes in [further.tsv](further.tsv) agree with those listed in the archives. No hash is listed for 1,761 of the tables `L12Part*`, whose object files contain the name of the source directory.
+
+The archive for Theorem 6.1 contains newer versions of two modules of the December 18 archive, `V14BridgeBranchHull` and `V14BridgeStripInverse`, and [further.tsv](further.tsv) lists these. The versions in the December 18 archive and the 113 modules of that archive that depend on them were replayed separately, with the same result ([december-18.tsv](december-18.tsv)).
 
 ## Reproduction
 
