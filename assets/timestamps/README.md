@@ -1,6 +1,6 @@
 # Timestamp proofs
 
-[OpenTimestamps](https://opentimestamps.org) proofs for files that are not published here. Each proof commits to the SHA-256 digest of a file and anchors it in the Bitcoin blockchain, which shows that the file existed by the time of the attesting block. A proof reveals nothing about the content of the file, and the files themselves are kept offline.
+[OpenTimestamps](https://opentimestamps.org) proofs for files most of which are not published here. Each proof commits to the SHA-256 digest of a file and anchors it in the Bitcoin blockchain, which shows that the file existed by the time of the attesting block. A proof reveals nothing about the content of the file. The files that are not published are kept offline.
 
 | Proof | SHA-256 of the stamped file | Submitted |
 |---|---|---|
