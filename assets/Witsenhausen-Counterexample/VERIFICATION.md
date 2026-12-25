@@ -21,9 +21,9 @@ The current complete PDF has 187 pages. The quick checks for this package are re
 
 ## Lemma E.14
 
-The second assertion now requires p₀ ≥ 0. The pointwise estimate in the first assertion is unchanged. In the second, the propagated lower bound on U₋ is nonnegative. We can therefore apply the increasing function v ↦ gv/(g+v) on the nonnegative half-line. This gives the first argument of the barrier in Eq. (E.34). With a negative trial weight the premise can hold automatically while the proposed bound fails.
+The second assertion requires p₀ ≥ 0. The propagated lower bound on U₋ is then nonnegative. We can therefore apply the increasing function v ↦ gv/(g+v) on the nonnegative half-line. This gives the first argument of the barrier in Eq. (E.34). With a negative trial weight the premise can hold automatically while the proposed bound fails.
 
-The interval calculation in Appendix E.9.3 uses the contrapositive. If a certified lower sum exceeds the upper endpoint of the risk interval, the proposed lower bound on U₋ cannot hold. All 445 trial weights are strictly positive. The constants program in audit/geom99 already checked this. The supplementary check in audit/check_trace.py uses the original C++ routine directly and compares the implementations used in the two interval tests.
+The interval calculation in Appendix E.9.3 uses the contrapositive. If a certified lower sum exceeds the upper endpoint of the risk interval, the proposed lower bound on U₋ cannot hold. All 445 trial weights are strictly positive. The constants program in audit/geom99 checks this. The supplementary check in audit/check_trace.py uses the original C++ routine directly and compares the implementations used in the two interval tests.
 
 ## Checks recorded for an earlier v14 build
 
@@ -38,6 +38,6 @@ The following historical transcripts in checks/v14 refer to a previous 182-page 
 
 ## Scope
 
-A separate Lean 4 project verifies the theoretical results in Sections 2–6, including the high-precision result in Theorem 6.1. It includes the corrected form of Lemma E.14 and its use with positive weights, the main construction, convergence of the actions, tail jumps and the leading cost under the gain constraint. The formalization may use different estimates or proofs. For Theorem 6.1, certificates checked by the Lean kernel replace the numerical programs. The sources are available in [assets/Lean](../Lean/).
+A separate Lean 4 project verifies the theoretical results in Sections 2–6, including the high-precision result in Theorem 6.1. It includes Lemma E.14 and its use with positive weights, the main construction, convergence of the actions, tail jumps and the leading cost under the gain constraint. The formalization may use different estimates or proofs. For Theorem 6.1, certificates checked by the Lean kernel replace the numerical programs. The sources are available in [assets/Lean](../Lean/).
 
 The complete localization pipeline in audit/reproduce.sh was rerun for this revision on December 19, 2026. All 26 commands completed, and every output with an archived transcript agrees with that transcript. The identity tests, the regeneration of the ten fits, all 52 cost checks and the trace test were also rerun. The new transcripts and a command-by-command comparison are in [checks/reproduce](checks/reproduce/README.md). The paper uses different arguments to enclose a feasible cost, bound its gap to the optimum, and compare the two actions with those of every optimum.
