@@ -48,7 +48,7 @@ Checks at the end
   All 21,821 object files read: none declares an axiom (apart from unsafe helpers `_elambda` of the compiler, which the kernel does not
   let a safe declaration use), and none mentions sorryAx, Lean.ofReduceBool, Lean.ofReduceNat or Lean.trustCompiler.
 
-Types and axioms printed by `build.py 16 all`: 37 declarations, each with [propext, Classical.choice, Quot.sound]
+Types and axioms printed by `build.py 16 all`: 35 declarations (37 entries of results.tsv), each with [propext, Classical.choice, Quot.sound]
 ========================================================================================
 6.1
 Wits.Gaussian.V14.Final.theorem61 {S h : ℝ → ℝ}
