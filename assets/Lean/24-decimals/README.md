@@ -1,6 +1,6 @@
-# Theorem 6.1 with 24 decimals, completely verified in Lean
+# Theorem 6.1 with 24 decimals, verified in Lean
 
-This folder contains the update of December 23, 2026. It proves Theorem 6.1 of the paper in Lean 4 for k = 0.2 and σ = 5, for every optimal pair and without additional hypotheses. The [December 18 archive](../README.md#scope-of-the-source-archives) already contained complete proofs of the results that the paper states as verified, that is, the theorems of Sections 2–5 and the unconditional cost bounds at the classical parameters. Theorem 6.1 was the remaining part, whose sharp lower bound relied on computer-assisted estimates outside Lean. Here Lean's kernel checks these estimates too.
+This folder proves Theorem 6.1 of the paper in Lean 4 for k = 0.2 and σ = 5, for every optimal pair and without additional hypotheses. Lean's kernel also checks the computer-assisted estimates in the proof. Together with the [December 18 archive](../README.md#scope-of-the-source-archives), it verifies the theoretical results in Sections 2–6.
 
 [Main theorem](../selected/W61Final.lean) · [Index](results.tsv) · [Lean output](Inspect.out) · [Modules and hashes](modules.tsv) · [Build script](build.py) · [Generator](generate.py)
 
