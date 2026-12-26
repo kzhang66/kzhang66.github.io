@@ -2,7 +2,7 @@
 
 This table lists 29 numbered statements of Appendices A to E of the paper together with the Lean theorems that state them. Each theorem is in the v14 archive, has no hypotheses beyond those of the printed statement, and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
-For each row the type of the Lean declaration was printed by Lean 4.19.0 from the modules of the [clean build](../reproduction/), the definitions it uses were read, and hypotheses, constants and conclusions were compared with `main.tex` (the 187-page version of 2026-12-18). Where the two differ, the Lean statement is the stronger or more explicit one, and the difference is noted. Prefix each declaration with `Wits.Gaussian.`; the module is given in parentheses.
+For each row the Lean declaration and the definitions it uses were read, and hypotheses, constants and conclusions were compared with `main.tex` (the 187-page version of 2026-12-18). Where the two differ, the Lean statement is the stronger or more explicit one, and the difference is noted. Prefix each declaration with `Wits.Gaussian.`; the module is given in parentheses.
 
 The comparison was done by reading, by Claude, an AI model made by Anthropic, at the author's request.
 
@@ -38,7 +38,7 @@ The comparison was done by reading, by Claude, an AI model made by Anthropic, at
 | E.28 Proposition (projection onto linear splines on a branch) | `Spline.Off.Branch.proposition_E28` (`V13OffTheorem`) | a measurable, square-integrable, three times differentiable with continuous third derivative and a' > 0 on [a, b]; ρ a positive continuous probability density; meshes with equal ρ-mass cells; P the L²(w) projection (w = K·f/a') onto continuous piecewise linear functions with free node values, equal to a off [a, b]. Existence and uniqueness of the projection, ψ = f·g/w with two derivatives, uniform error O(m⁻²), 720·m⁴·[J(Π_m a) − J(a)] → ∫_D [½·f·(2K + R_h''(a))·(a'')² − w·a''·ψ'']/ρ⁴, and 0 ≤ J(Π_m a, h_a) − J(Π_m a) ≤ C/m⁸. No stationarity assumption. |
 | E.29 Theorem (Receiver substitution under Gaussian noise) | `V11.Swap.theorem_S23_2` (`V11LogModulus`); `modulus_rate` | For any two probability laws with finite second moments, (∫(h_U − h_V)²·p_U)^{1/2} ≤ inf_{r>0} Ω_r(W₂) with Ω_r(d) = (1+r)d + θ_r + √(d² + θ_r²), θ_r² = 4φ(r)/r³, W₂ the infimum of the L² cost over couplings; and ≤ 6·d·√log(1/d) for 0 < d ≤ e⁻¹. |
 
-The other statements of Appendix E (E.10, E.13, E.16 to E.25 and E.30) belong to the argument for Theorem 6.1. The v14 archive of December 18 states them under additional hypotheses or on part of their range. The update of December 23, 2026 proves them without these hypotheses and lists them in [24-decimals/](../24-decimals/#statements).
+The other statements of Appendix E are E.10, E.13 and E.16 to E.25, which belong to the argument for Theorem 6.1, and E.30, which is a consequence of the theorem. The v14 archive of December 18 states them under additional hypotheses or on part of their range. The update of December 23, 2026 proves them without these hypotheses and lists them in [24-decimals/](../24-decimals/#statements).
 
 To check a row, import the module and print the declaration, for example:
 
