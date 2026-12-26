@@ -1,6 +1,6 @@
 # Local variation of the fitted cost
 
-The proof in Appendix E.18 establishes the local price estimates for all phases with |s−d| ≤ 3.5 × 10⁻⁸ and simultaneous free switch displacements of at most .002. It uses the signal bands and diameter bounds stated in the proposition. Appendices S3–S11 place every unrestricted optimum in these bands.
+The proof in Appendix E.18 establishes the local price estimates for all phases with |s−d| ≤ 3.5 × 10⁻⁸ and simultaneous free switch displacements of at most .002. It uses the signal bands and diameter bounds stated in the proposition. Appendices E.8–E.16 place every unrestricted optimum in these bands.
 
 Run the checks with Python 3.10 or later and a C++20 compiler named `g++`. Use the default round-to-nearest IEEE binary64 environment, with gradual underflow. The build disables floating-point contraction. The only inputs are `extarc.txt`, `rule.txt`, and `lift13.txt` from the reference directory. No previously computed receiver, cost, or optimization output enters the test.
 
