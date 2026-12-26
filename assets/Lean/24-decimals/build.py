@@ -24,9 +24,14 @@ directory: `v14` is ../Witsenhausen-v14/src, `src` is src, and `e19` and `l12`
 are generated/, which generate.py fills. The objects go to build/ in this
 directory. The build directory of the v14 archive is neither read nor changed.
 A stamp <M>.sha256 marks a finished module, so that repeating the command
-resumes. For a clean build start without the directory build/.
+resumes. It holds the hashes of the object, of the source and of the stamps of
+the imports, and the object is used again only if all of them agree. An object
+without such a stamp is used only if it and its imports have the object hashes
+in modules.json. After changing Lean or Mathlib, and for a clean build, start
+without the directory build/. The exit status is 0 only if every module was
+built or found finished and the axioms of all labels are as expected.
 """
-import graphlib, hashlib, json, os, subprocess, sys, threading, time
+import graphlib, hashlib, json, os, subprocess, sys, threading, time, traceback
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
@@ -47,6 +52,8 @@ env['LEAN_NUM_THREADS'] = '1'
 env['LEAN_PATH'] = os.pathsep.join(
     [str(out)] + [str((base / p).resolve()) for p in env.get('LEAN_PATH', '').split(os.pathsep) if p])
 LEAN = ['lean', '-j1', '-t0', '-s262144']
+state = {}      # finished module -> hash of its stamp
+listed = set()  # finished modules whose object and imports have the hashes in modules.json, where these list one
 
 
 def sha(p):
@@ -83,18 +90,63 @@ def lean_version():
         raise SystemExit('Expected Lean 4.19.0')
 
 
-def compile_one(m):
+def record(m, digest):
+    """Text of the stamp of m: the hashes of its object, of its source and of the stamps of its imports."""
+    rows = [(digest, m + '.olean'), (data[m]['sha256'], m + '.lean')] + [(state[d], d + '.sha256') for d in data[m]['imports']]
+    return ''.join('%s  %s\n' % row for row in rows)
+
+
+def settle(m, digest, text):
+    """Note that the object of m is finished."""
+    state[m] = hashlib.sha256(text.encode()).hexdigest()
+    if data[m].get('object_sha256') in (None, digest) and listed.issuperset(data[m]['imports']):
+        listed.add(m)
+
+
+def write_stamp(m, text):
+    part = out / (m + '.sha256.part')
+    part.write_text(text)
+    part.replace(out / (m + '.sha256'))
+
+
+def finished(m):
+    """Is there an object of m that was made from the present source and the present imports?"""
     obj, stamp = out / (m + '.olean'), out / (m + '.sha256')
-    if obj.exists() and stamp.exists() and sha(obj) == stamp.read_text():
+    if not obj.exists():
+        return False
+    digest = sha(obj)
+    text = record(m, digest)
+    found = stamp.read_text() if stamp.exists() else ''
+    if found != text:
+        # An object without such a stamp counts only if it and all its imports have the object hashes in modules.json.
+        if len(found.split()) > 1 or digest != data[m].get('object_sha256') or not listed.issuperset(data[m]['imports']):
+            return False
+        write_stamp(m, text)
+    settle(m, digest, text)
+    return True
+
+
+def compile_one(m):
+    if finished(m):
         return 'skipped', 0.0, ''
+    obj, part = out / (m + '.olean'), out / (m + '.part')
+    for p in (obj, out / (m + '.sha256'), part):
+        p.unlink(missing_ok=True)
+    source = folder[data[m]['source']] / (m + '.lean')
     start = time.time()
-    r = subprocess.run(LEAN + ['--root=.', '-o', str(obj), m + '.lean'], env=env, cwd=folder[data[m]['source']],
+    r = subprocess.run(LEAN + ['--root=.', '-o', str(part), source.name], env=env, cwd=source.parent,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     if r.stdout:
         (logs / (m + '.log')).write_text(r.stdout)
     if r.returncode != 0 or 'declaration uses' in r.stdout:
-        return 'failed', time.time() - start, r.stdout
-    stamp.write_text(sha(obj))
+        return 'failed', time.time() - start, r.stdout or 'lean ended with status %d' % r.returncode
+    if sha(source) != data[m]['sha256']:
+        return 'failed', time.time() - start, 'The source changed during the build.'
+    digest = sha(part)
+    text = record(m, digest)
+    part.replace(obj)
+    write_stamp(m, text)
+    settle(m, digest, text)
     return 'built', time.time() - start, r.stdout
 
 
@@ -146,13 +198,24 @@ def build(deps, workers):
                                                                 time.time() - t0), flush=True)
                 cond.notify_all()
 
-    threads = [threading.Thread(target=worker) for _ in range(workers)]
+    def guarded():
+        """An error in a worker counts as a failure of the build."""
+        try:
+            worker()
+        except BaseException:
+            with cond:
+                failed.append(('in a worker', traceback.format_exc()))
+                cond.notify_all()
+
+    threads = [threading.Thread(target=guarded) for _ in range(workers)]
     for t in threads:
         t.start()
     for t in threads:
         t.join()
     if failed:
         raise SystemExit('FAILED %s\n%s' % (failed[0][0], failed[0][1][-4000:]))
+    if sum(count.values()) != len(deps) or not state.keys() >= deps.keys():
+        raise SystemExit('FAILED only %d of %d modules are finished' % (sum(count.values()), len(deps)))
     print('DONE built=%d skipped=%d of %d in %.0fs' % (count['built'], count['skipped'], len(deps), time.time() - t0),
           flush=True)
 
@@ -175,6 +238,8 @@ def main():
     if sys.argv[1] == 'inspect':
         lean_version()
         sys.exit(subprocess.run(LEAN + [str(Path(sys.argv[2]).resolve())], env=env, cwd=root).returncode)
+    if sys.argv[1] != 'inventory' and not (sys.argv[1].isdecimal() and int(sys.argv[1]) > 0):
+        raise SystemExit('The number of workers must be at least 1')
     args = set(sys.argv[2:])
     known = {e[0] for e in entries}
     extra = {a[1:] for a in args if a.startswith('+')}
