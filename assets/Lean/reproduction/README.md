@@ -52,7 +52,7 @@ The interval can be checked with fewer modules. Its proof combines `V14.E5.sharp
 
 ## Declarations printed by the inspection files
 
-`Inspect.lean` prints the types and axioms of declarations that the logs in `all-pairs` do not cover. At the classical parameters these are the following, where benchmark denotes the cost of the reference signal `I94` with its fitted receiver. Each of them depends only on the three axioms above.
+`Inspect.lean` prints the types and axioms of declarations that the logs in `all-pairs` do not cover. At the classical parameters these include the following, where benchmark denotes the cost of the reference signal `I94` with its fitted receiver. Each of them depends only on the three axioms above.
 
 | Declaration | Statement |
 | --- | --- |
