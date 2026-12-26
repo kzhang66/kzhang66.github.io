@@ -66,7 +66,7 @@ The [unnumbered corollary after Theorem 3.1](all-pairs/) characterizes all globa
 | Proposition 5.3 and Theorem 5.4 | [One regular branch](selected/CurveTheorem.lean) and [global allocation](selected/V14Theorem54.lean) |
 | Theorem 6.1 | [24 decimals, jumps and control errors](selected/W61Final.lean) and [the main steps of its printed proof](selected/W61ProofDone.lean) |
 
-[results.tsv](results.tsv) maps paper labels to modules and declarations of the December 18 archive, and [24-decimals/results.tsv](24-decimals/results.tsv) does the same for the update. Prefix the last column with `Wits.Gaussian.`. The [index of the third archive](appendix/results.tsv) gives full names. The source names retain some earlier numbering. The selected files are copies for browsing. The December 18 archive contains all project modules that it needs. The update also uses modules of the December 18 archive, and the third archive uses modules of both.
+[results.tsv](results.tsv) maps paper labels to modules and declarations of the December 18 archive, and [24-decimals/results.tsv](24-decimals/results.tsv) does the same for the update. Prefix the last column with `Wits.Gaussian.`. The [index of the third archive](appendix/results.tsv) gives full names. The source names retain some earlier numbering, and line numbers in comments may refer to earlier copies of `main.tex`. The selected files are copies for browsing. The December 18 archive contains all project modules that it needs. The update also uses modules of the December 18 archive, and the third archive uses modules of both.
 
 ## Paper and Lean statements side by side
 
@@ -117,7 +117,7 @@ The v14 archive of December 18 contains 12,166 project modules, including interm
 
 ## Double check by kernel replay
 
-The clean build is a complete check on its own, since compiling a module has Lean's kernel check every declaration in it. As a double check, kept separate from that build, the kernel checked 9,096 modules a second time directly from the compiled object files. They include every module required by the 24 indexed declarations that take no hypotheses and by the declarations of this archive compared in [audit/](audit/). All of them passed. On December 25, the 21,504 other modules of the three archives were checked in the same way, and all of them passed. The [double-check folder](double-check/) gives the scope, the results for each module and the program.
+The clean build is a complete check on its own, since compiling a module has Lean's kernel check every declaration in it. As a double check, kept separate from that build, the kernel checked 9,096 modules a second time directly from the compiled object files. They include every module required by the 24 indexed declarations that need no additional hypotheses and by the declarations of this archive compared in [audit/](audit/). All of them passed. On December 25, the 21,504 other modules of the three archives were checked in the same way, and all of them passed. The [double-check folder](double-check/) gives the scope, the results for each module and the program.
 
 ## Second double check by source scan
 
