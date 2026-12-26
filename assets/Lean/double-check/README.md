@@ -8,7 +8,7 @@ This folder records a double check, kept separate from the clean build in [repro
 
 The check of December 19 covers 9,080 modules, the first 9,080 entries of [modules.txt](modules.txt) in build order. They form the import closure of the following.
 
-- The 24 declarations of the [index](../results.tsv) outside label 6.1-conditional, which take no hypotheses. Their closure has 7,160 modules.
+- The 24 declarations of the [index](../results.tsv) outside label 6.1-conditional, which need no additional hypotheses. Their closure has 7,160 modules.
 - All 385 modules whose names contain `Inline`, which [audit/inline-results.md](../audit/inline-results.md) compares with the paper.
 - The modules named in [audit/appendix-statements.md](../audit/appendix-statements.md).
 - Ten further modules with declarations for sentences of the main text.
