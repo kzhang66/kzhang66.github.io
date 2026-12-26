@@ -103,7 +103,7 @@ The December drafts include [Structure and Construction v2](Manuscripts/Structur
 
 A [clean build on a second machine](../../Lean/reproduction/README.md) compiled all 12,166 project modules in the public v14 archive and checked the types and axiom dependencies of 28 indexed declarations. The [comparison tables](../../Lean/audit/README.md) relate 29 appendix statements and 385 inline modules to the corresponding passages in the paper.
 
-For the classical parameters, the [Lean formalization](../../Lean/README.md#cost-bounds-at-the-classical-parameters) of December 18 proves the upper bound in Eq. (6.6) and a lower bound that does not need the sharp argument. The [update of December 23, 2026](../../Lean/24-decimals/README.md) proves the sharper lower bound, which establishes the optimal cost to 24 decimal places, and the rest of Theorem 6.1. The high-precision result is now completely verified in Lean.
+For the classical parameters, the [Lean formalization](../../Lean/README.md#cost-bounds-at-the-classical-parameters) of December 18 proves the upper bound in Eq. (6.6) and a lower bound that does not need the sharp argument. The [update of December 23, 2026](../../Lean/24-decimals/README.md) proves the sharper lower bound, which establishes the optimal cost to 24 decimal places, and the rest of Theorem 6.1. The high-precision result is now verified in Lean.
 
 ## File dates and timestamp receipts
 
