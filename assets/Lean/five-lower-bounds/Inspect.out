@@ -1,0 +1,26 @@
+def WitsBounds.optimum : ℝ → ENNReal :=
+fun k =>
+  ⨅ f,
+    ⨅ (_ : Measurable f),
+      ⨅ g,
+        ⨅ (_ : Measurable g),
+          ∫⁻ (p : ℝ × ℝ),
+            ENNReal.ofReal
+              (k ^ 2 * f p.1 ^ 2 +
+                (p.1 + f p.1 - g (p.1 + f p.1 + p.2)) ^
+                  2) ∂(ProbabilityTheory.gaussianReal 0 25).prod (ProbabilityTheory.gaussianReal 0 1)
+def WitsBounds.above : ℝ → ℝ → Prop :=
+fun k b => ENNReal.ofReal b < WitsBounds.optimum k
+def WitsBounds.AllFive : Prop :=
+WitsBounds.above (1 / 10) 523036481898e-13 ∧
+  WitsBounds.above (1 / 5) 0.166922310095540647682618169 ∧
+    WitsBounds.above (3 / 10) 0.3127834805198 ∧
+      WitsBounds.above (4 / 10) 0.4739682537791 ∧ WitsBounds.above (5 / 10) 0.6353741076769
+WitsBounds.k1 : WitsBounds.above (1 / 10) 523036481898e-13
+WitsBounds.k2 : WitsBounds.above (1 / 5) 0.166922310095540647682618169
+WitsBounds.k3 : WitsBounds.above (3 / 10) 0.3127834805198
+WitsBounds.k4 : WitsBounds.above (4 / 10) 0.4739682537791
+WitsBounds.k5 : WitsBounds.above (5 / 10) 0.6353741076769
+theorem WitsBounds.five : WitsBounds.AllFive :=
+⟨WitsBounds.k1, ⟨WitsBounds.k2, ⟨WitsBounds.k3, ⟨WitsBounds.k4, WitsBounds.k5⟩⟩⟩⟩
+'WitsBounds.five' depends on axioms: [propext, Classical.choice, Quot.sound]
