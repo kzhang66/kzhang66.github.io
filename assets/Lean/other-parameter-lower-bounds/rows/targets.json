@@ -1,0 +1,142 @@
+{
+  "core": {
+    "BitJoin": "05cf259779ce7550d7ec9164eaab04453aa1a9747efcde451e5f22d2bdd5ded8",
+    "BitPages": "da3e5b12cb4aeb49b653a6e5e5097f39ac93c14640b5f66f5376b36e19bd285c",
+    "C3DirectPage": "b8395750135cf57304b0320546e0d56520ade8a3f2d495e72206739e5f98f7b1",
+    "C3Glue": "1af22eb69ac410f12e9f11f01c154b35a40a2ae517c9bfd9e55bc01f176bbb70",
+    "C3Row": "ab4d6f5a54cb007293ea7e0a0c4af91472acbbc306f4db3aac41ad607d1899df",
+    "C3RowFast": "053f1bed020f117b980606f3de97fcd2376ed882ce657e7f61b6ec355ee5ee49",
+    "C3RowJoin": "e4b690f71ce525a16bd13f97020dcb31bb128f233486e436383d1c6f35f1dbb6",
+    "C3RowPacked": "0e7b8c4fc567817f702bc73bf0706c71d774f96a8c647ddede43c28bffb5f69c",
+    "C3RowUnroll": "69ccbdc83cad678681a2428bc3aecae333a66f7e398a88fb12d6d3e1616fab77",
+    "FastKernel": "83f548bcc3c78ee7b5a6d6ef193864561ca6226ed71c550ff2c9eadddd17468d",
+    "FastProof": "64e0d6b2dd520b0d7ca7570ee5f20418ae6d59c1c116219e3fee57b6ecfdb45f",
+    "PackedBatch": "174e56196008902c940df104759fe1c2faa736c07a16bf77b0b6add990b38539",
+    "Quick": "f4d59a35594cfc5cc4f9bbb4477788f54df9d20ee5fe72def8470dc89d238c7c",
+    "QuickProof": "daed59f83416150cd784d1bdb6c50a388731451ef54f5650457e4f3edcc1f4d2",
+    "RowDAG": "7166b9e742a42eb4e700392628cc09651c3c4efeea7aafdb1e1f24a34d1511ec",
+    "RowProof": "122d9b7ca41ea5c455aed297cfe0fc073def70271189137ed77b0b1414c202f8"
+  },
+  "rows": {
+    "k3g0p-14": {
+      "base": "47f6b14903175f8334eb6e00e58c1d16e81478e4471af74ffb165dfd08115103",
+      "goal": 31548318523,
+      "input": "fc10d8ee8d4ffdd5bd2d16d212ee7c3ca6d14bfff07e7e13356af3c84892c28f"
+    },
+    "k3g0p0": {
+      "base": "51cfe89d19603298dacdf358c77c0a6b16613a8e8bfc1674c89c9b61c6b5761e",
+      "goal": 31537247227,
+      "input": "391ec73b2ec4b7fd8926c18d76c348bf5d2c65c90c0ddbb5890a958d77ad8c0f"
+    },
+    "k3g0p12": {
+      "base": "7d04231fd22df3ee15e48c69cdf53678e8bd355d2aa59b2cb19604a9f12357bd",
+      "goal": 31561752621,
+      "input": "fd73e3ac558741b1164c073a3a47d860bdd37a4d1d2b56caff034474be2e6d2e"
+    },
+    "k3g0p14": {
+      "base": "b83e1e6c2aad4d39cf9ec64018ce4ef8b9e49160cfc4a0afd4e5b033242c4896",
+      "goal": 31548370612,
+      "input": "3acab04659162c5024c910022b0ebb6a12e67c0a05b6101b473218fc0ed9a7f4"
+    },
+    "k3g1p-14": {
+      "base": "210efc4b90057bf6095bd86f4689d2ce8615c796bf2ef0670e326558bd470307",
+      "goal": 31410761122,
+      "input": "abec860f4050fee38a6abd8f974ebd21f3c397afebded22bcd7661b88168bb15"
+    },
+    "k3g1p0": {
+      "base": "29e4470e73d0fb47dd6ad93e1b8038fcb69ea13f3d94df6a0bc953d3506383da",
+      "goal": 31401263104,
+      "input": "ce0fe2c9ff9aa0c17ff885b05f21235d6d1d820e74df3d2b92dc859ae9543e56"
+    },
+    "k3g1p12": {
+      "base": "fb2185d0039591f0ed9896cf1be89221579d0c7a69a9bd98035596bda7647860",
+      "goal": 31424652922,
+      "input": "d326f120600c957c90e0d885566120824792d1038eaa550d34aacb450b8462d4"
+    },
+    "k3g1p14": {
+      "base": "71a7033dedbc66222f38d332003ef1d0e6cf1ffbd4988db9fa57712b35c6466f",
+      "goal": 31411131861,
+      "input": "d00e52e17d28c760fec24b92690bab3470795755071c3b126f18ceaaa04ac89d"
+    },
+    "k4g0p-14": {
+      "base": "95835abbddb2f655b25fabd5366e27d03d5fea32fa996260699264ba59de302a",
+      "goal": 47748177994,
+      "input": "aacba6d8f358976957e54d14a11f83b386f3285e1783c0af2bb9e003e3cea5f5"
+    },
+    "k4g0p0": {
+      "base": "886d0b3c610c61609252d80c719a0845d5f93e79d2f16fe338631aa45c11aa3f",
+      "goal": 47746796462,
+      "input": "aa543753c9636c3051cdb93380b2ab4c6e541b2854ca2ec96da02006b30ae9f7"
+    },
+    "k4g0p12": {
+      "base": "392b82aed726ba8071c4a377b0a977c9146cf5303f4bd44da22151a54d689ec7",
+      "goal": 47746403920,
+      "input": "dc52c649642a9f053a23d9907c7815facfc0ff006fb49750e68a841263a7eae9"
+    },
+    "k4g0p14": {
+      "base": "fe553147eb120f2c16f0819ebc5736d46690e8801f9c8f52c6275f98862b6391",
+      "goal": 47748296591,
+      "input": "359bff360731380042199cd8a945b0821f7467df7bf058e5b20b64d6510448f7"
+    },
+    "k4g1p-14": {
+      "base": "15c574ed3a3f4c609d5d9f3e2c15dd8ad8b9e5dd6325bacec2a2f7ee9b5a84f6",
+      "goal": 47563498217,
+      "input": "b7a3dddc436ba44df3780ba212556fb3378c9cf9214afe27d2d04e5f8c82d3d1"
+    },
+    "k4g1p0": {
+      "base": "f819a2224b239884548a6f860ed2f9df77ab5111f4cfde645975535bd9d79f14",
+      "goal": 47561575304,
+      "input": "638b27a416011562547ec8d1b36beaa70a1d6e07a5b86c180df274c2bbe2337f"
+    },
+    "k4g1p12": {
+      "base": "5847c5ab55357499407ebf76db3f27ee8d3722d35ee0b38fa34e2969c332ec0c",
+      "goal": 47560004303,
+      "input": "ece1a42ca115022d35adb743c30f8e52ef27ddabc95f2160c936515b22177df4"
+    },
+    "k4g1p14": {
+      "base": "11655d2d69d020b03abde0baacfc21bfd2c5df07fa45a305be467dacfcfb67c4",
+      "goal": 47562743223,
+      "input": "011d156ac7fee155a9cf6ff0eccb48ff31212d245052588d05a0fc0f2bf94e35"
+    },
+    "k5g0p-14": {
+      "base": "34d5bb3a884d957539abb34587791ca0570a308485bc27010f99e9ec4f073694",
+      "goal": 63973702197,
+      "input": "22b9e08445d9559c255d2cd38cbe59ad89a2f51f790561d00ee4572512a780ce"
+    },
+    "k5g0p0": {
+      "base": "c810d889fc8378c361c2e24319c727683fe1cb64ff869337c88c21c6025c1b8e",
+      "goal": 63955814096,
+      "input": "c3a67c91b1ff3c2518a2432dbca5f6b9f5a254e353ef9d69ce09bc4888e6a436"
+    },
+    "k5g0p12": {
+      "base": "fdc193c5247a80cb788f25839407733e466dc82e9732c27fe3a74517916c7779",
+      "goal": 64016044117,
+      "input": "2325d7b4837d5f6ff84985e0d1ff5918696796415c47d1310653681caaaa1fd6"
+    },
+    "k5g0p14": {
+      "base": "be459fef40b18540655b963da43aed195ec234ae586c458d7e5a3ee7bd775a26",
+      "goal": 63973704178,
+      "input": "1fa5cad80d1ce695b644d4fad1b22c6bcc5acdd8d983c65a76d715add6118bc3"
+    },
+    "k5g1p-14": {
+      "base": "be5b484c4eb31ac3308864c9d198f4d08c7c96ea9f8f1b335d00c46edb846a7b",
+      "goal": 63683648483,
+      "input": "a155703ae6a933f3c77c40e3117bbdfdfd1cc795f9365fcfab0a701213ae10e1"
+    },
+    "k5g1p0": {
+      "base": "cd3874fd45c9a17e3463d7780ef444bff3a3c000b1bac8ea4f5b6572fa039cfc",
+      "goal": 63667076329,
+      "input": "b94be8b5bf0b953333ef0a51350563610114214ec4d804488730ff06307a384d"
+    },
+    "k5g1p12": {
+      "base": "2ceffbb2b9e0acac0361d7d5b713dabfd7e20795d8914e2822b16260662e1df1",
+      "goal": 63726702548,
+      "input": "12406cbcbee434ee8a373f73f356180fbec03fe7f986ae7eaecd416d0ef0eddf"
+    },
+    "k5g1p14": {
+      "base": "f7e34ebadc3ff293f59b572b9bf5f245d0e8448e90b226750465ec28f6af377a",
+      "goal": 63683175980,
+      "input": "3241c7123021baddf59c74127592792781f4914e8a5a44dd2b276cfd96582919"
+    }
+  }
+}

@@ -1,0 +1,1247 @@
+{
+  "AverageKernel": {
+    "imports": [
+      "AverageSinh",
+      "LBRound"
+    ],
+    "sha256": "070594936733782148e476268e00ce750156cb592af75cefd0ae941e829af8ad"
+  },
+  "AverageMain": {
+    "imports": [
+      "AverageKernel",
+      "LBEpsilon"
+    ],
+    "sha256": "31f0ab65c06417475f65e74f919d708a8fcbcc1cc49c0c682d89fb85b7826a3a"
+  },
+  "AveragePure": {
+    "imports": [
+      "AverageMain"
+    ],
+    "sha256": "7befe3630b2cf6f5e1a1bdaa0f40b29d15fe569bd95329d8e0977190e2b982ce"
+  },
+  "AverageSinh": {
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+      "Mathlib.Analysis.SpecialFunctions.Integrals",
+      "RowCost"
+    ],
+    "sha256": "a92db5b86c5ddde23fa8213c556ef5653b6c401d10323040a7d69a14dc0eb81f"
+  },
+  "BitJoin": {
+    "imports": [
+      "BitPages"
+    ],
+    "sha256": "05cf259779ce7550d7ec9164eaab04453aa1a9747efcde451e5f22d2bdd5ded8"
+  },
+  "BitPages": {
+    "imports": [
+      "PackedBatch"
+    ],
+    "sha256": "da3e5b12cb4aeb49b653a6e5e5097f39ac93c14640b5f66f5376b36e19bd285c"
+  },
+  "C3Chain": {
+    "imports": [
+      "C3Opt",
+      "C3Classic",
+      "CrossWeight"
+    ],
+    "sha256": "678ac4c57ddd0fcf19eaf1db47c23637fd16ff50222c7e3c237e28272cd4e599"
+  },
+  "C3Classic": {
+    "imports": [
+      "W61Final"
+    ],
+    "sha256": "4fc1882194cc81a71476082479f9c396c23c3cfee8528206a54daefe57cb20b7"
+  },
+  "C3Closed": {
+    "imports": [
+      "C3UpperFinal",
+      "C3Sites3",
+      "C3Sites4",
+      "C3Sites5"
+    ],
+    "sha256": "ba14bb15c82f7b0d062a3670056a4462dc40bed490c4d5a9868972bd280fc6fd"
+  },
+  "C3DirectPage": {
+    "imports": [
+      "C3RowUnroll",
+      "Lean.Elab.Command"
+    ],
+    "sha256": "b8395750135cf57304b0320546e0d56520ade8a3f2d495e72206739e5f98f7b1"
+  },
+  "C3Finite": {
+    "imports": [
+      "C3Pair"
+    ],
+    "sha256": "a5f291846f8902024678efa4204ecbe5d5c7637ae26d5bf79548cd675c514bdc"
+  },
+  "C3Fitted": {
+    "imports": [
+      "C3Opt",
+      "SharedObservation"
+    ],
+    "sha256": "fa46bdfd72a2bbd1c251374aaa1c4dfb1c803f4af7544fb768ab0df694601b4c"
+  },
+  "C3GJet": {
+    "imports": [
+      "C3Quot"
+    ],
+    "sha256": "878f13d9901bab24dbd277c056ecc54a497df7c28fe9ccac53af8f1e197b9f0a"
+  },
+  "C3Glue": {
+    "imports": [
+      "C3RowPacked",
+      "Lean.Elab.Command"
+    ],
+    "sha256": "1af22eb69ac410f12e9f11f01c154b35a40a2ae517c9bfd9e55bc01f176bbb70"
+  },
+  "C3Leibniz": {
+    "imports": [
+      "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+      "Mathlib.Data.Nat.Choose.Sum",
+      "LBPosterior"
+    ],
+    "sha256": "50cfea55cdafb797e5a8b13e0ef3c5a588b2926d88d2b4823066242e1783b76f"
+  },
+  "C3Link": {
+    "imports": [
+      "Intermediate",
+      "LBExpected"
+    ],
+    "sha256": "53c545b1db53c7115c011089cc06206f1ebb4c52da6b9347402c3d0e6f251013"
+  },
+  "C3LinkAssemble": {
+    "imports": [
+      "C3LinkKnots"
+    ],
+    "sha256": "340881e269d830768cba30cdd58a780a3a0731e0ef90920c02933b95da44f322"
+  },
+  "C3LinkAverage": {
+    "imports": [
+      "C3LinkPhase"
+    ],
+    "sha256": "f92a95a8f1ae4c2277ef96ec38d58b7b01feafad647e5d536e128dd5558f1081"
+  },
+  "C3LinkCase3": {
+    "imports": [
+      "C3RowData3",
+      "C3LinkCheck"
+    ],
+    "sha256": "14969ee19e371360914689152abc2fbc2b37bdd769a9c7220b5d6f0e2557c2b1"
+  },
+  "C3LinkCase4": {
+    "imports": [
+      "C3RowData4",
+      "C3LinkCheck"
+    ],
+    "sha256": "18dfb4f90faa6133c246540fb49d6b5494ac4b3450207c29fe40f10f508d6340"
+  },
+  "C3LinkCase5": {
+    "imports": [
+      "C3RowData5",
+      "C3LinkCheck"
+    ],
+    "sha256": "403813d15b0397594e87aeff23fb09cfda43c36cab63401c754ae20793dc541f"
+  },
+  "C3LinkCheck": {
+    "imports": [
+      "C3LinkAssemble",
+      "SourceWeights"
+    ],
+    "sha256": "2cb0f8ed31a46c00217febd7d5fbc2ffac107a8cc1ccfcea98606a3446dd6813"
+  },
+  "C3LinkChord": {
+    "imports": [
+      "C3LinkAverage"
+    ],
+    "sha256": "4e158a334770deffd2923973b48af85aa4f4d562121dbed2663642b4740936d2"
+  },
+  "C3LinkContact": {
+    "imports": [
+      "PhaseLift",
+      "ContactOrder",
+      "LBExpected"
+    ],
+    "sha256": "630358100cdd4bb7faf77fed2cb55a529b4f3f929359b67b5f8276668a651c01"
+  },
+  "C3LinkFloor": {
+    "imports": [
+      "C3LinkAssemble"
+    ],
+    "sha256": "dca261f7dacbef0f63e736becc758596d6680694de84cc2eae6a4abd6151c3c2"
+  },
+  "C3LinkFloor3": {
+    "imports": [
+      "C3LinkFloor",
+      "C3LinkCase3",
+      "C3RowPrice3"
+    ],
+    "sha256": "ff9ad8feaab73b0f42fb9611acc1340c0de2d7971a56ede5dd36df6ee6fa513d"
+  },
+  "C3LinkFloor4": {
+    "imports": [
+      "C3LinkFloor",
+      "C3LinkCase4",
+      "C3RowPrice4"
+    ],
+    "sha256": "41254ae27b3392d43ebebb306478ffdc646e0d18709b112e9395ee2ba71e6960"
+  },
+  "C3LinkFloor5": {
+    "imports": [
+      "C3LinkFloor",
+      "C3LinkCase5",
+      "C3RowPrice5"
+    ],
+    "sha256": "a61fe19bed6d92bec7bf5865875d141ded94106659272bb4c549d59b359698e2"
+  },
+  "C3LinkFourier": {
+    "imports": [
+      "C3LinkFourierCell"
+    ],
+    "sha256": "02635e1bc9046c8e323a7c4f4b865558f4a984c4012d543acae85171ea0f3297"
+  },
+  "C3LinkFourierCell": {
+    "imports": [
+      "C3LinkFourierPoly"
+    ],
+    "sha256": "e165550fa3bad25c7cd851955796ab8104e781ac95be10884ba9c74f286e2ff1"
+  },
+  "C3LinkFourierPoly": {
+    "imports": [
+      "PhaseLift",
+      "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+      "Mathlib.Tactic.IntervalCases"
+    ],
+    "sha256": "345f263f4d3fade9c00e8a5e7f628c529afd72ed365d258fa98d9baa0c058064"
+  },
+  "C3LinkGaussian": {
+    "imports": [
+      "C3Moment",
+      "C3LinkFloor"
+    ],
+    "sha256": "91fdc4f50702080c28da85505b340a1e8ed9234975f5c97d344e475308de83b9"
+  },
+  "C3LinkKnots": {
+    "imports": [
+      "C3LinkChord"
+    ],
+    "sha256": "d136ed2897ca85dad0022a02106d1eee78f3b8149312cae8c5e10643c86c9acd"
+  },
+  "C3LinkLift": {
+    "imports": [
+      "C3LinkMix"
+    ],
+    "sha256": "eabe4f406222c5c08e20f37db0f7c8e74a692e4eb88d1352eddb17506ed63f7c"
+  },
+  "C3LinkMix": {
+    "imports": [
+      "C3LinkSource",
+      "C3LinkReflect"
+    ],
+    "sha256": "a4e5b1bdb7c7de08557e67ad1a57647c8b533f370868db66dc7ccb08d5261a81"
+  },
+  "C3LinkPath": {
+    "imports": [
+      "C3LinkRecover"
+    ],
+    "sha256": "f144eb5d225029157e46e3f97da15979a3aa003c8252fe8bb70a7eac39c47a17"
+  },
+  "C3LinkPhase": {
+    "imports": [
+      "C3LinkLift",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic"
+    ],
+    "sha256": "7f69f6f700f54ecb88cb23b7cfdb41919db973c596242d553d15c02cafacc4be"
+  },
+  "C3LinkPhysical": {
+    "imports": [
+      "C3RowPhysical",
+      "C3LinkGaussian",
+      "C3LinkFourier"
+    ],
+    "sha256": "4d81bebcde87845942dd81ba114abb81f79f90cb94cd550c93d609e311859947"
+  },
+  "C3LinkRecover": {
+    "imports": [
+      "C3Link",
+      "C3LinkContact"
+    ],
+    "sha256": "3892f32c77948595cd4f635e93988b2adb880e2bee42c7b07a7593f78a93c772"
+  },
+  "C3LinkReflect": {
+    "imports": [
+      "C3LinkPath"
+    ],
+    "sha256": "dcc17a69603bcf429bc5e877a6fa2456f9770357a2409c86be8480dd5c496651"
+  },
+  "C3LinkRoots3": {
+    "imports": [
+      "C3LinkPhysical",
+      "C3RowK3G0P0Match",
+      "C3RowK3G0P14Match",
+      "C3RowK3G0P12Match",
+      "C3RowK3G0PM14Match",
+      "C3RowK3G1P0Match",
+      "C3RowK3G1P14Match",
+      "C3RowK3G1P12Match",
+      "C3RowK3G1PM14Match"
+    ],
+    "sha256": "5640d810909ec3f99cb278d79fb35193b1635c377d952f2c6e3bbc377d311bab"
+  },
+  "C3LinkRoots4": {
+    "imports": [
+      "C3LinkPhysical",
+      "C3RowK4G0P0Match",
+      "C3RowK4G0P14Match",
+      "C3RowK4G0P12Match",
+      "C3RowK4G0PM14Match",
+      "C3RowK4G1P0Match",
+      "C3RowK4G1P14Match",
+      "C3RowK4G1P12Match",
+      "C3RowK4G1PM14Match"
+    ],
+    "sha256": "c6a8a1dd4015c4317544bff732efc786f3f94070f0af3f0e7347c59f02dd7f51"
+  },
+  "C3LinkRoots5": {
+    "imports": [
+      "C3LinkPhysical",
+      "C3RowK5G0P0Match",
+      "C3RowK5G0P14Match",
+      "C3RowK5G0P12Match",
+      "C3RowK5G0PM14Match",
+      "C3RowK5G1P0Match",
+      "C3RowK5G1P14Match",
+      "C3RowK5G1P12Match",
+      "C3RowK5G1PM14Match"
+    ],
+    "sha256": "8ecd9b5069c40499c8644c12dbb518826ea0e26a94d5dd47985bad56fa010973"
+  },
+  "C3LinkSource": {
+    "imports": [
+      "C3LinkRecover",
+      "SourceBernstein",
+      "LBTranslate"
+    ],
+    "sha256": "2cb84042dea8ef2e97d7ef7919455040d28bc7af66c8ef2d85dd715e6fbec287"
+  },
+  "C3Mgf": {
+    "imports": [
+      "C3Leibniz"
+    ],
+    "sha256": "fb43ec42b7b3e964bf00bfcb26847d299b2596484f167ae4186c890838fbddaf"
+  },
+  "C3Mixture": {
+    "imports": [
+      "C3GJet"
+    ],
+    "sha256": "d157d9b7b9bb9e3685d9a697e02f4f49e2d9a8d900a710a1dfdbe71b5b1e5138"
+  },
+  "C3Moment": {
+    "imports": [
+      "C3Mixture",
+      "LBMeanSlope"
+    ],
+    "sha256": "292d0214df0f8b980fabe6024228158301ca9dfb47a72d8006d31431988ca1ec"
+  },
+  "C3Opt": {
+    "imports": [
+      "SmallLoss",
+      "JointCost",
+      "C3Finite"
+    ],
+    "sha256": "58860da8225cda09d313985591b99364814ecebc010eff5c104be2324a9dcb14"
+  },
+  "C3Pair": {
+    "imports": [
+      "LBMoment",
+      "CrossWeight"
+    ],
+    "sha256": "3f86b418f500a10793849c8616b7599a76b603e354fc6d3e2dcf5ec274e49824"
+  },
+  "C3Quot": {
+    "imports": [
+      "C3Mgf"
+    ],
+    "sha256": "abc9d19e020f7b5bd89fa5a681dab02ecf13aa29dd24aa3bfa1f1f8e8b9e46ee"
+  },
+  "C3Row": {
+    "imports": [
+      "RowProof"
+    ],
+    "sha256": "ab4d6f5a54cb007293ea7e0a0c4af91472acbbc306f4db3aac41ad607d1899df"
+  },
+  "C3RowAdjacent": {
+    "imports": [
+      "C3RowMass"
+    ],
+    "sha256": "89c54a255797c608ae4d8d513c3d22de9c617dc8cbd24617cfa4752db492c238"
+  },
+  "C3RowData3": {
+    "imports": [
+      "ContactK3"
+    ],
+    "sha256": "8dbfa816c06daef1c0295e26c4ef9cc1ae6928c1d985edc88133fe97df44ca65"
+  },
+  "C3RowData4": {
+    "imports": [
+      "ContactK4"
+    ],
+    "sha256": "a6cc9632198be58cc988ab7dcc1f8d605cd274d9cd1cf82f4939ec00f5b4e3b6"
+  },
+  "C3RowData5": {
+    "imports": [
+      "ContactK5"
+    ],
+    "sha256": "e6d2d42937fef4375b10c9908b362737e8320922ab56587377a6fcb7aebbdc09"
+  },
+  "C3RowFast": {
+    "imports": [
+      "C3Row",
+      "QuickProof"
+    ],
+    "sha256": "053f1bed020f117b980606f3de97fcd2376ed882ce657e7f61b6ec355ee5ee49"
+  },
+  "C3RowFee": {
+    "imports": [
+      "C3RowSample"
+    ],
+    "sha256": "c9b7ed037f7cc0a65bc8590f438f5e85f4df5279758d926fca72d3dcbcae5f28"
+  },
+  "C3RowInput": {
+    "imports": [
+      "C3RowAdjacent",
+      "C3RowMove"
+    ],
+    "sha256": "6d616688c468e9e3e84108c157f67aeb9dc8bf3429dad90810c1c172b010ae18"
+  },
+  "C3RowJoin": {
+    "imports": [
+      "BitJoin",
+      "C3RowFast"
+    ],
+    "sha256": "e4b690f71ce525a16bd13f97020dcb31bb128f233486e436383d1c6f35f1dbb6"
+  },
+  "C3RowK3G0P0Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "51cfe89d19603298dacdf358c77c0a6b16613a8e8bfc1674c89c9b61c6b5761e"
+  },
+  "C3RowK3G0P0Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor3",
+      "C3RowK3G0P0Base"
+    ],
+    "sha256": "6be97913eb8495318f9f86945d845f0bbb47b139db51fbf84885ea47c6b33403"
+  },
+  "C3RowK3G0P12Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "7d04231fd22df3ee15e48c69cdf53678e8bd355d2aa59b2cb19604a9f12357bd"
+  },
+  "C3RowK3G0P12Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor3",
+      "C3RowK3G0P12Base"
+    ],
+    "sha256": "76c90c87445466ba75c61ced14872c39725a2c7279c4736405131e3d439b7c6b"
+  },
+  "C3RowK3G0P14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "b83e1e6c2aad4d39cf9ec64018ce4ef8b9e49160cfc4a0afd4e5b033242c4896"
+  },
+  "C3RowK3G0P14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor3",
+      "C3RowK3G0P14Base"
+    ],
+    "sha256": "fdac9937ad3cabf219abd9db3a9c64a3f0f33d35358987e1e1a2044a5523fc36"
+  },
+  "C3RowK3G0PM14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "47f6b14903175f8334eb6e00e58c1d16e81478e4471af74ffb165dfd08115103"
+  },
+  "C3RowK3G0PM14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor3",
+      "C3RowK3G0PM14Base"
+    ],
+    "sha256": "dc74b468062d9845f091fd3d58b45e2ecc6313add0f335e151b9177b100ce4e0"
+  },
+  "C3RowK3G1P0Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "29e4470e73d0fb47dd6ad93e1b8038fcb69ea13f3d94df6a0bc953d3506383da"
+  },
+  "C3RowK3G1P0Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor3",
+      "C3RowK3G1P0Base"
+    ],
+    "sha256": "ad9827348ae02d61edf12cd44276bb7590b020a83fd4dd72e8bb5b2c82407c7c"
+  },
+  "C3RowK3G1P12Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "fb2185d0039591f0ed9896cf1be89221579d0c7a69a9bd98035596bda7647860"
+  },
+  "C3RowK3G1P12Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor3",
+      "C3RowK3G1P12Base"
+    ],
+    "sha256": "ae78e61f165ab7dfa62f63b2ef50c7b47e0d8a13ea1ad0a8f88b85b073bc32dc"
+  },
+  "C3RowK3G1P14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "71a7033dedbc66222f38d332003ef1d0e6cf1ffbd4988db9fa57712b35c6466f"
+  },
+  "C3RowK3G1P14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor3",
+      "C3RowK3G1P14Base"
+    ],
+    "sha256": "938e2fe0f7a2edbc7bf15092eb47351103324ebd1eac2a8c11ca0d50c6981545"
+  },
+  "C3RowK3G1PM14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "210efc4b90057bf6095bd86f4689d2ce8615c796bf2ef0670e326558bd470307"
+  },
+  "C3RowK3G1PM14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor3",
+      "C3RowK3G1PM14Base"
+    ],
+    "sha256": "8cff5f0ea1f07d568148cc4a4a92a3e67b57cb655603346be1177a098a8a2e4b"
+  },
+  "C3RowK4G0P0Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "886d0b3c610c61609252d80c719a0845d5f93e79d2f16fe338631aa45c11aa3f"
+  },
+  "C3RowK4G0P0Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor4",
+      "C3RowK4G0P0Base"
+    ],
+    "sha256": "c2e134f8989ab2f3e987b4de9104ed82c34dd44ea3580fe454e96bb3487fb458"
+  },
+  "C3RowK4G0P12Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "392b82aed726ba8071c4a377b0a977c9146cf5303f4bd44da22151a54d689ec7"
+  },
+  "C3RowK4G0P12Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor4",
+      "C3RowK4G0P12Base"
+    ],
+    "sha256": "85a19e0cba12d8b064f64f2fe0b9add49e5ed1c4ef1cb0a0812f3fe82837c570"
+  },
+  "C3RowK4G0P14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "fe553147eb120f2c16f0819ebc5736d46690e8801f9c8f52c6275f98862b6391"
+  },
+  "C3RowK4G0P14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor4",
+      "C3RowK4G0P14Base"
+    ],
+    "sha256": "cc637c6c72f7684323c4e34208a05ade401fa5f4725a9a86d96b55ea48c325c5"
+  },
+  "C3RowK4G0PM14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "95835abbddb2f655b25fabd5366e27d03d5fea32fa996260699264ba59de302a"
+  },
+  "C3RowK4G0PM14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor4",
+      "C3RowK4G0PM14Base"
+    ],
+    "sha256": "2d9cd70d60feb6d1a3b65c5f33f8102824925b86c5a869e7dfc9defe17869bf6"
+  },
+  "C3RowK4G1P0Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "f819a2224b239884548a6f860ed2f9df77ab5111f4cfde645975535bd9d79f14"
+  },
+  "C3RowK4G1P0Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor4",
+      "C3RowK4G1P0Base"
+    ],
+    "sha256": "9b07ed98101e82c1f33b8fb9fcc2f7a18e0d1dc7ea60ff2b16bcbdca2314dd98"
+  },
+  "C3RowK4G1P12Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "5847c5ab55357499407ebf76db3f27ee8d3722d35ee0b38fa34e2969c332ec0c"
+  },
+  "C3RowK4G1P12Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor4",
+      "C3RowK4G1P12Base"
+    ],
+    "sha256": "269e249f55a6d5b0fb8b1ffeb2bf8f663b381e73743a1ae263e7429eeff95932"
+  },
+  "C3RowK4G1P14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "11655d2d69d020b03abde0baacfc21bfd2c5df07fa45a305be467dacfcfb67c4"
+  },
+  "C3RowK4G1P14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor4",
+      "C3RowK4G1P14Base"
+    ],
+    "sha256": "4f7752d9d543742b0ac7f1bfcf15e6ecd073c251bdaa93650297349a8626bfd8"
+  },
+  "C3RowK4G1PM14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "15c574ed3a3f4c609d5d9f3e2c15dd8ad8b9e5dd6325bacec2a2f7ee9b5a84f6"
+  },
+  "C3RowK4G1PM14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor4",
+      "C3RowK4G1PM14Base"
+    ],
+    "sha256": "4755c12c65e3a09ad45ed48e4c6dc7dc17dbb1a44e8d2f9e24257e45f11f8577"
+  },
+  "C3RowK5G0P0Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "c810d889fc8378c361c2e24319c727683fe1cb64ff869337c88c21c6025c1b8e"
+  },
+  "C3RowK5G0P0Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor5",
+      "C3RowK5G0P0Base"
+    ],
+    "sha256": "940386c2c313b7772f71eaf4c75cf2295c0c0a82df30650a3f8c87602e6a9b2b"
+  },
+  "C3RowK5G0P12Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "fdc193c5247a80cb788f25839407733e466dc82e9732c27fe3a74517916c7779"
+  },
+  "C3RowK5G0P12Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor5",
+      "C3RowK5G0P12Base"
+    ],
+    "sha256": "27cf01351a9533119965a5dcc764bc0fef3a1e1c7da05cd08ee76c3091b92890"
+  },
+  "C3RowK5G0P14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "be459fef40b18540655b963da43aed195ec234ae586c458d7e5a3ee7bd775a26"
+  },
+  "C3RowK5G0P14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor5",
+      "C3RowK5G0P14Base"
+    ],
+    "sha256": "23a2a9db191c25e0efc3267e08ac256a93440487f1ca6d0d47beb2eabf48ebf9"
+  },
+  "C3RowK5G0PM14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "34d5bb3a884d957539abb34587791ca0570a308485bc27010f99e9ec4f073694"
+  },
+  "C3RowK5G0PM14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor5",
+      "C3RowK5G0PM14Base"
+    ],
+    "sha256": "c653896e47ffe0d548d6cd0f4ff2ccd5b4f605bb2c478c6374a6e678ef1b6f4d"
+  },
+  "C3RowK5G1P0Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "cd3874fd45c9a17e3463d7780ef444bff3a3c000b1bac8ea4f5b6572fa039cfc"
+  },
+  "C3RowK5G1P0Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor5",
+      "C3RowK5G1P0Base"
+    ],
+    "sha256": "4a9e01d53a44f953e2c460eb5d66775689c1fcac8752d1c8b82ed1a45e24c2c4"
+  },
+  "C3RowK5G1P12Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "2ceffbb2b9e0acac0361d7d5b713dabfd7e20795d8914e2822b16260662e1df1"
+  },
+  "C3RowK5G1P12Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor5",
+      "C3RowK5G1P12Base"
+    ],
+    "sha256": "c42e4861d67870991657f2f30ef8ecf0d3fe83aa89b289ea80a825a3696f5339"
+  },
+  "C3RowK5G1P14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "f7e34ebadc3ff293f59b572b9bf5f245d0e8448e90b226750465ec28f6af377a"
+  },
+  "C3RowK5G1P14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor5",
+      "C3RowK5G1P14Base"
+    ],
+    "sha256": "ec500e4aa11ed7d8876b119f60e72175f48c86df819e33c0ea895a77a952f54f"
+  },
+  "C3RowK5G1PM14Base": {
+    "imports": [
+      "C3RowUnroll"
+    ],
+    "sha256": "be5b484c4eb31ac3308864c9d198f4d08c7c96ea9f8f1b335d00c46edb846a7b"
+  },
+  "C3RowK5G1PM14Match": {
+    "imports": [
+      "C3RowInput",
+      "C3LinkFloor5",
+      "C3RowK5G1PM14Base"
+    ],
+    "sha256": "3de7a9b839e9f3cb1d6cd800cc123ec546d570ea6ec349391a5c88d765136dea"
+  },
+  "C3RowLink": {
+    "imports": [
+      "C3RowFee",
+      "C3LinkPath"
+    ],
+    "sha256": "8910a954f4ab63c841b966c61a2c295d5850af7c3af7c5788a36616f767676ca"
+  },
+  "C3RowMass": {
+    "imports": [
+      "C3RowPrice",
+      "C3RowPhysical"
+    ],
+    "sha256": "2ca924a77c2db7c071176817aad0d1ac9ce1544bf889960d6f55398f3b40d774"
+  },
+  "C3RowMove": {
+    "imports": [
+      "C3RowMass"
+    ],
+    "sha256": "9c593e68c316ef1130a25b48cd963e39b1a422d3879911fe83a70795b1b23b4b"
+  },
+  "C3RowPacked": {
+    "imports": [
+      "C3RowJoin"
+    ],
+    "sha256": "0e7b8c4fc567817f702bc73bf0706c71d774f96a8c647ddede43c28bffb5f69c"
+  },
+  "C3RowPhysical": {
+    "imports": [
+      "C3RowLink"
+    ],
+    "sha256": "20c3854fc14065af1b123d057947cad5258dbdea688bb098e10e699d77ece1cc"
+  },
+  "C3RowPrice": {
+    "imports": [
+      "C3RowFee"
+    ],
+    "sha256": "267b669415b777af92511e58ce4aee7d790b62d03dbc8590b9f76e2b5b89fd08"
+  },
+  "C3RowPrice3": {
+    "imports": [
+      "C3RowData3",
+      "C3RowPrice"
+    ],
+    "sha256": "f009d4bfbf0b252a4a2b11c7cac92f7da480d32ff9979d3c1c3f960951d4f35a"
+  },
+  "C3RowPrice4": {
+    "imports": [
+      "C3RowData4",
+      "C3RowPrice"
+    ],
+    "sha256": "06f54777786f217c9571c169ecb98f0310d05e8e61ca1159b9eca6f23fd4ef53"
+  },
+  "C3RowPrice5": {
+    "imports": [
+      "C3RowData5",
+      "C3RowPrice"
+    ],
+    "sha256": "7e7774bbbdc389f308d27da15ca980c9de51b8f14158df062774d2f54b28748f"
+  },
+  "C3RowSample": {
+    "imports": [
+      "C3Row",
+      "RowSampled"
+    ],
+    "sha256": "fffe600a03cceb6e279b120b67d988f34d9237154010ddaaea236ae197e898c9"
+  },
+  "C3RowUnroll": {
+    "imports": [
+      "C3RowFast"
+    ],
+    "sha256": "69ccbdc83cad678681a2428bc3aecae333a66f7e398a88fb12d6d3e1616fab77"
+  },
+  "C3Sites3": {
+    "imports": [
+      "C3LinkRoots3",
+      "C3RowK3G0P0Root",
+      "C3RowK3G0P14Root",
+      "C3RowK3G0P12Root",
+      "C3RowK3G0PM14Root",
+      "C3RowK3G1P0Root",
+      "C3RowK3G1P14Root",
+      "C3RowK3G1P12Root",
+      "C3RowK3G1PM14Root"
+    ],
+    "sha256": "b6514104cd45e5f358a3991dab6157baf16627f5cead4cde8bb79ad151c58d03"
+  },
+  "C3Sites4": {
+    "imports": [
+      "C3LinkRoots4",
+      "C3RowK4G0P0Root",
+      "C3RowK4G0P14Root",
+      "C3RowK4G0P12Root",
+      "C3RowK4G0PM14Root",
+      "C3RowK4G1P0Root",
+      "C3RowK4G1P14Root",
+      "C3RowK4G1P12Root",
+      "C3RowK4G1PM14Root"
+    ],
+    "sha256": "516a662dd555ff246e59d6af1c6fc9986e7fd276e05a37b417929581efd4f14a"
+  },
+  "C3Sites5": {
+    "imports": [
+      "C3LinkRoots5",
+      "C3RowK5G0P0Root",
+      "C3RowK5G0P14Root",
+      "C3RowK5G0P12Root",
+      "C3RowK5G0PM14Root",
+      "C3RowK5G1P0Root",
+      "C3RowK5G1P14Root",
+      "C3RowK5G1P12Root",
+      "C3RowK5G1PM14Root"
+    ],
+    "sha256": "c4833be7db043645b73649d8c3cc2b9217b534695d85d49aed88523890e770fe"
+  },
+  "C3Slope": {
+    "imports": [
+      "C3Fitted",
+      "DensityLimits"
+    ],
+    "sha256": "8343343e00a325481922da425cd9ef7351427f569ef7fa71d80e9144eb020d3c"
+  },
+  "C3Upper": {
+    "imports": [
+      "C3LinkAverage",
+      "AveragePure",
+      "KernelBound",
+      "Projected"
+    ],
+    "sha256": "5d7c63687463b20f0634d133bddfc589c38c5a7f0d0e9fc88b7d4d58ede6d1fa"
+  },
+  "C3UpperCases": {
+    "imports": [
+      "C3UpperTotal",
+      "ContactK3",
+      "ContactK4",
+      "ContactK5"
+    ],
+    "sha256": "2655832d8d36e522aa02d138962261f29a87f0c52ec8c621017a5475c3be5317"
+  },
+  "C3UpperConv": {
+    "imports": [
+      "C3UpperKernel"
+    ],
+    "sha256": "038d255a669ba5d492e2af578d45cf0e52265447c7ab4f5069df3b930f6464f8"
+  },
+  "C3UpperCross": {
+    "imports": [
+      "C3UpperStein"
+    ],
+    "sha256": "c8d38de6258c997fec77560287b607086ae6288f891c559e306dcdde31e22335"
+  },
+  "C3UpperFinal": {
+    "imports": [
+      "C3UpperFit",
+      "C3UpperCases",
+      "C3Slope",
+      "C3Chain",
+      "C3LinkRoots3",
+      "C3LinkRoots4",
+      "C3LinkRoots5"
+    ],
+    "sha256": "ee21b7496f9e687a183f8f16c4d16815ed28103f61d9f944aadb8970fee3dadd"
+  },
+  "C3UpperFit": {
+    "imports": [
+      "C3UpperTotal"
+    ],
+    "sha256": "8e0327496d5f5e424cbda458fdb823cd7dd3058a0467002dce2f49a5050e8ac1"
+  },
+  "C3UpperKernel": {
+    "imports": [
+      "C3Upper"
+    ],
+    "sha256": "59944b51be2c2d49f5bddf9221bf0425e81d4bbe1dc4c1b40b7ab8e319f96a48"
+  },
+  "C3UpperSite": {
+    "imports": [
+      "C3UpperCross"
+    ],
+    "sha256": "0669bf8c6a93ab745267f1c51adfe80237d44aab5d175bffcbf1e2a91594f334"
+  },
+  "C3UpperStein": {
+    "imports": [
+      "C3UpperConv",
+      "LBMeanSlope"
+    ],
+    "sha256": "53f30b375cc8acb7c341f53305245875f76c29417e3ee7e553927da372028858"
+  },
+  "C3UpperTotal": {
+    "imports": [
+      "C3UpperSite"
+    ],
+    "sha256": "bb521a7c3364b20e14ea0900d2003bb3a0550c086ded5a583c879feb99f38069"
+  },
+  "ContactK3": {
+    "imports": [
+      "Projected"
+    ],
+    "sha256": "c959aa551cc5c1a25948b08a39a474ede95cf09e2940684a1646c3dee0787b00"
+  },
+  "ContactK4": {
+    "imports": [
+      "Projected"
+    ],
+    "sha256": "293e11a8aed45de0cbae6ee114815bf11824aad1de7d82d1ec5098adce2f064e"
+  },
+  "ContactK5": {
+    "imports": [
+      "Projected"
+    ],
+    "sha256": "9eb7ae3d4f0ba5b2eacc21bde05bb048357921e991c058f8d2b76015fad44728"
+  },
+  "ContactOrder": {
+    "imports": [
+      "GaussianGrid"
+    ],
+    "sha256": "d379708749eb24ec9eefb61b98cb544020b8f331a41f650f227ca7fcadc4e48f"
+  },
+  "CrossWeight": {
+    "imports": [
+      "ContactK3",
+      "ContactK4",
+      "ContactK5"
+    ],
+    "sha256": "8532c99c2210d0dd01623cab93d3132983e2c9da6d33ff406cf5cea49bb8ab65"
+  },
+  "FastKernel": {
+    "imports": [
+      "RowProof"
+    ],
+    "sha256": "83f548bcc3c78ee7b5a6d6ef193864561ca6226ed71c550ff2c9eadddd17468d"
+  },
+  "FastProof": {
+    "imports": [
+      "FastKernel"
+    ],
+    "sha256": "64e0d6b2dd520b0d7ca7570ee5f20418ae6d59c1c116219e3fee57b6ecfdb45f"
+  },
+  "GaussianGrid": {
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Exp",
+      "Mathlib.Data.Real.Pi.Bounds",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.GCongr"
+    ],
+    "sha256": "df8efc036769bde4f084bfc9c7afa6ddb064f69ceead6acf18138ba224ee7070"
+  },
+  "Intermediate": {
+    "imports": [
+      "ContactOrder"
+    ],
+    "sha256": "4a664d0ff0c5d49fad72b054640cc2f498d46f7706f943685623560258d372ab"
+  },
+  "KernelBound": {
+    "imports": [
+      "PhaseLift"
+    ],
+    "sha256": "9703fc832dc0cb3266484310937f5e53e98d522d2c2cd6c045e20eebac16f62e"
+  },
+  "LBEpsilon": {
+    "imports": [
+      "LBRound",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic"
+    ],
+    "sha256": "41b278e6fcd2864e71e21653a23b4e83a86ee00777e4d8937f06f6dc3c996b74"
+  },
+  "LBExpected": {
+    "imports": [
+      "LBModel"
+    ],
+    "sha256": "f26c0062cfd5c3604941028b235ec6ee025071480c90e86091c67b10cefe6055"
+  },
+  "LBHermite": {
+    "imports": [
+      "LBExpected",
+      "Mathlib.MeasureTheory.Integral.IntegralEqImproper"
+    ],
+    "sha256": "dc92bc02b56a2e430501639ff5976876bfdf7e5bfd2a6462d58e83410881f3e7"
+  },
+  "LBMean": {
+    "imports": [
+      "LBPosterior"
+    ],
+    "sha256": "6a835356869a197f62b1aa07927629af7ed92c92014d48011a00d60fed948e99"
+  },
+  "LBMeanSlope": {
+    "imports": [
+      "LBMean"
+    ],
+    "sha256": "61cdc48a963c71e1b007a57374348ef2d81d929c1782d2c2c9a6b6177a213114"
+  },
+  "LBModel": {
+    "imports": [
+      "GaussianGrid",
+      "Mathlib.Probability.Distributions.Gaussian",
+      "Mathlib.MeasureTheory.Integral.Prod"
+    ],
+    "sha256": "3e24936248fb234808402ea2091330b1505b1ab22351bb86c853d6cb56ce7d6a"
+  },
+  "LBMoment": {
+    "imports": [
+      "LBExpected"
+    ],
+    "sha256": "be260f9836e008798978e4d28651a1fba7e53a8649c0c32fcc40e13227aa80d4"
+  },
+  "LBPosterior": {
+    "imports": [
+      "LBHermite",
+      "RowCost"
+    ],
+    "sha256": "572d8df57df4c9229721750374a9a7824d88c8258ab06de3ea025d9c8b8d6576"
+  },
+  "LBRound": {
+    "imports": [
+      "LBScore",
+      "LBTranslate",
+      "LatticeTotal"
+    ],
+    "sha256": "449836b5d26a29a7ceb76d6a8045dedef911897229572231f61a82141842e145"
+  },
+  "LBScore": {
+    "imports": [
+      "LBPosterior"
+    ],
+    "sha256": "e76f3fce5f3bf9b027b487370a69f8916c43634d3274e5e214645c42de205417"
+  },
+  "LBSort": {
+    "imports": [
+      "LBModel"
+    ],
+    "sha256": "c9db0eaf07c9e1e2d2673c6efb7dccc7f9188e6d327254ef551567ad06cb6d2d"
+  },
+  "LBTranslate": {
+    "imports": [
+      "LBExpected",
+      "LBSort"
+    ],
+    "sha256": "4443d5a390e101c95d6f11abf78f66edc7b50d077f488876642cfdc1a4d76d4f"
+  },
+  "LatticeCost": {
+    "imports": [
+      "LatticePath",
+      "SamplePsi",
+      "RowSampled"
+    ],
+    "sha256": "6da8c3e476466360f118b2e31d85daa6aff44775e9d6e950c0a9787a19b499e2"
+  },
+  "LatticePath": {
+    "imports": [
+      "RowHistory",
+      "GaussianGrid"
+    ],
+    "sha256": "ddeb144766afdd3fdf28112257cefad316d5ef20d56482c32df0d63d426a2061"
+  },
+  "LatticeTotal": {
+    "imports": [
+      "LatticeCost",
+      "LBSort"
+    ],
+    "sha256": "1e93c8b2374186bd6bd7470884843018fca32af0ec356f5c7de57b749903632f"
+  },
+  "LocalChecks": {
+    "imports": [
+      "GaussianGrid"
+    ],
+    "sha256": "53049d34440ea1883fcd2ec87d62f1e75892690269651b1cfe076189d5107c86"
+  },
+  "PackedBatch": {
+    "imports": [
+      "RowDAG"
+    ],
+    "sha256": "174e56196008902c940df104759fe1c2faa736c07a16bf77b0b6add990b38539"
+  },
+  "PhaseLift": {
+    "imports": [
+      "GaussianGrid"
+    ],
+    "sha256": "ff9281011fd1dcb2933ce0133fedf66043be57396bcd8c6a86f2d40b6c1f135f"
+  },
+  "Projected": {
+    "imports": [
+      "PhaseLift"
+    ],
+    "sha256": "3e89d20f05e5c131aec22a07c37591342dd5440d62021db0c7da82eaf282156a"
+  },
+  "Quick": {
+    "imports": [
+      "BitPages"
+    ],
+    "sha256": "f4d59a35594cfc5cc4f9bbb4477788f54df9d20ee5fe72def8470dc89d238c7c"
+  },
+  "QuickProof": {
+    "imports": [
+      "Quick"
+    ],
+    "sha256": "daed59f83416150cd784d1bdb6c50a388731451ef54f5650457e4f3edcc1f4d2"
+  },
+  "RowCost": {
+    "imports": [
+      "GaussianGrid"
+    ],
+    "sha256": "4b623759e0f98cb99fcd4fca46886543948ddde18b428abcee57b05720bfbd3f"
+  },
+  "RowDAG": {
+    "imports": [
+      "FastProof"
+    ],
+    "sha256": "7166b9e742a42eb4e700392628cc09651c3c4efeea7aafdb1e1f24a34d1511ec"
+  },
+  "RowHistory": {
+    "imports": [
+      "RowProof"
+    ],
+    "sha256": "acd683fdb5682de64c914073e4e8cb26eb44ed9e83ae455e462b5637e5cfbaf0"
+  },
+  "RowPotential": {
+    "imports": [
+      "LocalChecks",
+      "RowHistory"
+    ],
+    "sha256": "9ef310e88513cbc2b04818e25be6ec9c5f459492313707cdd7d694403db3a28e"
+  },
+  "RowProof": {
+    "imports": [
+      "Std"
+    ],
+    "sha256": "122d9b7ca41ea5c455aed297cfe0fc073def70271189137ed77b0b1414c202f8"
+  },
+  "RowSampled": {
+    "imports": [
+      "RowPotential"
+    ],
+    "sha256": "d15854cbed4373e0866644a6eb60ad12923d0fd40a95020a3adb1430ffbe4b05"
+  },
+  "SampleBound": {
+    "imports": [
+      "SampleExp"
+    ],
+    "sha256": "7b978babbff14ee9de71c47a98fddae9539fbc1ef306af1a64c4893fb50922bc"
+  },
+  "SampleExp": {
+    "imports": [
+      "GaussianGrid"
+    ],
+    "sha256": "6fc8c29c5ade79491365d54b78876b80104665105458a8b47ba9fcd3dd28c275"
+  },
+  "SampleGrid": {
+    "imports": [
+      "SampleBound",
+      "RowProof"
+    ],
+    "sha256": "a1e3587cf62289b1b9ec2d368a94e00ec73a26aab6ed172faf766f5795c524b0"
+  },
+  "SamplePsi": {
+    "imports": [
+      "LBModel",
+      "SampleGrid",
+      "RowHistory"
+    ],
+    "sha256": "a4817648030f941324f70a965663d1ff0728dafc8b8c93efb8e312a86a63b851"
+  },
+  "SourceBernstein": {
+    "imports": [
+      "LBModel",
+      "RowCost",
+      "Mathlib.Analysis.SpecialFunctions.Integrals",
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue"
+    ],
+    "sha256": "bd47125d869705d64e428f231f31849fbb72050c6c35c856a88d881eead3cf31"
+  },
+  "SourceWeights": {
+    "imports": [
+      "SourceBernstein",
+      "TailGrid"
+    ],
+    "sha256": "8d0641510d53e6083cc91f5c1ca0fc587add5eda9798c6824cad45f61365c75a"
+  },
+  "TailGrid": {
+    "imports": [
+      "GaussianGrid"
+    ],
+    "sha256": "cff64b89edc577d2eb3630e99c309d4fd5fd13df0b770ab6512a7d3a7c9f400e"
+  }
+}

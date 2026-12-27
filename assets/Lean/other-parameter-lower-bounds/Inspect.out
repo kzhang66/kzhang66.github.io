@@ -1,0 +1,12 @@
+ContactsV3.lower3 : 0.3127834805198 < (Four.optimum (3 / 10)).toReal
+'ContactsV3.lower3' depends on axioms: [propext, Classical.choice, Quot.sound]
+ContactsV3.lower4 : 0.4739682537791 < (Four.optimum (4 / 10)).toReal
+'ContactsV3.lower4' depends on axioms: [propext, Classical.choice, Quot.sound]
+ContactsV3.lower5 : 0.6353741076769 < (Four.optimum (5 / 10)).toReal
+'ContactsV3.lower5' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Four.optimum : ℝ → ENNReal :=
+fun k => ⨅ f, ⨅ (_ : Measurable f), ⨅ g, ⨅ (_ : Measurable g), Four.expected k f g
+def Four.expected : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ENNReal :=
+fun k f g =>
+  ∫⁻ (p : ℝ × ℝ),
+    ENNReal.ofReal (Four.loss k f g p) ∂(ProbabilityTheory.gaussianReal 0 25).prod (ProbabilityTheory.gaussianReal 0 1)

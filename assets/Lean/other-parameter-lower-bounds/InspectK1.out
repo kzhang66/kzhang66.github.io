@@ -1,0 +1,22 @@
+Lean 4.19.0 (commit 6caaee842e94), x86_64 Linux
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Root module C3ProfResult
+Project modules in the transitive import closure    12804
+Project modules recompiled with matching digests   12804
+Transfer modules included in that count            11119
+External modules in the transitive import closure   3890
+Final reimport and decimal check exit code             0
+
+Each project module was recompiled from source and compared with the
+object in the final import. The per-module comparisons used previously
+checked imports. A fresh process checked the theorem and decimal form.
+The following output is the relevant excerpt of that import audit.
+
+ContactsV3.Hats.Check.strict_k1 : 523036481898 / 10 ^ 13 < (Four.optimum (1 / 10)).toReal
+'ContactsV3.Hats.Check.strict_k1' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Four.optimum : ℝ → ENNReal :=
+fun k => ⨅ f, ⨅ (_ : Measurable f), ⨅ g, ⨅ (_ : Measurable g), Four.expected k f g
+def Four.expected : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ENNReal :=
+fun k f g =>
+  ∫⁻ (p : ℝ × ℝ),
+    ENNReal.ofReal (Four.loss k f g p) ∂(ProbabilityTheory.gaussianReal 0 25).prod (ProbabilityTheory.gaussianReal 0 1)

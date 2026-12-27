@@ -1,0 +1,17 @@
+{
+  "classic": "k = 0.2, sigma = 5",
+  "closure_sha256": "bb58c6f1f98fdae224a05805c4d14aa2704d5e6790342cbbadf0c726355db645",
+  "counts": {
+    "e19": 1678,
+    "src": 8451,
+    "v14": 5770
+  },
+  "entries": [
+    "DensityLimits",
+    "JointCost",
+    "SharedObservation",
+    "SmallLoss",
+    "W61Final"
+  ],
+  "manifest_sha256": "600c41d06eec969bafc92b821797a5ed50bbd58c6b1d5993d76eb52bdc75fa8d"
+}

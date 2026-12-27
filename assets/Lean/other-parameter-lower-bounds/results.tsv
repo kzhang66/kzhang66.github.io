@@ -1,0 +1,5 @@
+k	sigma	relation	lower_bound	declaration
+0.1	5	>	0.0523036481898	ContactsV3.Hats.Check.strict_k1
+0.3	5	>	0.3127834805198	ContactsV3.lower3
+0.4	5	>	0.4739682537791	ContactsV3.lower4
+0.5	5	>	0.6353741076769	ContactsV3.lower5
