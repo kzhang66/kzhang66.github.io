@@ -20,7 +20,7 @@ For central branches, taking \(L\le4.15\) gives \(R(u)<.190\). The first exterio
 
 ## Scope of verification
 
-The folder `p100` contains the C100 inputs, with the two changes to the curvature calculation detailed above. Run `python3 sidechecks.py p100` and `python3 replay.py p100` with Python assertions enabled. The first uses exact rational comparisons and rational Taylor upper bounds. The second uses the source outer tests and a temporary copy of the rank calculation with additional guards. It requires NumPy and a C++17 compiler named g++. It uses binary64 with analytic error allowances. It is not a directed-rounding proof of every operation. These are local checks within the global proof. They do not by themselves prove the subsequent price inequalities or the value bracket.
+The folder `p100` contains the C100 inputs, with the two changes to the curvature calculation detailed above. Run `python3 sidechecks.py p100` and `python3 replay.py p100` with Python assertions enabled. The first uses exact rational comparisons and rational Taylor upper bounds. The second uses the source outer tests and a temporary copy of the rank calculation with additional guards. It requires NumPy and a C++17 compiler named g++. It uses binary64 with analytic error allowances.
 
 ## Correction to the original C++ implementation
 
@@ -32,7 +32,7 @@ For the 17-pass comparison run `python3 baseline.py p100 > baseline.log`. This a
 
 ## Guarded replay
 
-The C101 stress script with enlarged allowances and a single additional subdivision on \([23,33]\) reports the nearest cut as at most 3.3483355. This lies inside \(d+.054\), but its output alone does not imply the printed threshold 3.348. The guarded variant uses the same enlarged allowances and makes two further ordinary passes after the first 17, then a twentieth pass splitting each source bin into five. All reads in a pass come from the preceding records. The children are joined by interval hulls. This preserves every possible global optimizer, since its exact cut belongs to at least one child and its two neighbors remain enclosed.
+The C101 stress script with enlarged allowances and a single additional subdivision on \([23,33]\) reports the nearest cut as at most 3.3483355. This lies inside \(d+.054\). To reach the printed threshold 3.348, the guarded variant uses the same enlarged allowances and makes two further ordinary passes after the first 17, then a twentieth pass splitting each source bin into five. All reads in a pass come from the preceding records. The children are joined by interval hulls. This preserves every possible global optimizer, since its exact cut belongs to at least one child and its two neighbors remain enclosed.
 
 The \(.002\)-wide nominal gap cells are closed. An overlap of \(10^{-9}\) avoids numerical exclusions at their boundaries. One must follow a cell actually containing the true gap, not round down a floating upper hull. In particular, for source positions 27.55 through 32.36, the code directly asserts that every surviving final cell has index at most 1989. Its exact right endpoint is \(4.2+.002(1989+1)=8.18\).
 

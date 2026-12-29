@@ -34,7 +34,7 @@ The output of `sh quick.sh`, in `quick.txt`, is identical to `checks/packaged/qu
 
 ## The other commands of the package README
 
-The remaining commands of the Reproduction section of the package README were run on the same day in a fresh working copy of this revision.
+The remaining commands of the Reproduction section of the package README were run in a fresh working copy of this revision.
 
 | File | Command | Seconds | Comparison with the archived transcript |
 |---|---|---|---|

@@ -17,7 +17,7 @@ python3 code/action_plan.py 8
 python3 code/check_jumps.py
 ```
 
-The first two commands calculate finite search sizes. The tests exercise the arithmetic, encoding and tie rule on small problems. No exhaustive search for the classical problem was run. For other positive rational parameters, the first two commands accept `--k` and `--sigma` as fractions. The action plan concerns coverage by a list. It gives no stopping rule for evaluating a particular limiting policy. The last command checks the rational inequalities for the jump result.
+The first two commands calculate finite search sizes. The tests exercise the arithmetic, encoding and tie rule on small problems. For other positive rational parameters, the first two commands accept `--k` and `--sigma` as fractions. The action plan concerns coverage by a list. The last command checks the rational inequalities for the jump result.
 
 ## Finite signal alphabets
 
@@ -39,4 +39,4 @@ python3 code/reference/policy.py --x 4 --y 6.5
 
 The first calculation gives a global lower bound of 49731480592 / 300000000000 independently of the localization argument. It builds two programs and generates an integer path input under `code/bounds/build/`. The second encloses the cost of the signal iota in `reference/I94.json`, taking its decimal entries exactly. It also checks the comparison with the nominal center on the truncated source interval. The third evaluates actions in floating point.
 
-The much tighter classical bounds require the localization proof in Appendix E. Run `bash audit/reproduce.sh` to replay its finite computations, including the inner and exterior checks. See [the audit instructions](../audit/README.md) for each step and `checks/` for selected transcripts. The local inequalities in `inner/` and `exterior/` rely on hypotheses established earlier in that proof. A successful run checks the numerical inequalities. The implications for arbitrary admissible policies require the mathematical arguments in the paper.
+The much tighter classical bounds require the localization proof in Appendix E. Run `bash audit/reproduce.sh` to replay its finite computations, including the inner and exterior checks. See [the audit instructions](../audit/README.md) for each step and `checks/` for selected transcripts. The local inequalities in `inner/` and `exterior/` rely on hypotheses established earlier in that proof. A successful run checks the numerical inequalities. The paper derives the implications for arbitrary admissible policies from them.

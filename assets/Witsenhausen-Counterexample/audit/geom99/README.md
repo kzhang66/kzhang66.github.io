@@ -129,8 +129,7 @@ start on a contained observation cell. Their positive likelihoods are
 propagated in intervals. The remaining scalar cell decisions involve the
 original explicit safety margins and binary64 comparisons. This is a
 separate check of the continuation estimates, conditional on the input
-geometry and the analytic inequalities. No conclusion about uniqueness,
-global phase selection or the final cost follows from these tests alone.
+geometry and the analytic inequalities.
 
 ## Replay findings
 

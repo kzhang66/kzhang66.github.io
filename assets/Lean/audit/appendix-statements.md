@@ -1,6 +1,6 @@
 # Appendix statements and their Lean theorems
 
-This table lists 29 numbered statements of Appendices A to E of the paper together with the Lean theorems that state them. Each theorem is in the v14 archive, has no hypotheses beyond those of the printed statement, and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
+This table lists 29 numbered statements of Appendices A to E of the paper together with the Lean theorems that state them. Each theorem is in the first v14 archive, has no hypotheses beyond those of the printed statement, and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 For each row the Lean declaration and the definitions it uses were read, and hypotheses, constants and conclusions were compared with `main.tex` (the 187-page v14). Where the two differ, the Lean statement is the stronger or more explicit one, and the difference is noted. Prefix each declaration with `Wits.Gaussian.`; the module is given in parentheses.
 

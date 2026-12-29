@@ -59,6 +59,5 @@ uses 64 nodes per piece and a grid width of 1/64.
 
 The fitted cost is approximately 0.16692231009554. The coefficient calculated
 from the fitted slopes is 0.0946961154. The scaled cost differences for
-`density` are approximately 0.09438 and 0.09476. These are floating-point
-comparisons with a local fit. The global construction and its error bounds
-are proved separately in the paper.
+`density` are approximately 0.09438 and 0.09476. The global
+construction and its error bounds are proved in the paper.

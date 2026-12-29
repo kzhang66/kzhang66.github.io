@@ -1,6 +1,6 @@
 # Second double check: scan of the Lean sources
 
-This folder records a second double check, kept separate from the clean build in [reproduction/](../reproduction/) and from the kernel replay in [double-check/](../double-check/). It complements these checks by reading the source text of all 12,166 modules of the v14 archive. The scan looks for constructs that could bypass the kernel, such as new axioms, and for constructs that could make a statement read differently from what it means, such as notation, macros or instances that redefine arithmetic on the real numbers. It was run by Claude, an AI model made by Anthropic, at the author's request.
+This folder records a second double check, kept separate from the clean build in [reproduction/](../reproduction/) and from the kernel replay in [double-check/](../double-check/). It complements these checks by reading the source text of all 12,166 modules of the first v14 archive. The scan looks for constructs that could bypass the kernel, such as new axioms, and for constructs that could make a statement read differently from what it means, such as notation, macros or instances that redefine arithmetic on the real numbers. It was run by Claude, an AI model made by Anthropic, at the author's request.
 
 [Program](scan.py) · [Output](scan.out)
 

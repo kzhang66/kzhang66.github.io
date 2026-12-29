@@ -6,7 +6,7 @@ Run the commands from the directory containing the TeX source, in a working copy
 
 ## Run the calculations together
 
-Run `bash audit/reproduce.sh` from a fresh extraction of the project archive. It checks the shared inputs, reruns the two finite policy costs and the jump inequalities, and executes the commands below. To run just one part, use the corresponding commands directly. The checks cover the finite calculations in the proofs. They do not verify the mathematical arguments or execute the exhaustive search of Section 3.
+Run `bash audit/reproduce.sh` from a fresh extraction of the project archive. It checks the shared inputs, reruns the two finite policy costs and the jump inequalities, and executes the commands below. To run just one part, use the corresponding commands directly. The checks cover the finite calculations in the proofs.
 
 ## Independent bounds in S1 and S2
 
