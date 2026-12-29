@@ -1,6 +1,6 @@
 # Complete rerun of audit/reproduce.sh
 
-These transcripts come from a complete run of `sh quick.sh` and `bash audit/reproduce.sh` on this revision of the package (`main.tex` with SHA-256 beginning `b9de004b`, 187 pages). The run took place on December 19, 2026 in a working copy on 64-bit x86 Linux with Python 3.13.18, NumPy 2.5.3 and GNU g++ 13.3.0. Each command of `audit/reproduce.sh` was run separately, in the original order and with the original arguments and environment variables, so that its standard output and standard error could be stored in a file of its own. All 26 commands completed with exit status 0 in about 41 minutes. The run created only the build directories `audit/previous_grid/build` and `code/bounds/build`.
+These transcripts come from a complete run of `sh quick.sh` and `bash audit/reproduce.sh` on this revision of the package (`main.tex` with SHA-256 beginning `b9de004b`, 187 pages). The run took place in a working copy on 64-bit x86 Linux with Python 3.13.18, NumPy 2.5.3 and GNU g++ 13.3.0. Each command of `audit/reproduce.sh` was run separately, in the original order and with the original arguments and environment variables, so that its standard output and standard error could be stored in a file of its own. All 26 commands completed with exit status 0 in about 41 minutes. The run created only the build directories `audit/previous_grid/build` and `code/bounds/build`.
 
 The output of `sh quick.sh`, in `quick.txt`, is identical to `checks/packaged/quick.txt`.
 

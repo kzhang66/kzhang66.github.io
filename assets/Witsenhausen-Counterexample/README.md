@@ -51,7 +51,7 @@ The two citations below refer to the same manuscript. The original manuscript ci
 - [Witsenhausen leaderboard](https://witsenhausen.org/leaderboard.html) reports the performance of submitted numerical controllers.
 - [Interactive illustration](https://kzhang66.github.io/assets/Witsenhausen-Counterexample/illustration.html) shows the cost landscape of the first controller for different k and σ.
 
-The theoretical results in Sections 2–6, including the high-precision result in Theorem 6.1, are verified in Lean. At k = 0.2 and σ = 5, the Lean theorems give the optimal cost to 24 decimals, the twelve jumps of every optimal signal on [−49.4, 49.4] and the bounds on both control actions. They hold for every optimal pair and need no additional hypotheses. The C++ and Python programs in this folder are not verified in Lean. The remarks on Lean in manuscript v14 describe the release of December 18, 2026. See the [Lean folder](../Lean/) for the statements and the scope of verification.
+The theoretical results in Sections 2–6, including the high-precision result in Theorem 6.1, are verified in Lean. At k = 0.2 and σ = 5, the Lean theorems give the optimal cost to 24 decimals, the twelve jumps of every optimal signal on [−49.4, 49.4] and the bounds on both control actions. They hold for every optimal pair and need no additional hypotheses. See the [Lean folder](../Lean/) for the statements and the scope of verification.
 
 
 ## Compiling the manuscript
