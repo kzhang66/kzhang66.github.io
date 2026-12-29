@@ -31,6 +31,10 @@ Each of these declarations depends only on the three standard axioms propext, Cl
 
 The folder [appendix/](appendix/) adds Lean proofs of further numbers, tables and estimates of the paper, most of them in the appendices. Its [table](appendix/COVERAGE.tsv) lists 402 claims with the theorems that prove them. Two cited theorems are named hypotheses of the few statements that use them. The proofs of the theorems in Sections 2–6 do not depend on this folder. The folder also contains, for each of Lemmas 2.2 and 3.3 and Theorems 3.4, 4.2 and 5.2, one theorem that states all clauses together.
 
+### Lower bounds at five values of k
+
+The folder [five-lower-bounds/](five-lower-bounds/) states strict lower bounds for the optimal cost at σ = 5 and k = 0.1, 0.2, 0.3, 0.4 and 0.5 in [one short file](five-lower-bounds/Statement.lean) that imports only Mathlib, and derives them from the proofs in the other folders. The proof for k = 0.2 is in [24-decimals/](24-decimals/), and those for the other four values are in [other-parameter-lower-bounds/](other-parameter-lower-bounds/).
+
 ## Clean builds of Sections 2–5
 
 We rebuilt all 977 project modules required by the [19 indexed declarations in Sections 2–5](all-pairs/results.tsv) from an empty project build directory. Six additional modules cover two receiver results. The [build log](all-pairs/sections2-5.log) records the checks of all 21 declarations. The [four declarations for the corollary after Theorem 3.1](all-pairs/verification.log) passed separately.
