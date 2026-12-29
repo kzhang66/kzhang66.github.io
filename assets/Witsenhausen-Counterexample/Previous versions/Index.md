@@ -1,6 +1,6 @@
 # Previous versions
 
-[All 388 timestamps](Timeline.md#all-file-timestamps) · [Research timeline](Timeline.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Signature checks](Verification.md)
+[All 393 timestamps](Timeline.md#all-file-timestamps) · [Research timeline](Timeline.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Signature checks](Verification.md)
 
 The [earlier results](#earlier-results) include an April numerical experiment, the July 31 manuscript and the subsequent analysis of the scalar Gaussian problem. The original C27 series and manuscript versions follow below. The two series use different numbering. Dates refer to the last saved copy in New York. For files extracted from an archive, the date belongs to its parent archive.
 
@@ -415,6 +415,11 @@ The [source table](Earlier-sources.csv) distinguishes uploaded files, generated 
 | [Witsenhausen_Uniform_Coverage_and_Global_Selection_2026-09-11.md](Research-notes/Early_123_Witsenhausen_Uniform_Coverage_and_Global_Selection_2026-09-11.md) | 2026-09-10 23:16 | N/A | Generated |
 | [Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md](Research-notes/Early_124_Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md) | 2026-09-13 21:56 | N/A | Generated |
 | [Witsenhausen_Convex_Reconstruction_Outer_Bounds_and_Tails_2026-09-14.md](Research-notes/Early_125_Witsenhausen_Convex_Reconstruction_Outer_Bounds_and_Tails_2026-09-14.md) | 2026-09-14 00:49 | N/A | Generated |
+| [No_Asymptotically_Linear_Optimal_Tails.md](Research-notes/Early_282_No_Asymptotically_Linear_Optimal_Tails.md) | 2026-09-20 18:32 | N/A | Parent archive |
+| [No_Ominimal_Optimal_Tail_Formula.md](Research-notes/Early_283_No_Ominimal_Optimal_Tail_Formula.md) | 2026-09-20 18:32 | N/A | Parent archive |
+| [Nonconvergent_Posterior_and_Density_Tails.md](Research-notes/Early_284_Nonconvergent_Posterior_and_Density_Tails.md) | 2026-09-20 18:32 | N/A | Parent archive |
+| [Unbounded_Potential_Inflections.md](Research-notes/Early_285_Unbounded_Potential_Inflections.md) | 2026-09-20 18:32 | N/A | Parent archive |
+| [General_Parameter_No_Slope_Regime.md](Research-notes/Early_286_General_Parameter_No_Slope_Regime.md) | 2026-09-20 18:32 | N/A | Parent archive |
 | [README(2).md](Research-notes/Early_241_README%282%29.md) | 2026-10-13 16:07 | N/A | Generated |
 | [LOWER_BOUND_CERTIFICATE.md](Research-notes/Early_261_LOWER_BOUND_CERTIFICATE.md) | 2026-11-12 01:50 | N/A | Generated |
 | [LOWER_BOUND_CERTIFICATE_C23.md](Research-notes/Early_265_LOWER_BOUND_CERTIFICATE_C23.md) | 2026-11-13 19:12 | N/A | Generated |

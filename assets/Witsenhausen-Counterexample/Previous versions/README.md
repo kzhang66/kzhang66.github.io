@@ -1,8 +1,8 @@
 # Witsenhausen’s counterexample
 
-[All 388 file dates](Timeline.md#all-file-timestamps) · [Current paper](../main.pdf) · [Research timeline](Timeline.md) · [Full index](Index.md)
+[All 393 file dates](Timeline.md#all-file-timestamps) · [Current paper](../main.pdf) · [Research timeline](Timeline.md) · [Full index](Index.md)
 
-This archive brings together 276 early research files and 112 later notes and manuscripts. The [timeline](Timeline.md#all-file-timestamps) lists all 388 records in order of last modification. For files extracted from an archive, the dates refer to the parent archive.
+This archive brings together 281 early research files and 112 later notes and manuscripts. The [timeline](Timeline.md#all-file-timestamps) lists all 393 records in order of last modification. For files extracted from an archive, the dates refer to the parent archive.
 
 ## Selected results
 
@@ -14,6 +14,7 @@ This archive brings together 276 early research files and 112 later notes and ma
 | 2026-08-03 04:03 | [A finite-source lower bound](Manuscripts/Early_028_certified_integrated_m4_pair_lower_bound_witsenhausen.pdf) | Pairwise comparisons for four source points |
 | 2026-09-05 14:44 | [Macroscopic jumps](Research-notes/Early_118_Witsenhausen_Macroscopic_Jumps_2026-09-05.md) | Infinitely many jumps in each tail of every optimal signal, for σ > 1 and 0 < k ≤ 1 − 1/σ |
 | 2026-09-13 21:56 | [Reconstruction across bands](Research-notes/Early_124_Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md) | Reduction of the global search |
+| 2026-09-20 18:32 | [Formulas for the control laws](Research-notes/Early_283_No_Ominimal_Optimal_Tail_Formula.md) | Neither optimal control law at the classical parameters is given on a tail by a formula in finitely many field operations, exponentials, logarithms and real powers |
 | 2026-10-02 19:25 | [Round 74](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) | Contractive reconstruction and encoder rigidity |
 | 2026-10-09 11:34 | [Round 101](Continuations/Early_227_Witsenhausen_Round101_Report.pdf) | The exact parameter range in which an affine pair is optimal |
 | 2026-11-14 14:17 | [Continuation 25](Continuations/Early_267_Witsenhausen_Continuation25_20261114_Technical_Checkpoint.md) | Bounds on the unrestricted optimum |

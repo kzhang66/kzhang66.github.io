@@ -4,7 +4,7 @@ The classical problem has a Gaussian initial state with standard deviation 5, un
 
 [Earlier work](#earlier-work) · [Two-sided bounds](#two-sided-bounds-september-to-november) · [Global bounds from C27](#global-bounds-from-c27-onward) · [Manuscript revisions](#manuscript-revisions) · [Lean verification](#lean-verification)
 
-[All 388 timestamps](#all-file-timestamps) · [All previous versions](Index.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Current paper](../main.pdf)
+[All 393 timestamps](#all-file-timestamps) · [All previous versions](Index.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Current paper](../main.pdf)
 
 ## Earlier work
 
@@ -26,7 +26,7 @@ Dates below use the last saved time in New York. The [file notes](Verification.m
 | 2026-09-17 | [Round 32](Continuations/Early_132_Witsenhausen_Round32_Report.md) | The report describes analytic inverse branches and common tangents at jumps. It records finiteness on bounded source intervals and a uniform bound on the number of pieces on bounded action intervals. |
 | 2026-09-19 | [Round 38](Continuations/Early_135_Witsenhausen_Round38_Report.md), §8 | Jensen’s formula bounds the number of critical zeros. On the action interval [−36.1, 36.1], the report bounds the number of active analytic inverse branches by 2,952, up to boundary values. |
 | 2026-09-20 | [Round 40](Continuations/Early_137_Witsenhausen_Round40_Report.md), §1 | At the classical parameters, every optimal signal skips a closed interval of length 1 inside [−12.75, 12.75]. Hence, it has a jump of height at least 1 across that interval. |
-| 2026-09-20 | [Round 43](Continuations/Early_139_Witsenhausen_Round43_Report.md), §§1–2 | At the classical parameters, the ratio of an optimal signal to the state oscillates without a limit in each tail. No optimal signal is therefore definable in an o-minimal structure, which rules out formulas built from finitely many field operations, exponentials, logarithms and real powers. |
+| 2026-09-20 | [Round 43](Continuations/Early_139_Witsenhausen_Round43_Report.md), §§1–2, with proofs for the [first](Research-notes/Early_282_No_Asymptotically_Linear_Optimal_Tails.md) and [second](Research-notes/Early_284_Nonconvergent_Posterior_and_Density_Tails.md) control laws, the [formulas](Research-notes/Early_283_No_Ominimal_Optimal_Tail_Formula.md) and the [parameter range](Research-notes/Early_286_General_Parameter_No_Slope_Regime.md) | At the classical parameters, the ratio of an optimal signal to the state oscillates without a limit in each tail. No optimal signal is therefore definable in an o-minimal structure, which rules out formulas built from finitely many field operations, exponentials, logarithms and real powers. The same holds for the optimal receiver on each tail. For σ > 1/2 and 0 < k ≤ √(4σ² − 1)/(1 + σ²), both conclusions about the signal remain true. |
 | 2026-09-25 | [Round 48](Continuations/Early_143_Witsenhausen_Round48_Report.md) | For a fixed decoder, a curvature estimate and Jensen’s formula give a quadratic bound on the number of curvature zeros and contact components as the interval grows. |
 | 2026-10-02 | [Round 74](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) | The report studies contractive reconstruction and encoder rigidity under geometric conditions. |
 | 2026-10-09 | [Round 101](Continuations/Early_227_Witsenhausen_Round101_Report.pdf#page=1), pp. 1–4 | For σ ≤ 1/2, the optimal pair is affine for every k > 0. For σ > 1/2, an affine pair is optimal exactly when k ≥ (2 − t)√(1 − t²), where t in (0, 1) solves σ²t(2 − t)(1 + t)² = 1. At σ = 5 the threshold is k ≈ 1.980192. The affine optimum is unique, including at the threshold. |
@@ -287,6 +287,11 @@ The two series are interleaved by last modification in UTC. Dates refer to the o
 | [E137 · Round40 Report.md](Continuations/Early_137_Witsenhausen_Round40_Report.md) | 2026-09-20 16:27:36.555018 | 2026-09-20 16:27:36.555018 | Library |
 | [E138 · Round42 Report.md](Continuations/Early_138_Witsenhausen_Round42_Report.md) | 2026-09-20 21:27:29.775316 | 2026-09-20 21:27:29.775316 | Library |
 | [E139 · Round43 Report.md](Continuations/Early_139_Witsenhausen_Round43_Report.md) | 2026-09-20 22:32:02.562210 | 2026-09-20 22:32:02.562210 | Library |
+| [E282 · No Asymptotically Linear Optimal Tails.md](Research-notes/Early_282_No_Asymptotically_Linear_Optimal_Tails.md) | N/A | 2026-09-20 22:32:02.566973 | Parent archive |
+| [E283 · No Ominimal Optimal Tail Formula.md](Research-notes/Early_283_No_Ominimal_Optimal_Tail_Formula.md) | N/A | 2026-09-20 22:32:02.566973 | Parent archive |
+| [E284 · Nonconvergent Posterior and Density Tails.md](Research-notes/Early_284_Nonconvergent_Posterior_and_Density_Tails.md) | N/A | 2026-09-20 22:32:02.566973 | Parent archive |
+| [E285 · Unbounded Potential Inflections.md](Research-notes/Early_285_Unbounded_Potential_Inflections.md) | N/A | 2026-09-20 22:32:02.566973 | Parent archive |
+| [E286 · General Parameter No Slope Regime.md](Research-notes/Early_286_General_Parameter_No_Slope_Regime.md) | N/A | 2026-09-20 22:32:02.566973 | Parent archive |
 | [E140 · Round45 Report.md](Continuations/Early_140_Witsenhausen_Round45_Report.md) | 2026-09-24 21:36:03.378051 | 2026-09-24 21:36:03.378051 | Library |
 | [E141 · Round46 Report.md](Continuations/Early_141_Witsenhausen_Round46_Report.md) | 2026-09-25 05:01:04.175065 | 2026-09-25 05:01:04.175065 | Library |
 | [E142 · Round47 Report.md](Continuations/Early_142_Witsenhausen_Round47_Report.md) | 2026-09-25 16:11:02.107621 | 2026-09-25 16:11:02.107621 | Library |
