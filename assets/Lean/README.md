@@ -4,6 +4,12 @@ Kaiqing Zhang · Lean 4 formalization · v14
 
 This folder contains the Lean 4 proofs of the theoretical results in Sections 2–6 of the paper. They cover the construction of a globally optimal pair of control laws for every positive choice of the two parameters, the characterization of all optimal pairs, the convergence of the finite designs, the structure of optimal signals, and the leading cost of finite implementations. At the classical parameters k = 0.2 and σ = 5, they also cover the optimal cost to 24 decimals and the jumps of every optimal signal on a bounded interval. The numbered statements of the appendices and many further numbers, tables and estimates of the paper are proved as well.
 
+## Independent cross-check of the v14 proofs (December 29, 2026)
+
+**All 30,600 project modules passed both rounds of Lean kernel replay**, including the 15,899 modules used by Theorem 6.1. The first round used a replay driver configured for Claude’s Linux environment. OpenAI Codex coordinated the second round on a local machine and the UMIACS cluster. The two sets of records agree on every module’s object hash and declaration counts.
+
+[Compare the two rounds](double-check/) · [Coverage of the 58 formal results](double-check/coverage-2026-12-29.tsv)
+
 ## Update (December 23, 2026): the 24-decimal result is now verified in Lean
 
 **The theoretical results in Sections 2–6, including the high-precision result in Theorem 6.1, are verified in Lean.** Theorem 6.1 is proved for every optimal pair and without additional hypotheses. Lean's kernel also checks the computer-assisted estimates in its proof.
@@ -113,12 +119,8 @@ The script checks the source hashes, builds the dependency closure, and prints t
 
 ## Scope of the source archives
 
-The v14 archive of December 18 contains 12,166 project modules, including intermediate lemmas and conditional results. A [second machine](reproduction/) compiled all of them from source in an empty build directory, and `check.py all` passed there for the 28 indexed declarations. The archive of the update supplies 15,471 modules. Two of them have the same names as modules of the December 18 archive and differ from these in one constant. The third archive supplies 2,965 more. The folders [24-decimals/](24-decimals/) and [appendix/](appendix/) describe how they were checked. The kernel replay below was also run on all modules of the two later archives, and the source scan on all their files in `src/`. The scan does not cover the 4,350 modules of the update that a script generates.
+The v14 archive of December 18 contains 12,166 project modules, including intermediate lemmas and conditional results. A [second machine](reproduction/) compiled all of them from source in an empty build directory, and `check.py all` passed there for the 28 indexed declarations. The archive of the update supplies 15,471 modules. Two of them have the same names as modules of the December 18 archive and differ from these in one constant. The third archive supplies 2,965 more. The folders [24-decimals/](24-decimals/) and [appendix/](appendix/) describe how they were checked. The [kernel replay](double-check/) was also run on all modules of the two later archives, and the source scan on all their files in `src/`. The scan does not cover the 4,350 modules of the update that a script generates.
 
-## Double check by kernel replay
-
-The clean build is a complete check on its own, since compiling a module has Lean's kernel check every declaration in it. As a double check, kept separate from that build, the kernel checked 9,096 modules a second time directly from the compiled object files. They include every module required by the 24 indexed declarations that need no additional hypotheses and by the declarations of this archive compared in [audit/](audit/). All of them passed. On December 25, the 21,504 other modules of the three archives were checked in the same way, and all of them passed. The [double-check folder](double-check/) gives the scope, the results for each module and the program.
-
-## Second double check by source scan
+## Source scan
 
 As a further double check, a scan of the source text of all 12,166 modules found no axiom declarations, no `sorry`, no calls that trust compiled code and no options that skip the kernel. It also found no notation, macros or instances that change the meaning of arithmetic, order or numerals on ℕ, ℤ, ℚ or ℝ. The [source-scan folder](source-scan/) gives the program, the full list of checks and the output. The outputs for the two later archives are [24-decimals/scan.out](24-decimals/scan.out) and [appendix/scan.out](appendix/scan.out).
