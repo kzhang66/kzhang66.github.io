@@ -101,9 +101,9 @@ The December drafts include [Structure and Construction v2](Manuscripts/Structur
 
 ## Lean verification
 
-A [clean build on a second machine](../../Lean/reproduction/README.md) compiled all 12,166 project modules in the public v14 archive and checked the types and axiom dependencies of 28 indexed declarations. The [comparison tables](../../Lean/audit/README.md) relate 29 appendix statements and 385 inline modules to the corresponding passages in the paper.
+The theoretical results in Sections 2–6, including the high-precision result in Theorem 6.1, are [verified in Lean](../../Lean/README.md). At k = 0.2 and σ = 5, [Theorem 6.1](../../Lean/24-decimals/README.md) gives the optimal cost to 24 decimals, the twelve jumps of every optimal signal on [−49.4, 49.4] and the bounds on both control actions. It holds for every optimal pair and needs no additional hypotheses. The [third archive](../../Lean/appendix/README.md) adds Lean proofs of further numbers, tables and estimates, most of them in the appendices, and its table lists 402 claims of the paper.
 
-For the classical parameters, the [Lean formalization](../../Lean/README.md#cost-bounds-at-the-classical-parameters) of December 18 proves the upper bound in Eq. (6.6) and a lower bound that does not need the sharp argument. The [update of December 23, 2026](../../Lean/24-decimals/README.md) proves the sharper lower bound, which establishes the optimal cost to 24 decimal places, and the rest of Theorem 6.1. The high-precision result is now verified in Lean.
+All 30,600 project modules of the three archives passed [two rounds of Lean kernel replay](../../Lean/double-check/README.md). The [comparison tables](../../Lean/audit/README.md) relate the Lean statements to the corresponding passages in the paper.
 
 ## File dates and timestamp receipts
 
