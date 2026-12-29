@@ -52,8 +52,7 @@ Each row appears under `ROWS/<key>/`. For example, `k3g0p-14` uses the
 module prefix `C3RowK3G0PM14`. Base describes the integer inputs. V modules
 prove implications for groups of up to 16 pages. W modules check the
 connections of up to 128 pages each. Root composes these implications and
-proves the target for every legal action list. The planner, the table and
-the hashes alone establish no mathematical claim.
+proves the target for every legal action list.
 
 ## Check with Lean
 

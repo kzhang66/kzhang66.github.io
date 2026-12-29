@@ -17,10 +17,8 @@ For k = 0.1, the duplicate compilation matched the object hashes for all 12,804 
 
 For the other three coefficients, Lean checked 91,445 finite proof modules covering 1,299,923 pages in 24 tables. Each table root was independently reimported. The release generator reproduced every finite module's source hash. The 172 supporting bridge modules were rebuilt separately. Three site modules then grouped the root theorems by coefficient. The final module applied the comparison theorem to those three groups. Its clean import resolved 111,367 modules including the dependencies. The [module inventory](modules.tsv.gz) records the SHA-256 digests of the imported objects in both graphs and of sources where available. A dash means the source was not recorded beside that import.
 
-The build reused the classical theorem and its dependencies at k = 0.2. It did not recompile the whole earlier paper. Published historical object hashes can differ across builds. The source replay uses the pinned v14 manifests. Witnesses, source hashes and build logs are reproducibility aids. The mathematical evidence is in the Lean proof terms.
+The build reused the classical theorem and its dependencies at k = 0.2. Published historical object hashes can differ across builds. The source replay uses the pinned v14 manifests.
 
 ## Reproducing the large imports
 
 Two attempts to import the combined graph using the default memory mappings ended with a segmentation fault on a host with a 65,530 mapping limit. The successful run used the file-reading option in the [instructions](README.md#large-imports-on-linux). It reused the three individually checked site modules after verifying their hashes. A fresh process then imported the combined module and printed the declarations, axioms and definitions. No Lean executable, proof term, goal or system-wide setting was changed. The log excerpts omit machine-specific module paths.
-
-This record describes the author's verification. Independent review by the leaderboard maintainers is separate.

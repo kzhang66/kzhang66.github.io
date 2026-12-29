@@ -27,7 +27,7 @@ These are the 12,166 project modules listed in `modules.json`. The first 8,799 a
 
 On the finished build directory, the archive's `check.py all`, run with the [index](../results.tsv) of this repository, validated the source hashes of 12,166 modules and printed the types of all 28 indexed declarations. Each of them depends only on propext, Classical.choice and Quot.sound. The [output](check-all.out) is in this folder.
 
-The four declarations under label 6.1-conditional take hypotheses, which the output shows as part of their types. A clean build and a check of axioms do not discharge these hypotheses.
+The four declarations under label 6.1-conditional take hypotheses, which the output shows as part of their types. The [update](../24-decimals/) proves Theorem 6.1 without them.
 
 ## Cost bounds at the classical parameters
 

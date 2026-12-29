@@ -13,7 +13,7 @@ The Lean namespace is `Wits.Gaussian.V14.AllPairs`. Stage n corresponds to q = n
 | `characterization` | Both identities hold for the actual output of the search with any matching parameter oracle. |
 | `all_parameters` | For every positive parameter pair, there exists such an oracle and both identities hold. |
 
-The source uses the existing prefix tests and representation lemmas. In particular, recovering an arbitrary optimum requires representing its fitted receiver and identifying the first control law almost everywhere. A cost comparison alone would not establish recovery.
+The source uses the existing prefix tests and representation lemmas. In particular, recovering an arbitrary optimum requires representing its fitted receiver and identifying the first control law almost everywhere.
 
 ## Reproduction
 
@@ -35,4 +35,4 @@ For the corollary alone, use `lake env python3 clean.py 3.1` in place of the lon
 
 The supplied log is the initial segment of a clean project build through the receiver checks, using seven workers and offline external dependencies. All 977 project modules needed by the 19 indexed declarations in Sections 2 through 5 compiled from source. Two receiver declarations required six further modules. All 983 object hashes matched the original manifest. The separate verification log records the corollary compiled against those fresh dependencies. The corollary disables autoImplicit. The original modules retain their previous settings. The excerpt uses the manuscript's environments and references.
 
-The cost accounting in Theorems 3.1 and 3.4 uses the project's BitCost model. The conditional results for Theorem 6.1 in the December 18 archive require numerical estimates and statements about every optimal signal. In particular, FrontCoverage concerns localization of optimal switches and branches. TailEstimate and ExitTests also quantify over optimal signals in their respective arguments. Neither a clean build nor a check of axioms proves these premises. The update of December 23, 2026 in [24-decimals/](../24-decimals/) proves Theorem 6.1 without them.
+The cost accounting in Theorems 3.1 and 3.4 uses the project's BitCost model. The update in [24-decimals/](../24-decimals/) proves Theorem 6.1 for every optimal pair, without the hypotheses of the earlier conditional results in the first archive.

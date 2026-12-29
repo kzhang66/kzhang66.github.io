@@ -1,12 +1,12 @@
 # Inline results: Lean statement versus paper sentence
 
-Lean source: the v14 archive (`Witsenhausen-v14-Lean-v1.tar.xz`), 385 modules with `Inline` in their name. Paper: `main.tex` of the repository as of 2026-12-18; the statements compared are unchanged in the current 187-page version unless noted. The comparison was done by reading, by Claude, an AI model made by Anthropic, at the author's request.
+Lean source: the v14 archive (`Witsenhausen-v14-Lean-v1.tar.xz`), 385 modules with `Inline` in their name. Paper: `main.tex` of v14; the statements compared are unchanged in the current 187-page version unless noted. The comparison was done by reading, by Claude, an AI model made by Anthropic, at the author's request.
 
 The names are short: the prefix, if any, is the end of the module name `V14Inline…`, not the namespace. For example, `DGain.transfer` is the theorem `Wits.Gaussian.V14.InlineD.transfer` in the module `V14InlineDGain`. In the row V11Inline the prefix is the end of `V11Inline…`. A prefix that itself contains `Inline`, such as `InlineScaleDigits` or `PhaseInline`, is the module name without `V14`. The prefixes `Inline569`, `E5`, `Phase`, `Lc`, `MapTable`, `Final`, `Steps`, `Midb` and `Reading…` are namespaces below `Wits.Gaussian.V14`, and the row gives the module.
 
 All 385 modules compiled without errors in the clean build of the whole archive (see the [archive log](../reproduction/archive.log)).
 
-The entries marked "conditional" describe modules of the v14 archive of December 18, whose hypotheses belong to the earlier route to Theorem 6.1. The update of December 23, 2026 in [24-decimals/](../24-decimals/) proves the theorem without these hypotheses. For the statements of the conditional modules, the rows of Section 6 and of Appendices E.15 to E.21 in the [table of the third archive](../appendix/COVERAGE.tsv) name, sentence by sentence, theorems that do not use these hypotheses. Some of these theorems state an intermediate step under the assumptions made at that point of the proof. The final statements for every optimal pair have no further hypotheses.
+The entries marked "conditional" describe modules of the first v14 archive, whose hypotheses belong to the earlier route to Theorem 6.1. The update in [24-decimals/](../24-decimals/) proves the theorem without these hypotheses. For the statements of the conditional modules, the rows of Section 6 and of Appendices E.15 to E.21 in the [table of the third archive](../appendix/COVERAGE.tsv) name, sentence by sentence, theorems that do not use these hypotheses. Some of these theorems state an intermediate step under the assumptions made at that point of the proof. The final statements for every optimal pair have no further hypotheses.
 
 ## Numbered groups `V14Inline<N>`
 
@@ -71,4 +71,4 @@ For the 26 groups of the main text every theorem of the group was read against i
 
 ## Direction of the audit
 
-Each row starts from a Lean group and checks it against the sentence it formalizes. The table does not go in the other direction, from each sentence of the paper to Lean. The equivalence in the first sentence of "Convergence of the control actions" (Sec. 2.1) is `Parameters.whole_sequence` (module `FullSequence`), outside the `Inline` modules, and the m^{-2} bound of Sec. 3.4 is Theorem B.1 (`V13.Knots.eq_B5`), which is in the [appendix table](appendix-statements.md).
+Each row starts from a Lean group and checks it against the sentence it formalizes. The [table of the third archive](../appendix/COVERAGE.tsv) goes in the other direction, from sentences of the paper to Lean. The equivalence in the first sentence of "Convergence of the control actions" (Sec. 2.1) is `Parameters.whole_sequence` (module `FullSequence`), outside the `Inline` modules, and the m^{-2} bound of Sec. 3.4 is Theorem B.1 (`V13.Knots.eq_B5`), which is in the [appendix table](appendix-statements.md).

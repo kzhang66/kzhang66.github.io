@@ -52,6 +52,6 @@ The author compiled these seven files on Linux x86-64 in a fresh directory. The 
 
 [build.tsv](build.tsv) lists the exit codes and source and object hashes. A separate Lean process imported AllBounds and ran `#print axioms WitsBounds.five` on the conjunction, whose proof uses all five declarations. The output lists only `propext`, `Classical.choice` and `Quot.sound`.
 
-This run reused the underlying proof objects. See the [classical build log](../24-decimals/BUILD-LOG.txt), [classical kernel replay](../double-check/) and [four-parameter audit](../other-parameter-lower-bounds/audit.md) for earlier checks. Independent rebuilding and kernel replay of the full archive remain separate from this check.
+This run reused the underlying proof objects. See the [classical build log](../24-decimals/BUILD-LOG.txt), [classical kernel replay](../double-check/) and [four-parameter audit](../other-parameter-lower-bounds/audit.md) for earlier checks.
 
 OpenAI Codex assisted with the Lean proofs, verification and documentation.

@@ -11,7 +11,7 @@ How can we construct a pair of globally optimal control laws when the first cont
 
 [Zenodo record (v1)](https://zenodo.org/records/25402366) · [Download both BibTeX entries](citation.bib)
 
-The December 18, 2026 manuscript is archived on Zenodo as an open-access preprint. The [version-specific DOI](https://doi.org/10.5281/zenodo.25402366) identifies the exact PDF of v1. The [all-versions DOI](https://doi.org/10.5281/zenodo.25402365) resolves to the latest archived version. The Zenodo record is licensed under CC BY 4.0.
+The manuscript is archived on Zenodo as an open-access preprint. The [version-specific DOI](https://doi.org/10.5281/zenodo.25402366) identifies the exact PDF of v1. The [all-versions DOI](https://doi.org/10.5281/zenodo.25402365) resolves to the latest archived version. The Zenodo record is licensed under CC BY 4.0.
 
 The two citations below refer to the same manuscript. The original manuscript citation reflects the byline of the paper, which credits GPT-6.3 Astra (OpenAI) and Kaiqing Zhang. The Zenodo citation follows the deposit metadata, which lists Kaiqing Zhang as the human creator. The AI attribution and disclosure in the archived PDF are unchanged.
 
@@ -45,7 +45,7 @@ The two citations below refer to the same manuscript. The original manuscript ci
 
 ## Verification and research records
 
-- [Lean 4 sources, theorem index and build instructions](../Lean/) cover the theoretical results in Sections 2–6, including Theorem 6.1, and many numbers, tables and estimates from the appendices. The December 18 archive was also [rebuilt on a second machine](../Lean/reproduction/).
+- [Lean 4 sources, theorem index and build instructions](../Lean/) cover the theoretical results in Sections 2–6, including Theorem 6.1, and many numbers, tables and estimates from the appendices. The first archive was also [rebuilt on a second machine](../Lean/reproduction/).
 - [Previous versions](Previous%20versions/Index.md) include a [research timeline](Previous%20versions/Timeline.md) and [file records](Previous%20versions/File-records.csv) with dates and SHA-256 digests.
 - [OpenTimestamps records](../timestamps/) identify earlier versions by their SHA-256 digests.
 - [Witsenhausen leaderboard](https://witsenhausen.org/leaderboard.html) reports the performance of submitted numerical controllers.

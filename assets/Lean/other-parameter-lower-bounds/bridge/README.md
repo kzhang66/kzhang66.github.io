@@ -14,9 +14,8 @@ for `Four.expected` and `Four.optimum`. The endpoints in `C3Closed.lean` are
 | 0.5 | 0.6353741076769 | `ContactsV3.lower5` |
 
 The declarations in this component require the separate row sources and
-classical dependencies listed below. A successful inventory verifies the
-source files only. To verify the mathematics, complete the Lean build and
-independent import. This component does not include a build certificate.
+classical dependencies listed below. To verify the bounds,
+complete the Lean build and independent import.
 
 ## How the pieces fit
 

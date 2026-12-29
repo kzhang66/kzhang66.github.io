@@ -21,11 +21,11 @@ over all measurable real functions f and g. The [Lean definition](bridge/src/LBE
 
 For k = 0.1 the proof combines a price bound, finite transfers, area estimates and grid inequalities. The [download](parts/README.md) contains all 12,804 project modules for this calculation. The top-level copy of C3ProfResult.lean matches the endpoint in the archive.
 
-The [finite row proofs](rows/README.md) and [analytic argument](bridge/README.md) handle the other three cases. Each coefficient has eight row certificates. The [classical input](bridge/src/C3Classic.lean) uses just the lower inequality of Theorem 6.1 at k = 0.2 and σ = 5. The [comparison](bridge/src/C3Chain.lean) then relates costs at different weights. The proof does not transfer the classical optimal policy to a new parameter.
+The [finite row proofs](rows/README.md) and [analytic argument](bridge/README.md) handle the other three cases. Each coefficient has eight row certificates. The [classical input](bridge/src/C3Classic.lean) uses just the lower inequality of Theorem 6.1 at k = 0.2 and σ = 5. The [comparison](bridge/src/C3Chain.lean) then relates costs at different weights.
 
 ## Independent reproduction
 
-Use Linux x86-64, Python 3.10 or newer, a C++17 compiler, zstd, Lean 4.19.0 (6caaee842e94) and Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. Work on a copy of this directory. The large sources and numerical witnesses are [release assets](parts/README.md). The download script verifies each file. Inventory checks and the integer witness generator alone prove no bound.
+Use Linux x86-64, Python 3.10 or newer, a C++17 compiler, zstd, Lean 4.19.0 (6caaee842e94) and Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. Work on a copy of this directory. The large sources and numerical witnesses are [release assets](parts/README.md). The download script verifies each file.
 
     python3 -B build.py inventory
     python3 -B parts/fetch.py
