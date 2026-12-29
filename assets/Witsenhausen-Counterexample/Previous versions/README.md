@@ -12,6 +12,7 @@ This archive brings together 276 early research files and 112 later notes and ma
 | 2026-07-31 15:17 | [Global variational certificates](Manuscripts/Early_006_witsenhausen_global_structure.pdf) | The affine phase and dual potentials |
 | 2026-07-31 17:50 | [Finite programs and selection](Research-notes/Early_007_exact_policy_recovery_theorem.md) | Recovery of all optimal signals and selection of one |
 | 2026-08-03 04:03 | [A finite-source lower bound](Manuscripts/Early_028_certified_integrated_m4_pair_lower_bound_witsenhausen.pdf) | Pairwise comparisons for four source points |
+| 2026-09-05 14:44 | [Macroscopic jumps](Research-notes/Early_118_Witsenhausen_Macroscopic_Jumps_2026-09-05.md) | Infinitely many jumps in each tail of every optimal signal, for σ > 1 and 0 < k ≤ 1 − 1/σ |
 | 2026-09-13 21:56 | [Reconstruction across bands](Research-notes/Early_124_Witsenhausen_All_Band_Reconstruction_and_Global_Search_2026-09-14.md) | Reduction of the global search |
 | 2026-10-02 19:25 | [Round 74](Continuations/Early_187_Witsenhausen_Round74_Report.pdf) | Contractive reconstruction and encoder rigidity |
 | 2026-10-09 11:34 | [Round 101](Continuations/Early_227_Witsenhausen_Round101_Report.pdf) | The exact parameter range in which an affine pair is optimal |
@@ -20,6 +21,7 @@ This archive brings together 276 early research files and 112 later notes and ma
 | 2026-11-24 22:20 | [Continuation 29](Continuations/C029.pdf) | A sequence of finite policies converging to one optimal pair |
 | 2026-11-25 14:59 | [Continuation 35](Continuations/C035.pdf) | Spacing of the tail jumps of every optimal signal |
 | 2026-11-27 21:17 | [Continuation 55](Continuations/C055.pdf) | Time bound for the optimal cost and a near-optimal signal |
+| 2026-12-10 15:06 | [Continuation 89](Continuations/C089.pdf#page=8), p. 8 | Taylor coefficients of the observation density at the classical parameters, with the optimal cost as the minimum over all choices |
 | 2026-12-12 02:20 | [Continuation 94](Continuations/C094.pdf) | Local optimality on the full line |
 | 2026-12-13 12:54 | [Continuation 100](Continuations/C100.pdf) | Connecting the local analysis to a global lower bound |
 | 2026-12-13 14:00 | [Continuation 101](Continuations/C101.pdf) | A tighter interval and a selection rule |
