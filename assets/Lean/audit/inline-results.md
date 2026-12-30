@@ -1,6 +1,6 @@
 # Inline results: Lean statement versus paper sentence
 
-Lean source: the first v14 archive (`Witsenhausen-v14-Lean-v1.tar.xz`), 385 modules with `Inline` in their name. Paper: `main.tex` of v14; the statements compared are unchanged in the current 187-page version unless noted. The comparison was done by reading, by Claude, an AI model made by Anthropic, at the author's request.
+Lean source: the first v14 archive (`Witsenhausen-v14-Lean-v1.tar.xz`), 385 modules with `Inline` in their name. Paper: `main.tex` of v14; the statements compared are unchanged in the 187-page version unless noted. The comparison was done by reading, by Claude, an AI model made by Anthropic, at the author's request.
 
 The names are short: the prefix, if any, is the end of the module name `V14Inline…`, not the namespace. For example, `DGain.transfer` is the theorem `Wits.Gaussian.V14.InlineD.transfer` in the module `V14InlineDGain`. In the row V11Inline the prefix is the end of `V11Inline…`. A prefix that itself contains `Inline`, such as `InlineScaleDigits` or `PhaseInline`, is the module name without `V14`. The prefixes `Inline569`, `E5`, `Phase`, `Lc`, `MapTable`, `Final`, `Steps`, `Midb` and `Reading…` are namespaces below `Wits.Gaussian.V14`, and the row gives the module.
 

@@ -38,7 +38,7 @@ The remaining commands of the Reproduction section of the package README were ru
 
 | File | Command | Seconds | Comparison with the archived transcript |
 |---|---|---|---|
-| `identities.txt` | `python3 -B code/check_identities.py` | 0.1 | All checks pass. The counts of indexed expectations (264) and of distinct labels and referenced targets (352 and 297) are those of the current 187-page manuscript, whereas `checks/v14/identities.txt` records the earlier 182-page build (263, 348 and 289) |
+| `identities.txt` | `python3 -B code/check_identities.py` | 0.1 | All checks pass. The counts of indexed expectations (264) and of distinct labels and referenced targets (352 and 297) are those of the 187-page manuscript, whereas `checks/v14/identities.txt` records the earlier 182-page build (263, 348 and 289) |
 | `fits.txt` | `python3 -B code/fit_costs/replay.py --regenerate` | 44.8 | Identical to `checks/v14/fits.txt` apart from the timing values: ten fits, ten rounded tables, 5395 selected entries, twenty raw and two reallocated tables all match |
 | `integrations.txt` | `python3 -B code/fit_costs/replay.py --full --jobs 4` | 2537.7 | All 52 cost checks pass, and the lines agree with `checks/v14/integrations.txt` up to the order in which the parallel jobs finish |
 | `trace.txt` | `python3 -B audit/check_trace.py --entry` | 148.8 | Identical to `checks/v14/trace.txt`, with standard output and standard error recorded together |
