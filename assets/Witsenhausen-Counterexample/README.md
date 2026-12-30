@@ -46,7 +46,7 @@ The two citations below refer to the same manuscript. The original manuscript ci
 ## Verification and research records
 
 - [Lean 4 sources, theorem index and build instructions](../Lean/) cover the theoretical results in Sections 2–6, including Theorem 6.1, and many numbers, tables and estimates from the appendices. The first archive was also [rebuilt on a second machine](../Lean/reproduction/).
-- [Previous versions](Previous%20versions/Index.md) include a [research timeline](Previous%20versions/Timeline.md) and [file records](Previous%20versions/File-records.csv) with dates and SHA-256 digests.
+- [Previous versions](Previous%20versions/Index.md) include the [v14 archived on Zenodo](Previous%20versions/Manuscripts/A_Solution_v14.pdf), a [research timeline](Previous%20versions/Timeline.md) and [file records](Previous%20versions/File-records.csv) with dates and SHA-256 digests.
 - [OpenTimestamps records](../timestamps/) identify earlier versions by their SHA-256 digests.
 - [Witsenhausen leaderboard](https://witsenhausen.org/leaderboard.html) reports the performance of submitted numerical controllers.
 - [Interactive illustration](https://kzhang66.github.io/assets/Witsenhausen-Counterexample/illustration.html) shows the cost landscape of the first controller for different k and σ.

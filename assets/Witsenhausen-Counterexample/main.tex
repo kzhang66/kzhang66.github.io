@@ -63,7 +63,7 @@
 \date{December 18, 2026}
 \begin{document}
 % Preserve the numbering in the single-file edition.
-\nocite{hc,wit,syl,zhu,lee,mh,tt,wv,bb,kc,lu,ho08,basar08,gupta,salditop,aj,tdc,gs,jz,dm,nies,ganz2026optimal,grovers,gws,gps,pgs,lb,bp,luvone,ms,barrowsmith,pt,ols,zlo,alv}
+\nocite{hc,wit,syl,zhu,lee,mh,tt,wv,bb,kc,lu,ho08,basar08,gupta,salditop,aj,tdc,gs,jz,dm,nies,ganz2026optimal,li2026,mergen2026,quartz2026,grovers,gws,gps,pgs,lb,bp,luvone,ms,barrowsmith,pt,ols,zlo,alv}
 \maketitle
 \begingroup
 \renewcommand{\thefootnote}{}
@@ -72,7 +72,7 @@
 The project started earlier with different AI models, including Anthropic's Claude (since Fable-5) and previous versions of OpenAI's ChatGPT (since GPT-5), and 
 it was GPT-6.3 Astra that made the final breakthrough. 
 Most proof techniques in this paper were developed by AI, under the direction of the human author. 
-The Lean formalizations and machine-checked proofs of the theoretical results in Sections 2--5 and cost bounds at the classical parameters in Section 6 are available \href{https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Lean}{here}, with the scope stated in Appendix~\ref{app:leanscope}.} 
+The Lean formalizations and machine-checked proofs of the theoretical results in Sections 2--6 are available \href{https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Lean}{here}, with the scope stated in Appendix~\ref{app:leanscope}.} 
 \footnotetext{While preparing this manuscript, we became aware of an  independent work~\cite{ganz2026optimal}, posted on Hexagon on December~15, 2026. A draft of the present paper dated December~13, 2026, contained all  the main technical results (see the \href{https://github.com/kzhang66/kzhang66.github.io/blob/master/assets/Witsenhausen-Counterexample/Previous\%20versions/Timeline.md}{research timeline}
 and the \href{https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/timestamps}{OpenTimestamps proofs} for other prior drafts). Meanwhile, on December~14, we also submitted \hyperref[v8:fits]{numerical controllers} based on our analytical results to the \href{https://witsenhausen.org/leaderboard.html}{Witsenhausen leaderboard}, where they ranked first in all five parameter settings. A few more days were then spent on the \href{https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Lean}{Lean formalizations} of the main results, which we believe are necessary given the extent of AI involvement in this work.  Considerably more time was then planned to be devoted to obtaining a deep human understanding of all technical details, until \cite{ganz2026optimal} came to our attention and prompted the sharing of this manuscript earlier than anticipated. We apologize for any shortcomings in the exposition of the manuscript. 
 Finally, we believe that a penetrating human understanding of AI-generated mathematical ideas is particularly important in this era, and we remain committed to this pursuit. We share this manuscript and the accompanying formalizations with the intent of reporting the progress thus far to the community, and, more importantly, inviting further independent examination to advance the subject together.} 
@@ -97,7 +97,7 @@ In classical linear quadratic Gaussian control, all past observations remain ava
 
 To facilitate estimation, the first controller can map positive states to one point and negative states to another. For some parameters this strategy with the conditional mean estimator outperforms every pair of affine control laws~\cite[Theorem~2]{wit}.
 
-The original paper established the existence of an optimal pair and asked how to find one~\cite[Theorem~1 and Section~6]{wit}. The authors of~\cite{syl} proved that for every $\varepsilon>0$, solving a suitably quantized team problem yields an $\varepsilon$-optimal pair for the original problem. One can also approach the optimal cost by restricting the signal to finitely many values~\cite{zhu}. To obtain a global guarantee for a given finite approximation, we need to bound the improvement that any further refinement can yield. Moreover, convergence of the costs alone does not ensure that the control actions converge to those of a single pair of optimal control laws.
+The original paper established the existence of an optimal pair and asked how to find one~\cite[Theorem~1 and Section~9]{wit}. The authors of~\cite{syl} proved that for every $\varepsilon>0$, solving a suitably quantized team problem yields an $\varepsilon$-optimal pair for the original problem. One can also approach the optimal cost by restricting the signal to finitely many values~\cite{wv,zhu}. To obtain a global guarantee for a given finite approximation, we need to bound the improvement that any further refinement can yield. Moreover, convergence of the costs alone does not ensure that the control actions converge to those of a single pair of optimal control laws.
 
 We address both issues by a sequence of finite searches, each of which bounds the optimal cost from both sides. To compare control actions across searches, we use the same initial state and noise throughout. Each receiver then observes the signal generated by its own first controller plus this noise. We show how to select a sequence of control laws for which both control actions converge in mean square. The same searches also characterize all globally optimal pairs of control laws.
 
@@ -142,22 +142,25 @@ Finally, the branch and switch equations alone cannot certify global optimality 
 The first control action affects the second observation, but the second controller lacks the initial state. Thus, the information structure is not partially nested~\cite[Definition~3]{hc}. A modified quadratic cost admits affine optimal laws~\cite{bb} and an exact convex relaxation via the data processing inequality~\cite{kc}. For the original problem, see~\cite[Theorem~1]{lu} for the region of linear optimality and essential uniqueness of the optimal laws there. See~\cite{ho08,basar08} for surveys.
 
 \paragraph{Existence and structure.}
-The existence proof in~\cite[Theorem~1]{wit} extracts a subsequence converging at all rational states and then a further subsequence converging everywhere~\cite[Lemma~8, p.~138]{wit}. We encode the signal values at rational states to ensure convergence there along the entire sequence, even at jumps (Section~\ref{sec:exact}). See~\cite{gupta,salditop} for more general existence results. Monotone transport yields a strictly increasing, piecewise analytic optimal signal with an analytic left inverse~\cite[Theorem~2]{wv}. Nearly piecewise linear quantizers can be locally optimal for large source variances~\cite{aj}. Numerical methods use quantile functions~\cite{mh} or coupled conditions for person-by-person optimality~\cite{tdc}.
+The existence proof in~\cite[Theorem~1]{wit} extracts a subsequence converging at all rational states and then a further subsequence converging everywhere~\cite[Lemma~8, p.~138]{wit}. We encode the signal values at rational states to ensure convergence there along the entire sequence, even at jumps (Section~\ref{sec:exact}). See~\cite{gupta,salditop} for more general existence results. Monotone transport yields a strictly increasing, piecewise analytic optimal signal with an analytic left inverse~\cite[Theorem~2]{wv}. Nearly piecewise linear quantizers can be locally optimal when the source variance is large and $k^2\sigma^2$ is of order one~\cite{aj}. Numerical methods use quantile functions~\cite{mh} or coupled conditions for person-by-person optimality~\cite{tdc}.
 
 \paragraph{Finite approximations and selection.}
 The finite model approach in~\cite{syl} applies to a general class of decentralized stochastic control problems. For Witsenhausen's counterexample, Theorem~9 of~\cite{syl} shows how to use the optimal policies of a model with finite observation spaces and bounded actions in the original problem. Each controller quantizes its observation and applies the corresponding policy. For suitably chosen quantizers and action bounds, the resulting pair is $\varepsilon$-optimal. Theorems~11 and~12 of~\cite{syl} further allow finite action sets and establish convergence of the optimal costs along a sequence of nested uniform quantizations of both observations and actions. This justifies the use of finite models even though the first control action changes the distribution of the second observation.
 
-A different approximation restricts the distribution of the signal to at most $N$ points~\cite[Proposition~4.1 and Remark~5.2]{zhu}. The optimal costs decrease to the unrestricted optimum, and every weak limit point of the exact minimizing distributions is optimal. Uniqueness then implies weak convergence of the entire sequence. The same work uses Hermite modes to diagonalize the second variation at a Gaussian stationary point~\cite[Lemma~3.20 and Proposition~3.21]{zhu}.
+A different approximation restricts the distribution of the signal to at most $N$ points~\cite[Proposition~4.1 and Remark~5.2]{zhu}. The optimal costs are nonincreasing in $N$ and converge to the unrestricted optimum, and every weak limit point of the exact minimizing distributions is optimal. Uniqueness then implies weak convergence of the entire sequence. The same work uses Hermite modes to diagonalize the second variation at a Gaussian stationary point~\cite[Lemma~3.20 and Proposition~3.21]{zhu}.
 
-Convergence of the optimal costs alone gives no bound on the improvement still possible at a given resolution. The bounds in~\cite{gs} require information about an optimum. In Theorem~\ref{th:onepair}, we choose the search resolution from the problem parameters and the prescribed accuracy alone. The cost bounds hold at every stage, and the two control actions converge in mean square without a uniqueness assumption.
+Convergence of the optimal costs alone gives no bound on the improvement still possible at a given resolution. The approximating policies in~\cite[Proposition~4.1]{gs} are constructed from an unknown optimal pair, and the bound on their excess cost involves its receiver. In Theorem~\ref{th:onepair}, we choose the search resolution from the problem parameters and the prescribed accuracy alone. The cost bounds hold at every stage, and the two control actions converge in mean square without a uniqueness assumption.
 
 In empirical Bayes estimation, moment matching gives finite covers of regularized posterior means~\cite[Proposition~3]{jz} (Appendix~\ref{app:receivercover}). Computing the minimum value of a computable continuous function on a computably compact space~\cite[Proposition~3.5]{dm} and selecting the leftmost path in an effectively closed set of bit sequences~\cite[Fact~1.8.36]{nies} are classical techniques. We give explicit error bounds for the finite searches and show how stabilization of the selected bits implies mean square convergence of both control actions. 
 
-The independent work~\cite{ganz2026optimal} also constructs globally optimal control laws, proves that optimal signals have infinitely many jumps in both tails in a region containing the classical parameters, and relates the leading cost of a slope constraint on the signal to its jumps. For small effort weights, the analysis in~\cite[Theorem~8.1]{ganz2026optimal} quantifies the improvement over affine control laws for fixed $\sigma>1/2$. We characterize the leading optimal cost uniformly over $\sigma>0$ and the geometry of the steps when $\sigma/\sqrt{\log(1/k)}\to\infty$. At the classical parameters, the cost interval in~\cite[Theorem~10.1]{ganz2026optimal} has width approximately $1.07\cdot10^{-2}$, whereas the computer-assisted interval in Theorem~\ref{prop:localized} has width $10^{-25}$. We further locate the jumps of every optimal signal on a bounded interval and use these locations to bound the errors in the displacement and the estimate for our numerical control laws.
+\paragraph{Concurrent work.}
+In December 2026, two independent manuscripts~\cite{ganz2026optimal,li2026} also gave constructions of globally optimal control laws. We became aware of the former while preparing this manuscript, and of the latter, available on GitHub, only after completing this work. As here, finite searches approximate the optimal cost to any prescribed accuracy and select an optimal pair in the limit, even when several pairs are optimal. Li~\cite[Theorem~1.1]{li2026} searches over the inverse of the signal and characterizes all optimal pairs. Ganz~\cite{ganz2026optimal} represents the optimal cost by a convergent series, proves that optimal signals have infinitely many jumps in both tails in a region containing the classical parameters, and relates the leading cost of a slope constraint on the signal to its jumps. For small effort weights, the analysis in~\cite[Theorem~8.1]{ganz2026optimal} quantifies the improvement over affine control laws for fixed $\sigma>1/2$. We characterize the leading optimal cost uniformly over $\sigma>0$ and the geometry of the steps when $\sigma/\sqrt{\log(1/k)}\to\infty$.
+
+Independent works also bound the optimal cost at the classical parameters. The interval in~\cite[Theorem~10.1]{ganz2026optimal} has width approximately $1.07\cdot10^{-2}$. Mergen, Varma and Munif~\cite[Theorem~1]{mergen2026} obtain the lower bound $0.151612$ by revealing the initial state modulo a fixed spacing to the receiver. Quartz et al.~\cite[Theorems~A and~B]{quartz2026} prove the lower bound $0.1669091$ and show that every optimal signal has gently rising steps separated by large jumps near the origin. A separate computer-assisted argument accompanying~\cite{quartz2026} gives, under its stated hypotheses, an interval of width less than $9.21\cdot10^{-26}$. The computer-assisted interval in Theorem~\ref{prop:localized} has width $10^{-25}$. We further locate the jumps of every optimal signal on a bounded interval and use these locations to bound the errors in the displacement and the estimate for our numerical control laws.
 
 
 \paragraph{Lower bounds and quantization.}
-Lower bounds use extra information at the receiver~\cite{wit,wv,ganz2026optimal} or information theory~\cite{grovers,gws}. Sphere packing gives constant-factor guarantees in the vector problem~\cite{gps}. For small $k$, the difficulty of distinguishing separated groups of states~\cite{pgs} yields a lower bound. Near equality in this bound determines the limiting law of the first control action. The high-resolution quantization results for Bregman divergences in~\cite{lb,bp} use a fixed convex function. Here the convex function depends on the receiver, and its derivative can jump when the signal switches branches. To obtain a sharp lower bound as both control laws vary, we estimate the loss on regular branches of the limiting signal and control the contribution of neighborhoods of the switches separately (Section~\ref{sec:finite}).
+Lower bounds use extra information at the receiver~\cite{wit,wv,ganz2026optimal} or information theory~\cite{grovers,gws}. Sphere packing gives constant-factor guarantees in the vector problem~\cite{gps}. Another bound reveals a pair of separated initial states to the receiver and uses the difficulty of deciding between them~\cite{pgs}. For small $k$ we prove a lower bound by comparing separated groups of signal values. Near equality in our bound determines the limiting law of the first control action. The high-resolution quantization results for Bregman divergences in~\cite{lb,bp} use a fixed convex function. Here the convex function depends on the receiver, and its derivative can jump when the signal switches branches. To obtain a sharp lower bound as both control laws vary, we estimate the loss on regular branches of the limiting signal and control the contribution of neighborhoods of the switches separately (Section~\ref{sec:finite}).
 
 
 
@@ -482,7 +485,7 @@ The additional term is the cost of asking $g_q$ to estimate the signal produced 
 
 \begin{theorem}[Testing a proposed control law]\label{new:transfer}
 Write $P(a)=(a,h_a)$ and $\epsilon_q=U_q-L_q$. There is an explicit function
-$\Psi(e)=\sqrt{c_1\sqrt e+c_2 e}$ with constants depending only on $k,\sigma$ such that
+$\Psi(e)=\sqrt{c_1\sqrt e+c_2 e}$, with constants $c_1,c_2$ given in Appendix~\ref{new:transferproof} that depend only on $k,\sigma$, such that
 \begin{equation}\label{new:couple}
  d_{\rm act}(P(a),P(s^{[q]}))
  \le \sqrt{\Gamma_q(a)}+\Psi(\Gamma_q(a))+\Psi(\epsilon_q).
@@ -496,7 +499,7 @@ Start with any proposed rational switches, knots and affine pieces. Superimpose 
 \[
  J(a_{q,m})-J^\star\le\Gamma_q(a_{q,m})\le\epsilon_q+C_{k,\sigma}/m^2+\tau .
 \]
-Choosing the extra cuts freely improves $m^{-2}$ to $m^{-4}$ (Appendix~\ref{new:affproof}). In either case, the two control actions converge to those of the selected pair of control laws as $q,m\to\infty$ and $\tau\to0$. These guarantees require the receiver returned by the global search at each stage. Section~\ref{sec:benchmark} explains how we obtain global bounds for numerically computed control laws at the classical parameters.
+Choosing the extra cuts freely improves $m^{-2}$ to $m^{-4}$ (Appendix~\ref{new:affproof}). In either case, the two control actions converge to those of the selected pair of control laws as $q,m\to\infty$ and $\tau\to0$. These guarantees use the receiver $g_q$ fitted to the signal $s^{[q]}$ returned by the global search at each stage. Section~\ref{sec:benchmark} explains how we obtain global bounds for numerically computed control laws at the classical parameters.
 \paragraph{The effect of moving a switch on the cost and the control actions.}
 Suppose an optimal signal $t$ has a jump of height $g$ at $c$. Exchange the signals on the two adjacent intervals of probability $\delta$ in Diagram~\ref{diag:swap}. In source quantiles the exchange translates each interval onto the other. It therefore preserves Lebesgue measure in these coordinates and hence the signal law. By independence of $Z$, it also preserves the joint law of the signal and observation and hence the estimation cost. The exchanged states are $\delta/f(c)+o(\delta)$ apart, whereas their signals differ by $g+o(1)$. Exchanging $v<v^\prime$ at $x<x^\prime$ increases the sum of the two effort costs by $2K(x^\prime-x)(v^\prime-v)$. Integrate over the paired quantiles of total mass $\delta$. Hence, the excess cost is $2Kg\delta^2/f(c)+o(\delta^2)$, while the mean square change in the first control action is $2g^2\delta+o(\delta)$.
 
@@ -520,7 +523,7 @@ Throughout the rectangle
 every optimal signal has a jump of height greater than one in $(-5.4,5.4)$ and at least one other jump of height greater than $1/2$ in $(-18,18)$. In particular, the support of every optimal signal law has a gap of length greater than one.
 \end{theorem}
 
-Absolute continuity of the signal law is compatible with a gap in its support. In particular, Theorem~\ref{th:jumps} rules out the interval support asserted in~\cite[Proposition~3.6]{zhu} throughout Eq.~\eqref{eq:rectangle}. The analytic left inverse in~\cite[Theorem~2]{wv} determines the density on the interior of the support, allowing such gaps.
+Absolute continuity of the signal law is compatible with a gap in its support. In particular, Theorem~\ref{th:jumps} rules out the interval support asserted in~\cite[Proposition~3.6]{zhu} throughout Eq.~\eqref{eq:rectangle}. The analytic left inverse in~\cite[Theorem~2]{wv} determines the density on the interior of the support, allowing such gaps. Lu and Li~\cite[Appendix~E.1]{lu} already noted that the interval support used in~\cite{zhu} does not follow from~\cite{wv}.
 
 \paragraph{Proof sketch.}
 Let $\bar h(v)=\E_Z h(v+Z)$ for the optimal receiver $h$. Differentiating $\int h(y)\ph(y-v)\dd y$ in $v$ at fixed $h$ and using $\E_Z Z=0$ give
@@ -541,7 +544,7 @@ Let $0<k\le 0.21$ and $\sigma\ge4.99$. For each $t\in\T$ and all sufficiently la
 In particular, at the classical parameters every optimal signal has infinitely many jumps on each half-line, with jumps exceeding $0.043|r|$ in every such interval.
 \end{theorem}
 
-Outside the linear region, an earlier version of~\cite{luvone} rules out optimal laws definable in any o-minimal expansion of the real field. Theorem~\ref{th:tail} explains this in the range above, since a definable function of one variable has finitely many jumps. Even on one branch, agreement with an algebraic formula on a set of positive probability would force the entire signal to be affine (Theorem~\ref{n:algebraic}).
+Outside the linear region, the first version~\cite[Corollary~1]{luvone} of~\cite{lu} rules out optimal first control laws definable in any o-minimal expansion of the real field. Theorem~\ref{th:tail} explains this in the range above, since a definable function of one variable has finitely many jumps. Even on one branch, agreement with an algebraic formula on a set of positive probability would force the entire signal to be affine (Theorem~\ref{n:algebraic}).
 
 \paragraph{Proof sketch.}
 We replace the signal on $X\ge r$ by a single value and refit the receiver. Subtracting the minimum estimation cost on $X<r$ from both sides of the optimality inequality allows us to divide by $\Pr(X\ge r)$. This bounds the conditional cost on the tail and hence the displacement at its endpoint. The resulting bound on the derivative of the noise-averaged log observation density with respect to the signal value on the signal support is too small to account for its decay. Appendix~\ref{app:tails} shows how much of the signal axis must be skipped to account for the difference.
@@ -611,7 +614,7 @@ The exact leading coefficient satisfies
 \begin{equation}\label{eq:a}
  \lim_{N\to\infty}N^2(J_N-J^\star)=\min_{t\in\T} A(t).
 \end{equation}
-Every $L^2$ limit of sorted $N$-level signals with cost $J_N+o(N^{-2})$ attains this minimum. For a fixed target $t$, the construction allocates cells on regular regions with density proportional to $(ft')^{1/3}$.
+Every $L^2$ limit of $N$-level signals with cost $J_N+o(N^{-2})$ attains this minimum. For a fixed target $t$, the construction allocates cells on regular regions with density proportional to $(ft')^{1/3}$.
 \end{theorem}
 
 The alphabet size $N$ and search stage $q$ measure different resources. For example, at the classical parameters, any certified lower bound $B_N\le J_N$ gives
@@ -663,11 +666,11 @@ The saving from refitting the receiver satisfies $J(\mathsf{p}_m,h_t)-J(\mathsf{
 \paragraph{Proof sketch.}
 With $h_t$ fixed, differentiating the stationarity condition along the branch in $x$ gives $(2K+R_{h_t}''(t))t'=2K$. Hence, at fixed receiver a squared signal error is weighted by $Kf/t'$. After fitting an affine function on a cell of length $\ell$, the leading weighted squared error is $w(t'')^2\ell^5/720$. To show that refitting the receiver preserves this coefficient, we use the fact that the projection error is of order $m^{-2}$ and is orthogonal to every linear spline under $w$. In the first variation of the conditional mean we can therefore subtract a spline approximation to the smooth Gaussian kernel factor. The spline approximation contributes another factor of $m^{-2}$. Squaring the change in the receiver in Eq.~\eqref{eq:projection} gives the $O(m^{-8})$ saving (Appendix~\ref{v8:affproof}).
 
-Write $A=w(t'')^2$. Applying H\"older's inequality to $(A/\rho^4)^{1/5}\rho^{4/5}$ gives $(\int_D A^{1/5})^5\le\int_D A/\rho^4$ since $\int_D\rho=1$. Equality requires the classical knot density~\cite{barrowsmith} proportional to
+Write $A=w(t'')^2$. H\"older's inequality for $(A/\rho^4)^{1/5}\rho^{4/5}$ gives $(\int_D A^{1/5})^5\le\int_D A/\rho^4$ since $\int_D\rho=1$. If $t$ is not affine on $D$, equality requires the weighted form of the knot density in~\cite{barrowsmith}, proportional to
 \begin{equation}\label{v8:rho}
  \left(\frac{K f(x)t''(x)^2}{t'(x)}\right)^{1/5}.
 \end{equation}
-If the curvature vanishes, we can add a positive constant inside the fifth root and then let it decrease to zero. If $t$ is affine throughout $D$, the approximation is exact. This calculation concerns the cost of approximating a given branch. We now let both controllers vary.
+If the curvature vanishes somewhere, we can add a positive constant inside the fifth root and then let it decrease to zero. If $t$ is affine throughout $D$, both sides are zero and the approximation is exact for every $\rho$. This calculation concerns the cost of approximating a given branch. We now let both controllers vary.
 
 \paragraph{Optimal allocation of knots.}
 Let $J_m^{\rm aff}$ be the infimum over all receivers and signals affine on at most $m$ intervals partitioning the line. We allow jumps and do not impose monotonicity. Put
@@ -686,14 +689,14 @@ For all $k,\sigma>0$,
 The limit is unchanged if the signal must be nondecreasing. It is positive exactly when no affine optimum exists. In the positive case, suppose $a_m$ is affine on at most $m$ intervals and $J(a_m)=J_m^{\rm aff}+o(m^{-4})$. Along every subsequence converging in mean square to $t$, this $t$ attains the minimum in Eq.~\eqref{new:sharp}. Along it, the number of cuts in any interval $I$ divided by $m$ converges to $\int_I\lambda_t(x)\dd x/W(t)$.
 \end{theorem}
 
-Theorem~\ref{new:affine} makes Eq.~\eqref{v8:rho} necessary even when the receiver, the branches and all switches are free. In particular, a sequence attaining the sharp constant can approach only those optima minimizing $W$. For the lower bound we compare each signal with a best response to its own receiver. For the upper bound we approximate the inverse branch $v\mapsto v+R_h'(v)/(2K)$, which remains smooth even where the slope of the signal diverges (Appendix~\ref{new:affproof}).
+When the limit in Eq.~\eqref{new:sharp} is positive, Theorem~\ref{new:affine} makes Eq.~\eqref{v8:rho} necessary even when the receiver, the branches and all switches are free. In particular, a sequence attaining the sharp constant can approach only those optima minimizing $W$. For the lower bound we compare each signal with a best response to its own receiver. For the upper bound we approximate the inverse branch $v\mapsto v+R_h'(v)/(2K)$, which remains smooth even where the slope of the signal diverges (Appendix~\ref{new:affproof}).
 
 \paragraph{Attaining the leading coefficient without knowing an optimal signal.}
 At $q=\lceil6\log_2m\rceil$ the cost uncertainty in Theorem~\ref{th:onepair} is $o(m^{-4})$. For each accepted table we fit its receiver and use a finite recursion to choose the affine pieces with this receiver fixed. Selecting the least costly design and refitting attains Eq.~\eqref{new:sharp}. Using only the selected receiver instead yields convergence to the specific pair in Eq.~\eqref{eq:laws} and coefficient $W(t_\star)^5/720$ (Theorem~\ref{new:sharprule}). The coefficients agree if the optimal signal is unique up to reflection.
 
 \section{Numerical Design and Global Guarantees}\label{sec:benchmark}
 
-At the classical parameters $k=0.2$ and $\sigma=5$, the first search in Theorem~\ref{th:onepair} covers $2^{2N_1^2}$ prefixes with \mbox{$N_1=38{,}068{,}900$}. This construction gives a global guarantee at any prescribed cost accuracy, with deliberately conservative constants. 
+At the classical parameters $k=0.2$ and $\sigma=5$, the first search in Theorem~\ref{th:onepair}, started from the smallest cutoff $m=617$ allowed in Appendix~\ref{app:scalar}, covers $2^{2N_1^2}$ prefixes with \mbox{$N_1=100m^2=38{,}068{,}900$}. This construction gives a global guarantee at any prescribed cost accuracy, with deliberately conservative constants. 
 
 We compute numerical control laws by solving the optimality equations of Section~\ref{sec:model} for the coefficients of polynomial branches and the switches between them. We call the resulting signal a \emph{fit}. Section~\ref{sec:implement} determines how we allocate signal values or affine pieces across its branches. Increasing the resolution improves the approximation to this fit. To bound what a different choice of branches might achieve, we give a separate argument in Section~\ref{sec:certified}.
 \subsection{Designing a finite policy from the branches}
@@ -763,7 +766,7 @@ A small shift of a switch can change the displacement by the height of a jump. W
 \diagramcaption{diag:switches}{Effect of a change in the location of a jump, shown schematically. The reference signal $\iota$ switches at $a_i$ and the optimal signal $t$ at $r_i$. On the interval $B_i$ between them, the two signals use different branches. Since both first controllers observe $x$, the squared difference in their control actions is $(\iota(x)-t(x))^2$. We integrate this error against the state density over $B_i$.}
 \end{figure}
 
-The bounds in this subsection use the interval calculations in Appendix~\ref{app:local} and the preceding comparisons of branch configurations. The Lean~4 proofs give the upper bound in Eq.~\eqref{eq:finecost} and the lower bound $J^\star>0.165771925745309$. The Lean proofs of the sharper lower bound, jump locations and action estimates still assume numerical inequalities and structural bounds, including the localization of the branches and switches of every optimal signal.
+The bounds in this subsection use the interval calculations in Appendix~\ref{app:local} and the preceding comparisons of branch configurations. The Lean~4 proofs give Theorem~\ref{prop:localized}, the jump locations and heights, and the action estimates for every optimal pair without additional hypotheses (Appendix~\ref{app:leanscope}).
 
 \begin{theorem}[Comparison with the reference signal]\label{prop:localized}
 Let $k=1/5$ and $\sigma=5$. For every optimal signal $t$, with both policies executed using the same $X$ and $Z$,
@@ -786,13 +789,13 @@ For an optimal signal $t$, we bound the cost from below given the locations of t
 
 By reflection, take a nearest switch at $\vartheta\ge0$. We fit polynomials at each remaining $\vartheta$ and integrate the fitted cost derivative in $\vartheta$ (Proposition~\ref{ph6:prop}). A second-order comparison bounds the savings from moving the other switches independently, changing branches and refitting the receiver. This locates six switches per side through $|x|=48.5$ (Propositions~\ref{prop:mov6} and~\ref{ph6:reach}, Theorem~\ref{th:fold100}). Proposition~\ref{th:seven100} excludes a seventh through $49.4$.
 
-Discarding the tails beyond $|x|=49.4$ and refitting the receiver leaves at most $4.32162\cdot10^{-23}$ to gain over $J(\iota)$ by Eq.~\eqref{eq:centraldebit}. To bound the cost of restoring the tails, the argument in Appendix~\ref{app:local} alternately bounds the central estimation error and the cost of distinguishing each tail from the center. After three iterations, each tail costs at least $2.15590\cdot10^{-23}$. Thus, $J(\iota)-J^\star<(4.32162-2\cdot2.15590)10^{-23}=9.82\cdot10^{-26}$. Theorem~\ref{th:tail} gives strict positivity. Combining the bound with Eq.~\eqref{eq:reference} gives Eq.~\eqref{eq:finecost}.
+Discarding the tails beyond $|x|=49.4$ and refitting the receiver leaves less than $4.32162\cdot10^{-23}$ to gain over $J(\iota)$ by Eq.~\eqref{eq:centraldebit}. To bound the cost of restoring the tails, the argument in Appendix~\ref{app:local} alternately bounds the central estimation error and the cost of distinguishing each tail from the center. After three iterations, each tail costs at least $2.15590\cdot10^{-23}$. Thus, $J(\iota)-J^\star<(4.32162-2\cdot2.15590)10^{-23}=9.82\cdot10^{-26}$. Theorem~\ref{th:tail} gives strict positivity. Combining the bound with Eq.~\eqref{eq:reference} gives Eq.~\eqref{eq:finecost}.
 
 Appendix~\ref{app:benchmarkactions} bounds both action errors by matching adjacent branches on $B$.
 \end{proof}
 
 \paragraph{Jump heights.}
-Let $a_i$ be the switch distance for $\iota$ and $w_i$ the bound on $|r_i-a_i|$ in Appendix~\ref{app:benchmarkactions}. Immediately to the left and right of the interval between the switches, take intervals of length $\ell$ in $D\setminus B$. On each, the signals differ somewhere by at most $\epsilon/\sqrt{\ell f(a_i+w_i+\ell)}$. Both switches are within $\ell+w_i$ of this point. The slope bounds $|\iota'|<0.04$ and $t'<0.074$ (Appendix~\ref{app:benchmarkactions}, Propositions~\ref{tie6:slopes} and~\ref{ph6:reach}, Lemma~\ref{cont6:incoming}) add at most $0.12(\ell+w_i)$ to this bound for each one-sided limit. Adding the two errors and evaluating $\iota$ at its branch endpoints gives the stated intervals with $\ell=0.0001$ for $i\le4$, $0.01$ for $i=5$ and $0.2$ for $i=6$ (\texttt{action.py}).
+Let $a_i$ be the switch distance for $\iota$ and $w_i$ the bound on $|r_i-a_i|$ in Appendix~\ref{app:benchmarkactions}. Immediately to the left and right of the interval between the switches, take intervals of length $\ell$ in $D\setminus B$. On each, the signals differ somewhere by at most $\epsilon/\sqrt{\ell f(a_i+w_i+\ell)}$. Both switches are within $\ell+w_i$ of this point. Near the switches, the slope bounds $|\iota'|<0.04$ and $t'<0.074$ (Appendix~\ref{app:benchmarkactions}, Propositions~\ref{tie6:slopes} and~\ref{ph6:reach}, Lemma~\ref{cont6:incoming}) add at most $0.12(\ell+w_i)$ to this bound for each one-sided limit. Adding the two errors and evaluating $\iota$ at its branch endpoints gives the stated intervals with $\ell=0.0001$ for $i\le4$, $0.01$ for $i=5$ and $0.2$ for $i=6$ (\texttt{action.py}).
 
 \paragraph{Diameter of the set of optimal pairs.}
 Applying Eq.~\eqref{eq:benchact} twice to $t_1,t_2\in\T$ gives
@@ -803,7 +806,7 @@ Applying Eq.~\eqref{eq:benchact} twice to $t_1,t_2\in\T$ gives
 The common initial state $X$ cancels when we subtract the first control actions. By Lemma~\ref{lem:compact}, the diameter under $d_{\rm act}$ is attained and is less than $3.4\cdot10^{-4}$.
 
 \paragraph{From the proof to Figure~\ref{v8:policies}.}
-We subtract the global lower bound from each design's cost upper bound to obtain the second column of Table~\ref{new:map}. For the control errors we compare the fit $a_{0.2}$ and the table $s_{0.2}$ individually with $\iota$, accounting for states that cross a jump when a switch is rounded. We then apply the triangle inequality with Eq.~\eqref{eq:benchact} (Appendices~\ref{v8:transfer} and~\ref{new:measure}). The last column uses any optimal receiver (Corollary~\ref{new:actualtest}), including the one selected by Theorem~\ref{th:onepair}.
+In the second column of Table~\ref{new:map}, the first row is Eq.~\eqref{eq:benchdebit}. For the other two rows we subtract the global lower bound from the cost upper bound. For the control errors we compare the fit $a_{0.2}$ and the table $s_{0.2}$ individually with $\iota$, accounting for states that cross a jump when a switch is rounded. We then apply the triangle inequality with Eq.~\eqref{eq:benchact} (Appendices~\ref{v8:transfer} and~\ref{new:measure}). The last column uses any optimal receiver (Corollary~\ref{new:actualtest}), including the one selected by Theorem~\ref{th:onepair}.
 
 \begin{center}\small
 \refstepcounter{table}Table \thetable. Strict cost and root mean square action bounds for $k=0.2$, $\sigma=5$.\label{new:map}\par
@@ -835,7 +838,7 @@ At $k=0.2$, the predicted and computed losses are $1.614\cdot10^{-16}$ and $1.61
 
 \section{Concluding Remarks}\label{sec:conclusion}
 
-We have constructed a globally optimal pair of control laws for every $k,\sigma>0$, providing a constructive solution to the problem left open in~\cite[Section~6]{wit}. The same finite searches characterize all globally optimal pairs up to almost sure equality. Retaining every binary description that passes the test at each resolution gives the entire set. Our lexicographic selection rule yields a sequence along which the displacement and the estimate converge in mean square to those of a single optimal pair.
+We have constructed a globally optimal pair of control laws for every $k,\sigma>0$, providing a constructive solution to the problem left open in~\cite[Sections~6 and~9]{wit}. The same finite searches characterize all globally optimal pairs up to almost sure equality. Retaining every binary description that passes the test at each resolution gives the entire set. Our lexicographic selection rule yields a sequence along which the displacement and the estimate converge in mean square to those of a single optimal pair.
 
 Our results explain several features of the staircase observed in numerical solutions. Near the classical parameters, every optimal signal jumps near the origin and infinitely often in each tail. As $k\downarrow0$, the displacement cost of rounding the state to a lattice of spacing $4\sqrt{\log(1/k)}$ gives the leading optimal cost uniformly over $\sigma>0$. When $\sigma/\sqrt{\log(1/k)}\to\infty$, every optimal signal has nearly flat branches whose widths and intervening jump heights are asymptotic to this spacing over a set of states of probability tending to one.
 
@@ -868,6 +871,8 @@ Naci Saldi, Serdar Y{\"u}ksel, and Tam{\'a}s Linder.
 \newblock Finite model approximations and asymptotic optimality of quantized
   policies in decentralized stochastic control.
 \newblock {\em IEEE Transactions on Automatic Control}, 62(5):2360--2373, 2017.
+\newblock \href{https://arxiv.org/abs/1511.04657v2}{Preprint}, whose theorem
+  numbers we use.
 
 \bibitem{zhu}
 Quanyan Zhu.
@@ -890,7 +895,8 @@ William~M. McEneaney and Seung~Hak Han.
 \bibitem{tt}
 Shih-Hao Tseng and Ao~Tang.
 \newblock A local search algorithm for the {Witsenhausen}'s counterexample.
-\newblock In {\em IEEE Conference on Decision and Control}, 2017.
+\newblock In {\em IEEE Conference on Decision and Control}, pages 5014--5019,
+  2017.
 
 \bibitem{wv}
 Yihong Wu and Sergio Verd{\'u}.
@@ -939,13 +945,14 @@ Abhishek Gupta, Serdar Y{\"u}ksel, Tamer Ba{\c s}ar, and C{\'e}dric Langbort.
 Naci Sald{\i}.
 \newblock A topology for team policies and existence of optimal team policies
   in stochastic team theory.
-\newblock \href{https://arxiv.org/abs/1711.00639}{arXiv:1711.00639}, 2017.
+\newblock {\em IEEE Transactions on Automatic Control}, 65(1):310--317, 2020.
+\newblock \href{https://arxiv.org/abs/1711.00639}{Preprint}.
 
 \bibitem{aj}
 Amir Ajorlou and Ali Jadbabaie.
 \newblock Local optimality of almost piecewise-linear quantizers for
   {Witsenhausen}'s problem.
-\newblock {\em IEEE Transactions on Automatic Control}, 66:3152--3168, 2021.
+\newblock {\em IEEE Transactions on Automatic Control}, 66(7):3152--3168, 2021.
 \newblock \href{https://arxiv.org/abs/1604.03806v5}{Preprint}.
 
 \bibitem{tdc}
@@ -957,7 +964,7 @@ Bhagyashri Telsang, Seddik Djouadi, and Charalambos~D. Charalambous.
 \bibitem{gs}
 Giorgio Gnecco and Marcello Sanguineti.
 \newblock New insights into {Witsenhausen}'s counterexample.
-\newblock {\em Optimization Letters}, 6:1425--1446, 2012.
+\newblock {\em Optimization Letters}, 6(7):1425--1446, 2012.
 
 \bibitem{jz}
 Wenhua Jiang and Cun-Hui Zhang.
@@ -982,6 +989,24 @@ David Ganz.
   counterexample.
 \newblock Hexagon \href{https://hexagonmath.org/2612.02440v1}{2612.02440v1},
   2026.
+
+\bibitem{li2026}
+Wentao Li and ChatGPT (OpenAI).
+\newblock Inverse thresholds for {Witsenhausen}'s counterexample.
+\newblock \href{https://github.com/VictorLiwentao/witsenhausen-counterexample}{Manuscript}, revised December 13, 2026.
+
+\bibitem{mergen2026}
+G{\"o}khan Mergen, Vineeth~S. Varma, and Hassan Munif.
+\newblock A certified lower bound on the optimal cost of {Witsenhausen}'s
+  counterexample.
+\newblock Agentic Information Theory, \href{https://www.gokhanmergen.com/agentic-information-theory/papers/witsenhausen-certified-lower-bound.html}{preprint},
+  December 2026.
+
+\bibitem{quartz2026}
+Thanin Quartz, Ivan~O. Shevchenko, Hans De~Sterck, and Jun Liu.
+\newblock Optimal transport, signaling structure and global bounds for
+  {Witsenhausen}'s counterexample.
+\newblock \href{https://arxiv.org/abs/2612.29310v1}{arXiv:2612.29310v1}, 2026.
 
 \bibitem{grovers}
 Pulkit Grover and Anant Sahai.
@@ -1011,7 +1036,8 @@ Se~Yong Park, Pulkit Grover, and Anant Sahai.
 \bibitem{lb}
 Chaoyue Liu and Mikhail Belkin.
 \newblock Clustering with {Bregman} divergences: An asymptotic analysis.
-\newblock In {\em Advances in Neural Information Processing Systems}, 2016.
+\newblock In {\em Advances in Neural Information Processing Systems 29}, pages
+  2351--2359, 2016.
 
 \bibitem{bp}
 Guillaume Boutoille and Gilles Pag{\`e}s.
@@ -1057,7 +1083,9 @@ Mengyuan Zhao, Ma{\"e}l {Le Treust}, and Tobias~J. Oechtering.
 Alex Alvarado, Fredrik Br{\"a}nnstr{\"o}m, Erik Agrell, and Tobias Koch.
 \newblock High-{SNR} asymptotics of mutual information for discrete
   constellations with applications to {BICM}.
-\newblock \href{https://arxiv.org/abs/1212.6526}{arXiv:1212.6526}, 2012.
+\newblock {\em IEEE Transactions on Information Theory}, 60(2):1061--1076,
+  2014.
+\newblock \href{https://arxiv.org/abs/1212.6526v4}{Preprint}.
 
 \end{thebibliography}
 
@@ -1353,7 +1381,7 @@ At stage $q$, take $g=g_q$ of Theorem~\ref{new:transfer} and $M=2\sigma+1/k$. St
 \begin{equation}\label{new:completed}
  J(a_{q,m})-J^\star\le\Gamma_q(a_{q,m})\le U_q-L_q+C/m^2+\tau.
 \end{equation}
-The algorithm retains each proposed line whose conditional cost is certified by the comparison to be lower than the alternative on its cell. With $q,m\to\infty$ and $\tau\to0$, both control actions converge in mean square to those in Eq.~\eqref{eq:laws}.
+The algorithm retains each proposed line of positive slope whose conditional cost is certified by the comparison to be lower than the alternative on its cell. With $q,m\to\infty$ and $\tau\to0$, both control actions converge in mean square to those in Eq.~\eqref{eq:laws}.
 \end{theorem}
 
 \begin{proof}
@@ -1367,7 +1395,7 @@ For $0\le v\le x$ use $(x-v)q_0(x)\le\int_v^x q_0(\theta)\dd \theta$ and drop th
 \]
 This proves Eq.~\eqref{new:cell} for arbitrary cuts.
 
-Overlay the $m-1$ quantiles of the auxiliary law at probabilities $i/m$. Then $\rho\le1/m$. On each cell the best constant minimizes $C_{\mu_i}^g$ by completing the square. The minimization can be confined to $|v|\le2|\mu_i|+D$ and solved to arbitrary cost accuracy by a finite grid, using the derivative estimate in Appendix~\ref{app:scalar}. Compute a rational level with conditional loss within $\tau/4$ of this minimum, accounting for the common within-cell variance term. Add a positive rational slope tending to zero until the conditional cost is certified to be within $\tau/2$ of the best constant. Dominated convergence gives termination with slack. Compare with each proposed line on that cell using conditional cost intervals of width below $\tau/4$. Choose the line with the smallest upper endpoint, using a fixed order at ties. This loses at most $\tau$ per cell conditionally. Summing with weights $p_i$ and using $L(g_q)\le U_q$ proves Eq.~\eqref{new:completed}. Projection can only lower the cost. Theorem~\ref{new:transfer} proves the convergence assertion.
+Overlay the $m-1$ quantiles of the auxiliary law at probabilities $i/m$. Then $\rho\le1/m$. On each cell the best constant minimizes $C_{\mu_i}^g$ by completing the square. The minimization can be confined to $|v|\le2|\mu_i|+D$ and solved to arbitrary cost accuracy by a finite grid, using the derivative estimate in Appendix~\ref{app:scalar}. Compute a rational level with conditional loss within $\tau/4$ of this minimum, accounting for the common within-cell variance term. Add a positive rational slope tending to zero until the conditional cost is certified to be within $\tau/2$ of the best constant. Dominated convergence gives termination with slack. Discard each proposed line of nonpositive slope. With $V_i=\Var(X\mid X\in I_i)$, a line of slope $\beta\le0$ has conditional cost at least $m_g(\mu_i)+K(1-2\beta)V_i$, no less than the cost $m_g(\mu_i)+KV_i$ of the best constant. Compare the line just constructed with each remaining proposed line on that cell using conditional cost intervals of width below $\tau/4$. Choose the line with the smallest upper endpoint, keeping the constructed line at a tie. This loses at most $\tau$ per cell conditionally. Summing with weights $p_i$ and using $L(g_q)\le U_q$ proves Eq.~\eqref{new:completed}. Projection can only lower the cost. Theorem~\ref{new:transfer} proves the convergence assertion.
 
 For rational data the auxiliary quantiles are computable, but sorting a prescribed cut against an arbitrary computable real can present a tie. To avoid any equality test, one may instead choose distinct rational cuts, different from all prescribed rational cuts, sufficiently close to the quantiles to ensure that the auxiliary mass of every new cell is at most $1/m+\zeta$. Use half the tolerance in the line construction and choose $\zeta>0$ with $C(2\zeta/m+\zeta^2)<\tau/2$ using an upper enclosure of $C$. Strict inequalities can be certified by refinement. This proves the stated finite guarantee for rational proposals and parameters given to arbitrary accuracy.
 \end{proof}
@@ -1941,7 +1969,7 @@ Indeed, the bounds in~\cite[Theorem~1]{grovers} give
  \left(\frac{\sigma}{\sqrt{1+(\sigma+\sqrt P)^2}}-\sqrt P\right)_+^2\right\}
  \le J^\star_\infty\le K,
 \]
-where $P$ denotes the first control action's mean square per coordinate and $z_+=\max\{z,0\}$. Put $b=\sigma/\sqrt{1+(\sigma+1)^2}$. The positive part is at least $(b-\sqrt P)_+$ for $P\le1$, and the latter vanishes for $P>1$. Minimizing $KP+(b-\sqrt P)_+^2$ gives $Kb^2/(1+K)\sim K$. Thus, a dimension-independent lower bound misses the logarithmic factor in the scalar cost. At $k=1/5$ and $\sigma=5$, such a bound cannot exceed $0.04$, whereas Appendix~\ref{app:praclower} gives a scalar lower bound above $0.1657$.
+where $P$ denotes the first control action's mean square per coordinate and $z_+=\max\{z,0\}$. The cited theorem allows randomness shared by the controllers, whose best value can be fixed. Put $b=\sigma/\sqrt{1+(\sigma+1)^2}$. The positive part is at least $(b-\sqrt P)_+$ for $P\le1$, and the latter vanishes for $P>1$. Minimizing $KP+(b-\sqrt P)_+^2$ gives $Kb^2/(1+K)\sim K$. Thus, a dimension-independent lower bound misses the logarithmic factor in the scalar cost. At $k=1/5$ and $\sigma=5$, such a bound cannot exceed $0.04$, whereas Appendix~\ref{app:praclower} gives a scalar lower bound above $0.1657$.
 
 \subsubsection{Contribution of estimation to the optimal cost}\label{sec:stages}
 
@@ -2365,7 +2393,7 @@ On other intervals take $w_I=(3|I|^2\sup_I f\,\Delta_I t)^{1/3}$ with $\Delta_I 
 
 Stop at radius $\lceil\sigma\sqrt{6\log N}\rceil$ and send zero on both exterior tails at cost $o(N^{-2})$. For $m=O(\sqrt{\log N})$ intervals allocate
 $n_I=1+\lfloor(N-m-1)w_I/\sum_Jw_J\rfloor$.
-The scaled upper limit is at most $K(\sum_I w_I)^3/12$. Refine the compact regular intervals, shrink the exceptional neighborhoods and send the compact radius to infinity. The upper bound holds for every optimum, and the lower limit is attained at one of them. The two limits therefore coincide. Applying the lower bound along any convergent subsequence of nearly minimizing signals gives the selection assertion.
+The scaled upper limit is at most $K(\sum_I w_I)^3/12$. Refine the compact regular intervals, shrink the exceptional neighborhoods and send the compact radius to infinity. The upper bound holds for every optimum, and the lower limit is attained at one of them. The two limits therefore coincide. Applying the lower bound along any convergent subsequence of nearly minimizing sorted signals gives the selection assertion for such signals. If the signals $s_N$ are not sorted, replace each by its increasing rearrangement. This preserves the law of the signal and hence the estimation cost, and it does not increase the cost of the first control action. The rearranged signals are therefore also within $o(N^{-2})$ of $J_N$. By Lemma~\ref{lem:compact}, the $L^2$ limit of $s_N$ is an optimal signal and thus nondecreasing. Since the signal laws converge with their second moments, the rearranged signals converge in $L^2$ to the same limit.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{th:gain}}\label{app:gain}
@@ -2618,7 +2646,7 @@ Use the finite regular intervals from the sharp upper bound in Appendix~\ref{new
 It remains to control the part of the signal range not covered by these intervals. Let $E_m$ be the occupied range of $b_m$ on the remaining states of $[-r,r]$, including traces. For almost every $v$,
 \[
  \limsup_m \mathbf1_{E_m}(v)
- \le\mathbf1_{\{\text{$v$ occupied by $T$ outside the chosen intervals}\}} .
+ \le\mathbf1_{\{\text{$v$ occupied by $t$ outside the chosen intervals}\}} .
 \]
 To verify this, suppose $v$ belongs to infinitely many such ranges. Its state must be $x_m=F_m(v)$, which tends to $x=F_{h_t}(v)$. Row minimization passes to the limit, and $x$ cannot be interior to a chosen interval. Exclude the finitely many endpoint states and the countably many states with tied minima. Each excluded state has only finitely many minimizing values by coercivity and analyticity, hence the exceptional signal values have measure zero. At every remaining state the minimizing value equals $t(x)$. This proves the assertion. By integrability of $b_{\lfloor v\rfloor}$ the upper limit of its integral over $E_m$ is at most $\eta$. The count and interpolation estimates of Lemma~\ref{new:inverse} are uniform in $m$. Thus, allocating the remaining pieces as before and taking the same limits in $\eta,\delta$ gives the upper bound.
 
@@ -2631,6 +2659,8 @@ The second rule controls the leading cost. It allows different subsequences to a
 \section{Proofs for Section~\ref{sec:benchmark}}\label{ap:benchmark}
 
 \begingroup\setlength{\parskip}{1pt}
+
+The Lean proof of Theorem~\ref{prop:localized} uses its own certificates, checked by the kernel, and does not use the output of the C++ and Python programs described in this appendix.
 
 \subsection{Certified costs of the two finite policies}\label{app:check400}
 
@@ -2709,7 +2739,7 @@ We take $(D,L,H)=(16,28,15)$ for the centered fit and $(17,30,16)$ for the other
 This derivative holds $h$ fixed. The largest absolute residual in the ten discretized systems was below $9\cdot10^{-13}$ before the affine projection. Table~\ref{v8:seeds} shows why we still evaluate both candidates separately.
 
 \paragraph{Allocating affine pieces.}
-For either computed curve $a$, retain positive branches whose left endpoint is at most $37$. On each such branch $B_i$ put $r=Kf(a'')^2/a'$. For adaptive placement use $a_i=(\int_{B_i}r^{1/5})^5$ and aim for equal integrals of $r^{1/5}$ within each branch. Starting with one piece per branch, add the next piece where $a_i[m_i^{-4}-(m_i+1)^{-4}]$ is largest, with $m_i$ the current count. We use the trapezoidal rule with $6{,}001$ nodes per branch for allocation and $10{,}001$ nodes for placing knots by linear interpolation of the cumulative integral. We round knots to eight decimal places before the weighted projection. We use a $32$-node Gauss--Legendre rule per cell with weight $Kf/a'$ and pin the centered fit at zero. We round nodal values to eight decimal places and then slopes and intercepts to ten. The last affine piece extends to infinity. The two central half-pieces of a centered fit form one affine piece after reflection.
+For either computed curve $a$, retain positive branches whose left endpoint is at most $37$. On each such branch $B_i$ put $r=Kf(a'')^2/a'$. For adaptive placement use $a_i=(\int_{B_i}r^{1/5})^5$ and aim for equal integrals of $r^{1/5}$ within each branch. Starting with one piece per branch, add the next piece where $a_i[m_i^{-4}-(m_i+1)^{-4}]$ is largest, with $m_i$ the current count. We use the trapezoidal rule with $6{,}001$ nodes per branch for allocation and $10{,}001$ nodes for placing knots by linear interpolation of the cumulative integral. We round knots to eight decimal places before the weighted projection. We use a $32$-node Gauss--Legendre rule per cell with weight $Kf/a'$ and pin the centered fit at zero. We round nodal values to eight decimal places, compute the slopes and intercepts from them in binary64, and round these to ten. The last affine piece extends to infinity. The two central half-pieces of a centered fit form one affine piece after reflection.
 
 We regenerated all ten candidates from the scalar parameters and initializations. The $359$ interior positive knots, $360$ slopes and $360$ intercepts of each selected signal agreed with the stored values in \texttt{code/fit\_costs/inputs/affine}. The five tables $s_k$ are the original submissions of December 14, 2026, to the \href{https://witsenhausen.org/leaderboard.html}{Witsenhausen leaderboard} for $k=\href{https://github.com/hassanmunif/witsenhausen-leaderboard/issues/8}{0.1},\href{https://github.com/hassanmunif/witsenhausen-leaderboard/issues/6}{0.2},\href{https://github.com/hassanmunif/witsenhausen-leaderboard/issues/10}{0.3},\href{https://github.com/hassanmunif/witsenhausen-leaderboard/issues/12}{0.4},\href{https://github.com/hassanmunif/witsenhausen-leaderboard/issues/14}{0.5}$. We use the original tables linked here throughout.
 \subsection{Enclosing the cost of a piecewise affine signal}\label{v8:costs}
@@ -2907,7 +2937,7 @@ The forcing term is positive and both kernels are nonnegative on this interval. 
 \begin{equation}\label{prac:coarse}
  R(a\pm d)\ge r_a+(0.35-r_a)(d/0.972)^2.
 \end{equation}
-Here $(1-\cos z)/z^2$ decreases on $[0,\pi/2]$. Two points of risk below $0.35$ separated by less than $\pi/\omega$ belong to the same component. Otherwise compare $R-0.35$ with the negative sine interpolant at the two ends. The difference has zero endpoints and satisfies $D''+\omega^2D>0$. Integration against $D_+$ and the Dirichlet Poincar\'e inequality give $D_+=0$.
+Here $(1-\cos z)/z^2$, extended by $1/2$ at $z=0$, decreases on $[0,\pi/2]$. Two points of risk below $0.35$ separated by less than $\pi/\omega$ belong to the same component. Otherwise compare $R-0.35$ with the negative sine interpolant at the two ends. The difference has zero endpoints and satisfies $D''+\omega^2D>0$. Integration against $D_+$ and the Dirichlet Poincar\'e inequality give $D_+=0$.
 
 \paragraph{A two-signal comparison.}
 For masses $p,q$ at distance $g$, pointwise minimization over the readout gives the lower bound
@@ -2982,7 +3012,7 @@ Write $s_0=\sqrt{0.29/0.038905}>2.729$. The supremum is nondecreasing in $d$ by 
 \paragraph{Checking the scalar inequalities.}
 Use \texttt{scalar\_check.cpp}. The $d$ mesh has width $0.0005$ and the $W$ knots are $0,0.01,0.02,0.04,0.06,0.08,0.10,0.12,0.14,0.16$. Test $q=0,0.1,\ldots,3.3$ until each interval of $W$ has passed the test with one common $q$ at its two ends. For the right side of Eq.~\eqref{prac:major} enlarge the $t$ interval and decrease $d$ to the cell's left endpoint. The maximum occurs at $t\le37$ since the derivative in $t$ is negative beyond this point. The objective is concave in $t$. Any tangent gives an upper bound by taking its larger endpoint value. The program uses bisection to choose the point of tangency, without needing a convergence assumption.
 
-For Eq.~\eqref{prac:cq} set $x=z-d/2$, $y=dx$, $F_1(y)=(e^y-1)/y$, $F_2(y)=(e^y-1-y)/y^2$. Both functions are increasing by their integral Taylor representations. Put $A=x^2F_2(y)-1/2-qw$. On $w=1$ the integrand ratio is $x^2 F_1(y)^2/A$. Else it is $d^2 x^2 F_1(y)^2/(1-w+d^2A)$. Enclose on $[-12,12]$ with observation mesh $0.002$, aligned with every weight change. Use the lower square and lower $F_2$ for $A$, the upper square and upper $F_1$ for the numerator, and the appropriate endpoint of $d^2$ according to the sign of the lower bound on $A$. Retain a trial only if its lower denominator exceeds $0.0001$ throughout. For $|z|>12$ the bound $F_2(y)\ge 1/(2+|y|)$ gives $A>1$ even for $q=3.3$, since $|y|\le0.972|x|$ and $|x|>11.5$. Integrating $(|z|+1)^2e^{2|z|}$ against these Gaussian tails costs below $10^{-15}$. Indeed, shifting by two bounds this tail integral by $2e^2[16\ph(10)+10Q(10)]$. The program deducts $10^{-15}$ from $c_q$.
+For Eq.~\eqref{prac:cq} set $x=z-d/2$, $y=dx$, $F_1(y)=(e^y-1)/y$, $F_2(y)=(e^y-1-y)/y^2$, with $F_1(0)=1$ and $F_2(0)=1/2$. Both functions are increasing by their integral Taylor representations. Put $A=x^2F_2(y)-1/2-qw$. On $w=1$ the integrand ratio is $x^2 F_1(y)^2/A$. Else it is $d^2 x^2 F_1(y)^2/(1-w+d^2A)$. Enclose on $[-12,12]$ with observation mesh $0.002$, aligned with every weight change. Use the lower square and lower $F_2$ for $A$, the upper square and upper $F_1$ for the numerator, and the appropriate endpoint of $d^2$ according to the sign of the lower bound on $A$. Retain a trial only if its lower denominator exceeds $0.0001$ throughout. For $|z|>12$ the bound $F_2(y)\ge 1/(2+|y|)$ gives $A>1$ even for $q=3.3$, since $|y|\le0.972|x|$ and $|x|>11.5$. Integrating $(|z|+1)^2e^{2|z|}$ against these Gaussian tails costs below $10^{-15}$. Indeed, shifting by two bounds this tail integral by $2e^2[16\ph(10)+10Q(10)]$. The program deducts $10^{-15}$ from $c_q$.
 
 The tabulation of $F_i$ on $[-14,14]$ rounds outward to multiples of $0.0002$. For $s\ge0$ the series for $F_2(s)$ and $e^sF_2(-s)$ have respective terms $s^i/(i+2)!$ and $(i+1)s^i/(i+2)!$. Use $F_1(s)=1+sF_2(s)$ and $F_1(-s)=F_1(s)e^{-s}$. After 70 terms the larger remainder for $s\le14$ is below $90\cdot14^{70}/72!<2^{-65}$ by geometric summation. The tail estimate for $F_2$ follows from $s-2+(s+2)e^{-s}\ge0$ for $s\ge0$, as its derivative in $s$ is nonnegative.
 
@@ -3550,7 +3580,8 @@ the incoming length $L_a$ satisfies
 \end{equation}
 The incoming signal displacement is below $0.46$ and the incoming slope is below
 $0.093$, or $0.074$ if $a\ge20$. On $0\le x\le q$,
-$0\le t(a+x)-a\le 0.20x$ and $t(a+x)-a<0.90$.
+$0\le t(a+x)-a\le 0.20x$ and $t(a+x)-a<0.90$, where $t(a+q)$ stands for
+the left trace $t(r-)$.
 All these branches are analytic, with $0<t'<0.57$ through the traces
 on their respective sides.
 \end{theorem}
@@ -3677,7 +3708,8 @@ $0.000002$. This also specifies the bound used in \texttt{geom98/start.cpp}
 for the initial central radius in Section~\ref{geo6:initial}.
 
 \begin{lemma}[The central and first exterior branches]\label{cont6:packets}
-On all these branches, including the traces,
+On all these branches, including the traces, with $t'$ at a switch
+taken along the branch,
 \[
  |t(x)-a|<0.175,\qquad R''(t(x))/2>0.9294,\qquad 0<t'(x)<0.042.
 \]
@@ -3842,7 +3874,8 @@ The program checks this bound by Mills' inequality and verifies that
 the enlarged survivals decrease from one. Taking running maxima of the
 integrand bounds gives an upper sum for Eq.~\eqref{cont6:height}.
 At $z=0,0.01,\ldots,3$ the function \texttt{heights} in \texttt{dual.cpp}
-chooses $c$ by bisection and then checks the signed inequality afresh.
+chooses $c$ by $17$ bisection steps on $[0,12]$, adds $0.0001$ to the upper
+endpoint, and then checks the signed inequality afresh.
 Each upper sum is below $-8\cdot10^{-5}$. Use the next knot by
 monotonicity of $h$ and use zero as the observation knot for negative $z$.
 
@@ -4563,8 +4596,8 @@ $4.2$. Thus, the induction reaches a center beyond $41$ after finitely
 many steps. This completes the proof of Theorem~\ref{cont6:advance}.
 
 \paragraph{Consequences for the next estimates.}
-Only a second exterior center can lie in $[10.134,13)$. Thus, its
-incoming jump exceeds $5.075$. On the central and first exterior
+Among the second and later exterior centers, only the second can lie
+in $[10.134,13)$. Thus, its incoming jump exceeds $5.075$. On the central and first exterior
 branches the trace risks are below $0.190$ and $0.211$, respectively.
 Indeed, integrating $R'(t(x))t'(x)$ from the center bounds the
 increase by $0.04(0.042)(4.15)^2$ in either case, and the center
@@ -4725,7 +4758,8 @@ and the inward signal displacement by $w_*=a-u$. We have
 \]
 For $a<20$ we have $L\le4.78$. The incoming slope is below $0.093$,
 improved to $0.074$ for $a\ge20$. On the outward part,
-$t(a+\xi)-a\le0.20\xi$ and $t(a+\xi)-a<0.90$.
+$t(a+\xi)-a\le0.20\xi$ and $t(a+\xi)-a<0.90$, with the left trace at
+the outgoing switch.
 The outgoing jump exceeds $4.2$. In the table, $g_-$ is a lower
 bound on the incoming jump and $P$ a lower bound on the fraction
 of $X>a-L$ in this branch.
@@ -5057,7 +5091,7 @@ For the source comparisons enclose $100\int_c^\infty e^{-x^2/50}\dd x$
 by rectangles of width $0.01$ through $65$, adding $10^{-30}$ to the
 upper sum for the missing tail by Mills' inequality. Use
 $\tau(c)=25f(c)/Q(c)-c$. The two trace tests use width $0.001$ in
-$r$, evaluating the density at the right endpoint and the increasing
+$r$, evaluating the density at the right endpoint and the nondecreasing
 bound $B(A,r)$ at the left. The first integral exceeds $0.24232$
 and the least of the eight exit integrals exceeds $0.22542$.
 
@@ -5649,7 +5683,7 @@ Under the preceding estimates, the following enclosures hold at every cut of eve
 \bottomrule
 \end{array}
 \]
-The preceding spacing is below \(8.35\) throughout. On \([23.5,34.5]\) we have \(3.47<d_r<4.15\) and \(R_c>5.6\), with \(R_c>5.8\) on \([30,34.5]\) and \(R_c<10.06\) on \([23.5,32.47]\). In particular, \(g>7.85\) on \([31.46,32.56]\). We also have
+The preceding spacing is below \(8.35\) for every cut in \([0,34.5]\). On \([23.5,34.5]\) we have \(3.47<d_r<4.15\) and \(R_c>5.6\), with \(R_c>5.8\) on \([30,34.5]\) and \(R_c<10.06\) on \([23.5,32.47]\). In particular, \(g>7.85\) on \([31.46,32.56]\). We also have
 \[
 \begin{array}{cccc}
 \toprule
@@ -5672,7 +5706,7 @@ After reflection choose a nearest cut \(a_6=\vartheta\ge0\), and number the othe
  &\le (0.365,0.258,0.194,0.139,0,0.139,0.194,0.256,0.359),\\
  \sup_{a_i<x<a_{i+1}}|t(x)-A_i(\vartheta)|&<0.426\qquad(2\le i\le9).
 \end{align*}
-At the two outer cells \(i=1,10\), errors in the mean and in its outward distance from the inner cut are below \(0.331\) and \(0.123\), respectively. We have
+At the two outer cells \(i=1,10\), the errors relative to this reference in the mean and in its outward distance from the inner cut are below \(0.331\) and \(0.123\), respectively. We have
 \[
  |a_1|\ge\min(34.5,|c_1(\vartheta)|-0.46),\qquad
  |a_1-c_1(\vartheta)|<0.43\quad\text{if }|\vartheta-d|\le0.12,
@@ -5708,7 +5742,7 @@ In the centered expansion, the coefficient of order two is \(1/2\), those of ord
 \[
  a=0.001001(\max |\theta|+0.001)+10^{-7}.
 \]
-Indeed \(|\Delta\log\ph(\theta)|\le a\). Thus, the leading weight changes by a factor in \([1-a,1+1.02a]\). Every signed coefficient sum and a separate sum of absolute bounds are accumulated with directed endpoints.
+Indeed \(|\Delta\log\ph(\theta)|\le a\), and \(a<0.0142\) since \(|\theta|\le14.002\) in the table. Thus, the leading weight changes by a factor in \([1-a,1+1.02a]\). Every signed coefficient sum and a separate sum of absolute bounds are accumulated with directed endpoints.
 
 The last interpolation is in \(h=\log(b/j)\) at spacing \(0.1\). The logarithm routine uses a binary mantissa \(m\in[1/2,1)\) and the odd series for \(2\operatorname{arctanh}((m-1)/(m+1))\) through degree 39. The tail is below \(3\cdot10^{-21}\). The argument has relative error below \(4u\) when nonzero, and the absolute series majorant is below one. Each monomial uses at most 39 copies of this argument and fewer than 100 further rounding factors. Including the rounded initial ratio, the multiple of \(\log 2\) with binary exponent of magnitude at most 23, and the grid conversion, the represented interpolation point differs from \(h\) by less than \(10^{-9}\). This estimate remains valid across a grid boundary. For each exact signed integrand the weight depending on \(h\) has logarithmic derivative in \(h\) bounded by \(1/2\) in magnitude and second derivative bounded by one quarter of the weight. Linear interpolation and the point displacement therefore cost at most
 \[
@@ -5745,9 +5779,27 @@ Both first exterior exits have magnitude above $6.45$. Thus, the branch containi
 \]
 After four sweeps over indices 3 through 9, the outer cuts \(a_2,a_{10}\) are within the mesh. Use nine further sweeps over indices 2 through 10. For the first and last cuts beyond this range, a proposed cut through magnitude 34.5 must belong to a physical cell consistent both with the previous spacing and with the previous mean. The right comparison has no such surviving cell. On the left, the upper bound from the previous mean plus 6.01 is below 34.5 when \(|\vartheta-d|\le 0.12\). For conditional bounds, intersect with the specified cut error first, enlarged by the phase uncertainty. This procedure leaves 3347 candidate phase bins before the conditional tests.
 
-The phase radius is at most \(0.000501\). Integer polynomial coefficients are accumulated digit by digit and divided by \(8\cdot10^{20}\) in interval arithmetic. The Clenshaw argument is widened by \(10^{-12}\), covering its three rounded operations and the stored value of \(d\). For \(X=1.034\), absolute bounds for the basis and its derivative on \([-X,X]\) are \(T_n(X)\) and \(nU_{n-1}(X)\), respectively. Summing with the exact coefficients bounds the cut and width derivatives by \(1.34\) and the profile derivative by \(1.39\). The outer reference means have phase derivative below 2 by adding the profile diameter times the maximum absolute logarithmic derivative of the Gaussian weight. The affine Jacobian cancels in the normalized mean. To enclose each such mean, retain the constant and linear coefficients and bound the remaining terms by the sum of their absolute coefficients. On the eight interior cells the endpoint bounds from the conditional means give the comparison to \(A_i\). These estimates justify allowances \(0.00068,0.00071,0.0015,0.0022\) for cuts and widths, profiles, means and outward distances, respectively.
+The phase radius is at most \(0.000501\). Integer polynomial coefficients are accumulated digit by digit and divided by \(8\cdot10^{20}\) in interval arithmetic. The Clenshaw argument is widened by \(10^{-12}\), covering its three rounded operations and the stored value of \(d\). For \(X=1.034\), absolute bounds for the basis and its derivative on \([-X,X]\) are \(T_n(X)\) and \(nU_{n-1}(X)\), respectively. Summing with the exact coefficients bounds the cut and width derivatives by \(1.34\) and the profile derivative by \(1.39\). The means on the outer cells 1 and 10 of the twelve-cell reference have phase derivative below 2 by adding the profile diameter times the maximum absolute logarithmic derivative of the Gaussian weight. The affine Jacobian cancels in the normalized mean. To enclose each such mean, retain the constant and linear coefficients and bound the remaining terms by the sum of their absolute coefficients. On the eight interior cells the endpoint bounds from the conditional means give the comparison to \(A_i\). These estimates justify allowances \(0.00068,0.00071,0.0015,0.0022\) for cuts and widths, profiles, means and outward distances, respectively. The allowance for the means covers only their motion with the phase, at most \(0.001002\). The half-width of the mean enclosure is added separately.
 
-The auxiliary fixed-partition check in \texttt{fixed.hpp} uses both orientations at the internal cuts. It propagates the lower bound \(g-0.042(L+R_c)>5.83\) and the upper diameter \(0.43\). At positive observation offsets \(1.4,1.6,1.8,1.95\) the two posterior envelopes are bounded above by \(0.46,0.54,0.89,1.92\), respectively. The two half-line lower sums are above \(0.10\) and \(0.008\), and the exterior debit is below \(0.019\). In these sums each rectangle has width \(10^{-4}\). For the signed weights the code uses the adverse endpoint separately for each sign, with directed evaluation of both the polynomial and the exponential.
+The auxiliary fixed-partition check in \texttt{fixed.hpp} uses both orientations at the internal cuts. It propagates the lower bound \(D_c=g-0.042(L+R_c)>5.83\) for the separation of the two incident signal ranges and the upper diameter \(0.43\). Let \(\mu\) be the source mass of either incident cell and \(\mu'\) that of the other. For an observation at offset \(0\le z\le2\) from a signal of the first cell towards the other, the posterior mean exceeds that signal in this direction by at most
+\[
+ \mathcal M(z)=0.43+(D_c+0.43)\frac{\mu'}{\mu}e^{((z+0.43)^2-(D_c-z)^2)/2}
+ +(D_c+4.63)\frac1{\mu}e^{((z+0.43)^2-(D_c+4.2-z)^2)/2},
+\]
+where the last term covers all signals beyond the other cell. For either choice of the first cell, \(\mathcal M\) is below \(0.46,0.54,0.89,1.92\) at \(z=1.4,1.6,1.8,1.95\), respectively. The half-line sums bound the pair polynomial \(P\) of Appendix~\ref{app:innerproof} as there, with half distance at most \(0.215\) in one cell and distance \(l\ge4.2\) between cells. Let \(\theta\) be the distance from the midpoint of the two signals in the first case and from the nearer signal in the second. Then \(P\ge P_1\) and \(P/l^2\ge P_2\) for \(0\le\theta\le1.95\), where
+\begin{align*}
+ P_1(\theta)&=(\theta^2-0.215^2)^2-\theta^2-3(0.215)^2,\\
+ P_2(\theta)&=\theta^2(1-\theta/4.2)^2-1+\mathbf 1_{\{\theta\ge0.8\}}(\theta/4.2)(1-\theta/4.2).
+\end{align*}
+With \(\chi(\theta)=\theta^2/2+0.46\theta+0.08(\theta-1.4)_++0.35(\theta-1.6)_++1.03(\theta-1.8)_+\) the two sums are lower sums for
+\begin{align*}
+ &\int_0^{1.1}\min(P_1,0)e^{\chi(1.1)-\chi}\dd\theta+\int_{1.1}^{1.95}P_1e^{\chi(1.1)-\chi}\dd\theta,\\
+ &-\frac{1.02e^{-2.25(1.4)}}{3.7}+\int_0^{1.4}\min(P_2,0)e^{2.25(\theta-1.4)}\dd\theta+\int_{1.4}^{1.95}P_2\dd\theta .
+\end{align*}
+They are above \(0.10\) and \(0.008\), respectively. By Mills' inequality the exterior debit satisfies
+\[
+ \frac12\int_{4.2-1.28}^\infty\big((\theta+1.28)^2+\tfrac14\big)\ph(\theta)\dd\theta<0.019 .
+\] In the two half-line sums each rectangle has width \(10^{-4}\). For the signed weights the code uses the adverse endpoint separately for each sign, with directed evaluation of both the polynomial and the exponential.
 
 The switch in the terminal source estimate has magnitude at least $8.4$. A switch between a central and first exterior center has magnitude below $4+4=8$. Hence, the terminal switch leaves an exterior center. Its successor requires only the incoming estimate. Each of the two preceding switches used in the remote-pair bound has magnitude at most $34.5$, since each backward step is at most $11.86$ and there are at most two such steps from a positive switch of magnitude at most $34.5$.
 
@@ -5928,7 +5980,7 @@ At observation step $1/H$, shifting the nonconstant Fourier integrals of the per
 \]
 We use $H=132$, except that the local force and squared norms use $168$. The errors are below $2\cdot10^{-25}$ and $10^{-33}$, respectively. In the integral and the mesh the real tails past $B$ start beyond noise magnitude $14.3$, even for the extended rows, and cost below $10^{-37}$ per row.
 
-For each signal keep the mesh through radius 23 about $k/H$, where $k$ rounds $Hr$ toward zero. The retained density is positive on the whole observation interval. Indeed $p_g>e^{-190}$ there by the central-node and terminal-cell estimates above, now using all terminal weights. The omitted fraction is bounded by $10\exp(190-(23-1/H-10^{-15})^2/2)<10^{-30}$. For the local mesh at $H=168$ use $p_g>e^{-182}$, since on the outer part all corresponding terminal signals lie within 16 of the observation and the mass exceeds $6.58f(49.4)$ up to the moment error. The omitted fraction is then below $10^{-35}$. Including the removed direct Gaussian tails, these omissions cost less than $2\cdot10^{-24}$ per row or $10^{-28}$ on the local mesh.
+For each signal keep the mesh through radius 23 about $k/H$, where $k$ rounds $Hr$ toward zero. The retained density is positive on the whole observation interval. Indeed $p_g>e^{-190}$ there by the central-node and terminal-cell estimates above, now using all terminal weights. The node masses sum to at most $5$ and $\ph(0)<0.4$, so the omitted fraction is at most $2\exp(190-(23-1/H-10^{-15})^2/2)<10^{-30}$. For the local mesh at $H=168$ use $p_g>e^{-182}$, since on the outer part all corresponding terminal signals lie within 16 of the observation and the mass exceeds $6.58f(49.4)$ up to the moment error. The omitted fraction is then at most $2\exp(182-(23-1/168-10^{-15})^2/2)<10^{-35}$. Including the removed direct Gaussian tails, these omissions cost less than $2\cdot10^{-24}$ per row or $10^{-28}$ on the local mesh.
 
 \paragraph{Arithmetic in the panel calculations.}
 The programs use rounded operations with contraction disabled. In the calculations with $H=132$ the inner observation sums use a significand of at least 64 bits. All other operations, including those for $H=168$, use binary128. Denote their respective unit roundoff bounds by $5.5\cdot10^{-20}$ and $10^{-34}$. All retained positive joint weights exceed $10^{-143}$. For signed quantities a subnormal result may be charged $10^{-4000}$ per operation. The only small divisor is the observation density and it is used once per posterior value.
@@ -5964,7 +6016,7 @@ $(13,168)$ & $6\cdot10^{-23}$ & $2\cdot10^{-20}$ & $2\cdot10^{-20}$ & $10^{-18}$
 \bottomrule
 \end{tabular}
 \end{center}
-For the last column multiply the two row bounds by $2M(1.65)$ and $2(n-1)(0.08)(1.34)$, respectively. Velocity errors multiply the measured residuals except at the pin. This leaves room for the preceding quadrature allowances. For $H=132$ the total errors at the nodes are bounded by $3\cdot10^{-13}$ for $\eta$ and $1.1\cdot10^{-12}$ for $\zeta$, adding $1.01\cdot10^{-13}$ for quadrature. The extended $G$ values have total error below $3\cdot10^{-13}$. For $H=168$ the arithmetic and observation errors cost less than $5\cdot10^{-20}$ in each norm. Since the computed norms are below $2\cdot10^{-15}$, each square including source errors is bounded by $3\cdot10^{-33}$.
+For the last column multiply the two row bounds by $2M(1.65)$ and $2(n-1)(0.08)(1.34)$, respectively. Velocity errors multiply the measured residuals except at the pin. This leaves room for the preceding quadrature allowances. For $H=132$ the total errors at the nodes are bounded by $3\cdot10^{-13}$ for $\eta$ and $1.1\cdot10^{-12}$ for $\zeta$, adding $1.01\cdot10^{-13}$ for quadrature. The extended $G$ values have total error below $3\cdot10^{-13}$. For $H=168$ the arithmetic and observation errors cost less than $5\cdot10^{-20}$ in each norm. Since the computed norms are below $2\cdot10^{-15}$, the error in each square, including source errors, is bounded by $3\cdot10^{-33}$.
 
 \paragraph{From the phase nodes to the full intervals.}
 For an analytic function bounded by $M$ on the ellipse of parameter $\rho$, the interpolation error at the extrema is at most
@@ -6035,7 +6087,7 @@ For clarity, write $a_i,\tilde a_i$ for old and new joint weights at an ordinate
 \[
  \tilde p\,|\tilde h-h_g|\le2\tilde p/\mathcal{D}+92\sum_i|\tilde a_i-a_i|
 \]
-for either derivative computation. This holds also at an empty ordinate. On the retained mesh the braces are bounded by $5\cdot10^6$, with coordinate error at fixed receiver below $10^8/\mathcal{D}$ including one floor in $u\dot u$. Hence, the derivative charge for weight errors is below $2\cdot10^7(864)(37)10^{10}/\mathcal{D}<10^{-45}$. For the prices test bounded receivers as before, allowing a further $169/\mathcal{D}^3$ for flooring the projected second moment. The residual coordinate errors are below $10^{-55}$. In particular $10^{-30}$ suffices for each center comparison. The resulting values give Eq.~\eqref{ph6:anchors} and complete the proof.
+for either derivative computation. This holds also at an empty ordinate. On the retained mesh the braces are bounded by $5\cdot10^6$, with coordinate error at fixed receiver below $10^8/\mathcal{D}$ including one floor in $u\dot u$. Hence, the derivative charge for weight errors is below $2\cdot10^7(864)(37)10^{10}/\mathcal{D}<10^{-45}$. For the prices test bounded receivers as before, allowing a further $169/\mathcal{D}^3$ for flooring the projected second moment. The residual coordinate errors are below $10^{-55}$. In particular each price and each derivative is computed within $10^{-30}$, hence each difference of two prices within $2\cdot10^{-30}$, which suffices for each center comparison. The resulting values give Eq.~\eqref{ph6:anchors} and complete the proof.
 \end{proof}
 
 \subsection{Moving all unpinned cuts on larger intervals}\label{sec:mov6}
@@ -6070,7 +6122,7 @@ For twelve cells divide $[0,3.355]$ into 32 equal panels. At the midpoint $\vart
  I_i(\xi)=[c_i+\xi v_i,c_{i+1}+\xi v_{i+1}],\qquad \mathsf{u}_\xi=\mathsf{p}_i+\xi q_i\ \text{on }I_i(\xi),
  \qquad \|r\|_\xi^2=\sum_i\int_{I_i(\xi)}r_i^2 f\dd x.
 \]
-For a bounded measurable candidate $t$ write $W=\|t-\mathsf{u}_1\|_1$.
+At a shared endpoint the two formulas give the one-sided traces. As a function, $\mathsf{u}_\xi$ takes either value there, which affects no integral. For a bounded measurable candidate $t$ write $W=\|t-\mathsf{u}_1\|_1$.
 
 For the receiver fitted to $\mathsf{u}_a$ write $C_x(u)$ for the cost in row $x$ at signal $u$. Let $G_{a,i}(x)$ denote half the derivative of $C_x$ in $u$ at $\mathsf{p}_i(x)+a q_i$, with this receiver held fixed. At $c_k+a v_k$ write $\Delta_{a,k}$ for the left row cost minus the right one. Set $A^2=\eta^2+2.3\beta^2 V$, where $\eta,\zeta,\beta$ are nonnegative bounds satisfying
 \[
@@ -6079,7 +6131,7 @@ For the receiver fitted to $\mathsf{u}_a$ write $C_x(u)$ for the cost in row $x$
 \]
 
 \begin{proposition}\label{prop:mov6}
-Suppose the second derivative in $r$ of $J_D(\mathsf{u}_1+r(t-\mathsf{u}_1))$ is at least $0.08W^2$ for $0\le r\le1$. Then $\|q\|_\xi\le2.8V$ for every $\xi$ and
+Suppose the second derivative in $r$ of $J_D(\mathsf{u}_1+r(t-\mathsf{u}_1))$ is at least $0.08W^2$ for $0\le r\le1$. Then $\|q\|_\xi\le2.8V$ for every $\xi\in[0,1]$ and
 \begin{equation}\label{eq:mov6}
  J_D(t)\ge j(\vartheta)+d_iV_{\rm in}^2+d_oV_{\rm out}^2+d_wW^2
               -5.6 AV-2AW-d_c\zeta V .
@@ -6357,7 +6409,7 @@ We recall the trace inequality. At a proposed switch $c$ with right signal $v$, 
   \left(F-\frac{(1-zF)_+^2}{0.734z}\right)_+,\qquad
  F=\frac{U}{1+p}\ge\frac{\gamma U}{\gamma+U}
 \]
-when $j\ge\gamma>0$. The bound $B$ is increasing in both arguments. To verify it, let $D=t-v\ge0$ on the suffix and $a=e^{-zD-D^2/2}$. The reduction from $F$ to the actual signed error is
+when $j\ge\gamma>0$. The bound $B$ is nondecreasing in both arguments. To verify it, let $D=t-v\ge0$ on the suffix and $a=e^{-zD-D^2/2}$. The reduction from $F$ to the actual signed error is
 \[
  \frac{\E_{X\mid X>c}[(D+F)a-F]}{p+\E_{X\mid X>c}[a]}.
 \]
@@ -6698,7 +6750,7 @@ For a standard normal tail use the Mills factors $1-\alpha^{-2}$ and $1$ multipl
 We now transfer the comparison through $48.5$ to the whole interval $D=[-49.4,49.4]$. The last possible switch is delicate. A comparison of risks alone loses too much near the far endpoint. At a switch both traces minimize the same row cost. We can therefore subtract a multiple of the row derivative in the signal value at the outgoing trace without changing that cost.
 
 \begin{proposition}\label{th:seven100}
-Suppose the comparisons through $48.5$ have given the following bounds on each ray. The phase satisfies $|\vartheta-d|\le3.45\cdot10^{-8}$, and the cut displacements have magnitude at most $0.00189$. In addition, $\sum_{\rm in} f(c_i)v_i^2\le(8.35\cdot10^{-11})^2$ and $\sum_{\rm out} f(c_i)v_i^2\le1.18\cdot10^{-22}/0.060$, where the two outermost free cuts form the second sum. The eleven interior branches have slopes bounded by $0.042$. On their actual cells their combined $L^2$ distance from the continued polynomials of $\mathsf{p}_\vartheta$ is at most $3.65\cdot10^{-10}$. On either terminal branch through $48.5$ the corresponding distance is at most $1.70\cdot10^{-10}$. The initial terminal signal has outward coordinate in $[44.49,44.66]$. Both norms use the original source measure, without normalization. Then the optimal signal satisfies all the conditions of Appendix~\ref{app:local}.
+Suppose the comparisons through $48.5$ have given the following bounds on each ray. The phase satisfies $|\vartheta-d|\le3.45\cdot10^{-8}$, and the cut displacements have magnitude at most $0.00189$. In addition, $\sum_{\rm in} f(c_i)v_i^2\le(8.35\cdot10^{-11})^2$ and $\sum_{\rm out} f(c_i)v_i^2\le1.18\cdot10^{-22}/0.060$, where the two outermost free cuts form the second sum. The eleven interior branches have slopes bounded by $0.042$ inside their cells. On their actual cells their combined $L^2$ distance from the continued polynomials of $\mathsf{p}_\vartheta$ is at most $3.65\cdot10^{-10}$. On either terminal branch through $48.5$ the corresponding distance is at most $1.70\cdot10^{-10}$. The initial terminal signal has outward coordinate in $[44.49,44.66]$. Both norms use the original source measure, without normalization. Then the optimal signal satisfies all the conditions of Appendix~\ref{app:local}.
 \end{proposition}
 
 \begin{proof}
@@ -6837,7 +6889,7 @@ $A=\E_{\nu_6} e^{wW-W^2/2}$, $B_1=\E_{\nu_6}[W e^{wW-W^2/2}]$. Then
 This is the trace bound of Appendix~\ref{sec:gaps100}, using packet 6 as the entire retained
 prefix. The earlier signals can only decrease the posterior, and
 the suffix is supported on $[v,\infty)$. In particular $B$ is
-increasing in both arguments.
+nondecreasing in both arguments.
 
 For $l\le8$ use the four intervals with endpoints
 $5.2,7,7.7,7.9,8$. On an interval $[l_0,l_1]$ and
@@ -6942,7 +6994,7 @@ Consequently the last lower bound still exceeds $0.9408$.
 This contradiction excludes the switch.
 
 \paragraph{Verification of the rectangles.}
-The calculation in \texttt{seven.cpp} encloses every elementary operation by rounding the two endpoints outwards. For $Q(x)$ use the two Mills expansions at $x/5$ through indices five and six, with the leading term indexed by zero. The remainders have the sign of the next term by integration by parts. For $0\le x\le320$ the degree-$16$ Taylor polynomial of $\exp(x/2048)$ has a positive remainder below $2^{-80}$. Eleven squarings and reciprocation for negative arguments give the required enclosures. The mesh recurrences for the exponentials propagate intervals throughout. The four lower endpoints before rounding down for display are greater than $0.89555,0.92741,0.94488,0.94199$, respectively. The last inequality, even after allowing $0.0003$ for untested noise, contradicts Eq.~\eqref{eq:oldseven100}. The argument applies separately to both rays.
+The calculation in \texttt{seven.cpp} encloses every elementary operation by rounding the two endpoints outwards. For $Q(x)$ use the two Mills expansions at $x/5$ through indices five and six, with the leading term indexed by zero. The remainders have the sign of the next term by integration by parts. For $0\le x\le320$ the degree-$16$ Taylor polynomial of $\exp(x/2048)$ has a remainder below $2^{-80}$, positive for $x>0$ and zero at $x=0$. Eleven squarings and reciprocation for negative arguments give the required enclosures. The mesh recurrences for the exponentials propagate intervals throughout. The four lower endpoints before rounding down for display are greater than $0.89555,0.92741,0.94488,0.94199$, respectively. The last inequality, even after allowing $0.0003$ for untested noise, contradicts Eq.~\eqref{eq:oldseven100}. The argument applies separately to both rays.
 \end{proof}
 
 \subsection{From switch locations to an excess cost bound}\label{app:local}
@@ -6971,7 +7023,7 @@ The quadratic form dominates $0.019(V^2+W^2)$. Let $a=(13.3\eta+1.04\zeta,5\eta)
 \begin{equation}\label{eq:centraldebit}
  J_D(t)>J(\iota)-4.32162\cdot10^{-23}+0.019\|(V,W)-a\|^2 .
 \end{equation}
-Indeed, $\|a\|<5.1\cdot10^{-13}$ and the two terms added to $4.32112013\cdot10^{-23}$ are bounded by $(5\cdot10^{-18})^2/(4\cdot10^{-7})$ and $0.019\|a\|^2$.
+Indeed, $\|a\|<5.06\cdot10^{-13}$ and the two terms added to $4.32112013\cdot10^{-23}$ are bounded by $(5\cdot10^{-18})^2/(4\cdot10^{-7})$ and $0.019\|a\|^2$.
 
 Suppose we have proved $J^\star-J_D(t)\ge2b\cdot10^{-23}$. Initially take $b=0$, since discarding the exterior states and refitting can only reduce the cost. By $J^\star\le J(\iota)$,
 \begin{equation}\label{eq:bootradius}
@@ -7054,7 +7106,7 @@ Give the first integral over $y>0$ to the positive tail, and the rest to the neg
 \end{equation}
 We may drop observations, lower $p$, increase $\lambda$ and use $(v-\bar H)_+^2$ for any upper bound $\bar H$ on $H$.
 
-By monotonicity, the states with $v<49.5$ precede the states with $v\ge49.5$. Denote the dividing point by $\tau$, allowing an empty group. Allocate $0.0004$ to the former group and $0.9996$ to the latter. Thus, we can use $\lambda=Q(49.4/5)/0.0004$ and $Q(\tau/5)/0.9996$, respectively. We only use states up to $55.4$. For $\tau\ge50.4$ retain only the first unit of the lower group. We minimize the resulting bound over all possible $\tau$ on each side.
+By monotonicity, the states with $v<49.5$ precede the states with $v\ge49.5$. Denote the dividing point by $\tau$, allowing an empty group. Allocate $0.0004$ to the former group and $0.9996$ to the latter. Thus, with $\bar\Phi(u)=\Pr(Z>u)$, we can use $\lambda=\bar\Phi(49.4/5)/0.0004$ and $\bar\Phi(\tau/5)/0.9996$, respectively. We only use states up to $55.4$. For $\tau\ge50.4$ retain only the first unit of the lower group. We minimize the resulting bound over all possible $\tau$ on each side.
 
 \paragraph{Observation and signal grids.}
 For $44.49\le v\le49.5$ use $[38,53]$ in bins of width $0.002$. On a bin with right endpoint $z$ use Eq.~\eqref{eq:envD} with the minimum Gaussian density over the bin and the indicated mean interval, and replace $P,B$ in the bounds by $P(z),B(z)$. The correction to $h_1$ is used only for $z<44.59$, where $P$ decreases and $B$ increases. For $49.5\le v\le59$ use $[47,53]$ in bins of width $0.01$, with $H$ replaced by $h_2$ and $p$ by $m_-(1-\nu/2)\ph(y-l)$.
@@ -7065,7 +7117,7 @@ Use a signal mesh of $0.001$ and keep only the effort at $59$, which also bounds
 \[
  r_{vv}=r\{\omega(2\omega-1)(y-v)^2-\omega\}\le(y-v)^2\ph(y-v).
 \]
-Since the squared positive part has a continuous first derivative and second derivative at most two almost everywhere, if $|v-\bar H|\le M$ for the substituted means, the second derivative in $y$ of the integrated cost in $v$ is at most $0.08+2+4M+M^2$. The lower group uses $M=13.6$ and the upper group uses $M=14.4$. Linear interpolation therefore costs at most $0.000031$ and $0.000062$, respectively, including the factor $0.001^2/8$.
+The squared positive part has a nondecreasing derivative with Lipschitz constant two. If $|v-\bar H|\le M$ for the substituted means, the cost $C(v)$ integrated over $y$ therefore satisfies $C'(v_2)-C'(v_1)\le(0.08+2+4M+M^2)(v_2-v_1)$ for $v_1\le v_2$. The lower group uses $M=13.6$ and the upper group uses $M=14.4$. Linear interpolation therefore costs at most $0.000031$ and $0.000062$, respectively, including the factor $0.001^2/8$.
 
 \paragraph{Source grid and split.}
 Divide $[49.4,55.4]$ into bins of width $0.001$. For $\tau<50.4$ use the left end of its bin to bound the upper group's mass. Compute the observation integrals at every tenth split and interpolate in the rounded upper bounds on $\lambda$. The ratios of successive such bounds are below $1.022$. For $a,b>0$ the linear interpolant of $1/(a+b\lambda)$ divided by its value is at most $1+0.022^2/4$, by direct multiplication. Multiplying the interpolated result by $0.99987$ preserves the lower bound.
@@ -7073,7 +7125,7 @@ Divide $[49.4,55.4]$ into bins of width $0.001$. For $\tau<50.4$ use the left en
 At source nodes spaced $0.025$ apart take the minimum over the signal mesh for each group. After subtracting $Kx^2$ this minimum is concave. Interpolate linearly with a debit of $0.04(0.025)^2/4$. The interpolant has slope bounded by $0.88$ on the specified ranges. Within a pure bin the conditional mean differs from its midpoint by at most $0.0005(e^{0.00222}-1)<0.0000012$ by the density ratio. Deduct $0.0000016$ at the midpoint. In the bin containing the split use the smaller bound and deduct another $0.0005$ to cover either slope. Truncate the resulting lower bounds at zero. Convexity of the source density in the tails gives a lower mass from each midpoint.
 
 \paragraph{Integer evaluation.}
-The script \texttt{ray.py} brackets $\ph(z)$ by the degree-$39$ and degree-$40$ Taylor polynomials of the exponential at $-z^2/512$, followed by eight squarings with outward rounding in units of $10^{-60}$. It uses Machin's formula for the normalizer. Repeated integration by parts gives $Q(\theta)\le\ph(\theta)(1-\theta^{-2}+3\theta^{-4}-15\theta^{-6}+105\theta^{-8})/\theta$ for $\theta>0$. Express $p$, exterior masses and $\lambda$ in units of $10^{-23}$. Round $p,\ph$ down at $10^{-13}$, the substituted means up at $10^{-8}$, the ratios $\lambda$ up and source masses down at $10^{-10}$. In the harmonic fraction, round the product $\lambda\ph$ in the denominator up. All costs are rounded down. The program \texttt{bootstrap.py} uses these tables in \texttt{ray.cpp}. Starting with zero exterior cost, the three passes yield the following bounds on each side. The last column is rounded down in units of $10^{-23}$.
+The script \texttt{ray.py} brackets $\ph(z)$ by the degree-$39$ and degree-$40$ Taylor polynomials of the exponential at $-z^2/512$, followed by eight squarings with outward rounding in units of $10^{-60}$. It uses Machin's formula for the normalizer. Repeated integration by parts gives $\bar\Phi(\theta)\le\ph(\theta)(1-\theta^{-2}+3\theta^{-4}-15\theta^{-6}+105\theta^{-8})/\theta$ for $\theta>0$. Express $p$, exterior masses and $\lambda$ in units of $10^{-23}$. Round $p,\ph$ down at $10^{-13}$, the substituted means up at $10^{-8}$, the ratios $\lambda$ up and source masses down at $10^{-10}$. In the harmonic fraction, round the product $\lambda\ph$ in the denominator up. All costs are rounded down. The program \texttt{bootstrap.py} uses these tables in \texttt{ray.cpp}. Starting with zero exterior cost, the three passes yield the following bounds on each side. The last column is rounded down in units of $10^{-23}$.
 \[
 \begin{array}{cccccc}
  \text{Pass}&[l,u]&h_1&h_2&\text{upper bound on }e_6&\text{exterior cost}\\ \hline
@@ -7090,7 +7142,7 @@ At each pass we use the previous entry in the last column for $b$ in Eq.~\eqref{
 Eq.~\eqref{eq:reference} yields Eq.~\eqref{eq:finecost}. Subtracting the endpoints from the cost bounds in Section~\ref{sec:benchmark} proves the bounds for the finite policies.\hfill$\square$
 
 \paragraph{Scope of the formal verification.}\phantomsection\label{app:leanscope}
-The endpoints in Eq.~\eqref{eq:finecost} agree to 24 decimal places after rounding. In Lean~4, \texttt{FineGate.classical\_interval} gives the upper bound in that equation and the lower bound $J^\star>0.165771925745309$. The proof of the sharper interval uses \texttt{ReducedFive.exit\_tables} and \texttt{Statement.price} with additional hypotheses. In particular, \texttt{FrontCoverage} requires bounds on the switches and branches of every optimal signal. The arguments using \texttt{TailEstimate} and \texttt{ExitTests} also require estimates for arbitrary optimal signals in addition to finite numerical checks.
+The endpoints in Eq.~\eqref{eq:finecost} agree to 24 decimal places after rounding. In Lean~4, \texttt{optimum\_digits} in the namespace \texttt{Wits.Gaussian.V14.Final} proves Eq.~\eqref{eq:finecost} and this rounding without hypotheses. In the same namespace, \texttt{theorem61}, \texttt{jumps} and \texttt{closing} prove Theorem~\ref{prop:localized}, the locations and heights of the jumps and the other bounds of Section~\ref{sec:certified} for every optimal pair. The theoretical results in Sections 2--5 are also proved in Lean. The files \texttt{Challenge.lean} and \texttt{section6/BenchmarkChallenge.lean} in a \href{https://github.com/kzhang66/witsenhausen-palomar}{separate repository} state the numbered results of Sections 2--5, Theorem~\ref{prop:localized}, Eq.~\eqref{eq:reference} and the table of jumps. They define the model using only the library Mathlib, so that the statements can be compared directly with the text. These two files omit the bounds on bit operations and the derivative formula of Lemma~\ref{lem:geometry} for a general fitted receiver, which are proved separately in Lean. The Lean proofs do not cover the C++ and Python programs. Two theorems from the literature, \cite[Theorem~1]{grovers} and \cite[Proposition~3]{jz}, enter as hypotheses of a few statements in the appendices, on which Theorem~\ref{prop:localized} does not depend. The Lean proof uses a sharper central estimate that needs two passes instead of three. The earlier entry \texttt{FineGate.classical\_interval} gives the upper bound and only $J^\star>0.165771925745309$.
 
 \subsection{Local variation of the fitted cost}\label{app:innerproof}
 
@@ -7216,7 +7268,7 @@ For $w=\ph(\theta_1)\ph(\theta_2)/p(y)$, put $r=w'/w=y-h-\theta_1-\theta_2$, $A=
 The right side integrates to zero since $((2+A)B)'=4+2A+B^2$ and $A''=2$. Boundary terms vanish by boundedness of the signals and Gaussian decay. Multiplying by $(\xi_1-\xi_2)^2$ and summing the term involving the third label over the three cyclic orders gives exactly the squared determinant in Eq.~\eqref{eq:innerpair}, by expansion in its last column. Averaging the three equal expectations proves the identity.
 
 \paragraph{Controlling the sign of the pair term.}
-It suffices to prove $\int P w\dd y\ge0$ for each pair. We first collect the relevant separation and mass estimates. On the original cells $|P_i-A_i|<0.195$. The slope on the extensions has modulus below $0.065$, and $|q_i|\le0.0022$ by the absolute row sums of $Q$. Thus, $|\mathsf{u}_1-A_i|<0.20$. Every intermediate profile has diameter at most $a=0.66$ and satisfies the same signal restrictions as $t$ in Proposition~\ref{prop:innerproved}.
+It suffices to prove $\int P w\dd y\ge0$ for each pair. We first collect the relevant separation and mass estimates. On the original cells $|\mathsf{p}_i-A_i|<0.195$. The slope on the extensions has modulus below $0.065$, and $|q_i|\le0.0022$ by the absolute row sums of $Q$. Thus, $|\mathsf{u}_1-A_i|<0.20$. Every intermediate profile has diameter at most $a=0.66$ and satisfies the same signal restrictions as $t$ in Proposition~\ref{prop:innerproved}.
 
 Let $m_i$ be the mass of $I_i(1)$, let $D_{ij}=\min(14,|A_i(d)-A_j(d)|-0.900001)$, and put
 \[
@@ -7407,7 +7459,7 @@ Let $B$ denote the union of the intervals between each actual cut and $a_i$. Thu
  <1.47\cdot10^{-9}.
 \]
 
-For $x\in B$, translate $x$ by the length of its exceptional interval in the direction of the cell of $\iota$ containing $x$. Call the result $x'$. Then $x'$ belongs to the same cell of $\iota$ and lies outside $B$ up to endpoints. Put $x'=x$ elsewhere. The translated intervals are disjoint. The density increases by a factor at most $1.001$ in either direction since $\exp((|a_i|+2w_i)w_i/25)<1.001$. Summing the absolute degree-weighted coefficients gives $|\iota'|<0.04$ inside each such cell. Hence,
+For $x\in B$, translate $x$ by the length of its exceptional interval in the direction of the cell of $\iota$ containing $x$. Call the result $x'$. Then $x'$ belongs to the same cell of $\iota$ and lies outside $B$ up to endpoints. Put $x'=x$ elsewhere. The translated intervals are disjoint. The density increases by a factor at most $1.001$ in either direction since $\exp((|a_i|+2w_i)w_i/25)<1.001$. Summing the absolute degree-weighted coefficients gives $|\iota'|<0.04$ inside each such cell, except at $x=0$. The segment from $x$ to $x'$ stays within $2w_i$ of a cut $a_i$, hence away from the origin. At $a_i$ we use the trace of $\iota$ from that cell. Hence,
 \begin{equation}\label{eq:align6}
  \Delta:=\|(\iota(X)-t(X'))\mathbf1_D\|_2
  \le \sqrt{2.001}\,(1.47\cdot10^{-9})+0.04\sqrt{M_2}<2.1\cdot10^{-9}.
@@ -7425,7 +7477,7 @@ $K+1+\E_Z[2ZD_u+(Z^2-1)D_u^2/2]$. Use $|D_u|\le54+2|Z|$ and the first four absol
  G_h(x,\iota(x))\le 4000|\iota(x)-t(x')|^2+
               2K|x-x'|\,|\iota(x)-t(x)|.
 \]
-On $B$ the last signal distance is at most $10$. This follows directly from the polynomial ranges of $\iota$ on either neighboring cell and the same branch bands used above. These estimates hold on $D$, where all tested signals have modulus below $46$.
+On $B$ the last signal distance is at most $10$. This follows directly from the polynomial ranges of $\iota$ on either neighboring cell and the same branch bands used above. These estimates hold on $D$, where all tested signals have modulus below $46$. At $|x|=49.4$ neither signal switches and $x'=x$, so the bounds extend from the interior by continuity.
 
 The tail has probability below $6\cdot10^{-23}$ and second moment $\E_X[X^2\mathbf1_{D^c}]<1.6\cdot10^{-19}$ by integration by parts. With $|\iota|\le76$, the tail contribution to $J(\iota,h)$ is below $6\cdot10^{-19}$ by the displayed posterior bound. Projection therefore gives
 \begin{align*}
@@ -7549,7 +7601,7 @@ At $0.2,0.4$, continuing the last line costs more than approximating all retaine
 The cost reductions exceed $2.36388\sm{-16}$ and $6.83404\sm{-14}$, respectively. Both new tables are separate proposals. We have left the original tables unchanged. These comparisons do not assert optimal allocation of the full budget.
 
 \subsubsection{Locating the actual classical fit}
-Three different signals enter the comparison. The polynomial $\iota$ in Theorem~\ref{prop:localized} has separately specified high precision coefficients. The fit $a$ in Figure~\ref{v8:policies} was generated in binary64. The $719$-piece table $s$ represents $a$. Using Eq.~\eqref{eq:finecost} and the new enclosures gives the following strict bounds. The two endpoints in each row multiply the indicated power of ten.
+Three different signals enter the comparison. The polynomial $\iota$ in Theorem~\ref{prop:localized} has separately specified high precision coefficients. The fit $a$ in Figure~\ref{v8:policies} was generated in binary64. The $719$-piece table $s$ represents $a$. The first row below is Eq.~\eqref{eq:benchdebit}. Eq.~\eqref{eq:finecost} and the new enclosures give the other strict bounds. The two endpoints in each row multiply the indicated power of ten.
 \begin{center}
 \begin{tabular}{@{}lr@{}}
 \toprule
@@ -7671,7 +7723,7 @@ The error $m_U-m_U^r$ has norm at most $\theta_r$ in $L^2(p_U)$ by $\E_Z[(|Z|-r)
  \le \E_Z e^{(|Z|-r)_+^2/2}
  =1+2(\ph(r)/r-Q(r))\le1+\theta_r^2/2 .
 \]
-The last inequality uses $\ph(r)/r-Q(r)=\int_r^\infty\ph(z)z^{-2}\dd z\le Q(r)/r^2\le\ph(r)/r^3$. The relative entropy of $p_U$ with respect to $p_V$ is at most $d^2/2$ by marginalizing the joint laws, whose relative entropy is $\E_\mu[(U-V)^2/2]$ by the Gaussian density ratio. Applying Jensen to $\log$ under $p_U$ with argument $e^{w^2/2}p_V/p_U$ gives $\int w^2p_U\dd y\le d^2+\theta_r^2$. Adding the three bounds and taking the infimum over couplings proves Eq.~\eqref{new:modulus}. Take $r=2\sqrt{\log(1/d)}$ for the stated order.
+With $Q$ the standard normal tail, the last inequality uses $\ph(r)/r-Q(r)=\int_r^\infty\ph(z)z^{-2}\dd z\le Q(r)/r^2\le\ph(r)/r^3$. The relative entropy of $p_U$ with respect to $p_V$ is at most $d^2/2$ by marginalizing the joint laws, whose relative entropy is $\E_\mu[(U-V)^2/2]$ by the Gaussian density ratio. Applying Jensen to $\log$ under $p_U$ with argument $e^{w^2/2}p_V/p_U$ gives $\int w^2p_U\dd y\le d^2+\theta_r^2$. Adding the three bounds and taking the infimum over couplings proves Eq.~\eqref{new:modulus}. Take $r=2\sqrt{\log(1/d)}$ for the stated order.
 \end{proof}
 
 \begin{corollary}[The actual fits with every optimal receiver]\label{new:actualtest}
