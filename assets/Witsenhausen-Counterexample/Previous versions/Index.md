@@ -122,6 +122,14 @@ C27 links to the original research note. The archived copies of C69 and C72 omit
 | [A Solution v13](Manuscripts/A_Solution_v13.pdf) | 12-15 23:30 | 23 |
 | [Appendices v13](Manuscripts/Appendices_v13.pdf) | 12-15 23:30 | 159 |
 
+## Published v14
+
+| File | Saved in New York (2026) | Pages |
+|---|---|---:|
+| [A Solution v14](Manuscripts/A_Solution_v14.pdf) ([LaTeX source](Manuscripts/A_Solution_v14.tex)) | 12-18 19:00 | 187 |
+
+This PDF is the file in the [Zenodo record](https://doi.org/10.5281/zenodo.25402366).
+
 ## Earlier copies of v14
 
 | File | Saved in New York (2026) | Pages |
