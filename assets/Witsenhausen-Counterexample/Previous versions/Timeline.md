@@ -4,7 +4,7 @@ The classical problem has a Gaussian initial state with standard deviation 5, un
 
 [Earlier work](#earlier-work) · [Two-sided bounds](#two-sided-bounds-september-to-november) · [Global bounds from C27](#global-bounds-from-c27-onward) · [Manuscript revisions](#manuscript-revisions) · [Lean verification](#lean-verification)
 
-[All 393 timestamps](#all-file-timestamps) · [All previous versions](Index.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Current paper](../main.pdf)
+[All 393 timestamps](#all-file-timestamps) · [All previous versions](Index.md) · [File records](File-records.csv) · [SHA-256 checksums](SHA256SUMS) · [Current paper](https://kzhang66.github.io/witsenhausen.pdf)
 
 ## Earlier work
 

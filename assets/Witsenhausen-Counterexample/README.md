@@ -3,7 +3,7 @@
 
 How can we construct a pair of globally optimal control laws when the first controller can use its action to communicate with the second? We study the original scalar Gaussian problem, where k² is the weight on the squared displacement and σ² is the source variance. For all k, σ > 0, the paper constructs a globally optimal pair and characterizes all such pairs. It then studies the jumps of optimal signals and the optimal cost for small k. We also ask how the geometry of an optimal signal determines the cost of implementing it with finitely many signal values, bounded gain or a fixed number of affine pieces. At k = 0.2 and σ = 5, we design numerical control laws and bound their excess cost and the errors in both control actions relative to every optimal pair.
 
-[Full paper with appendices](main.pdf) · [LaTeX source](main.tex) · [Numerical code](code/) · [Certificate checks](audit/) · [Logs](checks/)
+[Full paper with appendices](https://kzhang66.github.io/witsenhausen.pdf) · [LaTeX source](main.tex) · [Numerical code](code/) · [Certificate checks](audit/) · [Logs](checks/)
 
 ## How to cite this paper
 

@@ -1,6 +1,6 @@
 # Witsenhausen’s counterexample
 
-[All 393 file dates](Timeline.md#all-file-timestamps) · [Current paper](../main.pdf) · [Research timeline](Timeline.md) · [Full index](Index.md)
+[All 393 file dates](Timeline.md#all-file-timestamps) · [Current paper](https://kzhang66.github.io/witsenhausen.pdf) · [Research timeline](Timeline.md) · [Full index](Index.md)
 
 This archive brings together 281 early research files and 112 later notes and manuscripts. The [timeline](Timeline.md#all-file-timestamps) lists all 393 records in order of last modification. For files extracted from an archive, the dates refer to the parent archive.
 
